@@ -1,0 +1,2964 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-graph/src/test/java/org/apache/commons/graph/spanning/DefaultSpanningTreeSourceSelector_ESTest.java",
+    "imports": {
+        "22-22:import org.junit.Test;": {
+            "start": 22,
+            "end": 22,
+            "body": "import org.junit.Test;"
+        },
+        "23-23:import static org.junit.Assert.*;": {
+            "start": 23,
+            "end": 23,
+            "body": "import static org.junit.Assert.*;"
+        },
+        "24-24:import static org.evosuite.shaded.org.mockito.Mockito.*;": {
+            "start": 24,
+            "end": 24,
+            "body": "import static org.evosuite.shaded.org.mockito.Mockito.*;"
+        },
+        "25-25:import static org.evosuite.runtime.EvoAssertions.*;": {
+            "start": 25,
+            "end": 25,
+            "body": "import static org.evosuite.runtime.EvoAssertions.*;"
+        },
+        "26-26:import java.math.BigInteger;": {
+            "start": 26,
+            "end": 26,
+            "body": "import java.math.BigInteger;"
+        },
+        "27-27:import org.apache.commons.graph.Graph;": {
+            "start": 27,
+            "end": 27,
+            "body": "import org.apache.commons.graph.Graph;"
+        },
+        "28-28:import org.apache.commons.graph.Mapper;": {
+            "start": 28,
+            "end": 28,
+            "body": "import org.apache.commons.graph.Mapper;"
+        },
+        "29-29:import org.apache.commons.graph.SpanningTree;": {
+            "start": 29,
+            "end": 29,
+            "body": "import org.apache.commons.graph.SpanningTree;"
+        },
+        "30-30:import org.apache.commons.graph.model.DirectedMutableGraph;": {
+            "start": 30,
+            "end": 30,
+            "body": "import org.apache.commons.graph.model.DirectedMutableGraph;"
+        },
+        "31-31:import org.apache.commons.graph.model.InMemoryPath;": {
+            "start": 31,
+            "end": 31,
+            "body": "import org.apache.commons.graph.model.InMemoryPath;"
+        },
+        "32-32:import org.apache.commons.graph.model.RevertedGraph;": {
+            "start": 32,
+            "end": 32,
+            "body": "import org.apache.commons.graph.model.RevertedGraph;"
+        },
+        "33-33:import org.apache.commons.graph.model.UndirectedMutableGraph;": {
+            "start": 33,
+            "end": 33,
+            "body": "import org.apache.commons.graph.model.UndirectedMutableGraph;"
+        },
+        "34-34:import org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector;": {
+            "start": 34,
+            "end": 34,
+            "body": "import org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector;"
+        },
+        "35-35:import org.apache.commons.graph.spanning.SpanningTreeAlgorithmSelector;": {
+            "start": 35,
+            "end": 35,
+            "body": "import org.apache.commons.graph.spanning.SpanningTreeAlgorithmSelector;"
+        },
+        "36-36:import org.apache.commons.graph.weight.OrderedMonoid;": {
+            "start": 36,
+            "end": 36,
+            "body": "import org.apache.commons.graph.weight.OrderedMonoid;"
+        },
+        "37-37:import org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations;": {
+            "start": 37,
+            "end": 37,
+            "body": "import org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations;"
+        },
+        "38-38:import org.apache.commons.graph.weight.primitive.LongWeightBaseOperations;": {
+            "start": 38,
+            "end": 38,
+            "body": "import org.apache.commons.graph.weight.primitive.LongWeightBaseOperations;"
+        },
+        "39-39:import org.evosuite.runtime.EvoRunner;": {
+            "start": 39,
+            "end": 39,
+            "body": "import org.evosuite.runtime.EvoRunner;"
+        },
+        "40-40:import org.evosuite.runtime.EvoRunnerParameters;": {
+            "start": 40,
+            "end": 40,
+            "body": "import org.evosuite.runtime.EvoRunnerParameters;"
+        },
+        "41-41:import org.evosuite.runtime.ViolatedAssumptionAnswer;": {
+            "start": 41,
+            "end": 41,
+            "body": "import org.evosuite.runtime.ViolatedAssumptionAnswer;"
+        },
+        "42-42:import org.junit.runner.RunWith;": {
+            "start": 42,
+            "end": 42,
+            "body": "import org.junit.runner.RunWith;"
+        }
+    },
+    "classes": {
+        "44-256:DefaultSpanningTreeSourceSelector_ESTest": {
+            "start": 44,
+            "end": 256,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@RunWith(EvoRunner.class)",
+                "@EvoRunnerParameters(mockJVMNonDeterminism = true, useVFS = true, useVNET = true, resetStaticState = true)",
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "47-57:test00": {
+                    "start": 47,
+                    "end": 57,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test00()  throws Throwable  {",
+                        "      Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations> mapper0 = (Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      LongWeightBaseOperations longWeightBaseOperations0 = new LongWeightBaseOperations();",
+                        "      InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations> inMemoryPath0 = new InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>(longWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>(inMemoryPath0, mapper0);",
+                        "      FloatWeightBaseOperations floatWeightBaseOperations0 = new FloatWeightBaseOperations();",
+                        "      inMemoryPath0.addConnectionInHead(longWeightBaseOperations0, floatWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      SpanningTreeAlgorithmSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> spanningTreeAlgorithmSelector0 = defaultSpanningTreeSourceSelector0.fromSource(longWeightBaseOperations0);",
+                        "      assertNotNull(spanningTreeAlgorithmSelector0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "LongWeightBaseOperations",
+                        "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>",
+                        "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "FloatWeightBaseOperations",
+                        "SpanningTreeAlgorithmSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>"
+                    ],
+                    "signature": "test00()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "91-100:addConnectionInHead"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "122-129:fromSource"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertNotNull(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "LongWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LongWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "FloatWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type FloatWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "SpanningTreeAlgorithmSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "SpanningTreeAlgorithmSelector",
+                                "reasoning": "Custom type SpanningTreeAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test00(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "59-74:test01": {
+                    "start": 59,
+                    "end": 74,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test01()  throws Throwable  {",
+                        "      DefaultSpanningTreeSourceSelector<Long, Long, Long> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<Long, Long, Long>((Graph<Long, Long>) null, (Mapper<Long, Long>) null);",
+                        "      Long long0 = new Long(1140L);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultSpanningTreeSourceSelector0.fromSource(long0);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DefaultSpanningTreeSourceSelector<Long, Long, Long>",
+                        "Graph<Long, Long>",
+                        "Mapper<Long, Long>",
+                        "Long",
+                        "NullPointerException"
+                    ],
+                    "signature": "test01()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Long",
+                            "<init>(long)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "122-129:fromSource"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DefaultSpanningTreeSourceSelector<Long, Long, Long>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Graph<Long, Long>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Graph",
+                                "reasoning": "Custom type Graph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Long, Long>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Long": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java Long class is equivalent to Python's int type because both represent whole numbers. In the given Java code, the Long class is used for arithmetic operations, which is similar to how Python's int type works. Note that Python 3's int type can handle arbitrarily large integers, so it can replace Java's Long in most cases. However, if you need to specifically limit the range to 64-bit signed integers (like Java's Long), you might need to use additional libraries or checks. But for general purposes and based on the provided Java code, int is the closest equivalent in Python.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test01(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "76-91:test02": {
+                    "start": 76,
+                    "end": 91,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test02()  throws Throwable  {",
+                        "      DirectedMutableGraph<BigInteger, OrderedMonoid<BigInteger>> directedMutableGraph0 = new DirectedMutableGraph<BigInteger, OrderedMonoid<BigInteger>>();",
+                        "      DefaultSpanningTreeSourceSelector<BigInteger, RevertedGraph<BigInteger, BigInteger>, OrderedMonoid<BigInteger>> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<BigInteger, RevertedGraph<BigInteger, BigInteger>, OrderedMonoid<BigInteger>>(directedMutableGraph0, (Mapper<OrderedMonoid<BigInteger>, RevertedGraph<BigInteger, BigInteger>>) null);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultSpanningTreeSourceSelector0.fromSource((BigInteger) null);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // Spanning tree cannot be calculated without expressing the source vertex",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<BigInteger, OrderedMonoid<BigInteger>>",
+                        "OrderedMonoid<BigInteger>",
+                        "DefaultSpanningTreeSourceSelector<BigInteger, RevertedGraph<BigInteger, BigInteger>, OrderedMonoid<BigInteger>>",
+                        "RevertedGraph<BigInteger, BigInteger>",
+                        "Mapper<OrderedMonoid<BigInteger>, RevertedGraph<BigInteger, BigInteger>>",
+                        "BigInteger",
+                        "NullPointerException"
+                    ],
+                    "signature": "test02()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "122-129:fromSource"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<BigInteger, OrderedMonoid<BigInteger>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultSpanningTreeSourceSelector<BigInteger, RevertedGraph<BigInteger, BigInteger>, OrderedMonoid<BigInteger>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "RevertedGraph<BigInteger, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "RevertedGraph",
+                                "reasoning": "Custom type RevertedGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<OrderedMonoid<BigInteger>, RevertedGraph<BigInteger, BigInteger>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BigInteger": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from decimal import Decimal, getcontext",
+                                "translated_target_type": "Decimal",
+                                "reasoning": "The Java type BigInteger represents immutable arbitrary-precision integers. Python's Decimal class from the decimal module provides support for fast correctly rounded decimal floating point arithmetic and can handle arbitrary-precision integers. Although Python's built-in int type can also handle arbitrary-precision integers, the Decimal class is more suitable for financial and monetary calculations where precision is critical. In the context of the provided Java code, the append function can be translated to Python using the Decimal class, and the add method can be replaced with the + operator. Note that the getcontext().prec option can be used to set the precision of the Decimal class.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test02(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "93-107:test03": {
+                    "start": 93,
+                    "end": 107,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test03()  throws Throwable  {",
+                        "      DefaultSpanningTreeSourceSelector<Long, Long, Long> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<Long, Long, Long>((Graph<Long, Long>) null, (Mapper<Long, Long>) null);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultSpanningTreeSourceSelector0.fromArbitrarySource();",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DefaultSpanningTreeSourceSelector<Long, Long, Long>",
+                        "Graph<Long, Long>",
+                        "Mapper<Long, Long>",
+                        "NullPointerException"
+                    ],
+                    "signature": "test03()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "116-119:fromArbitrarySource"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DefaultSpanningTreeSourceSelector<Long, Long, Long>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Graph<Long, Long>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Graph",
+                                "reasoning": "Custom type Graph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Long, Long>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test03(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "109-131:test04": {
+                    "start": 109,
+                    "end": 131,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test04()  throws Throwable  {",
+                        "      FloatWeightBaseOperations floatWeightBaseOperations0 = new FloatWeightBaseOperations();",
+                        "      LongWeightBaseOperations longWeightBaseOperations0 = new LongWeightBaseOperations();",
+                        "      InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations> inMemoryPath0 = new InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>(longWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations> mapper0 = (Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>(inMemoryPath0, mapper0);",
+                        "      LongWeightBaseOperations longWeightBaseOperations1 = new LongWeightBaseOperations();",
+                        "      inMemoryPath0.addConnectionInHead(longWeightBaseOperations0, floatWeightBaseOperations0, longWeightBaseOperations1);",
+                        "      OrderedMonoid<FloatWeightBaseOperations> orderedMonoid0 = (OrderedMonoid<FloatWeightBaseOperations>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(floatWeightBaseOperations0).when(orderedMonoid0).identity();",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultSpanningTreeSourceSelector0.applyingReverseDeleteAlgorithm(orderedMonoid0);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.spanning.ReverseDeleteGraph\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "FloatWeightBaseOperations",
+                        "LongWeightBaseOperations",
+                        "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "OrderedMonoid<FloatWeightBaseOperations>",
+                        "OrderedMonoid",
+                        "NullPointerException"
+                    ],
+                    "signature": "test04()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "91-100:addConnectionInHead"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "61-113:applyingReverseDeleteAlgorithm"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "FloatWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type FloatWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "LongWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LongWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test04(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "133-152:test05": {
+                    "start": 133,
+                    "end": 152,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test05()  throws Throwable  {",
+                        "      FloatWeightBaseOperations floatWeightBaseOperations0 = new FloatWeightBaseOperations();",
+                        "      LongWeightBaseOperations longWeightBaseOperations0 = new LongWeightBaseOperations();",
+                        "      InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations> inMemoryPath0 = new InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>(longWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      inMemoryPath0.addConnectionInHead(longWeightBaseOperations0, floatWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>(inMemoryPath0, (Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>) null);",
+                        "      OrderedMonoid<FloatWeightBaseOperations> orderedMonoid0 = (OrderedMonoid<FloatWeightBaseOperations>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultSpanningTreeSourceSelector0.applyingReverseDeleteAlgorithm(orderedMonoid0);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // Function to calculate edges weight can not be null.",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "FloatWeightBaseOperations",
+                        "LongWeightBaseOperations",
+                        "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>",
+                        "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "OrderedMonoid<FloatWeightBaseOperations>",
+                        "OrderedMonoid",
+                        "ViolatedAssumptionAnswer",
+                        "NullPointerException"
+                    ],
+                    "signature": "test05()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "91-100:addConnectionInHead"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "61-113:applyingReverseDeleteAlgorithm"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "FloatWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type FloatWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "LongWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LongWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test05(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "154-162:test06": {
+                    "start": 154,
+                    "end": 162,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test06()  throws Throwable  {",
+                        "      UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations> undirectedMutableGraph0 = new UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>();",
+                        "      FloatWeightBaseOperations floatWeightBaseOperations0 = new FloatWeightBaseOperations();",
+                        "      undirectedMutableGraph0.addVertex(floatWeightBaseOperations0);",
+                        "      DefaultSpanningTreeSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>(undirectedMutableGraph0, (Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>) null);",
+                        "      SpanningTreeAlgorithmSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> spanningTreeAlgorithmSelector0 = defaultSpanningTreeSourceSelector0.fromArbitrarySource();",
+                        "      assertNotNull(spanningTreeAlgorithmSelector0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "FloatWeightBaseOperations",
+                        "DefaultSpanningTreeSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "SpanningTreeAlgorithmSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>"
+                    ],
+                    "signature": "test06()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "116-119:fromArbitrarySource"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertNotNull(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "FloatWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type FloatWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultSpanningTreeSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "SpanningTreeAlgorithmSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "SpanningTreeAlgorithmSelector",
+                                "reasoning": "Custom type SpanningTreeAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test06(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "164-181:test07": {
+                    "start": 164,
+                    "end": 181,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test07()  throws Throwable  {",
+                        "      DirectedMutableGraph<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>> directedMutableGraph0 = new DirectedMutableGraph<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>();",
+                        "      RevertedGraph<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>> revertedGraph0 = new RevertedGraph<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>(directedMutableGraph0);",
+                        "      Mapper<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>> mapper0 = (Mapper<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultSpanningTreeSourceSelector<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>(revertedGraph0, mapper0);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultSpanningTreeSourceSelector0.fromArbitrarySource();",
+                        "        fail(\"Expecting exception: IllegalStateException\");",
+                        "      ",
+                        "      } catch(IllegalStateException e) {",
+                        "         //",
+                        "         // Spanning tree cannot be calculated on an empty graph",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>",
+                        "Comparable<LongWeightBaseOperations>",
+                        "RevertedGraph<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>",
+                        "Mapper<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultSpanningTreeSourceSelector<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>",
+                        "IllegalStateException"
+                    ],
+                    "signature": "test07()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.RevertedGraph",
+                            "35-122:RevertedGraph",
+                            "47-50:RevertedGraph"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "116-119:fromArbitrarySource"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Comparable<LongWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Comparable<LongWeightBaseOperations> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "RevertedGraph<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "RevertedGraph",
+                                "reasoning": "Custom type RevertedGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultSpanningTreeSourceSelector<Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>, Comparable<LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "IllegalStateException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The JAVA TYPE \"IllegalStateException\" is used to signal that a method has been invoked at an illegal or inappropriate time. In Python, the equivalent type that maintains the same functionality is \"RuntimeError\" or more specifically, a subclass of it, but for simplicity and direct translation, we use \"RuntimeError\". This exception is raised when an error occurs that doesn't fall under any other exception category, which aligns with the description of \"IllegalStateException\". The provided JAVA CODE snippet demonstrates how this exception is used to signal an inappropriate state, which can be similarly achieved in Python by raising a \"RuntimeError\" with an appropriate error message.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test07(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "183-198:test08": {
+                    "start": 183,
+                    "end": 198,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test08()  throws Throwable  {",
+                        "      LongWeightBaseOperations longWeightBaseOperations0 = new LongWeightBaseOperations();",
+                        "      InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations> inMemoryPath0 = new InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>(longWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      LongWeightBaseOperations longWeightBaseOperations1 = new LongWeightBaseOperations();",
+                        "      FloatWeightBaseOperations floatWeightBaseOperations0 = new FloatWeightBaseOperations();",
+                        "      inMemoryPath0.addConnectionInHead(longWeightBaseOperations1, floatWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations> mapper0 = (Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(mapper0).map(any(org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations.class));",
+                        "      DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>(inMemoryPath0, mapper0);",
+                        "      OrderedMonoid<FloatWeightBaseOperations> orderedMonoid0 = (OrderedMonoid<FloatWeightBaseOperations>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(orderedMonoid0).append(any(org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations.class) , any(org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations.class));",
+                        "      doReturn((Object) null, (Object) null).when(orderedMonoid0).identity();",
+                        "      SpanningTree<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> spanningTree0 = defaultSpanningTreeSourceSelector0.applyingReverseDeleteAlgorithm(orderedMonoid0);",
+                        "      assertNotNull(spanningTree0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "LongWeightBaseOperations",
+                        "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>",
+                        "FloatWeightBaseOperations",
+                        "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "Object",
+                        "org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations",
+                        "org.apache.commons.graph.weight.primitive",
+                        "org.apache.commons.graph.weight",
+                        "org.apache.commons.graph",
+                        "org.apache.commons",
+                        "org.apache",
+                        "org",
+                        "apache",
+                        "commons",
+                        "graph",
+                        "weight",
+                        "primitive",
+                        "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "OrderedMonoid<FloatWeightBaseOperations>",
+                        "OrderedMonoid",
+                        "SpanningTree<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>"
+                    ],
+                    "signature": "test08()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "91-100:addConnectionInHead"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any(java.lang.Class)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.Mapper",
+                            "30-39:Mapper",
+                            "38-38:map"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object,java.lang.Object[])"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "61-113:applyingReverseDeleteAlgorithm"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertNotNull(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "LongWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LongWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "FloatWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type FloatWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph.weight.primitive": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph.weight.primitive has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph.weight": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph.weight has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "apache": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type apache has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "commons": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type commons has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "graph": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type graph has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "weight": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type weight has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "primitive": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type primitive has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "SpanningTree<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "SpanningTree",
+                                "reasoning": "Custom type SpanningTree is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test08(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "200-213:test09": {
+                    "start": 200,
+                    "end": 213,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test09()  throws Throwable  {",
+                        "      Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations> mapper0 = (Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      LongWeightBaseOperations longWeightBaseOperations0 = new LongWeightBaseOperations();",
+                        "      InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations> inMemoryPath0 = new InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>(longWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>(inMemoryPath0, mapper0);",
+                        "      LongWeightBaseOperations longWeightBaseOperations1 = new LongWeightBaseOperations();",
+                        "      FloatWeightBaseOperations floatWeightBaseOperations0 = new FloatWeightBaseOperations();",
+                        "      inMemoryPath0.addConnectionInHead(longWeightBaseOperations1, floatWeightBaseOperations0, longWeightBaseOperations1);",
+                        "      OrderedMonoid<FloatWeightBaseOperations> orderedMonoid0 = (OrderedMonoid<FloatWeightBaseOperations>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(floatWeightBaseOperations0, floatWeightBaseOperations0, floatWeightBaseOperations0).when(orderedMonoid0).identity();",
+                        "      SpanningTree<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> spanningTree0 = defaultSpanningTreeSourceSelector0.applyingReverseDeleteAlgorithm(orderedMonoid0);",
+                        "      assertNotNull(spanningTree0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "LongWeightBaseOperations",
+                        "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>",
+                        "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "FloatWeightBaseOperations",
+                        "OrderedMonoid<FloatWeightBaseOperations>",
+                        "OrderedMonoid",
+                        "SpanningTree<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>"
+                    ],
+                    "signature": "test09()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "91-100:addConnectionInHead"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object,java.lang.Object[])"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "61-113:applyingReverseDeleteAlgorithm"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertNotNull(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "LongWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LongWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "FloatWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type FloatWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "SpanningTree<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "SpanningTree",
+                                "reasoning": "Custom type SpanningTree is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test09(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "215-236:test10": {
+                    "start": 215,
+                    "end": 236,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test10()  throws Throwable  {",
+                        "      Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations> mapper0 = (Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      LongWeightBaseOperations longWeightBaseOperations0 = new LongWeightBaseOperations();",
+                        "      InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations> inMemoryPath0 = new InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>(longWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>(inMemoryPath0, mapper0);",
+                        "      FloatWeightBaseOperations floatWeightBaseOperations0 = new FloatWeightBaseOperations();",
+                        "      inMemoryPath0.addConnectionInHead(longWeightBaseOperations0, floatWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      OrderedMonoid<FloatWeightBaseOperations> orderedMonoid0 = (OrderedMonoid<FloatWeightBaseOperations>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(floatWeightBaseOperations0, (Object) null, (Object) null).when(orderedMonoid0).identity();",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultSpanningTreeSourceSelector0.applyingReverseDeleteAlgorithm(orderedMonoid0);",
+                        "        fail(\"Expecting exception: RuntimeException\");",
+                        "      ",
+                        "      } catch(RuntimeException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.model.BaseGraph\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "LongWeightBaseOperations",
+                        "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>",
+                        "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "FloatWeightBaseOperations",
+                        "OrderedMonoid<FloatWeightBaseOperations>",
+                        "OrderedMonoid",
+                        "Object",
+                        "RuntimeException"
+                    ],
+                    "signature": "test10()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "91-100:addConnectionInHead"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object,java.lang.Object[])"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "61-113:applyingReverseDeleteAlgorithm"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "LongWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LongWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "FloatWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type FloatWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "RuntimeException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import os",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The RuntimeException in Java is used to throw exceptions that occur during the normal operation of the Java Virtual Machine. In Python, the equivalent type is RuntimeError, which is a built-in exception that is raised when an error occurs that doesn't fall into any other category. This is suitable for the given Java code where a RuntimeException is thrown when a FileNotFoundException occurs, indicating an unexpected error during the execution of the program. In Python, the FileNotFoundError is a subclass of OSError, and wrapping it in a RuntimeError achieves a similar effect as the Java code.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test10(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "238-255:test11": {
+                    "start": 238,
+                    "end": 255,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test11()  throws Throwable  {",
+                        "      Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations> mapper0 = (Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      LongWeightBaseOperations longWeightBaseOperations0 = new LongWeightBaseOperations();",
+                        "      InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations> inMemoryPath0 = new InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>(longWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> defaultSpanningTreeSourceSelector0 = new DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>(inMemoryPath0, mapper0);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultSpanningTreeSourceSelector0.fromSource(longWeightBaseOperations0);",
+                        "        fail(\"Expecting exception: IllegalStateException\");",
+                        "      ",
+                        "      } catch(IllegalStateException e) {",
+                        "         //",
+                        "         // Vertex org.apache.commons.graph.weight.primitive.LongWeightBaseOperations@1 does not exist in the Graph",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "LongWeightBaseOperations",
+                        "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>",
+                        "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "IllegalStateException"
+                    ],
+                    "signature": "test11()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "55-58:DefaultSpanningTreeSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.spanning.DefaultSpanningTreeSourceSelector",
+                            "48-130:DefaultSpanningTreeSourceSelector",
+                            "122-129:fromSource"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "LongWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LongWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<LongWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultSpanningTreeSourceSelector<LongWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultSpanningTreeSourceSelector",
+                                "reasoning": "Custom type DefaultSpanningTreeSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "IllegalStateException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The JAVA TYPE \"IllegalStateException\" is used to signal that a method has been invoked at an illegal or inappropriate time. In Python, the equivalent type that maintains the same functionality is \"RuntimeError\" or more specifically, a subclass of it, but for simplicity and direct translation, we use \"RuntimeError\". This exception is raised when an error occurs that doesn't fall under any other exception category, which aligns with the description of \"IllegalStateException\". The provided JAVA CODE snippet demonstrates how this exception is used to signal an inappropriate state, which can be similarly achieved in Python by raising a \"RuntimeError\" with an appropriate error message.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test11(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class DefaultSpanningTreeSourceSelector_ESTest(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "# No specific imports required for this translation",
+        "from decimal import Decimal, getcontext",
+        "from typing import Any",
+        "import os",
+        "import pytest",
+        "import unittest"
+    ]
+}

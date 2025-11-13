@@ -1,0 +1,973 @@
+{
+    "path": "java_projects/cleaned_final_projects_decomposed_tests/commons-validator/src/test/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigitTest.java",
+    "imports": {
+        "18-18:import org.junit.Test;": {
+            "start": 18,
+            "end": 18,
+            "body": "import org.junit.Test;"
+        },
+        "20-20:import org.junit.Assert;": {
+            "start": 20,
+            "end": 20,
+            "body": "import org.junit.Assert;"
+        },
+        "22-22:import java.io.BufferedReader;": {
+            "start": 22,
+            "end": 22,
+            "body": "import java.io.BufferedReader;"
+        },
+        "23-23:import java.io.InputStreamReader;": {
+            "start": 23,
+            "end": 23,
+            "body": "import java.io.InputStreamReader;"
+        },
+        "24-24:import java.util.ArrayList;": {
+            "start": 24,
+            "end": 24,
+            "body": "import java.util.ArrayList;"
+        },
+        "25-25:import java.util.List;": {
+            "start": 25,
+            "end": 25,
+            "body": "import java.util.List;"
+        }
+    },
+    "classes": {
+        "33-234:IBANCheckDigitTest": {
+            "start": 33,
+            "end": 234,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [
+                "AbstractCheckDigitTest"
+            ],
+            "methods": {
+                "40-43:IBANCheckDigitTest": {
+                    "start": 40,
+                    "end": 43,
+                    "body": [
+                        "public IBANCheckDigitTest(String name) {",
+                        "        super(name);",
+                        "        checkDigitLth = 2;",
+                        "    }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "IBANCheckDigitTest( String name)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "name"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "commons-validator.src.test.org.apache.commons.validator.routines.checkdigit.AbstractCheckDigitTest",
+                            "37-313:AbstractCheckDigitTest",
+                            "82-84:AbstractCheckDigitTest"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {
+                            "|String|name": {
+                                "identifier": "|String|name",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:18:21",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String parameter in the constructor can be directly translated to str in Python, maintaining the same functionality of representing a sequence of characters.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String parameter in the constructor can be directly translated to str in Python, maintaining the same functionality of representing a sequence of characters.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public IBANCheckDigitTest(String name) {\n        super(name);\n        checkDigitLth = 2;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self, name: str) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "46-152:setUp": {
+                    "start": 46,
+                    "end": 152,
+                    "body": [
+                        "@Override",
+                        "    protected void setUp() throws Exception {",
+                        "        super.setUp();",
+                        "        routine = IBANCheckDigit.IBAN_CHECK_DIGIT;",
+                        "        valid =",
+                        "                new String[] {",
+                        "                    \"AD1200012030200359100100\", // Andorra",
+                        "                    \"AE070331234567890123456\", // United Arab Emirates",
+                        "                    \"AL47212110090000000235698741\", // Albania",
+                        "                    \"AT611904300234573201\", // Austria",
+                        "                    \"AZ21NABZ00000000137010001944\", // Azerbaijan",
+                        "                    \"BA391290079401028494\", // Bosnia and Herzegovina",
+                        "                    \"BE62510007547061\", // Belgium",
+                        "                    \"BE68539007547034\", // Belgium",
+                        "                    \"BG80BNBG96611020345678\", // Bulgaria",
+                        "                    \"BH67BMAG00001299123456\", // Bahrain",
+                        "                    \"BR1800000000141455123924100C2\", // Brazil",
+                        "                    \"BY13NBRB3600900000002Z00AB00\", // Belarus",
+                        "                    \"CH3900700115201849173\", // Switzerland",
+                        "                    \"CH9300762011623852957\", // Switzerland",
+                        "                    \"CR05015202001026284066\", // Costa Rica",
+                        "                    \"CY17002001280000001200527600\", // Cyprus",
+                        "                    \"CZ6508000000192000145399\", // Czechoslovakia",
+                        "                    \"DE89370400440532013000\", // Germany",
+                        "                    \"DK5000400440116243\", // Denmark",
+                        "                    \"DO28BAGR00000001212453611324\", // Dominican Republic",
+                        "                    \"EE382200221020145685\", // Estonia",
+                        "                    \"ES8023100001180000012345\", // Spain",
+                        "                    \"FI2112345600000785\", // Finland",
+                        "                    \"FO6264600001631634\", // Denmark (Faroes)",
+                        "                    \"FR1420041010050500013M02606\", // France",
+                        "                    \"GB29NWBK60161331926819\", // UK",
+                        "                    \"GI75NWBK000000007099453\", // Gibraltar",
+                        "                    \"GL8964710001000206\", // Denmark (Greenland)",
+                        "                    \"GR1601101250000000012300695\", // Greece",
+                        "                    \"GT82TRAJ01020000001210029690\", // Guatemala",
+                        "                    \"HR1210010051863000160\", // Croatia",
+                        "                    \"HU42117730161111101800000000\", // Hungary",
+                        "                    \"IE29AIBK93115212345678\", // Ireland",
+                        "                    \"IL620108000000099999999\", // Israel",
+                        "                    \"IQ98NBIQ850123456789012\", // Iraq",
+                        "                    \"IS140159260076545510730339\", // Iceland",
+                        "                    \"IT60X0542811101000000123456\", // Italy",
+                        "                    \"JO94CBJO0010000000000131000302\", // Jordan",
+                        "                    \"KW81CBKU0000000000001234560101\", // Kuwait",
+                        "                    \"KZ86125KZT5004100100\", // Kazakhstan",
+                        "                    \"LB62099900000001001901229114\", // Lebanon",
+                        "                    \"LC55HEMM000100010012001200023015\", // Saint Lucia",
+                        "                    \"LI21088100002324013AA\", // Liechtenstein (Principality of)",
+                        "                    \"LT121000011101001000\", // Lithuania",
+                        "                    \"LU280019400644750000\", // Luxembourg",
+                        "                    \"LV80BANK0000435195001\", // Latvia",
+                        "                    \"MC5811222000010123456789030\", // Monaco",
+                        "                    \"MD24AG000225100013104168\", // Moldova",
+                        "                    \"ME25505000012345678951\", // Montenegro",
+                        "                    \"MK07250120000058984\", // Macedonia, Former Yugoslav Republic of",
+                        "                    \"MR1300020001010000123456753\", // Mauritania",
+                        "                    \"MT84MALT011000012345MTLCAST001S\", // Malta",
+                        "                    \"MU17BOMM0101101030300200000MUR\", // Mauritius",
+                        "                    \"NL39RABO0300065264\", // Netherlands",
+                        "                    \"NL91ABNA0417164300\", // Netherlands",
+                        "                    \"NO9386011117947\", // Norway",
+                        "                    \"PK36SCBL0000001123456702\", // Pakistan",
+                        "                    \"PL27114020040000300201355387\", // Poland",
+                        "                    \"PL60102010260000042270201111\", // Poland",
+                        "                    \"PS92PALS000000000400123456702\", // Palestine, State of",
+                        "                    \"PT50000201231234567890154\", // Portugal",
+                        "                    \"QA58DOHB00001234567890ABCDEFG\", // Qatar",
+                        "                    \"RO49AAAA1B31007593840000\", // Romania",
+                        "                    \"RS35260005601001611379\", // Serbia",
+                        "                    \"SA0380000000608010167519\", // Saudi Arabia",
+                        "                    \"SC18SSCB11010000000000001497USD\", // Seychelles",
+                        "                    \"SE3550000000054910000003\", // Sweden",
+                        "                    \"SI56191000000123438\", // Slovenia",
+                        "                    \"SK3112000000198742637541\", // Slovak Republic",
+                        "                    \"SM86U0322509800000000270100\", // San Marino",
+                        "                    \"ST68000100010051845310112\", // Sao Tome and Principe",
+                        "                    \"SV62CENR00000000000000700025\", // El Salvador",
+                        "                    \"TL380080012345678910157\", // Timor-Leste",
+                        "                    \"TN5910006035183598478831\", // Tunisia",
+                        "                    \"TR330006100519786457841326\", // Turkey",
+                        "                    \"UA213223130000026007233566001\", // Ukraine",
+                        "                    \"VA59001123000012345678\", // Vatican City State",
+                        "                    \"VG96VPVG0000012345678901\", // Virgin Islands, British",
+                        "                    \"XK051212012345678906\", // Republic of Kosovo",
+                        "                    \"AA0200000000053\",",
+                        "                    \"AA9700000000089\",",
+                        "                    \"AA9800000000071\",",
+                        "                    \"ZZ02ZZZZZZZZZZZZZZZZZZZZZZZZZ04\",",
+                        "                    \"ZZ97ZZZZZZZZZZZZZZZZZZZZZZZZZ40\",",
+                        "                    \"ZZ98ZZZZZZZZZZZZZZZZZZZZZZZZZ22\",",
+                        "                };",
+                        "        /*",
+                        "         *  sources",
+                        "         *  https://intranet.birmingham.ac.uk/finance/documents/public/IBAN.pdf",
+                        "         *  http://www.paymentscouncil.org.uk/resources_and_publications/ibans_in_europe/",
+                        "         */",
+                        "        invalid =",
+                        "                new String[] {",
+                        "                    \"510007+47061BE63\",",
+                        "                    \"IE01AIBK93118702569045\",",
+                        "                    \"AA0000000000089\",",
+                        "                    \"AA9900000000053\",",
+                        "                };",
+                        "        zeroSum = null;",
+                        "        missingMessage = \"Invalid Code length=0\";",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "protected"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "String"
+                    ],
+                    "signature": "setUp()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:18:22",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" represents the absence of a return value. In Python, this is equivalent to the None type, which is a singleton object that represents the absence of a value. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the absence of a return value. In Python, this is equivalent to the None type, which is a singleton object that represents the absence of a value. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    protected void setUp() throws Exception {\n        super.setUp();\n        routine = IBANCheckDigit.IBAN_CHECK_DIGIT;\n        valid =\n                new String[] {\n                    \"AD1200012030200359100100\", // Andorra\n                    \"AE070331234567890123456\", // United Arab Emirates\n                    \"AL47212110090000000235698741\", // Albania\n                    \"AT611904300234573201\", // Austria\n                    \"AZ21NABZ00000000137010001944\", // Azerbaijan\n                    \"BA391290079401028494\", // Bosnia and Herzegovina\n                    \"BE62510007547061\", // Belgium\n                    \"BE68539007547034\", // Belgium\n                    \"BG80BNBG96611020345678\", // Bulgaria\n                    \"BH67BMAG00001299123456\", // Bahrain\n                    \"BR1800000000141455123924100C2\", // Brazil\n                    \"BY13NBRB3600900000002Z00AB00\", // Belarus\n                    \"CH3900700115201849173\", // Switzerland\n                    \"CH9300762011623852957\", // Switzerland\n                    \"CR05015202001026284066\", // Costa Rica\n                    \"CY17002001280000001200527600\", // Cyprus\n                    \"CZ6508000000192000145399\", // Czechoslovakia\n                    \"DE89370400440532013000\", // Germany\n                    \"DK5000400440116243\", // Denmark\n                    \"DO28BAGR00000001212453611324\", // Dominican Republic\n                    \"EE382200221020145685\", // Estonia\n                    \"ES8023100001180000012345\", // Spain\n                    \"FI2112345600000785\", // Finland\n                    \"FO6264600001631634\", // Denmark (Faroes)\n                    \"FR1420041010050500013M02606\", // France\n                    \"GB29NWBK60161331926819\", // UK\n                    \"GI75NWBK000000007099453\", // Gibraltar\n                    \"GL8964710001000206\", // Denmark (Greenland)\n                    \"GR1601101250000000012300695\", // Greece\n                    \"GT82TRAJ01020000001210029690\", // Guatemala\n                    \"HR1210010051863000160\", // Croatia\n                    \"HU42117730161111101800000000\", // Hungary\n                    \"IE29AIBK93115212345678\", // Ireland\n                    \"IL620108000000099999999\", // Israel\n                    \"IQ98NBIQ850123456789012\", // Iraq\n                    \"IS140159260076545510730339\", // Iceland\n                    \"IT60X0542811101000000123456\", // Italy\n                    \"JO94CBJO0010000000000131000302\", // Jordan\n                    \"KW81CBKU0000000000001234560101\", // Kuwait\n                    \"KZ86125KZT5004100100\", // Kazakhstan\n                    \"LB62099900000001001901229114\", // Lebanon\n                    \"LC55HEMM000100010012001200023015\", // Saint Lucia\n                    \"LI21088100002324013AA\", // Liechtenstein (Principality of)\n                    \"LT121000011101001000\", // Lithuania\n                    \"LU280019400644750000\", // Luxembourg\n                    \"LV80BANK0000435195001\", // Latvia\n                    \"MC5811222000010123456789030\", // Monaco\n                    \"MD24AG000225100013104168\", // Moldova\n                    \"ME25505000012345678951\", // Montenegro\n                    \"MK07250120000058984\", // Macedonia, Former Yugoslav Republic of\n                    \"MR1300020001010000123456753\", // Mauritania\n                    \"MT84MALT011000012345MTLCAST001S\", // Malta\n                    \"MU17BOMM0101101030300200000MUR\", // Mauritius\n                    \"NL39RABO0300065264\", // Netherlands\n                    \"NL91ABNA0417164300\", // Netherlands\n                    \"NO9386011117947\", // Norway\n                    \"PK36SCBL0000001123456702\", // Pakistan\n                    \"PL27114020040000300201355387\", // Poland\n                    \"PL60102010260000042270201111\", // Poland\n                    \"PS92PALS000000000400123456702\", // Palestine, State of\n                    \"PT50000201231234567890154\", // Portugal\n                    \"QA58DOHB00001234567890ABCDEFG\", // Qatar\n                    \"RO49AAAA1B31007593840000\", // Romania\n                    \"RS35260005601001611379\", // Serbia\n                    \"SA0380000000608010167519\", // Saudi Arabia\n                    \"SC18SSCB11010000000000001497USD\", // Seychelles\n                    \"SE3550000000054910000003\", // Sweden\n                    \"SI56191000000123438\", // Slovenia\n                    \"SK3112000000198742637541\", // Slovak Republic\n                    \"SM86U0322509800000000270100\", // San Marino\n                    \"ST68000100010051845310112\", // Sao Tome and Principe\n                    \"SV62CENR00000000000000700025\", // El Salvador\n                    \"TL380080012345678910157\", // Timor-Leste\n                    \"TN5910006035183598478831\", // Tunisia\n                    \"TR330006100519786457841326\", // Turkey\n                    \"UA213223130000026007233566001\", // Ukraine\n                    \"VA59001123000012345678\", // Vatican City State\n                    \"VG96VPVG0000012345678901\", // Virgin Islands, British\n                    \"XK051212012345678906\", // Republic of Kosovo\n                    \"AA0200000000053\",\n                    \"AA9700000000089\",\n                    \"AA9800000000071\",\n                    \"ZZ02ZZZZZZZZZZZZZZZZZZZZZZZZZ04\",\n                    \"ZZ97ZZZZZZZZZZZZZZZZZZZZZZZZZ40\",\n                    \"ZZ98ZZZZZZZZZZZZZZZZZZZZZZZZZ22\",\n                };\n        /*\n         *  sources\n         *  https://intranet.birmingham.ac.uk/finance/documents/public/IBAN.pdf\n         *  http://www.paymentscouncil.org.uk/resources_and_publications/ibans_in_europe/\n         */\n        invalid =\n                new String[] {\n                    \"510007+47061BE63\",\n                    \"IE01AIBK93118702569045\",\n                    \"AA0000000000089\",\n                    \"AA9900000000053\",\n                };\n        zeroSum = null;\n        missingMessage = \"Invalid Code length=0\";\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:18:24",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent character strings, similar to Java's String class.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent character strings, similar to Java's String class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    protected void setUp() throws Exception {\n        super.setUp();\n        routine = IBANCheckDigit.IBAN_CHECK_DIGIT;\n        valid =\n                new String[] {\n                    \"AD1200012030200359100100\", // Andorra\n                    \"AE070331234567890123456\", // United Arab Emirates\n                    \"AL47212110090000000235698741\", // Albania\n                    \"AT611904300234573201\", // Austria\n                    \"AZ21NABZ00000000137010001944\", // Azerbaijan\n                    \"BA391290079401028494\", // Bosnia and Herzegovina\n                    \"BE62510007547061\", // Belgium\n                    \"BE68539007547034\", // Belgium\n                    \"BG80BNBG96611020345678\", // Bulgaria\n                    \"BH67BMAG00001299123456\", // Bahrain\n                    \"BR1800000000141455123924100C2\", // Brazil\n                    \"BY13NBRB3600900000002Z00AB00\", // Belarus\n                    \"CH3900700115201849173\", // Switzerland\n                    \"CH9300762011623852957\", // Switzerland\n                    \"CR05015202001026284066\", // Costa Rica\n                    \"CY17002001280000001200527600\", // Cyprus\n                    \"CZ6508000000192000145399\", // Czechoslovakia\n                    \"DE89370400440532013000\", // Germany\n                    \"DK5000400440116243\", // Denmark\n                    \"DO28BAGR00000001212453611324\", // Dominican Republic\n                    \"EE382200221020145685\", // Estonia\n                    \"ES8023100001180000012345\", // Spain\n                    \"FI2112345600000785\", // Finland\n                    \"FO6264600001631634\", // Denmark (Faroes)\n                    \"FR1420041010050500013M02606\", // France\n                    \"GB29NWBK60161331926819\", // UK\n                    \"GI75NWBK000000007099453\", // Gibraltar\n                    \"GL8964710001000206\", // Denmark (Greenland)\n                    \"GR1601101250000000012300695\", // Greece\n                    \"GT82TRAJ01020000001210029690\", // Guatemala\n                    \"HR1210010051863000160\", // Croatia\n                    \"HU42117730161111101800000000\", // Hungary\n                    \"IE29AIBK93115212345678\", // Ireland\n                    \"IL620108000000099999999\", // Israel\n                    \"IQ98NBIQ850123456789012\", // Iraq\n                    \"IS140159260076545510730339\", // Iceland\n                    \"IT60X0542811101000000123456\", // Italy\n                    \"JO94CBJO0010000000000131000302\", // Jordan\n                    \"KW81CBKU0000000000001234560101\", // Kuwait\n                    \"KZ86125KZT5004100100\", // Kazakhstan\n                    \"LB62099900000001001901229114\", // Lebanon\n                    \"LC55HEMM000100010012001200023015\", // Saint Lucia\n                    \"LI21088100002324013AA\", // Liechtenstein (Principality of)\n                    \"LT121000011101001000\", // Lithuania\n                    \"LU280019400644750000\", // Luxembourg\n                    \"LV80BANK0000435195001\", // Latvia\n                    \"MC5811222000010123456789030\", // Monaco\n                    \"MD24AG000225100013104168\", // Moldova\n                    \"ME25505000012345678951\", // Montenegro\n                    \"MK07250120000058984\", // Macedonia, Former Yugoslav Republic of\n                    \"MR1300020001010000123456753\", // Mauritania\n                    \"MT84MALT011000012345MTLCAST001S\", // Malta\n                    \"MU17BOMM0101101030300200000MUR\", // Mauritius\n                    \"NL39RABO0300065264\", // Netherlands\n                    \"NL91ABNA0417164300\", // Netherlands\n                    \"NO9386011117947\", // Norway\n                    \"PK36SCBL0000001123456702\", // Pakistan\n                    \"PL27114020040000300201355387\", // Poland\n                    \"PL60102010260000042270201111\", // Poland\n                    \"PS92PALS000000000400123456702\", // Palestine, State of\n                    \"PT50000201231234567890154\", // Portugal\n                    \"QA58DOHB00001234567890ABCDEFG\", // Qatar\n                    \"RO49AAAA1B31007593840000\", // Romania\n                    \"RS35260005601001611379\", // Serbia\n                    \"SA0380000000608010167519\", // Saudi Arabia\n                    \"SC18SSCB11010000000000001497USD\", // Seychelles\n                    \"SE3550000000054910000003\", // Sweden\n                    \"SI56191000000123438\", // Slovenia\n                    \"SK3112000000198742637541\", // Slovak Republic\n                    \"SM86U0322509800000000270100\", // San Marino\n                    \"ST68000100010051845310112\", // Sao Tome and Principe\n                    \"SV62CENR00000000000000700025\", // El Salvador\n                    \"TL380080012345678910157\", // Timor-Leste\n                    \"TN5910006035183598478831\", // Tunisia\n                    \"TR330006100519786457841326\", // Turkey\n                    \"UA213223130000026007233566001\", // Ukraine\n                    \"VA59001123000012345678\", // Vatican City State\n                    \"VG96VPVG0000012345678901\", // Virgin Islands, British\n                    \"XK051212012345678906\", // Republic of Kosovo\n                    \"AA0200000000053\",\n                    \"AA9700000000089\",\n                    \"AA9800000000071\",\n                    \"ZZ02ZZZZZZZZZZZZZZZZZZZZZZZZZ04\",\n                    \"ZZ97ZZZZZZZZZZZZZZZZZZZZZZZZZ40\",\n                    \"ZZ98ZZZZZZZZZZZZZZZZZZZZZZZZZ22\",\n                };\n        /*\n         *  sources\n         *  https://intranet.birmingham.ac.uk/finance/documents/public/IBAN.pdf\n         *  http://www.paymentscouncil.org.uk/resources_and_publications/ibans_in_europe/\n         */\n        invalid =\n                new String[] {\n                    \"510007+47061BE63\",\n                    \"IE01AIBK93118702569045\",\n                    \"AA0000000000089\",\n                    \"AA9900000000053\",\n                };\n        zeroSum = null;\n        missingMessage = \"Invalid Code length=0\";\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def setUp(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "155-156:testZeroSum": {
+                    "start": 155,
+                    "end": 156,
+                    "body": [
+                        "@Override",
+                        "    public void testZeroSum() {}"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [],
+                    "signature": "testZeroSum()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:18:26",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the method testZeroSum() does not return any value, the equivalent Python type would be \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the method testZeroSum() does not return any value, the equivalent Python type would be \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    public void testZeroSum() {}\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testZeroSum(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "164-182:createInvalidCodes": {
+                    "start": 164,
+                    "end": 182,
+                    "body": [
+                        "@Override",
+                        "    protected String[] createInvalidCodes(String[] codes) {",
+                        "        List<String> list = new ArrayList<String>();",
+                        "",
+                        "        for (int i = 0; i < codes.length; i++) {",
+                        "            String code = removeCheckDigit(codes[i]);",
+                        "            String check = checkDigit(codes[i]);",
+                        "            for (int j = 2;",
+                        "                    j <= 98;",
+                        "                    j++) { // check digits can be from 02-98 (00 and 01 are not possible)",
+                        "                String curr = j > 9 ? \"\" + j : \"0\" + j;",
+                        "                if (!curr.equals(check)) {",
+                        "                    list.add(code.substring(0, 2) + curr + code.substring(4));",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "",
+                        "        return list.toArray(new String[list.size()]);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "protected"
+                    ],
+                    "return_types": [
+                        "String[]"
+                    ],
+                    "body_types": [
+                        "List<String>",
+                        "ArrayList<String>",
+                        "int",
+                        "String"
+                    ],
+                    "signature": "createInvalidCodes( String[] codes)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String[]",
+                            "name": "codes"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.ArrayList",
+                            "<init>()"
+                        ],
+                        [
+                            "commons-validator.src.test.org.apache.commons.validator.routines.checkdigit.IBANCheckDigitTest",
+                            "33-234:IBANCheckDigitTest",
+                            "190-193:removeCheckDigit"
+                        ],
+                        [
+                            "commons-validator.src.test.org.apache.commons.validator.routines.checkdigit.IBANCheckDigitTest",
+                            "33-234:IBANCheckDigitTest",
+                            "201-207:checkDigit"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "equals(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int)"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "add(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "size()"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "toArray(java.lang.Object[])"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String[]": {
+                                "identifier": "String[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:18:28",
+                                "source_type": "String[]",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[str]\n```\n\nREASONING:\nThe given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality can be represented using the `List` type from the `typing` module, with `str` as the type of its elements, i.e., `List[str]`. This is because Python's lists are more flexible and powerful than Java's arrays, and they can be used to represent collections of elements of any type, including strings.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[str]",
+                                "reasoning": "The given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality can be represented using the `List` type from the `typing` module, with `str` as the type of its elements, i.e., `List[str]`. This is because Python's lists are more flexible and powerful than Java's arrays, and they can be used to represent collections of elements of any type, including strings.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString[]\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    protected String[] createInvalidCodes(String[] codes) {\n        List<String> list = new ArrayList<String>();\n\n        for (int i = 0; i < codes.length; i++) {\n            String code = removeCheckDigit(codes[i]);\n            String check = checkDigit(codes[i]);\n            for (int j = 2;\n                    j <= 98;\n                    j++) { // check digits can be from 02-98 (00 and 01 are not possible)\n                String curr = j > 9 ? \"\" + j : \"0\" + j;\n                if (!curr.equals(check)) {\n                    list.add(code.substring(0, 2) + curr + code.substring(4));\n                }\n            }\n        }\n\n        return list.toArray(new String[list.size()]);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "List<String>": {
+                                "identifier": "List<String>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:18:33",
+                                "source_type": "List<String>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nList[str]\n```\n\nREASONING:\nThe given Java type is `List<String>`, which represents an ordered collection of strings. In Python, the equivalent type is `List[str]`, where `List` is a type from the `typing` module and `str` represents a string. This maintains the same functionality as the Java type, allowing for an ordered collection of strings with precise control over element insertion and access by integer index.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[str]",
+                                "reasoning": "The given Java type is `List<String>`, which represents an ordered collection of strings. In Python, the equivalent type is `List[str]`, where `List` is a type from the `typing` module and `str` represents a string. This maintains the same functionality as the Java type, allowing for an ordered collection of strings with precise control over element insertion and access by integer index.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nList<String>\n```\n\nJAVA TYPE DESCRIPTION:\nAn ordered collection, where the user has precise control over where in the\n list each element is inserted.  The user can access elements by their integer\n index (position in the list), and search for elements in the list.\n\n\nJAVA CODE:\n```\n    @Override\n    protected String[] createInvalidCodes(String[] codes) {\n        List<String> list = new ArrayList<String>();\n\n        for (int i = 0; i < codes.length; i++) {\n            String code = removeCheckDigit(codes[i]);\n            String check = checkDigit(codes[i]);\n            for (int j = 2;\n                    j <= 98;\n                    j++) { // check digits can be from 02-98 (00 and 01 are not possible)\n                String curr = j > 9 ? \"\" + j : \"0\" + j;\n                if (!curr.equals(check)) {\n                    list.add(code.substring(0, 2) + curr + code.substring(4));\n                }\n            }\n        }\n\n        return list.toArray(new String[list.size()]);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "ArrayList<String>": {
+                                "identifier": "ArrayList<String>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:18:35",
+                                "source_type": "ArrayList<String>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[str]\n```\n\nREASONING:\nThe given Java type is ArrayList<String>, which is a resizable-array implementation of the List interface. In Python, we can achieve similar functionality using the list data type. However, to maintain the same level of type hinting as the Java code, we use the List type from the typing module, which is a generic type that can be used to specify the type of elements in the list. Therefore, the equivalent Python type is List[str], where str represents the type of elements in the list, similar to String in the Java code.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[str]",
+                                "reasoning": "The given Java type is ArrayList<String>, which is a resizable-array implementation of the List interface. In Python, we can achieve similar functionality using the list data type. However, to maintain the same level of type hinting as the Java code, we use the List type from the typing module, which is a generic type that can be used to specify the type of elements in the list. Therefore, the equivalent Python type is List[str], where str represents the type of elements in the list, similar to String in the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nArrayList<String>\n```\n\nJAVA TYPE DESCRIPTION:\nResizable-array implementation of the List interface.  Implements\n all optional list operations, and permits all elements, including\n null.  In addition to implementing the List interface,\n this class provides methods to manipulate the size of the array that is\n used internally to store the list.  (This class is roughly equivalent to\n Vector, except that it is unsynchronized.)\n\n\nJAVA CODE:\n```\n    @Override\n    protected String[] createInvalidCodes(String[] codes) {\n        List<String> list = new ArrayList<String>();\n\n        for (int i = 0; i < codes.length; i++) {\n            String code = removeCheckDigit(codes[i]);\n            String check = checkDigit(codes[i]);\n            for (int j = 2;\n                    j <= 98;\n                    j++) { // check digits can be from 02-98 (00 and 01 are not possible)\n                String curr = j > 9 ? \"\" + j : \"0\" + j;\n                if (!curr.equals(check)) {\n                    list.add(code.substring(0, 2) + curr + code.substring(4));\n                }\n            }\n        }\n\n        return list.toArray(new String[list.size()]);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:20:38",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which is a primitive data type in Java used to represent whole numbers. In Python, the equivalent type is also \"int\", which is used to represent integers, whether they are positive, negative, or zero, without any limits on their size. The provided JAVA CODE snippet uses the \"int\" type for loop counters and does not require any specific Java-only functionality, making the translation straightforward.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which is a primitive data type in Java used to represent whole numbers. In Python, the equivalent type is also \"int\", which is used to represent integers, whether they are positive, negative, or zero, without any limits on their size. The provided JAVA CODE snippet uses the \"int\" type for loop counters and does not require any specific Java-only functionality, making the translation straightforward.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    protected String[] createInvalidCodes(String[] codes) {\n        List<String> list = new ArrayList<String>();\n\n        for (int i = 0; i < codes.length; i++) {\n            String code = removeCheckDigit(codes[i]);\n            String check = checkDigit(codes[i]);\n            for (int j = 2;\n                    j <= 98;\n                    j++) { // check digits can be from 02-98 (00 and 01 are not possible)\n                String curr = j > 9 ? \"\" + j : \"0\" + j;\n                if (!curr.equals(check)) {\n                    list.add(code.substring(0, 2) + curr + code.substring(4));\n                }\n            }\n        }\n\n        return list.toArray(new String[list.size()]);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:20:40",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used to represent character strings, such as \"abc\", and is used for string manipulation and comparison. The str type in Python serves the same purpose, making it the equivalent type.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used to represent character strings, such as \"abc\", and is used for string manipulation and comparison. The str type in Python serves the same purpose, making it the equivalent type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    protected String[] createInvalidCodes(String[] codes) {\n        List<String> list = new ArrayList<String>();\n\n        for (int i = 0; i < codes.length; i++) {\n            String code = removeCheckDigit(codes[i]);\n            String check = checkDigit(codes[i]);\n            for (int j = 2;\n                    j <= 98;\n                    j++) { // check digits can be from 02-98 (00 and 01 are not possible)\n                String curr = j > 9 ? \"\" + j : \"0\" + j;\n                if (!curr.equals(check)) {\n                    list.add(code.substring(0, 2) + curr + code.substring(4));\n                }\n            }\n        }\n\n        return list.toArray(new String[list.size()]);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|String[]|codes": {
+                                "identifier": "|String[]|codes",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:18:30",
+                                "source_type": "String[]",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[str]\n```\n\nREASONING:\nThe given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality can be represented using the `List` type from the `typing` module, with `str` as the type of its elements, i.e., `List[str]`. This is because Python's lists are more flexible and powerful than Java's arrays, and they can be used to represent collections of elements of any type, including strings.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[str]",
+                                "reasoning": "The given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality can be represented using the `List` type from the `typing` module, with `str` as the type of its elements, i.e., `List[str]`. This is because Python's lists are more flexible and powerful than Java's arrays, and they can be used to represent collections of elements of any type, including strings.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString[]\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    protected String[] createInvalidCodes(String[] codes) {\n        List<String> list = new ArrayList<String>();\n\n        for (int i = 0; i < codes.length; i++) {\n            String code = removeCheckDigit(codes[i]);\n            String check = checkDigit(codes[i]);\n            for (int j = 2;\n                    j <= 98;\n                    j++) { // check digits can be from 02-98 (00 and 01 are not possible)\n                String curr = j > 9 ? \"\" + j : \"0\" + j;\n                if (!curr.equals(check)) {\n                    list.add(code.substring(0, 2) + curr + code.substring(4));\n                }\n            }\n        }\n\n        return list.toArray(new String[list.size()]);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def _createInvalidCodes(self, codes: List[str]) -> List[str]:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "190-193:removeCheckDigit": {
+                    "start": 190,
+                    "end": 193,
+                    "body": [
+                        "@Override",
+                        "    protected String removeCheckDigit(String code) {",
+                        "        return code.substring(0, 2) + \"00\" + code.substring(4);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "protected"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [],
+                    "signature": "removeCheckDigit( String code)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "code"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:20:43",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the method removeCheckDigit takes a String as input and returns a modified String, indicating that the focus is on string manipulation. Python's str type supports similar operations, such as substring extraction using slicing, making it a suitable equivalent for the Java String type in this context.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the method removeCheckDigit takes a String as input and returns a modified String, indicating that the focus is on string manipulation. Python's str type supports similar operations, such as substring extraction using slicing, making it a suitable equivalent for the Java String type in this context.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    protected String removeCheckDigit(String code) {\n        return code.substring(0, 2) + \"00\" + code.substring(4);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "|String|code": {
+                                "identifier": "|String|code",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:21:07",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the method removeCheckDigit takes a String as input and returns a modified String, indicating that the focus is on string manipulation. Python's str type supports similar operations, such as substring extraction using slicing, making it a suitable equivalent for the Java String type in this context.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the method removeCheckDigit takes a String as input and returns a modified String, indicating that the focus is on string manipulation. Python's str type supports similar operations, such as substring extraction using slicing, making it a suitable equivalent for the Java String type in this context.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    protected String removeCheckDigit(String code) {\n        return code.substring(0, 2) + \"00\" + code.substring(4);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def _removeCheckDigit(self, code: str) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "201-207:checkDigit": {
+                    "start": 201,
+                    "end": 207,
+                    "body": [
+                        "@Override",
+                        "    protected String checkDigit(String code) {",
+                        "        if (code == null || code.length() <= checkDigitLth) {",
+                        "            return \"\";",
+                        "        }",
+                        "        return code.substring(2, 4);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "protected"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [],
+                    "signature": "checkDigit( String code)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "code"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int,int)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:21:28",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the method parameter and return type, indicating that the method operates on strings. Python's str type maintains the same functionality, including methods like substring (equivalent to Python's slicing) and length (equivalent to Python's len() function). Therefore, the equivalent type in Python is str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the method parameter and return type, indicating that the method operates on strings. Python's str type maintains the same functionality, including methods like substring (equivalent to Python's slicing) and length (equivalent to Python's len() function). Therefore, the equivalent type in Python is str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    protected String checkDigit(String code) {\n        if (code == null || code.length() <= checkDigitLth) {\n            return \"\";\n        }\n        return code.substring(2, 4);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "|String|code": {
+                                "identifier": "|String|code",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:21:30",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the method parameter and return type, indicating that the method operates on strings. Python's str type maintains the same functionality, including methods like substring (equivalent to Python's slicing) and length (equivalent to Python's len() function). Therefore, the equivalent type in Python is str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the method parameter and return type, indicating that the method operates on strings. Python's str type maintains the same functionality, including methods like substring (equivalent to Python's slicing) and length (equivalent to Python's len() function). Therefore, the equivalent type in Python is str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    protected String checkDigit(String code) {\n        if (code == null || code.length() <= checkDigitLth) {\n            return \"\";\n        }\n        return code.substring(2, 4);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def _checkDigit(self, code: str) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "209-233:testOther_test0_decomposed": {
+                    "start": 209,
+                    "end": 233,
+                    "body": [
+                        "@Test",
+                        "    public void testOther_test0_decomposed() throws Exception {",
+                        "        BufferedReader rdr = null;",
+                        "        try {",
+                        "            rdr =",
+                        "                    new BufferedReader(",
+                        "                            new InputStreamReader(",
+                        "                                    this.getClass().getResourceAsStream(\"IBANtests.txt\"), \"ASCII\"));",
+                        "            String line;",
+                        "            while ((line = rdr.readLine()) != null) {",
+                        "                if (!line.startsWith(\"#\") && line.length() > 0) {",
+                        "                    if (line.startsWith(\"-\")) {",
+                        "                        line = line.substring(1);",
+                        "                        Assert.assertFalse(line, routine.isValid(line.replaceAll(\" \", \"\")));",
+                        "                    } else {",
+                        "                        Assert.assertTrue(line, routine.isValid(line.replaceAll(\" \", \"\")));",
+                        "                    }",
+                        "                }",
+                        "            }",
+                        "        } finally {",
+                        "            if (rdr != null) {",
+                        "                rdr.close();",
+                        "            }",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BufferedReader",
+                        "InputStreamReader",
+                        "String"
+                    ],
+                    "signature": "testOther_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "getClass()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Class",
+                            "getResourceAsStream(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.io.InputStreamReader",
+                            "<init>(java.io.InputStream,java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.io.BufferedReader",
+                            "<init>(java.io.Reader)"
+                        ],
+                        [
+                            "library",
+                            "java.io.BufferedReader",
+                            "readLine()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "startsWith(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "replaceAll(java.lang.String,java.lang.String)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.CheckDigit",
+                            "45-64:CheckDigit",
+                            "63-63:isValid"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertFalse(java.lang.String,boolean)"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertTrue(java.lang.String,boolean)"
+                        ],
+                        [
+                            "library",
+                            "java.io.BufferedReader",
+                            "close()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:21:32",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit equivalent to \"void\" as Python functions that do not return a value implicitly return \"None\". Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit equivalent to \"void\" as Python functions that do not return a value implicitly return \"None\". Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testOther_test0_decomposed() throws Exception {\n        BufferedReader rdr = null;\n        try {\n            rdr =\n                    new BufferedReader(\n                            new InputStreamReader(\n                                    this.getClass().getResourceAsStream(\"IBANtests.txt\"), \"ASCII\"));\n            String line;\n            while ((line = rdr.readLine()) != null) {\n                if (!line.startsWith(\"#\") && line.length() > 0) {\n                    if (line.startsWith(\"-\")) {\n                        line = line.substring(1);\n                        Assert.assertFalse(line, routine.isValid(line.replaceAll(\" \", \"\")));\n                    } else {\n                        Assert.assertTrue(line, routine.isValid(line.replaceAll(\" \", \"\")));\n                    }\n                }\n            }\n        } finally {\n            if (rdr != null) {\n                rdr.close();\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "BufferedReader": {
+                                "identifier": "BufferedReader",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:21:34",
+                                "source_type": "BufferedReader",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport io\n```\n\nPYTHON TRANSLATION:\n```python\nio.BufferedReader\n```\n\nREASONING:\nThe Java `BufferedReader` class is used to read text from a character-input stream, buffering characters for efficient reading. In Python, the equivalent type is `io.BufferedReader`, which also provides a buffered interface to read data from a stream. This class is part of the `io` module, so we need to import it. The `io.BufferedReader` class in Python serves the same purpose as `BufferedReader` in Java, making it the corresponding type that maintains the same functionality.",
+                                "imports": "import io",
+                                "translated_target_type": "io.BufferedReader",
+                                "reasoning": "The Java `BufferedReader` class is used to read text from a character-input stream, buffering characters for efficient reading. In Python, the equivalent type is `io.BufferedReader`, which also provides a buffered interface to read data from a stream. This class is part of the `io` module, so we need to import it. The `io.BufferedReader` class in Python serves the same purpose as `BufferedReader` in Java, making it the corresponding type that maintains the same functionality.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBufferedReader\n```\n\nJAVA TYPE DESCRIPTION:\nReads text from a character-input stream, buffering characters so as to\n provide for the efficient reading of characters, arrays, and lines.\n\n\nJAVA CODE:\n```\n    @Test\n    public void testOther_test0_decomposed() throws Exception {\n        BufferedReader rdr = null;\n        try {\n            rdr =\n                    new BufferedReader(\n                            new InputStreamReader(\n                                    this.getClass().getResourceAsStream(\"IBANtests.txt\"), \"ASCII\"));\n            String line;\n            while ((line = rdr.readLine()) != null) {\n                if (!line.startsWith(\"#\") && line.length() > 0) {\n                    if (line.startsWith(\"-\")) {\n                        line = line.substring(1);\n                        Assert.assertFalse(line, routine.isValid(line.replaceAll(\" \", \"\")));\n                    } else {\n                        Assert.assertTrue(line, routine.isValid(line.replaceAll(\" \", \"\")));\n                    }\n                }\n            }\n        } finally {\n            if (rdr != null) {\n                rdr.close();\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "InputStreamReader": {
+                                "identifier": "InputStreamReader",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:21:50",
+                                "source_type": "InputStreamReader",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport io\n```\n\nPYTHON TRANSLATION:\n```python\nio.TextIOWrapper\n```\n\nREASONING:\nThe InputStreamReader in Java is used to read bytes from a stream and decode them into characters using a specified charset. In Python, the equivalent type is io.TextIOWrapper, which also reads bytes from a stream and decodes them into characters. However, it's worth noting that in Python, the default charset is usually UTF-8, and the io.TextIOWrapper is often used with the open() function in text mode. But if we need to specify the charset like in the given Java code, we can use the io.TextIOWrapper with the io.BytesIO or any other byte stream. For example: io.TextIOWrapper(io.BytesIO(b'Hello'), encoding='ASCII').",
+                                "imports": "import io",
+                                "translated_target_type": "io.TextIOWrapper",
+                                "reasoning": "The InputStreamReader in Java is used to read bytes from a stream and decode them into characters using a specified charset. In Python, the equivalent type is io.TextIOWrapper, which also reads bytes from a stream and decodes them into characters. However, it's worth noting that in Python, the default charset is usually UTF-8, and the io.TextIOWrapper is often used with the open() function in text mode. But if we need to specify the charset like in the given Java code, we can use the io.TextIOWrapper with the io.BytesIO or any other byte stream. For example: io.TextIOWrapper(io.BytesIO(b'Hello'), encoding='ASCII').",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nInputStreamReader\n```\n\nJAVA TYPE DESCRIPTION:\nAn InputStreamReader is a bridge from byte streams to character streams: It\n reads bytes and decodes them into characters using a specified charset.  The charset that it uses\n may be specified by name or may be given explicitly, or the\n default charset may be used.\n\n\nJAVA CODE:\n```\n    @Test\n    public void testOther_test0_decomposed() throws Exception {\n        BufferedReader rdr = null;\n        try {\n            rdr =\n                    new BufferedReader(\n                            new InputStreamReader(\n                                    this.getClass().getResourceAsStream(\"IBANtests.txt\"), \"ASCII\"));\n            String line;\n            while ((line = rdr.readLine()) != null) {\n                if (!line.startsWith(\"#\") && line.length() > 0) {\n                    if (line.startsWith(\"-\")) {\n                        line = line.substring(1);\n                        Assert.assertFalse(line, routine.isValid(line.replaceAll(\" \", \"\")));\n                    } else {\n                        Assert.assertTrue(line, routine.isValid(line.replaceAll(\" \", \"\")));\n                    }\n                }\n            }\n        } finally {\n            if (rdr != null) {\n                rdr.close();\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:21:53",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the provided Java code, the String type is used to represent lines read from a file, which can be directly translated to the str type in Python. The str type in Python also supports various string operations such as substring, length, and replace, which are used in the Java code.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the provided Java code, the String type is used to represent lines read from a file, which can be directly translated to the str type in Python. The str type in Python also supports various string operations such as substring, length, and replace, which are used in the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Test\n    public void testOther_test0_decomposed() throws Exception {\n        BufferedReader rdr = null;\n        try {\n            rdr =\n                    new BufferedReader(\n                            new InputStreamReader(\n                                    this.getClass().getResourceAsStream(\"IBANtests.txt\"), \"ASCII\"));\n            String line;\n            while ((line = rdr.readLine()) != null) {\n                if (!line.startsWith(\"#\") && line.length() > 0) {\n                    if (line.startsWith(\"-\")) {\n                        line = line.substring(1);\n                        Assert.assertFalse(line, routine.isValid(line.replaceAll(\" \", \"\")));\n                    } else {\n                        Assert.assertTrue(line, routine.isValid(line.replaceAll(\" \", \"\")));\n                    }\n                }\n            }\n        } finally {\n            if (rdr != null) {\n                rdr.close();\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testOther_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class IBANCheckDigitTest(AbstractCheckDigitTest, unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "from src.test.org.apache.commons.validator.routines.checkdigit.AbstractCheckDigitTest import AbstractCheckDigitTest",
+        "from typing import List",
+        "import io",
+        "import pytest",
+        "import unittest"
+    ]
+}

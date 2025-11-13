@@ -1,0 +1,1147 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-pool/src/main/java/org/apache/commons/pool2/impl/EvictionTimer.java",
+    "imports": {
+        "19-19:import java.lang.ref.WeakReference;": {
+            "start": 19,
+            "end": 19,
+            "body": "import java.lang.ref.WeakReference;"
+        },
+        "20-20:import java.time.Duration;": {
+            "start": 20,
+            "end": 20,
+            "body": "import java.time.Duration;"
+        },
+        "21-21:import java.util.HashMap;": {
+            "start": 21,
+            "end": 21,
+            "body": "import java.util.HashMap;"
+        },
+        "22-22:import java.util.Map.Entry;": {
+            "start": 22,
+            "end": 22,
+            "body": "import java.util.Map.Entry;"
+        },
+        "23-23:import java.util.concurrent.ScheduledThreadPoolExecutor;": {
+            "start": 23,
+            "end": 23,
+            "body": "import java.util.concurrent.ScheduledThreadPoolExecutor;"
+        },
+        "24-24:import java.util.concurrent.TimeUnit;": {
+            "start": 24,
+            "end": 24,
+            "body": "import java.util.concurrent.TimeUnit;"
+        }
+    },
+    "classes": {
+        "42-178:EvictionTimer": {
+            "start": 42,
+            "end": 178,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [],
+            "nested_inside": "",
+            "nests": [
+                "52-69:Reaper",
+                "75-98:WeakRunner"
+            ],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "115-132:cancel": {
+                    "start": 115,
+                    "end": 132,
+                    "body": [
+                        "static synchronized void cancel(",
+                        "            final BaseGenericObjectPool<?>.Evictor evictor,",
+                        "            final Duration timeout,",
+                        "            final boolean restarting) {",
+                        "        if (evictor != null) {",
+                        "            evictor.cancel();",
+                        "            remove(evictor);",
+                        "        }",
+                        "        if (!restarting && executor != null && taskMap.isEmpty()) {",
+                        "            executor.shutdown();",
+                        "            try {",
+                        "                executor.awaitTermination(timeout.toMillis(), TimeUnit.MILLISECONDS);",
+                        "            } catch (final InterruptedException e) {",
+                        "            }",
+                        "            executor.setCorePoolSize(0);",
+                        "            executor = null;",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "static",
+                        "synchronized"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "InterruptedException"
+                    ],
+                    "signature": "cancel(final BaseGenericObjectPool<?>.Evictor evictor, final Duration timeout, final boolean restarting)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "BaseGenericObjectPool<?>.Evictor",
+                            "name": "evictor"
+                        },
+                        {
+                            "modifier": "final",
+                            "type": "Duration",
+                            "name": "timeout"
+                        },
+                        {
+                            "modifier": "final",
+                            "type": "boolean",
+                            "name": "restarting"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "107-132:Evictor",
+                            "112-114:cancel"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.EvictionTimer",
+                            "42-178:EvictionTimer",
+                            "146-154:remove"
+                        ],
+                        [
+                            "library",
+                            "java.util.HashMap",
+                            "isEmpty()"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.ScheduledThreadPoolExecutor",
+                            "shutdown()"
+                        ],
+                        [
+                            "library",
+                            "java.time.Duration",
+                            "toMillis()"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.ScheduledThreadPoolExecutor",
+                            "awaitTermination(long,java.util.concurrent.TimeUnit)"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.ScheduledThreadPoolExecutor",
+                            "setCorePoolSize(int)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 03:19:34",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import NoneType\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this can be represented using the \"None\" type, which is a singleton object that represents the absence of a value. The \"NoneType\" from the typing module can also be used for type hinting. However, in the context of a function return type, \"None\" is the most straightforward equivalent of Java's \"void\".",
+                                "imports": "from typing import NoneType",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented using the \"None\" type, which is a singleton object that represents the absence of a value. The \"NoneType\" from the typing module can also be used for type hinting. However, in the context of a function return type, \"None\" is the most straightforward equivalent of Java's \"void\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    static synchronized void cancel(\n            final BaseGenericObjectPool<?>.Evictor evictor,\n            final Duration timeout,\n            final boolean restarting) {\n        if (evictor != null) {\n            evictor.cancel();\n            remove(evictor);\n        }\n        if (!restarting && executor != null && taskMap.isEmpty()) {\n            executor.shutdown();\n            try {\n                executor.awaitTermination(timeout.toMillis(), TimeUnit.MILLISECONDS);\n            } catch (final InterruptedException e) {\n            }\n            executor.setCorePoolSize(0);\n            executor = null;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "InterruptedException": {
+                                "identifier": "InterruptedException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 03:19:58",
+                                "source_type": "InterruptedException",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport threading\n```\n\nPYTHON TRANSLATION:\n```python\nKeyboardInterrupt\n```\n\nREASONING:\nIn Python, the closest equivalent to Java's InterruptedException is the KeyboardInterrupt exception, which is raised when the user interrupts the program, usually by pressing Ctrl+C. However, Python does not have a direct equivalent to Java's InterruptedException, as Python threads do not support interrupting a thread that is not waiting or sleeping. The KeyboardInterrupt exception can be used in a similar way to handle interruptions, but it is not exactly the same as Java's InterruptedException.",
+                                "imports": "import threading",
+                                "translated_target_type": "KeyboardInterrupt",
+                                "reasoning": "In Python, the closest equivalent to Java's InterruptedException is the KeyboardInterrupt exception, which is raised when the user interrupts the program, usually by pressing Ctrl+C. However, Python does not have a direct equivalent to Java's InterruptedException, as Python threads do not support interrupting a thread that is not waiting or sleeping. The KeyboardInterrupt exception can be used in a similar way to handle interruptions, but it is not exactly the same as Java's InterruptedException.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nInterruptedException\n```\n\nJAVA TYPE DESCRIPTION:\nThrown when a thread is waiting, sleeping, or otherwise occupied,\n and the thread is interrupted, either before or during the activity.\n Occasionally a method may wish to test whether the current\n thread has been interrupted, and if so, to immediately throw\n this exception.  The following code can be used to achieve\n this effect:\n \n\nJAVA CODE:\n```\n    static synchronized void cancel(\n            final BaseGenericObjectPool<?>.Evictor evictor,\n            final Duration timeout,\n            final boolean restarting) {\n        if (evictor != null) {\n            evictor.cancel();\n            remove(evictor);\n        }\n        if (!restarting && executor != null && taskMap.isEmpty()) {\n            executor.shutdown();\n            try {\n                executor.awaitTermination(timeout.toMillis(), TimeUnit.MILLISECONDS);\n            } catch (final InterruptedException e) {\n            }\n            executor.setCorePoolSize(0);\n            executor = null;\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type object 'Thread' has no attribute 'interrupt'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "final|BaseGenericObjectPool<?>.Evictor|evictor": {
+                                "identifier": "final|BaseGenericObjectPool<?>.Evictor|evictor",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 03:19:44",
+                                "source_type": "BaseGenericObjectPool<?>.Evictor",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Protocol\n```\n\nPYTHON TRANSLATION:\n```python\nProtocol\n```\n\nREASONING:\nThe error message indicates that the `TypeVar` object does not have an `Evictor` attribute, which suggests that `Evictor` is not a nested type or attribute of `TypeVar`. Given the Java code, `Evictor` appears to be an interface or a class with a `cancel` method. In Python, we can use the `Protocol` type from the `typing` module to represent a protocol or an interface. Therefore, the equivalent type in Python would be `Protocol`, assuming that `Evictor` is a protocol or an interface with a `cancel` method.",
+                                "imports": "from typing import Protocol",
+                                "translated_target_type": "Protocol",
+                                "reasoning": "The error message indicates that the `TypeVar` object does not have an `Evictor` attribute, which suggests that `Evictor` is not a nested type or attribute of `TypeVar`. Given the Java code, `Evictor` appears to be an interface or a class with a `cancel` method. In Python, we can use the `Protocol` type from the `typing` module to represent a protocol or an interface. Therefore, the equivalent type in Python would be `Protocol`, assuming that `Evictor` is a protocol or an interface with a `cancel` method.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBaseGenericObjectPool<?>.Evictor\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    static synchronized void cancel(\n            final BaseGenericObjectPool<?>.Evictor evictor,\n            final Duration timeout,\n            final boolean restarting) {\n        if (evictor != null) {\n            evictor.cancel();\n            remove(evictor);\n        }\n        if (!restarting && executor != null && taskMap.isEmpty()) {\n            executor.shutdown();\n            try {\n                executor.awaitTermination(timeout.toMillis(), TimeUnit.MILLISECONDS);\n            } catch (final InterruptedException e) {\n            }\n            executor.setCorePoolSize(0);\n            executor = null;\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: 'TypeVar' object has no attribute 'Evictor'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "final|Duration|timeout": {
+                                "identifier": "final|Duration|timeout",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 03:19:48",
+                                "source_type": "Duration",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom datetime import timedelta\n```\n\nPYTHON TRANSLATION:\n```python\ntimedelta\n```\n\nREASONING:\nThe Java `Duration` class represents a time-based amount of time. In Python, the equivalent type is `timedelta` from the `datetime` module, which also represents a duration, the difference between two dates or times. It can be used to represent a time-based amount of time, such as '34.5 seconds', making it a suitable replacement for the Java `Duration` type in the given context.",
+                                "imports": "from datetime import timedelta",
+                                "translated_target_type": "timedelta",
+                                "reasoning": "The Java `Duration` class represents a time-based amount of time. In Python, the equivalent type is `timedelta` from the `datetime` module, which also represents a duration, the difference between two dates or times. It can be used to represent a time-based amount of time, such as '34.5 seconds', making it a suitable replacement for the Java `Duration` type in the given context.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nDuration\n```\n\nJAVA TYPE DESCRIPTION:\nA time-based amount of time, such as '34.5 seconds'.\n \n\nJAVA CODE:\n```\n    static synchronized void cancel(\n            final BaseGenericObjectPool<?>.Evictor evictor,\n            final Duration timeout,\n            final boolean restarting) {\n        if (evictor != null) {\n            evictor.cancel();\n            remove(evictor);\n        }\n        if (!restarting && executor != null && taskMap.isEmpty()) {\n            executor.shutdown();\n            try {\n                executor.awaitTermination(timeout.toMillis(), TimeUnit.MILLISECONDS);\n            } catch (final InterruptedException e) {\n            }\n            executor.setCorePoolSize(0);\n            executor = null;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "final|boolean|restarting": {
+                                "identifier": "final|boolean|restarting",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 03:19:51",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the Java code to represent the \"restarting\" parameter in the cancel method, and the same functionality can be achieved in Python using the bool type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the Java code to represent the \"restarting\" parameter in the cancel method, and the same functionality can be achieved in Python using the bool type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    static synchronized void cancel(\n            final BaseGenericObjectPool<?>.Evictor evictor,\n            final Duration timeout,\n            final boolean restarting) {\n        if (evictor != null) {\n            evictor.cancel();\n            remove(evictor);\n        }\n        if (!restarting && executor != null && taskMap.isEmpty()) {\n            executor.shutdown();\n            try {\n                executor.awaitTermination(timeout.toMillis(), TimeUnit.MILLISECONDS);\n            } catch (final InterruptedException e) {\n            }\n            executor.setCorePoolSize(0);\n            executor = null;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def cancel(evictor: Protocol, timeout: timedelta, restarting: bool) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "137-139:getNumTasks": {
+                    "start": 137,
+                    "end": 139,
+                    "body": [
+                        "static synchronized int getNumTasks() {",
+                        "        return taskMap.size();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "static",
+                        "synchronized"
+                    ],
+                    "return_types": [
+                        "int"
+                    ],
+                    "body_types": [],
+                    "signature": "getNumTasks()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.HashMap",
+                            "size()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 03:20:02",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is a primitive integer type, which corresponds to the Python type \"int\". In the given Java code, the method getNumTasks() returns an integer value representing the size of the taskMap. Python's int type maintains the same functionality, allowing it to be used as a direct equivalent in the translation.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is a primitive integer type, which corresponds to the Python type \"int\". In the given Java code, the method getNumTasks() returns an integer value representing the size of the taskMap. Python's int type maintains the same functionality, allowing it to be used as a direct equivalent in the translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    static synchronized int getNumTasks() {\n        return taskMap.size();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def getNumTasks() -> int:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "146-154:remove": {
+                    "start": 146,
+                    "end": 154,
+                    "body": [
+                        "private static void remove(final BaseGenericObjectPool<?>.Evictor evictor) {",
+                        "        for (final Entry<WeakReference<Runnable>, WeakRunner> entry : taskMap.entrySet()) {",
+                        "            if (entry.getKey().get() == evictor) {",
+                        "                executor.remove(entry.getValue());",
+                        "                taskMap.remove(entry.getKey());",
+                        "                break;",
+                        "            }",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private",
+                        "static"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Entry<WeakReference<Runnable>, WeakRunner>",
+                        "WeakReference<Runnable>"
+                    ],
+                    "signature": "remove(final BaseGenericObjectPool<?>.Evictor evictor)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "BaseGenericObjectPool<?>.Evictor",
+                            "name": "evictor"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.HashMap",
+                            "entrySet()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Set",
+                            "iterator()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "hasNext()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "next()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "getKey()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.ref.WeakReference",
+                            "get()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "getValue()"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.ScheduledThreadPoolExecutor",
+                            "remove(java.lang.Runnable)"
+                        ],
+                        [
+                            "library",
+                            "java.util.HashMap",
+                            "remove(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 03:20:04",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static void remove(final BaseGenericObjectPool<?>.Evictor evictor) {\n        for (final Entry<WeakReference<Runnable>, WeakRunner> entry : taskMap.entrySet()) {\n            if (entry.getKey().get() == evictor) {\n                executor.remove(entry.getValue());\n                taskMap.remove(entry.getKey());\n                break;\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "Entry<WeakReference<Runnable>, WeakRunner>": {
+                                "identifier": "Entry<WeakReference<Runnable>, WeakRunner>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 03:20:18",
+                                "source_type": "Entry<WeakReference<Runnable>, WeakRunner>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Tuple\nfrom weakref import WeakValueDictionary, ref\n```\n\nPYTHON TRANSLATION:\n```python\nTuple[ref, 'WeakRunner']\n```\n\nREASONING:\nThe given Java type is `Entry<WeakReference<Runnable>, WeakRunner>`, which represents a key-value pair where the key is a weak reference to a `Runnable` object and the value is a `WeakRunner` object. In Python, we can achieve similar functionality using the `Tuple` type from the `typing` module, where the first element is a weak reference to a callable (equivalent to Java's `Runnable`) and the second element is a `WeakRunner` object. The `ref` function from the `weakref` module is used to create a weak reference. Note that `WeakRunner` is assumed to be a custom class and should be replaced with the actual class name.",
+                                "imports": "from typing import Tuple\nfrom weakref import WeakValueDictionary, ref",
+                                "translated_target_type": "Tuple[ref, 'WeakRunner']",
+                                "reasoning": "The given Java type is `Entry<WeakReference<Runnable>, WeakRunner>`, which represents a key-value pair where the key is a weak reference to a `Runnable` object and the value is a `WeakRunner` object. In Python, we can achieve similar functionality using the `Tuple` type from the `typing` module, where the first element is a weak reference to a callable (equivalent to Java's `Runnable`) and the second element is a `WeakRunner` object. The `ref` function from the `weakref` module is used to create a weak reference. Note that `WeakRunner` is assumed to be a custom class and should be replaced with the actual class name.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nEntry<WeakReference<Runnable>, WeakRunner>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static void remove(final BaseGenericObjectPool<?>.Evictor evictor) {\n        for (final Entry<WeakReference<Runnable>, WeakRunner> entry : taskMap.entrySet()) {\n            if (entry.getKey().get() == evictor) {\n                executor.remove(entry.getValue());\n                taskMap.remove(entry.getKey());\n                break;\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "WeakReference<Runnable>": {
+                                "identifier": "WeakReference<Runnable>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 03:20:30",
+                                "source_type": "WeakReference<Runnable>",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport weakref\nfrom typing import Callable\n```\n\nPYTHON TRANSLATION:\n```python\nweakref.ref[Callable]\n```\n\nREASONING:\nThe correct translation of `WeakReference<Runnable>` to Python is `weakref.ref[Callable]`. This is because `Runnable` in Java is equivalent to a callable in Python, and `weakref.ref` is used to create a weak reference to an object. The type hint `[Callable]` indicates that the weak reference is to a callable object.",
+                                "imports": "import weakref\nfrom typing import Callable",
+                                "translated_target_type": "weakref.ref[Callable]",
+                                "reasoning": "The correct translation of `WeakReference<Runnable>` to Python is `weakref.ref[Callable]`. This is because `Runnable` in Java is equivalent to a callable in Python, and `weakref.ref` is used to create a weak reference to an object. The type hint `[Callable]` indicates that the weak reference is to a callable object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWeakReference<Runnable>\n```\n\nJAVA TYPE DESCRIPTION:\nWeak reference objects, which do not prevent their referents from being\n made finalizable, finalized, and then reclaimed.  Weak references are most\n often used to implement canonicalizing mappings.\n\n\nJAVA CODE:\n```\n    private static void remove(final BaseGenericObjectPool<?>.Evictor evictor) {\n        for (final Entry<WeakReference<Runnable>, WeakRunner> entry : taskMap.entrySet()) {\n            if (entry.getKey().get() == evictor) {\n                executor.remove(entry.getValue());\n                taskMap.remove(entry.getKey());\n                break;\n            }\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nweakref.ref(typing.Callable[[], None]) is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "final|BaseGenericObjectPool<?>.Evictor|evictor": {
+                                "identifier": "final|BaseGenericObjectPool<?>.Evictor|evictor",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 03:20:12",
+                                "source_type": "BaseGenericObjectPool<?>.Evictor",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Any\n```\n\nPYTHON TRANSLATION:\n```\nAny\n```\n\nREASONING:\nThe Java type `BaseGenericObjectPool<?>.Evictor` is a nested class `Evictor` inside a generic class `BaseGenericObjectPool` with an unknown type parameter. Since Python doesn't have direct equivalent of Java's nested classes and wildcard type parameters, we can use the `Any` type to represent the `Evictor` object, which can be of any type. This translation maintains the same functionality as the original Java type, allowing the `evictor` object to be of any type.",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type `BaseGenericObjectPool<?>.Evictor` is a nested class `Evictor` inside a generic class `BaseGenericObjectPool` with an unknown type parameter. Since Python doesn't have direct equivalent of Java's nested classes and wildcard type parameters, we can use the `Any` type to represent the `Evictor` object, which can be of any type. This translation maintains the same functionality as the original Java type, allowing the `evictor` object to be of any type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBaseGenericObjectPool<?>.Evictor\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static void remove(final BaseGenericObjectPool<?>.Evictor evictor) {\n        for (final Entry<WeakReference<Runnable>, WeakRunner> entry : taskMap.entrySet()) {\n            if (entry.getKey().get() == evictor) {\n                executor.remove(entry.getValue());\n                taskMap.remove(entry.getKey());\n                break;\n            }\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: 'TypeVar' object has no attribute 'Evictor'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def __remove(evictor: Any) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "167-167:EvictionTimer": {
+                    "start": 167,
+                    "end": 167,
+                    "body": [
+                        "private EvictionTimer() {}"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "EvictionTimer()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "172-177:toString": {
+                    "start": 172,
+                    "end": 177,
+                    "body": [
+                        "@Override",
+                        "    public String toString() {",
+                        "        final StringBuilder builder = new StringBuilder();",
+                        "        builder.append(\"EvictionTimer []\");",
+                        "        return builder.toString();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [
+                        "StringBuilder"
+                    ],
+                    "signature": "toString()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 03:20:33",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the toString method returns a string representation of an object, and the same functionality can be achieved in Python using the str type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the toString method returns a string representation of an object, and the same functionality can be achieved in Python using the str type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    public String toString() {\n        final StringBuilder builder = new StringBuilder();\n        builder.append(\"EvictionTimer []\");\n        return builder.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "StringBuilder": {
+                                "identifier": "StringBuilder",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 03:20:35",
+                                "source_type": "StringBuilder",
+                                "generation": "PYTHON IMPORTS:\n```\nimport io\n```\n\nPYTHON TRANSLATION:\n```\nio.StringIO\n```\n\nREASONING:\nThe JAVA TYPE \"StringBuilder\" is a mutable sequence of characters. In Python, the closest equivalent to this is \"io.StringIO\" which is a file-like object that allows reading and writing strings. However, a more common and suitable replacement for StringBuilder in Python would be to simply use the \"+\" operator for string concatenation or the \"str.join()\" method for more complex string building operations, as Python's strings are immutable and a new string is created each time a change is made. But if we are looking for a mutable sequence of characters, \"io.StringIO\" or a list of characters would be the closest match. Alternatively, you could also use a list to store the characters and then use the \"join()\" function to concatenate them into a single string. But considering the context of the JAVA CODE provided, \"io.StringIO\" seems to be the most suitable replacement.",
+                                "imports": "import io",
+                                "translated_target_type": "io.StringIO",
+                                "reasoning": "The JAVA TYPE \"StringBuilder\" is a mutable sequence of characters. In Python, the closest equivalent to this is \"io.StringIO\" which is a file-like object that allows reading and writing strings. However, a more common and suitable replacement for StringBuilder in Python would be to simply use the \"+\" operator for string concatenation or the \"str.join()\" method for more complex string building operations, as Python's strings are immutable and a new string is created each time a change is made. But if we are looking for a mutable sequence of characters, \"io.StringIO\" or a list of characters would be the closest match. Alternatively, you could also use a list to store the characters and then use the \"join()\" function to concatenate them into a single string. But considering the context of the JAVA CODE provided, \"io.StringIO\" seems to be the most suitable replacement.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nStringBuilder\n```\n\nJAVA TYPE DESCRIPTION:\nA mutable sequence of characters.  This class provides an API compatible\n with StringBuffer, but with no guarantee of synchronization.\n This class is designed for use as a drop-in replacement for\n StringBuffer in places where the string buffer was being\n used by a single thread (as is generally the case).   Where possible,\n it is recommended that this class be used in preference to\n StringBuffer as it will be faster under most implementations.\n\n\nJAVA CODE:\n```\n    @Override\n    public String toString() {\n        final StringBuilder builder = new StringBuilder();\n        builder.append(\"EvictionTimer []\");\n        return builder.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def toString(self) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "101-101:executor": {
+                    "start": 101,
+                    "end": 101,
+                    "enum_constant": false,
+                    "body": [
+                        "private static ScheduledThreadPoolExecutor executor;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static"
+                    ],
+                    "types": [
+                        "ScheduledThreadPoolExecutor"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "ScheduledThreadPoolExecutor": {
+                                "identifier": "ScheduledThreadPoolExecutor",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 17:31:27",
+                                "source_type": "ScheduledThreadPoolExecutor",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom concurrent.futures import ThreadPoolExecutor, ScheduledThreadPoolExecutor does not exist in python, we can use schedule library or threading along with ThreadPoolExecutor\nimport schedule\nimport threading\nfrom concurrent.futures import ThreadPoolExecutor\n```\n\nPYTHON TRANSLATION:\n```python\nschedule.Executor or concurrent.futures.ThreadPoolExecutor along with schedule library\n```\n\nREASONING:\nPython does not have a direct equivalent of ScheduledThreadPoolExecutor. However, we can achieve similar functionality by using the schedule library along with ThreadPoolExecutor from the concurrent.futures module. The schedule library allows us to schedule tasks to run after a certain delay or at regular intervals, while ThreadPoolExecutor provides a pool of worker threads to execute these tasks.",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ScheduledThreadPoolExecutor has been translated to \"object\"",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nScheduledThreadPoolExecutor\n```\n\nJAVA TYPE DESCRIPTION:\nA ThreadPoolExecutor that can additionally schedule\n commands to run after a given delay, or to execute periodically.\n This class is preferable to Timer when multiple\n worker threads are needed, or when the additional flexibility or\n capabilities of ThreadPoolExecutor (which this class\n extends) are required.\n\n\nJAVA CODE:\n```\n    private static ScheduledThreadPoolExecutor executor;\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: module 'threading' has no attribute 'ThreadPoolExecutor'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __executor: object = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __executor: object = None"
+                    ]
+                },
+                "104-105:taskMap": {
+                    "start": 104,
+                    "end": 105,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final HashMap<WeakReference<Runnable>, WeakRunner> taskMap =",
+                        "            new HashMap<>();"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "HashMap<WeakReference<Runnable>, WeakRunner>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "HashMap<WeakReference<Runnable>, WeakRunner>": {
+                                "identifier": "HashMap<WeakReference<Runnable>, WeakRunner>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 03:19:26",
+                                "source_type": "HashMap<WeakReference<Runnable>, WeakRunner>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom weakref import WeakValueDictionary, ref\nfrom typing import Dict\n```\n\nPYTHON TRANSLATION:\n```python\nDict[ref[callable], 'WeakRunner']\n```\n\nREASONING:\nThe given Java type is a HashMap with a WeakReference to a Runnable as the key and a WeakRunner as the value. Python's equivalent to Java's HashMap is a dictionary. However, Python's dictionary does not have a direct equivalent to Java's WeakReference. But we can use the weakref module in Python, which provides a way to create weak references to objects. The WeakValueDictionary in Python is similar to Java's WeakHashMap, but since we need a weak reference to the key, not the value, we use the ref function from the weakref module to create a weak reference to the key. The 'WeakRunner' type is assumed to be defined elsewhere in the code, so it's represented as a string here. The callable type is used to represent the Runnable interface from Java.",
+                                "imports": "from weakref import WeakValueDictionary, ref\nfrom typing import Dict",
+                                "translated_target_type": "Dict[ref[callable], 'WeakRunner']",
+                                "reasoning": "The given Java type is a HashMap with a WeakReference to a Runnable as the key and a WeakRunner as the value. Python's equivalent to Java's HashMap is a dictionary. However, Python's dictionary does not have a direct equivalent to Java's WeakReference. But we can use the weakref module in Python, which provides a way to create weak references to objects. The WeakValueDictionary in Python is similar to Java's WeakHashMap, but since we need a weak reference to the key, not the value, we use the ref function from the weakref module to create a weak reference to the key. The 'WeakRunner' type is assumed to be defined elsewhere in the code, so it's represented as a string here. The callable type is used to represent the Runnable interface from Java.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nHashMap<WeakReference<Runnable>, WeakRunner>\n```\n\nJAVA TYPE DESCRIPTION:\nHash table based implementation of the Map interface.  This\n implementation provides all of the optional map operations, and permits\n null values and the null key.  (The HashMap\n class is roughly equivalent to Hashtable, except that it is\n unsynchronized and permits nulls.)  This class makes no guarantees as to\n the order of the map; in particular, it does not guarantee that the order\n will remain constant over time.\n\n\nJAVA CODE:\n```\n    private static final HashMap<WeakReference<Runnable>, WeakRunner> taskMap =\n            new HashMap<>();\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __taskMap: Dict[ref[callable], 'WeakRunner'] = ",
+                        ""
+                    ]
+                }
+            },
+            "python_class_declaration": "class EvictionTimer:\n\n"
+        },
+        "52-69:Reaper": {
+            "start": 52,
+            "end": 69,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "private",
+                "static"
+            ],
+            "nested_inside": "42-178:EvictionTimer",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "53-68:run": {
+                    "start": 53,
+                    "end": 68,
+                    "body": [
+                        "@Override",
+                        "        public void run() {",
+                        "            synchronized (EvictionTimer.class) {",
+                        "                for (final Entry<WeakReference<Runnable>, WeakRunner> entry : taskMap.entrySet()) {",
+                        "                    if (entry.getKey().get() == null) {",
+                        "                        executor.remove(entry.getValue());",
+                        "                        taskMap.remove(entry.getKey());",
+                        "                    }",
+                        "                }",
+                        "                if (taskMap.isEmpty() && executor != null) {",
+                        "                    executor.shutdown();",
+                        "                    executor.setCorePoolSize(0);",
+                        "                    executor = null;",
+                        "                }",
+                        "            }",
+                        "        }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "EvictionTimer",
+                        "Entry<WeakReference<Runnable>, WeakRunner>",
+                        "WeakReference<Runnable>"
+                    ],
+                    "signature": "run()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.HashMap",
+                            "entrySet()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Set",
+                            "iterator()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "hasNext()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "next()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "getKey()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.ref.WeakReference",
+                            "get()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "getValue()"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.ScheduledThreadPoolExecutor",
+                            "remove(java.lang.Runnable)"
+                        ],
+                        [
+                            "library",
+                            "java.util.HashMap",
+                            "remove(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.HashMap",
+                            "isEmpty()"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.ScheduledThreadPoolExecutor",
+                            "shutdown()"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.ScheduledThreadPoolExecutor",
+                            "setCorePoolSize(int)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 03:20:43",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n        public void run() {\n            synchronized (EvictionTimer.class) {\n                for (final Entry<WeakReference<Runnable>, WeakRunner> entry : taskMap.entrySet()) {\n                    if (entry.getKey().get() == null) {\n                        executor.remove(entry.getValue());\n                        taskMap.remove(entry.getKey());\n                    }\n                }\n                if (taskMap.isEmpty() && executor != null) {\n                    executor.shutdown();\n                    executor.setCorePoolSize(0);\n                    executor = null;\n                }\n            }\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "EvictionTimer": {
+                                "identifier": "EvictionTimer",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 03:20:46",
+                                "source_type": "EvictionTimer",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "EvictionTimer",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Entry<WeakReference<Runnable>, WeakRunner>": {
+                                "identifier": "Entry<WeakReference<Runnable>, WeakRunner>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 03:20:51",
+                                "source_type": "Entry<WeakReference<Runnable>, WeakRunner>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Tuple\nimport weakref\n```\n\nPYTHON TRANSLATION:\n```\nTuple[weakref.ref[callable], 'WeakRunner']\n```\n\nREASONING:\nThe correct translation uses `weakref.ref` instead of `weakref.Ref` to create a weak reference to a callable object. This should resolve the error caused by the previous translation.",
+                                "imports": "from typing import Tuple\nimport weakref",
+                                "translated_target_type": "Tuple[weakref.ref[callable], 'WeakRunner']",
+                                "reasoning": "The correct translation uses `weakref.ref` instead of `weakref.Ref` to create a weak reference to a callable object. This should resolve the error caused by the previous translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nEntry<WeakReference<Runnable>, WeakRunner>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n        public void run() {\n            synchronized (EvictionTimer.class) {\n                for (final Entry<WeakReference<Runnable>, WeakRunner> entry : taskMap.entrySet()) {\n                    if (entry.getKey().get() == null) {\n                        executor.remove(entry.getValue());\n                        taskMap.remove(entry.getKey());\n                    }\n                }\n                if (taskMap.isEmpty() && executor != null) {\n                    executor.shutdown();\n                    executor.setCorePoolSize(0);\n                    executor = null;\n                }\n            }\n        }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: module 'weakref' has no attribute 'Ref'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "WeakReference<Runnable>": {
+                                "identifier": "WeakReference<Runnable>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 03:20:54",
+                                "source_type": "WeakReference<Runnable>",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport weakref\nfrom typing import Callable\n```\n\nPYTHON TRANSLATION:\n```python\nweakref.ref[Callable[[], None]]\n```\n\nREASONING:\nThe given Java type is `WeakReference<Runnable>`, which represents a weak reference to a `Runnable` object. In Python, we can achieve similar functionality using the `weakref` module. The `weakref.ref` function creates a weak reference to an object. Since `Runnable` in Java is equivalent to a callable with no arguments in Python, we use `Callable[[], None]` to represent this. Therefore, the equivalent Python type is `weakref.ref[Callable[[], None]]`.",
+                                "imports": "import weakref\nfrom typing import Callable",
+                                "translated_target_type": "weakref.ref[Callable[[], None]]",
+                                "reasoning": "The given Java type is `WeakReference<Runnable>`, which represents a weak reference to a `Runnable` object. In Python, we can achieve similar functionality using the `weakref` module. The `weakref.ref` function creates a weak reference to an object. Since `Runnable` in Java is equivalent to a callable with no arguments in Python, we use `Callable[[], None]` to represent this. Therefore, the equivalent Python type is `weakref.ref[Callable[[], None]]`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWeakReference<Runnable>\n```\n\nJAVA TYPE DESCRIPTION:\nWeak reference objects, which do not prevent their referents from being\n made finalizable, finalized, and then reclaimed.  Weak references are most\n often used to implement canonicalizing mappings.\n\n\nJAVA CODE:\n```\n    @Override\n        public void run() {\n            synchronized (EvictionTimer.class) {\n                for (final Entry<WeakReference<Runnable>, WeakRunner> entry : taskMap.entrySet()) {\n                    if (entry.getKey().get() == null) {\n                        executor.remove(entry.getValue());\n                        taskMap.remove(entry.getKey());\n                    }\n                }\n                if (taskMap.isEmpty() && executor != null) {\n                    executor.shutdown();\n                    executor.setCorePoolSize(0);\n                    executor = null;\n                }\n            }\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def run(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class Reaper:\n\n"
+        },
+        "75-98:WeakRunner": {
+            "start": 75,
+            "end": 98,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "private",
+                "static"
+            ],
+            "nested_inside": "42-178:EvictionTimer",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "84-86:WeakRunner": {
+                    "start": 84,
+                    "end": 86,
+                    "body": [
+                        "private WeakRunner(final WeakReference<Runnable> ref) {",
+                        "            this.ref = ref;",
+                        "        }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "WeakRunner(final WeakReference<Runnable> ref)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "WeakReference<Runnable>",
+                            "name": "ref"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {
+                            "final|WeakReference<Runnable>|ref": {
+                                "identifier": "final|WeakReference<Runnable>|ref",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 06:53:38",
+                                "source_type": "WeakReference<Runnable>",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport weakref\nfrom typing import Callable\n```\n\nPYTHON TRANSLATION:\n```python\nweakref.ReferenceType[Callable[[], None]]\n```\n\nREASONING:\nThe correct translation of the Java type WeakReference<Runnable> to Python is weakref.ReferenceType[Callable[[], None]], where weakref.ReferenceType represents a weak reference and Callable[[], None] represents a callable that takes no arguments and returns None, equivalent to Java's Runnable interface.",
+                                "imports": "import weakref\nfrom typing import Callable",
+                                "translated_target_type": "weakref.ReferenceType[Callable[[], None]]",
+                                "reasoning": "The correct translation of the Java type WeakReference<Runnable> to Python is weakref.ReferenceType[Callable[[], None]], where weakref.ReferenceType represents a weak reference and Callable[[], None] represents a callable that takes no arguments and returns None, equivalent to Java's Runnable interface.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWeakReference<Runnable>\n```\n\nJAVA TYPE DESCRIPTION:\nWeak reference objects, which do not prevent their referents from being\n made finalizable, finalized, and then reclaimed.  Weak references are most\n often used to implement canonicalizing mappings.\n\n\nJAVA CODE:\n```\n    private WeakRunner(final WeakReference<Runnable> ref) {\n            this.ref = ref;\n        }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nweakref.ref(typing.Callable[[], None]) is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self, ref: weakref.ReferenceType[Callable[[], None]]) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "88-97:run": {
+                    "start": 88,
+                    "end": 97,
+                    "body": [
+                        "@Override",
+                        "        public void run() {",
+                        "            final Runnable task = ref.get();",
+                        "            if (task != null) {",
+                        "                task.run();",
+                        "            } else {",
+                        "                executor.remove(this);",
+                        "                taskMap.remove(ref);",
+                        "            }",
+                        "        }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Runnable"
+                    ],
+                    "signature": "run()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.ref.WeakReference",
+                            "get()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Runnable",
+                            "run()"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.ScheduledThreadPoolExecutor",
+                            "remove(java.lang.Runnable)"
+                        ],
+                        [
+                            "library",
+                            "java.util.HashMap",
+                            "remove(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 03:21:11",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java code is a method that does not return any value, the equivalent Python type would be \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java code is a method that does not return any value, the equivalent Python type would be \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n        public void run() {\n            final Runnable task = ref.get();\n            if (task != null) {\n                task.run();\n            } else {\n                executor.remove(this);\n                taskMap.remove(ref);\n            }\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "Runnable": {
+                                "identifier": "Runnable",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 03:21:15",
+                                "source_type": "Runnable",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Callable\n```\n\nPYTHON TRANSLATION:\n```python\nCallable[[], None]\n```\n\nREASONING:\nThe JAVA TYPE \"Runnable\" represents an operation that does not return a result, which can be translated to a Python callable that takes no arguments and returns None. This is equivalent to the type hint \"Callable[[], None]\" in Python, where \"[]\" denotes no arguments and \"None\" denotes the return type.",
+                                "imports": "from typing import Callable",
+                                "translated_target_type": "Callable[[], None]",
+                                "reasoning": "The JAVA TYPE \"Runnable\" represents an operation that does not return a result, which can be translated to a Python callable that takes no arguments and returns None. This is equivalent to the type hint \"Callable[[], None]\" in Python, where \"[]\" denotes no arguments and \"None\" denotes the return type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nRunnable\n```\n\nJAVA TYPE DESCRIPTION:\nRepresents an operation that does not return a result.\n\n\nJAVA CODE:\n```\n    @Override\n        public void run() {\n            final Runnable task = ref.get();\n            if (task != null) {\n                task.run();\n            } else {\n                executor.remove(this);\n                taskMap.remove(ref);\n            }\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def run(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "77-77:ref": {
+                    "start": 77,
+                    "end": 77,
+                    "enum_constant": false,
+                    "body": [
+                        "private final WeakReference<Runnable> ref;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "WeakReference<Runnable>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "WeakReference<Runnable>": {
+                                "identifier": "WeakReference<Runnable>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 03:20:58",
+                                "source_type": "WeakReference<Runnable>",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport weakref\n```\n\nPYTHON TRANSLATION:\n```python\nweakref.ref[callable]\n```\n\nREASONING:\nThe given Java type is a WeakReference to a Runnable object. In Python, we can achieve similar functionality using the weakref module, which provides a way to create weak references to objects. The weakref.ref function returns a weak reference to the given object. Since Runnable in Java is equivalent to a callable in Python, we use callable to represent the type. Therefore, the equivalent type in Python is weakref.ref[callable].",
+                                "imports": "import weakref",
+                                "translated_target_type": "weakref.ref[callable]",
+                                "reasoning": "The given Java type is a WeakReference to a Runnable object. In Python, we can achieve similar functionality using the weakref module, which provides a way to create weak references to objects. The weakref.ref function returns a weak reference to the given object. Since Runnable in Java is equivalent to a callable in Python, we use callable to represent the type. Therefore, the equivalent type in Python is weakref.ref[callable].",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWeakReference<Runnable>\n```\n\nJAVA TYPE DESCRIPTION:\nWeak reference objects, which do not prevent their referents from being\n made finalizable, finalized, and then reclaimed.  Weak references are most\n often used to implement canonicalizing mappings.\n\n\nJAVA CODE:\n```\n    private final WeakReference<Runnable> ref;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __ref: weakref.ref[callable] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __ref: weakref.ref[callable] = None"
+                    ]
+                }
+            },
+            "python_class_declaration": "class WeakRunner:\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from datetime import timedelta",
+        "from typing import Any",
+        "from typing import Callable",
+        "from typing import Protocol",
+        "from typing import Tuple\nfrom weakref import WeakValueDictionary, ref",
+        "from weakref import WeakValueDictionary, ref\nfrom typing import Dict",
+        "import io",
+        "import threading",
+        "import weakref",
+        "import weakref\nfrom typing import Callable"
+    ]
+}

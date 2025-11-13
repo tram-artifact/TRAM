@@ -1,0 +1,1168 @@
+{
+    "path": "java_projects/cleaned_final_projects_decomposed_tests/commons-graph/src/test/java/org/apache/commons/graph/utils/GraphUtils.java",
+    "imports": {
+        "22-22:import static java.lang.String.format;": {
+            "start": 22,
+            "end": 22,
+            "body": "import static java.lang.String.format;"
+        },
+        "23-23:import static java.lang.String.valueOf;": {
+            "start": 23,
+            "end": 23,
+            "body": "import static java.lang.String.valueOf;"
+        },
+        "25-25:import org.apache.commons.graph.GraphException;": {
+            "start": 25,
+            "end": 25,
+            "body": "import org.apache.commons.graph.GraphException;"
+        },
+        "26-26:import org.apache.commons.graph.model.BaseLabeledEdge;": {
+            "start": 26,
+            "end": 26,
+            "body": "import org.apache.commons.graph.model.BaseLabeledEdge;"
+        },
+        "27-27:import org.apache.commons.graph.model.BaseLabeledVertex;": {
+            "start": 27,
+            "end": 27,
+            "body": "import org.apache.commons.graph.model.BaseLabeledVertex;"
+        },
+        "28-28:import org.apache.commons.graph.model.BaseMutableGraph;": {
+            "start": 28,
+            "end": 28,
+            "body": "import org.apache.commons.graph.model.BaseMutableGraph;"
+        },
+        "29-29:import org.apache.commons.graph.model.UndirectedMutableGraph;": {
+            "start": 29,
+            "end": 29,
+            "body": "import org.apache.commons.graph.model.UndirectedMutableGraph;"
+        },
+        "31-31:import java.util.ArrayList;": {
+            "start": 31,
+            "end": 31,
+            "body": "import java.util.ArrayList;"
+        },
+        "32-32:import java.util.List;": {
+            "start": 32,
+            "end": 32,
+            "body": "import java.util.List;"
+        }
+    },
+    "classes": {
+        "35-211:GraphUtils": {
+            "start": 35,
+            "end": 211,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "43-79:buildBipartedGraph": {
+                    "start": 43,
+                    "end": 79,
+                    "body": [
+                        "public static void buildBipartedGraph(",
+                        "            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {",
+                        "        for (int i = 0; i < nVertices; i++) {",
+                        "            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));",
+                        "            g.addVertex(v);",
+                        "        }",
+                        "",
+                        "        List<BaseLabeledVertex> fistPartition = new ArrayList<BaseLabeledVertex>();",
+                        "        List<BaseLabeledVertex> secondPartition = new ArrayList<BaseLabeledVertex>();",
+                        "",
+                        "        int count = 0;",
+                        "        for (BaseLabeledVertex v1 : g.getVertices0()) {",
+                        "            if (count++ == nVertices / 2) {",
+                        "                break;",
+                        "            }",
+                        "            fistPartition.add(v1);",
+                        "        }",
+                        "",
+                        "        count = 0;",
+                        "        for (BaseLabeledVertex v2 : g.getVertices0()) {",
+                        "            if (count++ < nVertices / 2) {",
+                        "                continue;",
+                        "            }",
+                        "            secondPartition.add(v2);",
+                        "        }",
+                        "",
+                        "        for (BaseLabeledVertex v1 : fistPartition) {",
+                        "            for (BaseLabeledVertex v2 : secondPartition) {",
+                        "                if (!v1.equals(v2)) {",
+                        "                    try {",
+                        "                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);",
+                        "                    } catch (GraphException e) {",
+                        "                    }",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "int",
+                        "BaseLabeledVertex",
+                        "List<BaseLabeledVertex>",
+                        "ArrayList<BaseLabeledVertex>",
+                        "BaseLabeledEdge",
+                        "GraphException"
+                    ],
+                    "signature": "buildBipartedGraph( int nVertices,  UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "int",
+                            "name": "nVertices"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>",
+                            "name": "g"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.String",
+                            "valueOf(int)"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledVertex",
+                            "30-72:BaseLabeledVertex",
+                            "35-37:BaseLabeledVertex"
+                        ],
+                        [
+                            "library",
+                            "java.util.ArrayList",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Iterable",
+                            "iterator()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "hasNext()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "next()"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "add(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "iterator()"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledVertex",
+                            "30-72:BaseLabeledVertex",
+                            "40-52:equals"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "format(java.lang.String,java.lang.Object[])"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledEdge",
+                            "30-73:BaseLabeledEdge",
+                            "35-37:BaseLabeledEdge"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 22:06:39",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a function that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a function that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildBipartedGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n        }\n\n        List<BaseLabeledVertex> fistPartition = new ArrayList<BaseLabeledVertex>();\n        List<BaseLabeledVertex> secondPartition = new ArrayList<BaseLabeledVertex>();\n\n        int count = 0;\n        for (BaseLabeledVertex v1 : g.getVertices0()) {\n            if (count++ == nVertices / 2) {\n                break;\n            }\n            fistPartition.add(v1);\n        }\n\n        count = 0;\n        for (BaseLabeledVertex v2 : g.getVertices0()) {\n            if (count++ < nVertices / 2) {\n                continue;\n            }\n            secondPartition.add(v2);\n        }\n\n        for (BaseLabeledVertex v1 : fistPartition) {\n            for (BaseLabeledVertex v2 : secondPartition) {\n                if (!v1.equals(v2)) {\n                    try {\n                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);\n                    } catch (GraphException e) {\n                    }\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:06:48",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, making it the corresponding type that maintains the same functionality.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, making it the corresponding type that maintains the same functionality.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildBipartedGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n        }\n\n        List<BaseLabeledVertex> fistPartition = new ArrayList<BaseLabeledVertex>();\n        List<BaseLabeledVertex> secondPartition = new ArrayList<BaseLabeledVertex>();\n\n        int count = 0;\n        for (BaseLabeledVertex v1 : g.getVertices0()) {\n            if (count++ == nVertices / 2) {\n                break;\n            }\n            fistPartition.add(v1);\n        }\n\n        count = 0;\n        for (BaseLabeledVertex v2 : g.getVertices0()) {\n            if (count++ < nVertices / 2) {\n                continue;\n            }\n            secondPartition.add(v2);\n        }\n\n        for (BaseLabeledVertex v1 : fistPartition) {\n            for (BaseLabeledVertex v2 : secondPartition) {\n                if (!v1.equals(v2)) {\n                    try {\n                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);\n                    } catch (GraphException e) {\n                    }\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledVertex": {
+                                "identifier": "BaseLabeledVertex",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:06:50",
+                                "source_type": "BaseLabeledVertex",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseLabeledVertex",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "List<BaseLabeledVertex>": {
+                                "identifier": "List<BaseLabeledVertex>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:06:50",
+                                "source_type": "List<BaseLabeledVertex>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList['BaseLabeledVertex']\n```\n\nREASONING:\nThe given Java type is a List of BaseLabeledVertex objects. In Python, the equivalent type can be represented using the List type from the typing module, with BaseLabeledVertex as the type argument. This maintains the same functionality as the Java type, representing an ordered collection of BaseLabeledVertex objects.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List['BaseLabeledVertex']",
+                                "reasoning": "The given Java type is a List of BaseLabeledVertex objects. In Python, the equivalent type can be represented using the List type from the typing module, with BaseLabeledVertex as the type argument. This maintains the same functionality as the Java type, representing an ordered collection of BaseLabeledVertex objects.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nList<BaseLabeledVertex>\n```\n\nJAVA TYPE DESCRIPTION:\nAn ordered collection, where the user has precise control over where in the\n list each element is inserted.  The user can access elements by their integer\n index (position in the list), and search for elements in the list.\n\n\nJAVA CODE:\n```\n    public static void buildBipartedGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n        }\n\n        List<BaseLabeledVertex> fistPartition = new ArrayList<BaseLabeledVertex>();\n        List<BaseLabeledVertex> secondPartition = new ArrayList<BaseLabeledVertex>();\n\n        int count = 0;\n        for (BaseLabeledVertex v1 : g.getVertices0()) {\n            if (count++ == nVertices / 2) {\n                break;\n            }\n            fistPartition.add(v1);\n        }\n\n        count = 0;\n        for (BaseLabeledVertex v2 : g.getVertices0()) {\n            if (count++ < nVertices / 2) {\n                continue;\n            }\n            secondPartition.add(v2);\n        }\n\n        for (BaseLabeledVertex v1 : fistPartition) {\n            for (BaseLabeledVertex v2 : secondPartition) {\n                if (!v1.equals(v2)) {\n                    try {\n                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);\n                    } catch (GraphException e) {\n                    }\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "ArrayList<BaseLabeledVertex>": {
+                                "identifier": "ArrayList<BaseLabeledVertex>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:06:52",
+                                "source_type": "ArrayList<BaseLabeledVertex>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList['BaseLabeledVertex']\n```\n\nREASONING:\nThe given Java type is an ArrayList of BaseLabeledVertex objects. In Python, the equivalent type would be a list of BaseLabeledVertex objects. Python's typing module provides the List type which is equivalent to Java's ArrayList. The type hint 'BaseLabeledVertex' is used to indicate that the list will contain objects of this type. Note that in Python, we don't need to explicitly specify the type of the list elements when creating a list, but using type hints can improve code readability and help catch type-related errors.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List['BaseLabeledVertex']",
+                                "reasoning": "The given Java type is an ArrayList of BaseLabeledVertex objects. In Python, the equivalent type would be a list of BaseLabeledVertex objects. Python's typing module provides the List type which is equivalent to Java's ArrayList. The type hint 'BaseLabeledVertex' is used to indicate that the list will contain objects of this type. Note that in Python, we don't need to explicitly specify the type of the list elements when creating a list, but using type hints can improve code readability and help catch type-related errors.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nArrayList<BaseLabeledVertex>\n```\n\nJAVA TYPE DESCRIPTION:\nResizable-array implementation of the List interface.  Implements\n all optional list operations, and permits all elements, including\n null.  In addition to implementing the List interface,\n this class provides methods to manipulate the size of the array that is\n used internally to store the list.  (This class is roughly equivalent to\n Vector, except that it is unsynchronized.)\n\n\nJAVA CODE:\n```\n    public static void buildBipartedGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n        }\n\n        List<BaseLabeledVertex> fistPartition = new ArrayList<BaseLabeledVertex>();\n        List<BaseLabeledVertex> secondPartition = new ArrayList<BaseLabeledVertex>();\n\n        int count = 0;\n        for (BaseLabeledVertex v1 : g.getVertices0()) {\n            if (count++ == nVertices / 2) {\n                break;\n            }\n            fistPartition.add(v1);\n        }\n\n        count = 0;\n        for (BaseLabeledVertex v2 : g.getVertices0()) {\n            if (count++ < nVertices / 2) {\n                continue;\n            }\n            secondPartition.add(v2);\n        }\n\n        for (BaseLabeledVertex v1 : fistPartition) {\n            for (BaseLabeledVertex v2 : secondPartition) {\n                if (!v1.equals(v2)) {\n                    try {\n                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);\n                    } catch (GraphException e) {\n                    }\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledEdge": {
+                                "identifier": "BaseLabeledEdge",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:06:55",
+                                "source_type": "BaseLabeledEdge",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseLabeledEdge",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "GraphException": {
+                                "identifier": "GraphException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:06:55",
+                                "source_type": "GraphException",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "GraphException",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "|int|nVertices": {
+                                "identifier": "|int|nVertices",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 22:06:40",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, making it the corresponding type that maintains the same functionality.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, making it the corresponding type that maintains the same functionality.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildBipartedGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n        }\n\n        List<BaseLabeledVertex> fistPartition = new ArrayList<BaseLabeledVertex>();\n        List<BaseLabeledVertex> secondPartition = new ArrayList<BaseLabeledVertex>();\n\n        int count = 0;\n        for (BaseLabeledVertex v1 : g.getVertices0()) {\n            if (count++ == nVertices / 2) {\n                break;\n            }\n            fistPartition.add(v1);\n        }\n\n        count = 0;\n        for (BaseLabeledVertex v2 : g.getVertices0()) {\n            if (count++ < nVertices / 2) {\n                continue;\n            }\n            secondPartition.add(v2);\n        }\n\n        for (BaseLabeledVertex v1 : fistPartition) {\n            for (BaseLabeledVertex v2 : secondPartition) {\n                if (!v1.equals(v2)) {\n                    try {\n                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);\n                    } catch (GraphException e) {\n                    }\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>|g": {
+                                "identifier": "|UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>|g",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 22:06:45",
+                                "source_type": "UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric[VT, ET]\n```\n\nREASONING:\nThe Java type `UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>` represents a graph with vertices of type `BaseLabeledVertex` and edges of type `BaseLabeledEdge`. In Python, we can use the `Generic` type from the `typing` module to represent a generic type with two type parameters, `VT` and `ET`, which can be used to represent the vertex and edge types, respectively. This provides a similar level of type safety and expressiveness as the Java type.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('Vertex'), TypeVar('Edge')]",
+                                "reasoning": "The Java type `UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>` represents a generic graph with two type parameters, one for vertices and one for edges. In Python, we can use the `Generic` type from the `typing` module to represent a generic type with type variables. The `TypeVar` function is used to create type variables, which can be used to represent the vertex and edge types. This translation maintains the same level of generality as the Java type, allowing for any types to be used for vertices and edges.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nUndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildBipartedGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n        }\n\n        List<BaseLabeledVertex> fistPartition = new ArrayList<BaseLabeledVertex>();\n        List<BaseLabeledVertex> secondPartition = new ArrayList<BaseLabeledVertex>();\n\n        int count = 0;\n        for (BaseLabeledVertex v1 : g.getVertices0()) {\n            if (count++ == nVertices / 2) {\n                break;\n            }\n            fistPartition.add(v1);\n        }\n\n        count = 0;\n        for (BaseLabeledVertex v2 : g.getVertices0()) {\n            if (count++ < nVertices / 2) {\n                continue;\n            }\n            secondPartition.add(v2);\n        }\n\n        for (BaseLabeledVertex v1 : fistPartition) {\n            for (BaseLabeledVertex v2 : secondPartition) {\n                if (!v1.equals(v2)) {\n                    try {\n                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);\n                    } catch (GraphException e) {\n                    }\n                }\n            }\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'networkx'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def buildBipartedGraph(nVertices: int, g: Generic[TypeVar('Vertex'), TypeVar('Edge')]) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "87-104:buildCompleteGraph": {
+                    "start": 87,
+                    "end": 104,
+                    "body": [
+                        "public static void buildCompleteGraph(",
+                        "            int nVertices, BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {",
+                        "        for (int i = 0; i < nVertices; i++) {",
+                        "            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));",
+                        "            g.addVertex(v);",
+                        "        }",
+                        "",
+                        "        for (BaseLabeledVertex v1 : g.getVertices0()) {",
+                        "            for (BaseLabeledVertex v2 : g.getVertices0()) {",
+                        "                if (!v1.equals(v2)) {",
+                        "                    try {",
+                        "                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);",
+                        "                    } catch (GraphException e) {",
+                        "                    }",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "int",
+                        "BaseLabeledVertex",
+                        "BaseLabeledEdge",
+                        "GraphException"
+                    ],
+                    "signature": "buildCompleteGraph( int nVertices,  BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "int",
+                            "name": "nVertices"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge>",
+                            "name": "g"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.String",
+                            "valueOf(int)"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledVertex",
+                            "30-72:BaseLabeledVertex",
+                            "35-37:BaseLabeledVertex"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.BaseMutableGraph",
+                            "36-153:BaseMutableGraph",
+                            "60-67:addVertex"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Iterable",
+                            "iterator()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "hasNext()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "next()"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledVertex",
+                            "30-72:BaseLabeledVertex",
+                            "40-52:equals"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "format(java.lang.String,java.lang.Object[])"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledEdge",
+                            "30-73:BaseLabeledEdge",
+                            "35-37:BaseLabeledEdge"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.BaseMutableGraph",
+                            "36-153:BaseMutableGraph",
+                            "41-57:addEdge"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 22:06:55",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a function that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a function that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildCompleteGraph(\n            int nVertices, BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n        }\n\n        for (BaseLabeledVertex v1 : g.getVertices0()) {\n            for (BaseLabeledVertex v2 : g.getVertices0()) {\n                if (!v1.equals(v2)) {\n                    try {\n                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);\n                    } catch (GraphException e) {\n                    }\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:05",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given Java type is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, making it a suitable equivalent.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given Java type is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, making it a suitable equivalent.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildCompleteGraph(\n            int nVertices, BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n        }\n\n        for (BaseLabeledVertex v1 : g.getVertices0()) {\n            for (BaseLabeledVertex v2 : g.getVertices0()) {\n                if (!v1.equals(v2)) {\n                    try {\n                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);\n                    } catch (GraphException e) {\n                    }\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledVertex": {
+                                "identifier": "BaseLabeledVertex",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:07",
+                                "source_type": "BaseLabeledVertex",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseLabeledVertex",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "BaseLabeledEdge": {
+                                "identifier": "BaseLabeledEdge",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:07",
+                                "source_type": "BaseLabeledEdge",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseLabeledEdge",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "GraphException": {
+                                "identifier": "GraphException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:07",
+                                "source_type": "GraphException",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "GraphException",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "|int|nVertices": {
+                                "identifier": "|int|nVertices",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 22:06:57",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given Java type is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most equivalent type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given Java type is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most equivalent type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildCompleteGraph(\n            int nVertices, BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n        }\n\n        for (BaseLabeledVertex v1 : g.getVertices0()) {\n            for (BaseLabeledVertex v2 : g.getVertices0()) {\n                if (!v1.equals(v2)) {\n                    try {\n                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);\n                    } catch (GraphException e) {\n                    }\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge>|g": {
+                                "identifier": "|BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge>|g",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 22:07:02",
+                                "source_type": "BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric\n```\n\nREASONING:\nThe Java type `BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge>` represents a generic graph with labeled vertices and edges. In Python, the `Generic` type from the `typing` module can be used to represent a generic type. However, Python does not have a direct equivalent to Java's generic graph type. A more accurate translation would be to use a dictionary or a custom class to represent the graph, but based on the provided Java code, `Generic` is the closest equivalent type that maintains the same functionality.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic",
+                                "reasoning": "The Java type `BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge>` represents a generic graph with labeled vertices and edges. In Python, the `Generic` type from the `typing` module can be used to represent a generic type. However, Python does not have a direct equivalent to Java's generic graph type. A more accurate translation would be to use a dictionary or a custom class to represent the graph, but based on the provided Java code, `Generic` is the closest equivalent type that maintains the same functionality.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildCompleteGraph(\n            int nVertices, BaseMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n        }\n\n        for (BaseLabeledVertex v1 : g.getVertices0()) {\n            for (BaseLabeledVertex v2 : g.getVertices0()) {\n                if (!v1.equals(v2)) {\n                    try {\n                        g.addEdge(v1, new BaseLabeledEdge(format(\"%s -> %s\", v1, v2)), v2);\n                    } catch (GraphException e) {\n                    }\n                }\n            }\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'networkx'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def buildCompleteGraph(nVertices: int, g: Generic) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "106-127:buildCrownGraph": {
+                    "start": 106,
+                    "end": 127,
+                    "body": [
+                        "public static void buildCrownGraph(",
+                        "            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {",
+                        "        List<BaseLabeledVertex> tmp = new ArrayList<BaseLabeledVertex>();",
+                        "",
+                        "        for (int i = 0; i < nVertices; i++) {",
+                        "            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));",
+                        "            g.addVertex(v);",
+                        "            tmp.add(v);",
+                        "        }",
+                        "",
+                        "        for (int i = 0; i < nVertices; i++) {",
+                        "            int next = i + 1;",
+                        "            if (i == (nVertices - 1)) {",
+                        "                next = 0;",
+                        "            }",
+                        "            BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", i, next));",
+                        "            try {",
+                        "                g.addEdge(tmp.get(i), e, tmp.get(next));",
+                        "            } catch (GraphException ge) {",
+                        "            }",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "List<BaseLabeledVertex>",
+                        "ArrayList<BaseLabeledVertex>",
+                        "int",
+                        "BaseLabeledVertex",
+                        "BaseLabeledEdge",
+                        "GraphException"
+                    ],
+                    "signature": "buildCrownGraph( int nVertices,  UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "int",
+                            "name": "nVertices"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>",
+                            "name": "g"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.ArrayList",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "valueOf(int)"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledVertex",
+                            "30-72:BaseLabeledVertex",
+                            "35-37:BaseLabeledVertex"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "add(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Integer",
+                            "valueOf(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "format(java.lang.String,java.lang.Object[])"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledEdge",
+                            "30-73:BaseLabeledEdge",
+                            "35-37:BaseLabeledEdge"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "get(int)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 22:07:07",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a function that does not explicitly return a value, which by default returns None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a function that does not explicitly return a value, which by default returns None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildCrownGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        List<BaseLabeledVertex> tmp = new ArrayList<BaseLabeledVertex>();\n\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n            tmp.add(v);\n        }\n\n        for (int i = 0; i < nVertices; i++) {\n            int next = i + 1;\n            if (i == (nVertices - 1)) {\n                next = 0;\n            }\n            BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", i, next));\n            try {\n                g.addEdge(tmp.get(i), e, tmp.get(next));\n            } catch (GraphException ge) {\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "List<BaseLabeledVertex>": {
+                                "identifier": "List<BaseLabeledVertex>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:18",
+                                "source_type": "List<BaseLabeledVertex>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nList['BaseLabeledVertex']\n```\n\nREASONING:\nThe given Java type is a List of BaseLabeledVertex objects. In Python, we can achieve the same functionality using the List type from the typing module. The List type in Python is a generic type that can be used to represent a list of objects of a specific type. By using List['BaseLabeledVertex'], we are indicating that the list will contain only BaseLabeledVertex objects, which is equivalent to the Java type List<BaseLabeledVertex>.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List['BaseLabeledVertex']",
+                                "reasoning": "The given Java type is a List of BaseLabeledVertex objects. In Python, we can achieve the same functionality using the List type from the typing module. The List type in Python is a generic type that can be used to represent a list of objects of a specific type. By using List['BaseLabeledVertex'], we are indicating that the list will contain only BaseLabeledVertex objects, which is equivalent to the Java type List<BaseLabeledVertex>.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nList<BaseLabeledVertex>\n```\n\nJAVA TYPE DESCRIPTION:\nAn ordered collection, where the user has precise control over where in the\n list each element is inserted.  The user can access elements by their integer\n index (position in the list), and search for elements in the list.\n\n\nJAVA CODE:\n```\n    public static void buildCrownGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        List<BaseLabeledVertex> tmp = new ArrayList<BaseLabeledVertex>();\n\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n            tmp.add(v);\n        }\n\n        for (int i = 0; i < nVertices; i++) {\n            int next = i + 1;\n            if (i == (nVertices - 1)) {\n                next = 0;\n            }\n            BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", i, next));\n            try {\n                g.addEdge(tmp.get(i), e, tmp.get(next));\n            } catch (GraphException ge) {\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "ArrayList<BaseLabeledVertex>": {
+                                "identifier": "ArrayList<BaseLabeledVertex>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:20",
+                                "source_type": "ArrayList<BaseLabeledVertex>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nList['BaseLabeledVertex']\n```\n\nREASONING:\nThe given Java type is an ArrayList of BaseLabeledVertex objects. In Python, the equivalent type would be a list of BaseLabeledVertex objects. Python's typing module provides the List type, which is used to represent a list of a specific type. Therefore, the equivalent Python type is List['BaseLabeledVertex']. Note that in Python, we don't need to explicitly specify the type as a resizable array, as Python lists are dynamic and can grow or shrink as needed.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List['BaseLabeledVertex']",
+                                "reasoning": "The given Java type is an ArrayList of BaseLabeledVertex objects. In Python, the equivalent type would be a list of BaseLabeledVertex objects. Python's typing module provides the List type, which is used to represent a list of a specific type. Therefore, the equivalent Python type is List['BaseLabeledVertex']. Note that in Python, we don't need to explicitly specify the type as a resizable array, as Python lists are dynamic and can grow or shrink as needed.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nArrayList<BaseLabeledVertex>\n```\n\nJAVA TYPE DESCRIPTION:\nResizable-array implementation of the List interface.  Implements\n all optional list operations, and permits all elements, including\n null.  In addition to implementing the List interface,\n this class provides methods to manipulate the size of the array that is\n used internally to store the list.  (This class is roughly equivalent to\n Vector, except that it is unsynchronized.)\n\n\nJAVA CODE:\n```\n    public static void buildCrownGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        List<BaseLabeledVertex> tmp = new ArrayList<BaseLabeledVertex>();\n\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n            tmp.add(v);\n        }\n\n        for (int i = 0; i < nVertices; i++) {\n            int next = i + 1;\n            if (i == (nVertices - 1)) {\n                next = 0;\n            }\n            BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", i, next));\n            try {\n                g.addEdge(tmp.get(i), e, tmp.get(next));\n            } catch (GraphException ge) {\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:23",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given Java type is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, making it a suitable equivalent.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given Java type is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, making it a suitable equivalent.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildCrownGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        List<BaseLabeledVertex> tmp = new ArrayList<BaseLabeledVertex>();\n\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n            tmp.add(v);\n        }\n\n        for (int i = 0; i < nVertices; i++) {\n            int next = i + 1;\n            if (i == (nVertices - 1)) {\n                next = 0;\n            }\n            BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", i, next));\n            try {\n                g.addEdge(tmp.get(i), e, tmp.get(next));\n            } catch (GraphException ge) {\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledVertex": {
+                                "identifier": "BaseLabeledVertex",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:25",
+                                "source_type": "BaseLabeledVertex",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseLabeledVertex",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "BaseLabeledEdge": {
+                                "identifier": "BaseLabeledEdge",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:25",
+                                "source_type": "BaseLabeledEdge",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseLabeledEdge",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "GraphException": {
+                                "identifier": "GraphException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:25",
+                                "source_type": "GraphException",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "GraphException",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "|int|nVertices": {
+                                "identifier": "|int|nVertices",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 22:07:09",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given Java type is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, making it a suitable equivalent.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given Java type is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, making it a suitable equivalent.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildCrownGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        List<BaseLabeledVertex> tmp = new ArrayList<BaseLabeledVertex>();\n\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n            tmp.add(v);\n        }\n\n        for (int i = 0; i < nVertices; i++) {\n            int next = i + 1;\n            if (i == (nVertices - 1)) {\n                next = 0;\n            }\n            BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", i, next));\n            try {\n                g.addEdge(tmp.get(i), e, tmp.get(next));\n            } catch (GraphException ge) {\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>|g": {
+                                "identifier": "|UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>|g",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 22:07:15",
+                                "source_type": "UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric[BaseLabeledVertex, BaseLabeledEdge]\n```\n\nREASONING:\nThe Java type `UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>` represents a graph with vertices of type `BaseLabeledVertex` and edges of type `BaseLabeledEdge`. In Python, we can use the `Generic` type from the `typing` module to represent a generic type with two type parameters, which corresponds to the Java type. This translation maintains the same functionality as the original Java type, without relying on any specific graph library.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('Vertex'), TypeVar('Edge')]",
+                                "reasoning": "The Java type `UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>` represents a generic graph with two type parameters, one for vertices and one for edges. In Python, we can use the `Generic` type from the `typing` module to represent a generic type with type variables. The `TypeVar` function is used to create type variables, which can be used to represent the vertex and edge types. This translation maintains the same level of generality as the Java type, allowing for any types to be used for vertices and edges.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nUndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static void buildCrownGraph(\n            int nVertices, UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> g) {\n        List<BaseLabeledVertex> tmp = new ArrayList<BaseLabeledVertex>();\n\n        for (int i = 0; i < nVertices; i++) {\n            BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n            g.addVertex(v);\n            tmp.add(v);\n        }\n\n        for (int i = 0; i < nVertices; i++) {\n            int next = i + 1;\n            if (i == (nVertices - 1)) {\n                next = 0;\n            }\n            BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", i, next));\n            try {\n                g.addEdge(tmp.get(i), e, tmp.get(next));\n            } catch (GraphException ge) {\n            }\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'networkx'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def buildCrownGraph(nVertices: int, g: Generic[TypeVar('Vertex'), TypeVar('Edge')]) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "134-205:buildSudokuGraph": {
+                    "start": 134,
+                    "end": 205,
+                    "body": [
+                        "public static BaseLabeledVertex[][] buildSudokuGraph(",
+                        "            UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> sudoku) {",
+                        "        BaseLabeledVertex[][] grid = new BaseLabeledVertex[9][9];",
+                        "        for (int row = 0; row < 9; row++) {",
+                        "            for (int col = 0; col < 9; col++) {",
+                        "                grid[row][col] = new BaseLabeledVertex(format(\"%s, %s\", row, col));",
+                        "                sudoku.addVertex(grid[row][col]);",
+                        "            }",
+                        "        }",
+                        "",
+                        "        int[] rowsOffsets = new int[] {0, 3, 6};",
+                        "        int[] colsOffsets = new int[] {0, 3, 6};",
+                        "",
+                        "        for (int rof = 0; rof < 3; rof++) {",
+                        "            for (int cof = 0; cof < 3; cof++) {",
+                        "                List<BaseLabeledVertex> boxes = new ArrayList<BaseLabeledVertex>();",
+                        "                for (int row = rowsOffsets[rof]; row < 3 + rowsOffsets[rof]; row++) {",
+                        "                    for (int col = colsOffsets[cof]; col < 3 + colsOffsets[cof]; col++) {",
+                        "                        boxes.add(grid[row][col]);",
+                        "                    }",
+                        "                }",
+                        "",
+                        "                for (BaseLabeledVertex v1 : boxes) {",
+                        "                    for (BaseLabeledVertex v2 : boxes) {",
+                        "",
+                        "                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));",
+                        "                        if (!v1.equals(v2)) {",
+                        "                            try {",
+                        "                                sudoku.addEdge(v1, e, v2);",
+                        "                            } catch (GraphException ge) {",
+                        "                            }",
+                        "                        }",
+                        "                    }",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "",
+                        "        for (int j = 0; j < 9; j++) {",
+                        "            for (int i = 0; i < 9; i++) {",
+                        "                for (int h = 0; h < 9; h++) {",
+                        "                    BaseLabeledVertex v1 = grid[j][i];",
+                        "                    BaseLabeledVertex v2 = grid[j][h];",
+                        "",
+                        "                    if (!v1.equals(v2)) {",
+                        "                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));",
+                        "                        try {",
+                        "                            sudoku.addEdge(v1, e, v2);",
+                        "                        } catch (GraphException ge) {",
+                        "                        }",
+                        "                    }",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "",
+                        "        for (int j = 0; j < 9; j++) {",
+                        "            for (int i = 0; i < 9; i++) {",
+                        "                for (int h = 0; h < 9; h++) {",
+                        "                    BaseLabeledVertex v1 = grid[i][j];",
+                        "                    BaseLabeledVertex v2 = grid[h][j];",
+                        "",
+                        "                    if (!v1.equals(v2)) {",
+                        "                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));",
+                        "                        try {",
+                        "                            sudoku.addEdge(v1, e, v2);",
+                        "                        } catch (GraphException ge) {",
+                        "                        }",
+                        "                    }",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "        return grid;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "BaseLabeledVertex[][]"
+                    ],
+                    "body_types": [
+                        "BaseLabeledVertex[][]",
+                        "BaseLabeledVertex",
+                        "int",
+                        "int[]",
+                        "List<BaseLabeledVertex>",
+                        "ArrayList<BaseLabeledVertex>",
+                        "BaseLabeledEdge",
+                        "GraphException"
+                    ],
+                    "signature": "buildSudokuGraph( UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> sudoku)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>",
+                            "name": "sudoku"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Integer",
+                            "valueOf(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "format(java.lang.String,java.lang.Object[])"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledVertex",
+                            "30-72:BaseLabeledVertex",
+                            "35-37:BaseLabeledVertex"
+                        ],
+                        [
+                            "library",
+                            "java.util.ArrayList",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "add(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "iterator()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "hasNext()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "next()"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledEdge",
+                            "30-73:BaseLabeledEdge",
+                            "35-37:BaseLabeledEdge"
+                        ],
+                        [
+                            "commons-graph.src.test.org.apache.commons.graph.model.BaseLabeledVertex",
+                            "30-72:BaseLabeledVertex",
+                            "40-52:equals"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "BaseLabeledVertex[][]": {
+                                "identifier": "BaseLabeledVertex[][]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 22:07:25",
+                                "source_type": "BaseLabeledVertex[][]",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[List[BaseLabeledVertex]]\n```\n\nREASONING:\nThe given Java type is a 2D array of BaseLabeledVertex objects, represented as `BaseLabeledVertex[][]`. In Python, the equivalent type can be represented using the `List` type from the `typing` module, which is a part of Python's type hinting system. Since Python does not have a built-in 2D array type, we use a list of lists to achieve the same functionality. Therefore, the equivalent Python type is `List[List[BaseLabeledVertex]]`.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[List[BaseLabeledVertex]]",
+                                "reasoning": "The given Java type is a 2D array of BaseLabeledVertex objects, represented as `BaseLabeledVertex[][]`. In Python, the equivalent type can be represented using the `List` type from the `typing` module, which is a part of Python's type hinting system. Since Python does not have a built-in 2D array type, we use a list of lists to achieve the same functionality. Therefore, the equivalent Python type is `List[List[BaseLabeledVertex]]`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBaseLabeledVertex[][]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static BaseLabeledVertex[][] buildSudokuGraph(\n            UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> sudoku) {\n        BaseLabeledVertex[][] grid = new BaseLabeledVertex[9][9];\n        for (int row = 0; row < 9; row++) {\n            for (int col = 0; col < 9; col++) {\n                grid[row][col] = new BaseLabeledVertex(format(\"%s, %s\", row, col));\n                sudoku.addVertex(grid[row][col]);\n            }\n        }\n\n        int[] rowsOffsets = new int[] {0, 3, 6};\n        int[] colsOffsets = new int[] {0, 3, 6};\n\n        for (int rof = 0; rof < 3; rof++) {\n            for (int cof = 0; cof < 3; cof++) {\n                List<BaseLabeledVertex> boxes = new ArrayList<BaseLabeledVertex>();\n                for (int row = rowsOffsets[rof]; row < 3 + rowsOffsets[rof]; row++) {\n                    for (int col = colsOffsets[cof]; col < 3 + colsOffsets[cof]; col++) {\n                        boxes.add(grid[row][col]);\n                    }\n                }\n\n                for (BaseLabeledVertex v1 : boxes) {\n                    for (BaseLabeledVertex v2 : boxes) {\n\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        if (!v1.equals(v2)) {\n                            try {\n                                sudoku.addEdge(v1, e, v2);\n                            } catch (GraphException ge) {\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[j][i];\n                    BaseLabeledVertex v2 = grid[j][h];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[i][j];\n                    BaseLabeledVertex v2 = grid[h][j];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n        return grid;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "BaseLabeledVertex[][]": {
+                                "identifier": "BaseLabeledVertex[][]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:33",
+                                "source_type": "BaseLabeledVertex[][]",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[List[BaseLabeledVertex]]\n```\n\nREASONING:\nThe given Java type is a 2D array of BaseLabeledVertex objects, represented as `BaseLabeledVertex[][]`. In Python, the equivalent type can be represented using the `List` type from the `typing` module, which is a part of Python's type hinting system. Since Python does not have a built-in 2D array type, we use a list of lists to achieve the same functionality. Therefore, the equivalent Python type is `List[List[BaseLabeledVertex]]`.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[List[BaseLabeledVertex]]",
+                                "reasoning": "The given Java type is a 2D array of BaseLabeledVertex objects, represented as `BaseLabeledVertex[][]`. In Python, the equivalent type can be represented using the `List` type from the `typing` module, which is a part of Python's type hinting system. Since Python does not have a built-in 2D array type, we use a list of lists to achieve the same functionality. Therefore, the equivalent Python type is `List[List[BaseLabeledVertex]]`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBaseLabeledVertex[][]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static BaseLabeledVertex[][] buildSudokuGraph(\n            UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> sudoku) {\n        BaseLabeledVertex[][] grid = new BaseLabeledVertex[9][9];\n        for (int row = 0; row < 9; row++) {\n            for (int col = 0; col < 9; col++) {\n                grid[row][col] = new BaseLabeledVertex(format(\"%s, %s\", row, col));\n                sudoku.addVertex(grid[row][col]);\n            }\n        }\n\n        int[] rowsOffsets = new int[] {0, 3, 6};\n        int[] colsOffsets = new int[] {0, 3, 6};\n\n        for (int rof = 0; rof < 3; rof++) {\n            for (int cof = 0; cof < 3; cof++) {\n                List<BaseLabeledVertex> boxes = new ArrayList<BaseLabeledVertex>();\n                for (int row = rowsOffsets[rof]; row < 3 + rowsOffsets[rof]; row++) {\n                    for (int col = colsOffsets[cof]; col < 3 + colsOffsets[cof]; col++) {\n                        boxes.add(grid[row][col]);\n                    }\n                }\n\n                for (BaseLabeledVertex v1 : boxes) {\n                    for (BaseLabeledVertex v2 : boxes) {\n\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        if (!v1.equals(v2)) {\n                            try {\n                                sudoku.addEdge(v1, e, v2);\n                            } catch (GraphException ge) {\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[j][i];\n                    BaseLabeledVertex v2 = grid[j][h];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[i][j];\n                    BaseLabeledVertex v2 = grid[h][j];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n        return grid;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledVertex": {
+                                "identifier": "BaseLabeledVertex",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:36",
+                                "source_type": "BaseLabeledVertex",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseLabeledVertex",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:36",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given Java type is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has some differences from Java's int type, such as its ability to handle larger values, it serves the same purpose and can be used in similar contexts, making it the most direct equivalent.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given Java type is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has some differences from Java's int type, such as its ability to handle larger values, it serves the same purpose and can be used in similar contexts, making it the most direct equivalent.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static BaseLabeledVertex[][] buildSudokuGraph(\n            UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> sudoku) {\n        BaseLabeledVertex[][] grid = new BaseLabeledVertex[9][9];\n        for (int row = 0; row < 9; row++) {\n            for (int col = 0; col < 9; col++) {\n                grid[row][col] = new BaseLabeledVertex(format(\"%s, %s\", row, col));\n                sudoku.addVertex(grid[row][col]);\n            }\n        }\n\n        int[] rowsOffsets = new int[] {0, 3, 6};\n        int[] colsOffsets = new int[] {0, 3, 6};\n\n        for (int rof = 0; rof < 3; rof++) {\n            for (int cof = 0; cof < 3; cof++) {\n                List<BaseLabeledVertex> boxes = new ArrayList<BaseLabeledVertex>();\n                for (int row = rowsOffsets[rof]; row < 3 + rowsOffsets[rof]; row++) {\n                    for (int col = colsOffsets[cof]; col < 3 + colsOffsets[cof]; col++) {\n                        boxes.add(grid[row][col]);\n                    }\n                }\n\n                for (BaseLabeledVertex v1 : boxes) {\n                    for (BaseLabeledVertex v2 : boxes) {\n\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        if (!v1.equals(v2)) {\n                            try {\n                                sudoku.addEdge(v1, e, v2);\n                            } catch (GraphException ge) {\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[j][i];\n                    BaseLabeledVertex v2 = grid[j][h];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[i][j];\n                    BaseLabeledVertex v2 = grid[h][j];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n        return grid;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int[]": {
+                                "identifier": "int[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:39",
+                                "source_type": "int[]",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nlist[int]\n```\n\nREASONING:\nThe given Java type is an array of integers, represented as `int[]`. In Python, the equivalent type that maintains the same functionality is a list of integers. Python lists are denoted by `list[]` and the type of elements they can hold can be specified inside the square brackets. Therefore, the equivalent Python type for the given Java type `int[]` is `list[int]`.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "list[int]",
+                                "reasoning": "The given Java type is an array of integers, represented as `int[]`. In Python, the equivalent type that maintains the same functionality is a list of integers. Python lists are denoted by `list[]` and the type of elements they can hold can be specified inside the square brackets. Therefore, the equivalent Python type for the given Java type `int[]` is `list[int]`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static BaseLabeledVertex[][] buildSudokuGraph(\n            UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> sudoku) {\n        BaseLabeledVertex[][] grid = new BaseLabeledVertex[9][9];\n        for (int row = 0; row < 9; row++) {\n            for (int col = 0; col < 9; col++) {\n                grid[row][col] = new BaseLabeledVertex(format(\"%s, %s\", row, col));\n                sudoku.addVertex(grid[row][col]);\n            }\n        }\n\n        int[] rowsOffsets = new int[] {0, 3, 6};\n        int[] colsOffsets = new int[] {0, 3, 6};\n\n        for (int rof = 0; rof < 3; rof++) {\n            for (int cof = 0; cof < 3; cof++) {\n                List<BaseLabeledVertex> boxes = new ArrayList<BaseLabeledVertex>();\n                for (int row = rowsOffsets[rof]; row < 3 + rowsOffsets[rof]; row++) {\n                    for (int col = colsOffsets[cof]; col < 3 + colsOffsets[cof]; col++) {\n                        boxes.add(grid[row][col]);\n                    }\n                }\n\n                for (BaseLabeledVertex v1 : boxes) {\n                    for (BaseLabeledVertex v2 : boxes) {\n\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        if (!v1.equals(v2)) {\n                            try {\n                                sudoku.addEdge(v1, e, v2);\n                            } catch (GraphException ge) {\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[j][i];\n                    BaseLabeledVertex v2 = grid[j][h];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[i][j];\n                    BaseLabeledVertex v2 = grid[h][j];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n        return grid;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "List<BaseLabeledVertex>": {
+                                "identifier": "List<BaseLabeledVertex>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:41",
+                                "source_type": "List<BaseLabeledVertex>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[BaseLabeledVertex]\n```\n\nREASONING:\nThe given Java type is a List of BaseLabeledVertex objects. In Python, we can achieve the same functionality using the List type from the typing module, which is a part of Python's standard library. The List type in Python is a generic type that can be used to represent a list of objects of a specific type, in this case, BaseLabeledVertex. Therefore, the equivalent Python type is List[BaseLabeledVertex].",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[BaseLabeledVertex]",
+                                "reasoning": "The given Java type is a List of BaseLabeledVertex objects. In Python, we can achieve the same functionality using the List type from the typing module, which is a part of Python's standard library. The List type in Python is a generic type that can be used to represent a list of objects of a specific type, in this case, BaseLabeledVertex. Therefore, the equivalent Python type is List[BaseLabeledVertex].",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nList<BaseLabeledVertex>\n```\n\nJAVA TYPE DESCRIPTION:\nAn ordered collection, where the user has precise control over where in the\n list each element is inserted.  The user can access elements by their integer\n index (position in the list), and search for elements in the list.\n\n\nJAVA CODE:\n```\n    public static BaseLabeledVertex[][] buildSudokuGraph(\n            UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> sudoku) {\n        BaseLabeledVertex[][] grid = new BaseLabeledVertex[9][9];\n        for (int row = 0; row < 9; row++) {\n            for (int col = 0; col < 9; col++) {\n                grid[row][col] = new BaseLabeledVertex(format(\"%s, %s\", row, col));\n                sudoku.addVertex(grid[row][col]);\n            }\n        }\n\n        int[] rowsOffsets = new int[] {0, 3, 6};\n        int[] colsOffsets = new int[] {0, 3, 6};\n\n        for (int rof = 0; rof < 3; rof++) {\n            for (int cof = 0; cof < 3; cof++) {\n                List<BaseLabeledVertex> boxes = new ArrayList<BaseLabeledVertex>();\n                for (int row = rowsOffsets[rof]; row < 3 + rowsOffsets[rof]; row++) {\n                    for (int col = colsOffsets[cof]; col < 3 + colsOffsets[cof]; col++) {\n                        boxes.add(grid[row][col]);\n                    }\n                }\n\n                for (BaseLabeledVertex v1 : boxes) {\n                    for (BaseLabeledVertex v2 : boxes) {\n\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        if (!v1.equals(v2)) {\n                            try {\n                                sudoku.addEdge(v1, e, v2);\n                            } catch (GraphException ge) {\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[j][i];\n                    BaseLabeledVertex v2 = grid[j][h];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[i][j];\n                    BaseLabeledVertex v2 = grid[h][j];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n        return grid;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "ArrayList<BaseLabeledVertex>": {
+                                "identifier": "ArrayList<BaseLabeledVertex>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:43",
+                                "source_type": "ArrayList<BaseLabeledVertex>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[BaseLabeledVertex]\n```\n\nREASONING:\nThe given Java type is an ArrayList of BaseLabeledVertex objects. In Python, the equivalent type would be a List of BaseLabeledVertex objects. Python's List is a built-in data type that is similar to Java's ArrayList, as it is also a resizable array implementation. The List type in Python can be used to represent a collection of objects, and it provides methods to manipulate the size of the list and its elements. Therefore, the Python translation of the given Java type is List[BaseLabeledVertex].",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[BaseLabeledVertex]",
+                                "reasoning": "The given Java type is an ArrayList of BaseLabeledVertex objects. In Python, the equivalent type would be a List of BaseLabeledVertex objects. Python's List is a built-in data type that is similar to Java's ArrayList, as it is also a resizable array implementation. The List type in Python can be used to represent a collection of objects, and it provides methods to manipulate the size of the list and its elements. Therefore, the Python translation of the given Java type is List[BaseLabeledVertex].",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nArrayList<BaseLabeledVertex>\n```\n\nJAVA TYPE DESCRIPTION:\nResizable-array implementation of the List interface.  Implements\n all optional list operations, and permits all elements, including\n null.  In addition to implementing the List interface,\n this class provides methods to manipulate the size of the array that is\n used internally to store the list.  (This class is roughly equivalent to\n Vector, except that it is unsynchronized.)\n\n\nJAVA CODE:\n```\n    public static BaseLabeledVertex[][] buildSudokuGraph(\n            UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> sudoku) {\n        BaseLabeledVertex[][] grid = new BaseLabeledVertex[9][9];\n        for (int row = 0; row < 9; row++) {\n            for (int col = 0; col < 9; col++) {\n                grid[row][col] = new BaseLabeledVertex(format(\"%s, %s\", row, col));\n                sudoku.addVertex(grid[row][col]);\n            }\n        }\n\n        int[] rowsOffsets = new int[] {0, 3, 6};\n        int[] colsOffsets = new int[] {0, 3, 6};\n\n        for (int rof = 0; rof < 3; rof++) {\n            for (int cof = 0; cof < 3; cof++) {\n                List<BaseLabeledVertex> boxes = new ArrayList<BaseLabeledVertex>();\n                for (int row = rowsOffsets[rof]; row < 3 + rowsOffsets[rof]; row++) {\n                    for (int col = colsOffsets[cof]; col < 3 + colsOffsets[cof]; col++) {\n                        boxes.add(grid[row][col]);\n                    }\n                }\n\n                for (BaseLabeledVertex v1 : boxes) {\n                    for (BaseLabeledVertex v2 : boxes) {\n\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        if (!v1.equals(v2)) {\n                            try {\n                                sudoku.addEdge(v1, e, v2);\n                            } catch (GraphException ge) {\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[j][i];\n                    BaseLabeledVertex v2 = grid[j][h];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[i][j];\n                    BaseLabeledVertex v2 = grid[h][j];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n        return grid;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledEdge": {
+                                "identifier": "BaseLabeledEdge",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:46",
+                                "source_type": "BaseLabeledEdge",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseLabeledEdge",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "GraphException": {
+                                "identifier": "GraphException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 22:07:46",
+                                "source_type": "GraphException",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "GraphException",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "|UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>|sudoku": {
+                                "identifier": "|UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>|sudoku",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 22:07:31",
+                                "source_type": "UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGraphType = Generic[T, E]\n```\n\nREASONING:\nThe given Java type is an UndirectedMutableGraph with BaseLabeledVertex and BaseLabeledEdge. In Python, we can represent this using a generic type GraphType with two type parameters T and E, where T represents the type of the vertices and E represents the type of the edges. This allows for the creation of a graph with labeled vertices and edges, similar to the Java type.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('Vertex'), TypeVar('Edge')]",
+                                "reasoning": "The Java type `UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>` represents a generic graph with two type parameters, one for vertices and one for edges. In Python, we can use the `Generic` type from the `typing` module to represent a generic type with type variables. The `TypeVar` function is used to create type variables, which can be used to represent the vertex and edge types. This translation maintains the same level of generality as the Java type, allowing for any types to be used for vertices and edges.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nUndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static BaseLabeledVertex[][] buildSudokuGraph(\n            UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledEdge> sudoku) {\n        BaseLabeledVertex[][] grid = new BaseLabeledVertex[9][9];\n        for (int row = 0; row < 9; row++) {\n            for (int col = 0; col < 9; col++) {\n                grid[row][col] = new BaseLabeledVertex(format(\"%s, %s\", row, col));\n                sudoku.addVertex(grid[row][col]);\n            }\n        }\n\n        int[] rowsOffsets = new int[] {0, 3, 6};\n        int[] colsOffsets = new int[] {0, 3, 6};\n\n        for (int rof = 0; rof < 3; rof++) {\n            for (int cof = 0; cof < 3; cof++) {\n                List<BaseLabeledVertex> boxes = new ArrayList<BaseLabeledVertex>();\n                for (int row = rowsOffsets[rof]; row < 3 + rowsOffsets[rof]; row++) {\n                    for (int col = colsOffsets[cof]; col < 3 + colsOffsets[cof]; col++) {\n                        boxes.add(grid[row][col]);\n                    }\n                }\n\n                for (BaseLabeledVertex v1 : boxes) {\n                    for (BaseLabeledVertex v2 : boxes) {\n\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        if (!v1.equals(v2)) {\n                            try {\n                                sudoku.addEdge(v1, e, v2);\n                            } catch (GraphException ge) {\n                            }\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[j][i];\n                    BaseLabeledVertex v2 = grid[j][h];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n\n        for (int j = 0; j < 9; j++) {\n            for (int i = 0; i < 9; i++) {\n                for (int h = 0; h < 9; h++) {\n                    BaseLabeledVertex v1 = grid[i][j];\n                    BaseLabeledVertex v2 = grid[h][j];\n\n                    if (!v1.equals(v2)) {\n                        BaseLabeledEdge e = new BaseLabeledEdge(format(\"%s -> %s\", v1, v2));\n                        try {\n                            sudoku.addEdge(v1, e, v2);\n                        } catch (GraphException ge) {\n                        }\n                    }\n                }\n            }\n        }\n        return grid;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'networkx'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def buildSudokuGraph(sudoku: Generic[TypeVar('Vertex'), TypeVar('Edge')]) -> List[List[BaseLabeledVertex]]:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "208-208:GraphUtils": {
+                    "start": 208,
+                    "end": 208,
+                    "body": [
+                        "private GraphUtils() {}"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "GraphUtils()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class GraphUtils:\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from typing import List",
+        "from typing import TypeVar, Generic",
+        "import pytest",
+        "import unittest"
+    ]
+}

@@ -1,0 +1,4847 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-csv/src/main/java/org/apache/commons/csv/CSVParser.java",
+  "imports": {
+    "20-20:import static org.apache.commons.csv.Token.Type.TOKEN;": {
+      "start": 20,
+      "end": 20,
+      "body": "import static org.apache.commons.csv.Token.Type.TOKEN;"
+    },
+    "22-22:import java.io.Closeable;": {
+      "start": 22,
+      "end": 22,
+      "body": "import java.io.Closeable;"
+    },
+    "23-23:import java.io.File;": {
+      "start": 23,
+      "end": 23,
+      "body": "import java.io.File;"
+    },
+    "24-24:import java.io.IOException;": {
+      "start": 24,
+      "end": 24,
+      "body": "import java.io.IOException;"
+    },
+    "25-25:import java.io.InputStream;": {
+      "start": 25,
+      "end": 25,
+      "body": "import java.io.InputStream;"
+    },
+    "26-26:import java.io.InputStreamReader;": {
+      "start": 26,
+      "end": 26,
+      "body": "import java.io.InputStreamReader;"
+    },
+    "27-27:import java.io.Reader;": {
+      "start": 27,
+      "end": 27,
+      "body": "import java.io.Reader;"
+    },
+    "28-28:import java.io.StringReader;": {
+      "start": 28,
+      "end": 28,
+      "body": "import java.io.StringReader;"
+    },
+    "29-29:import java.io.UncheckedIOException;": {
+      "start": 29,
+      "end": 29,
+      "body": "import java.io.UncheckedIOException;"
+    },
+    "30-30:import java.net.URL;": {
+      "start": 30,
+      "end": 30,
+      "body": "import java.net.URL;"
+    },
+    "31-31:import java.nio.charset.Charset;": {
+      "start": 31,
+      "end": 31,
+      "body": "import java.nio.charset.Charset;"
+    },
+    "32-32:import java.nio.file.Files;": {
+      "start": 32,
+      "end": 32,
+      "body": "import java.nio.file.Files;"
+    },
+    "33-33:import java.nio.file.Path;": {
+      "start": 33,
+      "end": 33,
+      "body": "import java.nio.file.Path;"
+    },
+    "34-34:import java.util.ArrayList;": {
+      "start": 34,
+      "end": 34,
+      "body": "import java.util.ArrayList;"
+    },
+    "35-35:import java.util.Arrays;": {
+      "start": 35,
+      "end": 35,
+      "body": "import java.util.Arrays;"
+    },
+    "36-36:import java.util.Collections;": {
+      "start": 36,
+      "end": 36,
+      "body": "import java.util.Collections;"
+    },
+    "37-37:import java.util.Iterator;": {
+      "start": 37,
+      "end": 37,
+      "body": "import java.util.Iterator;"
+    },
+    "38-38:import java.util.LinkedHashMap;": {
+      "start": 38,
+      "end": 38,
+      "body": "import java.util.LinkedHashMap;"
+    },
+    "39-39:import java.util.List;": {
+      "start": 39,
+      "end": 39,
+      "body": "import java.util.List;"
+    },
+    "40-40:import java.util.Map;": {
+      "start": 40,
+      "end": 40,
+      "body": "import java.util.Map;"
+    },
+    "41-41:import java.util.NoSuchElementException;": {
+      "start": 41,
+      "end": 41,
+      "body": "import java.util.NoSuchElementException;"
+    },
+    "42-42:import java.util.Objects;": {
+      "start": 42,
+      "end": 42,
+      "body": "import java.util.Objects;"
+    },
+    "43-43:import java.util.Spliterator;": {
+      "start": 43,
+      "end": 43,
+      "body": "import java.util.Spliterator;"
+    },
+    "44-44:import java.util.Spliterators;": {
+      "start": 44,
+      "end": 44,
+      "body": "import java.util.Spliterators;"
+    },
+    "45-45:import java.util.TreeMap;": {
+      "start": 45,
+      "end": 45,
+      "body": "import java.util.TreeMap;"
+    },
+    "46-46:import java.util.stream.Collectors;": {
+      "start": 46,
+      "end": 46,
+      "body": "import java.util.stream.Collectors;"
+    },
+    "47-47:import java.util.stream.Stream;": {
+      "start": 47,
+      "end": 47,
+      "body": "import java.util.stream.Stream;"
+    },
+    "48-48:import java.util.stream.StreamSupport;": {
+      "start": 48,
+      "end": 48,
+      "body": "import java.util.stream.StreamSupport;"
+    }
+  },
+  "classes": {
+    "137-767:CSVParser": {
+      "start": 137,
+      "end": 767,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "public",
+        "final"
+      ],
+      "nested_inside": "",
+      "nests": [
+        "139-185:CSVRecordIterator",
+        "188-200:Headers"
+      ],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "213-217:parse0": {
+          "start": 213,
+          "end": 217,
+          "body": [
+            "public static CSVParser parse0(final File file, final Charset charset, final CSVFormat format)",
+            "            throws IOException {",
+            "        Objects.requireNonNull(file, \"file\");",
+            "        return parse2(file.toPath(), charset, format);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CSVParser"
+          ],
+          "body_types": [],
+          "signature": "parse0(final File file, final Charset charset, final CSVFormat format)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "File",
+              "name": "file"
+            },
+            {
+              "modifier": "final",
+              "type": "Charset",
+              "name": "charset"
+            },
+            {
+              "modifier": "final",
+              "type": "CSVFormat",
+              "name": "format"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.util.Objects",
+              "requireNonNull(java.lang.Object,java.lang.String)"
+            ],
+            [
+              "library",
+              "java.io.File",
+              "toPath()"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "255-261:parse2"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CSVParser": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVParser has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|File|file": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|Charset|charset": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|CSVFormat|format": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def parse0(file: object, charset: object, format_: object) -> object:",
+            "        from pathlib import Path",
+            "        return CSVParser.parse2(Path(file), charset, format_)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 36.121803760528564,
+          "generation_timestamp": "2025-11-09T10:29:55.221532",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def parse0(file: object, charset: object, format_: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "234-241:parse1": {
+          "start": 234,
+          "end": 241,
+          "body": [
+            "@SuppressWarnings(\"resource\")",
+            "    public static CSVParser parse1(",
+            "            final InputStream inputStream, final Charset charset, final CSVFormat format)",
+            "            throws IOException {",
+            "        Objects.requireNonNull(inputStream, \"inputStream\");",
+            "        Objects.requireNonNull(format, \"format\");",
+            "        return parse3(new InputStreamReader(inputStream, charset), format);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@SuppressWarnings(\"resource\")"
+          ],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CSVParser"
+          ],
+          "body_types": [
+            "InputStreamReader"
+          ],
+          "signature": "parse1(final InputStream inputStream, final Charset charset, final CSVFormat format)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "InputStream",
+              "name": "inputStream"
+            },
+            {
+              "modifier": "final",
+              "type": "Charset",
+              "name": "charset"
+            },
+            {
+              "modifier": "final",
+              "type": "CSVFormat",
+              "name": "format"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.util.Objects",
+              "requireNonNull(java.lang.Object,java.lang.String)"
+            ],
+            [
+              "library",
+              "java.io.InputStreamReader",
+              "<init>(java.io.InputStream,java.nio.charset.Charset)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "277-279:parse3"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CSVParser": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVParser has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "InputStreamReader": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import StringIO\nimport csv",
+                "translated_target_type": "StringIO",
+                "reasoning": "In Python, the equivalent of Java's `InputStreamReader` is `io.StringIO` from the `io` module. This type can be used to read and write strings as if they were files or streams in memory. In this case, it is being used to create a file-like object that CSVParser can read from.",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|InputStream|inputStream": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|Charset|charset": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|CSVFormat|format": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def parse1(inputStream: object, charset: object, format_: object) -> object:",
+            "        from io import TextIOWrapper",
+            "        import csv",
+            "        ",
+            "        return CSVParser.parse3(TextIOWrapper(inputStream, encoding=charset), format_)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 35.15626001358032,
+          "generation_timestamp": "2025-11-09T10:19:13.624540",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def parse1(inputStream: object, charset: object, format_: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "255-261:parse2": {
+          "start": 255,
+          "end": 261,
+          "body": [
+            "@SuppressWarnings(\"resource\")",
+            "    public static CSVParser parse2(final Path path, final Charset charset, final CSVFormat format)",
+            "            throws IOException {",
+            "        Objects.requireNonNull(path, \"path\");",
+            "        Objects.requireNonNull(format, \"format\");",
+            "        return parse1(Files.newInputStream(path), charset, format);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@SuppressWarnings(\"resource\")"
+          ],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CSVParser"
+          ],
+          "body_types": [],
+          "signature": "parse2(final Path path, final Charset charset, final CSVFormat format)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Path",
+              "name": "path"
+            },
+            {
+              "modifier": "final",
+              "type": "Charset",
+              "name": "charset"
+            },
+            {
+              "modifier": "final",
+              "type": "CSVFormat",
+              "name": "format"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.util.Objects",
+              "requireNonNull(java.lang.Object,java.lang.String)"
+            ],
+            [
+              "library",
+              "java.nio.file.Files",
+              "newInputStream(java.nio.file.Path,java.nio.file.OpenOption[])"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "234-241:parse1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CSVParser": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVParser has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|Path|path": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|Charset|charset": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|CSVFormat|format": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def parse2(path: object, charset: object, format_: object) -> object:",
+            "        from pathlib import Path",
+            "        from csv import DictReader",
+            "        ",
+            "        with open(path, 'r', newline='', encoding=charset) as file:",
+            "            reader = DictReader(file, delimiter=format_.delimiter)",
+            "            return list(reader)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 22.34567928314209,
+          "generation_timestamp": "2025-11-09T10:20:24.850652",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def parse2(path: object, charset: object, format_: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "277-279:parse3": {
+          "start": 277,
+          "end": 279,
+          "body": [
+            "public static CSVParser parse3(final Reader reader, final CSVFormat format) throws IOException {",
+            "        return CSVParser.CSVParser1(reader, format);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CSVParser"
+          ],
+          "body_types": [],
+          "signature": "parse3(final Reader reader, final CSVFormat format)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Reader",
+              "name": "reader"
+            },
+            {
+              "modifier": "final",
+              "type": "CSVFormat",
+              "name": "format"
+            }
+          ],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "377-380:CSVParser1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CSVParser": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVParser has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|Reader|reader": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|CSVFormat|format": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def parse3(reader: object, format_: object) -> object:",
+            "        return CSVParser.CSVParser1(reader, format_)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 8.503522396087646,
+          "generation_timestamp": "2025-11-09T09:27:48.276670",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def parse3(reader: object, format_: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "291-296:parse4": {
+          "start": 291,
+          "end": 296,
+          "body": [
+            "public static CSVParser parse4(final String string, final CSVFormat format) throws IOException {",
+            "        Objects.requireNonNull(string, \"string\");",
+            "        Objects.requireNonNull(format, \"format\");",
+            "",
+            "        return CSVParser.CSVParser1(new StringReader(string), format);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CSVParser"
+          ],
+          "body_types": [
+            "StringReader"
+          ],
+          "signature": "parse4(final String string, final CSVFormat format)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "String",
+              "name": "string"
+            },
+            {
+              "modifier": "final",
+              "type": "CSVFormat",
+              "name": "format"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.util.Objects",
+              "requireNonNull(java.lang.Object,java.lang.String)"
+            ],
+            [
+              "library",
+              "java.io.StringReader",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "377-380:CSVParser1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CSVParser": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVParser has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "StringReader": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import StringIO",
+                "translated_target_type": "StringIO",
+                "reasoning": "In Python, the equivalent type to Java's `StringReader` is `StringIO` from the `io` module. This class in Python provides a convenient interface for creating file-like objects that are not actual files but exist purely in memory. It can be used as a drop-in replacement for `StringReader` in the given code, which reads data from a string buffer instead of a file.",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|String|string": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|CSVFormat|format": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def parse4(string: object, format_: object) -> object:",
+            "        from io import StringIO",
+            "        import csv",
+            "        ",
+            "        Objects.requireNonNull(string, \"string\")",
+            "        Objects.requireNonNull(format_, \"format\")",
+            "        ",
+            "        return CSVParser.CSVParser1(StringIO(string), format_)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 16.198189735412598,
+          "generation_timestamp": "2025-11-09T09:32:23.160779",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def parse4(string: object, format_: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "312-320:parse5": {
+          "start": 312,
+          "end": 320,
+          "body": [
+            "@SuppressWarnings(\"resource\")",
+            "    public static CSVParser parse5(final URL url, final Charset charset, final CSVFormat format)",
+            "            throws IOException {",
+            "        Objects.requireNonNull(url, \"url\");",
+            "        Objects.requireNonNull(charset, \"charset\");",
+            "        Objects.requireNonNull(format, \"format\");",
+            "",
+            "        return CSVParser.CSVParser1(new InputStreamReader(url.openStream(), charset), format);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@SuppressWarnings(\"resource\")"
+          ],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CSVParser"
+          ],
+          "body_types": [
+            "InputStreamReader"
+          ],
+          "signature": "parse5(final URL url, final Charset charset, final CSVFormat format)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "URL",
+              "name": "url"
+            },
+            {
+              "modifier": "final",
+              "type": "Charset",
+              "name": "charset"
+            },
+            {
+              "modifier": "final",
+              "type": "CSVFormat",
+              "name": "format"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.util.Objects",
+              "requireNonNull(java.lang.Object,java.lang.String)"
+            ],
+            [
+              "library",
+              "java.net.URL",
+              "openStream()"
+            ],
+            [
+              "library",
+              "java.io.InputStreamReader",
+              "<init>(java.io.InputStream,java.nio.charset.Charset)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "377-380:CSVParser1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CSVParser": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVParser has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "InputStreamReader": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import StringIO\nimport csv",
+                "translated_target_type": "StringIO",
+                "reasoning": "In Python, the equivalent of Java's `InputStreamReader` is `io.StringIO` from the `io` module. This type can be used to read and write strings as if they were files or streams in memory. In this case, it is being used to create a file-like object that CSVParser can read from.",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|URL|url": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|Charset|charset": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|CSVFormat|format": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def parse5(url: object, charset: object, format_: object) -> object:",
+            "        Objects.requireNonNull(url, \"url\")",
+            "        Objects.requireNonNull(charset, \"charset\")",
+            "        Objects.requireNonNull(format_, \"format\")",
+            "",
+            "        return CSVParser.CSVParser1(InputStreamReader(url.openStream(), charset), format_)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 10.037564754486084,
+          "generation_timestamp": "2025-11-09T10:05:55.485671",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def parse5(url: object, charset: object, format_: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "360-375:CSVParser": {
+          "start": 360,
+          "end": 375,
+          "body": [
+            "public CSVParser(",
+            "            final Reader reader,",
+            "            final CSVFormat format,",
+            "            final long characterOffset,",
+            "            final long recordNumber)",
+            "            throws IOException {",
+            "        Objects.requireNonNull(reader, \"reader\");",
+            "        Objects.requireNonNull(format, \"format\");",
+            "",
+            "        this.format = format.copy();",
+            "        this.lexer = new Lexer(format, new ExtendedBufferedReader(reader));",
+            "        this.csvRecordIterator = new CSVRecordIterator();",
+            "        this.headers = createHeaders();",
+            "        this.characterOffset = characterOffset;",
+            "        this.recordNumber = recordNumber - 1;",
+            "    }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [],
+          "body_types": [
+            "Lexer",
+            "ExtendedBufferedReader",
+            "CSVRecordIterator"
+          ],
+          "signature": "CSVParser(final Reader reader, final CSVFormat format, final long characterOffset, final long recordNumber)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Reader",
+              "name": "reader"
+            },
+            {
+              "modifier": "final",
+              "type": "CSVFormat",
+              "name": "format"
+            },
+            {
+              "modifier": "final",
+              "type": "long",
+              "name": "characterOffset"
+            },
+            {
+              "modifier": "final",
+              "type": "long",
+              "name": "recordNumber"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "<init>()"
+            ],
+            [
+              "library",
+              "java.util.ArrayList",
+              "<init>()"
+            ],
+            [
+              "library",
+              "java.util.Objects",
+              "requireNonNull(java.lang.Object,java.lang.String)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1434-1436:copy"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "50-52:ExtendedBufferedReader"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "67-77:Lexer"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "431-498:createHeaders"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {
+              "Lexer": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type Lexer has been translated to \"object\"",
+                "prompt": ""
+              },
+              "ExtendedBufferedReader": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type ExtendedBufferedReader has been translated to \"object\"",
+                "prompt": ""
+              },
+              "CSVRecordIterator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVRecordIterator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Reader|reader": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|CSVFormat|format": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|long|characterOffset": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|long|recordNumber": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self, reader: object, format_: object, characterOffset: object, recordNumber: object) -> None:",
+            "        from src.main.org.apache.commons.csv.ExtendedBufferedReader import ExtendedBufferedReader",
+            "        from src.main.org.apache.commons.csv.Lexer import Lexer",
+            "        self.__format = format_",
+            "        self.__lexer = Lexer(self.__format, ExtendedBufferedReader(reader))",
+            "        self.__csvRecordIterator = CSVRecordIterator()",
+            "        self.__headers = self.__createHeaders()",
+            "        self.__characterOffset = characterOffset",
+            "        self.__recordNumber = recordNumber - 1"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/csv/CSVParserTest.py::CSVParserTest::testGetOneLineOneParser": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/test/org/apache/commons/csv/CSVParserTest.py\", line 203, in testGetOneLineOneParser\n    parser = CSVParser.CSVParser1(StringIO(), None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/main/org/apache/commons/csv/CSVParser.py\", line 103, in CSVParser1\n    return CSVParser(reader, format_, 0, 1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/main/org/apache/commons/csv/CSVParser.py\", line 95, in __init__\n    self.__lexer = Lexer(self.__format, ExtendedBufferedReader(reader))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/main/org/apache/commons/csv/Lexer.py\", line 45, in __init__\n    self.__delimiter = list(format_.getDelimiterString())\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'getDelimiterString'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+                  "class_name": "36-232:ExtendedBufferedReader",
+                  "fragment_name": "50-52:ExtendedBufferedReader"
+                },
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.Lexer",
+                  "class_name": "37-497:Lexer",
+                  "fragment_name": "67-77:Lexer"
+                },
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                  "class_name": "137-767:CSVParser",
+                  "fragment_name": "360-375:CSVParser"
+                },
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                  "class_name": "137-767:CSVParser",
+                  "fragment_name": "377-380:CSVParser1"
+                },
+                {
+                  "schema_name": "commons-csv.src.test.org.apache.commons.csv.CSVParserTest",
+                  "class_name": "61-1193:CSVParserTest",
+                  "fragment_name": "638-652:testGetOneLineOneParser"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 12.447947978973389,
+          "generation_timestamp": "2025-11-09T09:16:23.405988",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self, reader: object, format_: object, characterOffset: object, recordNumber: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "377-380:CSVParser1": {
+          "start": 377,
+          "end": 380,
+          "body": [
+            "public static CSVParser CSVParser1(final Reader reader, final CSVFormat format)",
+            "            throws IOException {",
+            "        return new CSVParser(reader, format, 0, 1);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CSVParser"
+          ],
+          "body_types": [
+            "CSVParser"
+          ],
+          "signature": "CSVParser1(final Reader reader, final CSVFormat format)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Reader",
+              "name": "reader"
+            },
+            {
+              "modifier": "final",
+              "type": "CSVFormat",
+              "name": "format"
+            }
+          ],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "360-375:CSVParser"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CSVParser": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVParser has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "CSVParser": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVParser has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Reader|reader": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|CSVFormat|format": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def CSVParser1(reader: object, format_: object) -> object:",
+            "        return CSVParser(reader, format_, 0, 1)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/csv/CSVParserTest.py::CSVParserTest::testGetOneLineOneParser": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/test/org/apache/commons/csv/CSVParserTest.py\", line 203, in testGetOneLineOneParser\n    parser = CSVParser.CSVParser1(StringIO(), None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/main/org/apache/commons/csv/CSVParser.py\", line 103, in CSVParser1\n    return CSVParser(reader, format_, 0, 1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/main/org/apache/commons/csv/CSVParser.py\", line 95, in __init__\n    self.__lexer = Lexer(self.__format, ExtendedBufferedReader(reader))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/main/org/apache/commons/csv/Lexer.py\", line 45, in __init__\n    self.__delimiter = list(format_.getDelimiterString())\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'getDelimiterString'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+                  "class_name": "36-232:ExtendedBufferedReader",
+                  "fragment_name": "50-52:ExtendedBufferedReader"
+                },
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.Lexer",
+                  "class_name": "37-497:Lexer",
+                  "fragment_name": "67-77:Lexer"
+                },
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                  "class_name": "137-767:CSVParser",
+                  "fragment_name": "360-375:CSVParser"
+                },
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                  "class_name": "137-767:CSVParser",
+                  "fragment_name": "377-380:CSVParser1"
+                },
+                {
+                  "schema_name": "commons-csv.src.test.org.apache.commons.csv.CSVParserTest",
+                  "class_name": "61-1193:CSVParserTest",
+                  "fragment_name": "638-652:testGetOneLineOneParser"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 14.892838716506958,
+          "generation_timestamp": "2025-11-09T09:17:55.313351",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def CSVParser1(reader: object, format_: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "398-405:addRecordValue": {
+          "start": 398,
+          "end": 405,
+          "body": [
+            "@SuppressWarnings(\"resource\")",
+            "    private void addRecordValue(final boolean lastRecord) {",
+            "        final String input = this.format.trim1(this.reusableToken.content.toString());",
+            "        if (lastRecord && input.isEmpty() && this.format.getTrailingDelimiter()) {",
+            "            return;",
+            "        }",
+            "        this.recordList.add(handleNull(input));",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@SuppressWarnings(\"resource\")"
+          ],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "void"
+          ],
+          "body_types": [
+            "String"
+          ],
+          "signature": "addRecordValue(final boolean lastRecord)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "boolean",
+              "name": "lastRecord"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "toString()"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "2266-2268:trim1"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "isEmpty()"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1679-1681:getTrailingDelimiter"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "617-625:handleNull"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "add(java.lang.Object)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "void": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "None",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|boolean|lastRecord": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __addRecordValue(self, lastRecord: object) -> None:",
+            "        input_ = self.__format.trim1(self.__reusableToken.content.getvalue())",
+            "        if lastRecord and input_.strip() == '' and self.__format.getTrailingDelimiter():",
+            "            return",
+            "        self.__recordList.append(self.__handleNull(input_))"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 12.863198280334473,
+          "generation_timestamp": "2025-11-09T08:47:41.629405",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __addRecordValue(self, lastRecord: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "412-417:close": {
+          "start": 412,
+          "end": 417,
+          "body": [
+            "@Override",
+            "    public void close() throws IOException {",
+            "        if (this.lexer != null) {",
+            "            this.lexer.close();",
+            "        }",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "void"
+          ],
+          "body_types": [],
+          "signature": "close()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "84-87:close"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "void": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "None",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def close(self) -> None:",
+            "        if self.__lexer is not None:",
+            "            self.__lexer.close()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 10.618201971054077,
+          "generation_timestamp": "2025-11-09T08:53:17.323977",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def close(self) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "419-423:createEmptyHeaderMap": {
+          "start": 419,
+          "end": 423,
+          "body": [
+            "private Map<String, Integer> createEmptyHeaderMap() {",
+            "        return this.format.getIgnoreHeaderCase()",
+            "                ? new TreeMap<>(String.CASE_INSENSITIVE_ORDER)",
+            "                : new LinkedHashMap<>();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "Map<String, Integer>"
+          ],
+          "body_types": [
+            "TreeMap<>",
+            "LinkedHashMap<>"
+          ],
+          "signature": "createEmptyHeaderMap()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1606-1608:getIgnoreHeaderCase"
+            ],
+            [
+              "library",
+              "java.util.TreeMap",
+              "<init>(java.util.Comparator)"
+            ],
+            [
+              "library",
+              "java.util.LinkedHashMap",
+              "<init>()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Map<String, Integer>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Dict, Any",
+                "translated_target_type": "Dict[str, int]",
+                "reasoning": "In Python, the equivalent type to `Map<String, Integer>` in Java is `Dict[str, int]`. This is a dictionary where keys are of string type and values are of integer type. The Dict class from typing module is used here which provides runtime support for type hints.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "TreeMap<>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from collections import OrderedDict",
+                "translated_target_type": "OrderedDict",
+                "reasoning": "In Python, the equivalent of Java's TreeMap is OrderedDict. It maintains elements in sorted order and allows for efficient insertions and deletions at any position. In this case, we are using it to maintain a dictionary with keys in sorted order. The `format` attribute used in the Java code seems to be an instance variable of some class that has methods like `getIgnoreHeaderCase()`.",
+                "prompt": ""
+              },
+              "LinkedHashMap<>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type LinkedHashMap<> has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def __createEmptyHeaderMap(self) -> Dict[str, int]:",
+            "        if self.__format.getIgnoreHeaderCase():",
+            "            return dict()",
+            "        else:",
+            "            return OrderedDict()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 11.836280584335327,
+          "generation_timestamp": "2025-11-09T08:40:55.322243",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __createEmptyHeaderMap(self) -> Dict[str, int]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "431-498:createHeaders": {
+          "start": 431,
+          "end": 498,
+          "body": [
+            "private Headers createHeaders() throws IOException {",
+            "        Map<String, Integer> hdrMap = null;",
+            "        List<String> headerNames = null;",
+            "        final String[] formatHeader = this.format.getHeader();",
+            "        if (formatHeader != null) {",
+            "            hdrMap = createEmptyHeaderMap();",
+            "            String[] headerRecord = null;",
+            "            if (formatHeader.length == 0) {",
+            "                final CSVRecord nextRecord = this.nextRecord();",
+            "                if (nextRecord != null) {",
+            "                    headerRecord = nextRecord.values();",
+            "                    headerComment = nextRecord.getComment();",
+            "                }",
+            "            } else {",
+            "                if (this.format.getSkipHeaderRecord()) {",
+            "                    final CSVRecord nextRecord = this.nextRecord();",
+            "                    if (nextRecord != null) {",
+            "                        headerComment = nextRecord.getComment();",
+            "                    }",
+            "                }",
+            "                headerRecord = formatHeader;",
+            "            }",
+            "",
+            "            if (headerRecord != null) {",
+            "                boolean observedMissing = false;",
+            "                for (int i = 0; i < headerRecord.length; i++) {",
+            "                    final String header = headerRecord[i];",
+            "                    final boolean blankHeader = CSVFormat.isBlank(header);",
+            "                    if (blankHeader && !this.format.getAllowMissingColumnNames()) {",
+            "                        throw new IllegalArgumentException(",
+            "                                \"A header name is missing in \" + Arrays.toString(headerRecord));",
+            "                    }",
+            "",
+            "                    final boolean containsHeader =",
+            "                            blankHeader ? observedMissing : hdrMap.containsKey(header);",
+            "                    final DuplicateHeaderMode headerMode = this.format.getDuplicateHeaderMode();",
+            "                    final boolean duplicatesAllowed = headerMode == DuplicateHeaderMode.ALLOW_ALL;",
+            "                    final boolean emptyDuplicatesAllowed =",
+            "                            headerMode == DuplicateHeaderMode.ALLOW_EMPTY;",
+            "",
+            "                    if (containsHeader",
+            "                            && !duplicatesAllowed",
+            "                            && !(blankHeader && emptyDuplicatesAllowed)) {",
+            "                        throw new IllegalArgumentException(",
+            "                                String.format(",
+            "                                        \"The header contains a duplicate name: \\\"%s\\\" in %s. If\"",
+            "                                                + \" this is valid then use\"",
+            "                                                + \" CSVFormat.Builder.setDuplicateHeaderMode().\",",
+            "                                        header, Arrays.toString(headerRecord)));",
+            "                    }",
+            "                    observedMissing |= blankHeader;",
+            "                    if (header != null) {",
+            "                        hdrMap.put(header, Integer.valueOf(i));",
+            "                        if (headerNames == null) {",
+            "                            headerNames = new ArrayList<>(headerRecord.length);",
+            "                        }",
+            "                        headerNames.add(header);",
+            "                    }",
+            "                }",
+            "            }",
+            "        }",
+            "        if (headerNames == null) {",
+            "            headerNames = Collections.emptyList(); // immutable",
+            "        } else {",
+            "            headerNames = Collections.unmodifiableList(headerNames);",
+            "        }",
+            "        return new Headers(hdrMap, headerNames);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "Headers"
+          ],
+          "body_types": [
+            "Map<String, Integer>",
+            "List<String>",
+            "String[]",
+            "CSVRecord",
+            "boolean",
+            "int",
+            "String",
+            "IllegalArgumentException",
+            "DuplicateHeaderMode",
+            "ArrayList<>",
+            "Headers"
+          ],
+          "signature": "createHeaders()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1576-1578:getHeader"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "419-423:createEmptyHeaderMap"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "700-752:nextRecord"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVRecord",
+              "39-340:CSVRecord",
+              "337-339:values"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVRecord",
+              "39-340:CSVRecord",
+              "149-151:getComment"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1669-1671:getSkipHeaderRecord"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1168-1170:isBlank"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1507-1509:getAllowMissingColumnNames"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "<init>()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.util.Arrays",
+              "toString(java.lang.Object[])"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "toString()"
+            ],
+            [
+              "library",
+              "java.lang.IllegalArgumentException",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.util.Map",
+              "containsKey(java.lang.Object)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1557-1559:getDuplicateHeaderMode"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "format(java.lang.String,java.lang.Object[])"
+            ],
+            [
+              "library",
+              "java.lang.Integer",
+              "valueOf(int)"
+            ],
+            [
+              "library",
+              "java.util.Map",
+              "put(java.lang.Object,java.lang.Object)"
+            ],
+            [
+              "library",
+              "java.util.ArrayList",
+              "<init>(int)"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "add(java.lang.Object)"
+            ],
+            [
+              "library",
+              "java.util.Collections",
+              "emptyList()"
+            ],
+            [
+              "library",
+              "java.util.Collections",
+              "unmodifiableList(java.util.List)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "188-200:Headers",
+              "196-199:Headers"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Headers": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type Headers has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "Map<String, Integer>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Dict, Any",
+                "translated_target_type": "Dict[str, int]",
+                "reasoning": "In Python, the equivalent type to `Map<String, Integer>` in Java is `Dict[str, int]`. This is a dictionary where keys are of string type and values are of integer type. The Dict class from typing module is used here which provides runtime support for type hints.",
+                "prompt": ""
+              },
+              "List<String>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type to Java's `List<String>` is `List[str]`. The `typing` module in Python provides support for type hints as specified by PEP 484. Here, we import List from typing and use it to denote a list of strings.",
+                "prompt": ""
+              },
+              "String[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java String array is a list of strings. The 'typing' module in Python provides support for type hints as specified by PEP 484. Here, we use List from typing to denote that it is a list and str inside the square brackets denotes that each element in the list is a string.",
+                "prompt": ""
+              },
+              "CSVRecord": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVRecord has been translated to \"object\"",
+                "prompt": ""
+              },
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "IllegalArgumentException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Union",
+                "translated_target_type": "Union[bool, str]",
+                "reasoning": "In the Java code provided, the method `getBoolean(String name)` is trying to get a system property and convert it into a boolean. If the property value cannot be converted into a boolean or if the property does not exist, an exception is caught and ignored. In Python, we can use the `Union` type from the typing module to indicate that the method may return either a boolean or a string (if the property does not exist). The Union type is used to specify that the function could potentially return one of several types.",
+                "prompt": ""
+              },
+              "DuplicateHeaderMode": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type DuplicateHeaderMode has been translated to \"object\"",
+                "prompt": ""
+              },
+              "ArrayList<>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[List[str]]",
+                "reasoning": "In Python, the equivalent of Java's `ArrayList<>` is a list of lists. The outer list corresponds to ArrayList in Java and can contain any type of elements (in this case, it contains lists). Each inner list corresponds to an individual element of the ArrayList in Java and holds strings. Therefore, we use List[List[str]] as the equivalent Python type.",
+                "prompt": ""
+              },
+              "Headers": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type Headers has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def __createHeaders(self) -> object:",
+            "        if self.__format.getIgnoreHeaderCase():",
+            "            return dict()",
+            "        else:",
+            "            return OrderedDict()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 24.564424991607666,
+          "generation_timestamp": "2025-11-09T09:15:57.220648",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __createHeaders(self) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "508-510:getCurrentLineNumber": {
+          "start": 508,
+          "end": 510,
+          "body": [
+            "public long getCurrentLineNumber() {",
+            "        return this.lexer.getCurrentLineNumber();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "long"
+          ],
+          "body_types": [],
+          "signature": "getCurrentLineNumber()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "103-105:getCurrentLineNumber"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getCurrentLineNumber(self) -> int:",
+            "        if self.__lexer._Lexer__reader._CSVReader__lastChar == self.__lexer._Lexer__CR_STRING or self.__lexer._Lexer__reader._CSVReader__lastChar == self.__lexer._Lexer__LF_STRING or self.__lexer._Lexer__reader._CSVReader__lastChar == self.__lexer._Lexer__UNDEFINED or self.__lexer._Lexer__reader._CSVReader__lastChar == self.__lexer._Lexer__END_OF_STREAM:",
+            "            return self.__lexer._Lexer__reader._CSVReader__eolCounter    # counter is accurate",
+            "        else:",
+            "            return self.__lexer._Lexer__reader._CSVReader__eolCounter + 1    # Allow for counter being incremented only at EOL"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 15.490449666976929,
+          "generation_timestamp": "2025-11-09T08:55:17.740727",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getCurrentLineNumber(self) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "518-520:getFirstEndOfLine": {
+          "start": 518,
+          "end": 520,
+          "body": [
+            "public String getFirstEndOfLine() {",
+            "        return lexer.getFirstEol();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [],
+          "signature": "getFirstEndOfLine()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "107-109:getFirstEol"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getFirstEndOfLine(self) -> str:",
+            "        return self.__lexer.getFirstEol()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 17.72090792655945,
+          "generation_timestamp": "2025-11-09T08:55:57.302427",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getFirstEndOfLine(self) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "528-530:getHeaderComment": {
+          "start": 528,
+          "end": 530,
+          "body": [
+            "public String getHeaderComment() {",
+            "        return headerComment;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [],
+          "signature": "getHeaderComment()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getHeaderComment(self) -> str:",
+            "        return self.__headerComment"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 8.113949298858643,
+          "generation_timestamp": "2025-11-09T08:41:03.555828",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getHeaderComment(self) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "542-549:getHeaderMap": {
+          "start": 542,
+          "end": 549,
+          "body": [
+            "public Map<String, Integer> getHeaderMap() {",
+            "        if (this.headers.headerMap == null) {",
+            "            return null;",
+            "        }",
+            "        final Map<String, Integer> map = createEmptyHeaderMap();",
+            "        map.putAll(this.headers.headerMap);",
+            "        return map;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "Map<String, Integer>"
+          ],
+          "body_types": [
+            "Map<String, Integer>"
+          ],
+          "signature": "getHeaderMap()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "419-423:createEmptyHeaderMap"
+            ],
+            [
+              "library",
+              "java.util.Map",
+              "putAll(java.util.Map)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Map<String, Integer>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Dict, Any",
+                "translated_target_type": "Dict[str, int]",
+                "reasoning": "In Python, the equivalent type to `Map<String, Integer>` in Java is `Dict[str, int]`. This is a dictionary where keys are of string type and values are of integer type. The Dict class from typing module is used here which provides runtime support for type hints.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "Map<String, Integer>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Dict, Any",
+                "translated_target_type": "Dict[str, int]",
+                "reasoning": "In Python, the equivalent type to `Map<String, Integer>` in Java is `Dict[str, int]`. This is a dictionary where keys are of string type and values are of integer type. The Dict class from typing module is used here which provides runtime support for type hints.",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getHeaderMap(self) -> Dict[str, int]:",
+            "        if self.__headers.headerMap is None:",
+            "            return None",
+            "        map = self.__createEmptyHeaderMap()",
+            "        map.update(self.__headers.headerMap)",
+            "        return map"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 43.700347900390625,
+          "generation_timestamp": "2025-11-09T08:41:47.380741",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getHeaderMap(self) -> Dict[str, int]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "556-558:getHeaderMapRaw": {
+          "start": 556,
+          "end": 558,
+          "body": [
+            "Map<String, Integer> getHeaderMapRaw() {",
+            "        return this.headers.headerMap;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "Map<String, Integer>"
+          ],
+          "body_types": [],
+          "signature": "getHeaderMapRaw()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "Map<String, Integer>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Dict, Any",
+                "translated_target_type": "Dict[str, int]",
+                "reasoning": "In Python, the equivalent type to `Map<String, Integer>` in Java is `Dict[str, int]`. This is a dictionary where keys are of string type and values are of integer type. The Dict class from typing module is used here which provides runtime support for type hints.",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getHeaderMapRaw(self) -> Dict[str, int]:",
+            "        return self.__headers.headerMap"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 17.433070182800293,
+          "generation_timestamp": "2025-11-09T08:42:04.930435",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getHeaderMapRaw(self) -> Dict[str, int]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "571-573:getHeaderNames": {
+          "start": 571,
+          "end": 573,
+          "body": [
+            "public List<String> getHeaderNames() {",
+            "        return Collections.unmodifiableList(headers.headerNames);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "List<String>"
+          ],
+          "body_types": [],
+          "signature": "getHeaderNames()",
+          "parameters": [],
+          "calls": [
+            [
+              "library",
+              "java.util.Collections",
+              "unmodifiableList(java.util.List)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "List<String>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type to Java's `List<String>` is `List[str]`. The `typing` module in Python provides support for type hints as specified by PEP 484. Here, we import List from typing and use it to denote a list of strings.",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getHeaderNames(self) -> List[str]:",
+            "        return self.__headers.headerNames"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 17.910581588745117,
+          "generation_timestamp": "2025-11-09T08:44:06.924289",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getHeaderNames(self) -> List[str]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "583-585:getRecordNumber": {
+          "start": 583,
+          "end": 585,
+          "body": [
+            "public long getRecordNumber() {",
+            "        return this.recordNumber;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "long"
+          ],
+          "body_types": [],
+          "signature": "getRecordNumber()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getRecordNumber(self) -> int:",
+            "        return self.__recordNumber"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 8.20233941078186,
+          "generation_timestamp": "2025-11-09T08:45:16.370782",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getRecordNumber(self) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "596-598:getRecords": {
+          "start": 596,
+          "end": 598,
+          "body": [
+            "public List<CSVRecord> getRecords() {",
+            "        return stream().collect(Collectors.toList());",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "List<CSVRecord>"
+          ],
+          "body_types": [],
+          "signature": "getRecords()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "763-766:stream"
+            ],
+            [
+              "library",
+              "java.util.stream.Collectors",
+              "toList()"
+            ],
+            [
+              "library",
+              "java.util.stream.Stream",
+              "collect(java.util.stream.Collector)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "List<CSVRecord>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type List<CSVRecord> has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getRecords(self) -> object:",
+            "        return self.stream().collect(Collectors.toList())"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 8.637761354446411,
+          "generation_timestamp": "2025-11-09T08:48:45.712924",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getRecords(self) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "607-609:getTrailerComment": {
+          "start": 607,
+          "end": 609,
+          "body": [
+            "public String getTrailerComment() {",
+            "        return trailerComment;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [],
+          "signature": "getTrailerComment()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getTrailerComment(self) -> str:",
+            "        return self.__trailerComment"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 13.086119413375854,
+          "generation_timestamp": "2025-11-09T08:45:39.678674",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getTrailerComment(self) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "617-625:handleNull": {
+          "start": 617,
+          "end": 625,
+          "body": [
+            "private String handleNull(final String input) {",
+            "        final boolean isQuoted = this.reusableToken.isQuoted;",
+            "        final String nullString = format.getNullString();",
+            "        final boolean strictQuoteMode = isStrictQuoteMode();",
+            "        if (input.equals(nullString)) {",
+            "            return strictQuoteMode && isQuoted ? input : null;",
+            "        }",
+            "        return strictQuoteMode && nullString == null && input.isEmpty() && !isQuoted ? null : input;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [
+            "boolean",
+            "String"
+          ],
+          "signature": "handleNull(final String input)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "String",
+              "name": "input"
+            }
+          ],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1633-1635:getNullString"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "669-672:isStrictQuoteMode"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "equals(java.lang.Object)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "isEmpty()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|String|input": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __handleNull(self, input_: object) -> str:",
+            "        isQuoted = self.__reusableToken.isQuoted",
+            "        nullString = self.__format.getNullString()",
+            "        strictQuoteMode = self.__isStrictQuoteMode()",
+            "        if input_ == nullString:",
+            "            return input_ if strictQuoteMode and isQuoted else None",
+            "        return None if strictQuoteMode and nullString == '' and not input_ and not isQuoted else input_"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 11.911152839660645,
+          "generation_timestamp": "2025-11-09T08:46:30.717450",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __handleNull(self, input_: object) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "637-639:hasHeaderComment": {
+          "start": 637,
+          "end": 639,
+          "body": [
+            "public boolean hasHeaderComment() {",
+            "        return headerComment != null;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "hasHeaderComment()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def hasHeaderComment(self) -> bool:",
+            "        return self.__headerComment != None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 18.74198865890503,
+          "generation_timestamp": "2025-11-09T08:45:58.527606",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def hasHeaderComment(self) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "649-651:hasTrailerComment": {
+          "start": 649,
+          "end": 651,
+          "body": [
+            "public boolean hasTrailerComment() {",
+            "        return trailerComment != null;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "hasTrailerComment()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def hasTrailerComment(self) -> bool:",
+            "        return self.__trailerComment != None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 8.827728986740112,
+          "generation_timestamp": "2025-11-09T08:46:07.465762",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def hasTrailerComment(self) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "658-660:isClosed": {
+          "start": 658,
+          "end": 660,
+          "body": [
+            "public boolean isClosed() {",
+            "        return this.lexer.isClosed();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isClosed()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "111-113:isClosed"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def isClosed(self) -> bool:",
+            "        return self.__lexer.isClosed()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 20.442946910858154,
+          "generation_timestamp": "2025-11-09T08:56:25.906128",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isClosed(self) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "669-672:isStrictQuoteMode": {
+          "start": 669,
+          "end": 672,
+          "body": [
+            "private boolean isStrictQuoteMode() {",
+            "        return this.format.getQuoteMode() == QuoteMode.ALL_NON_NULL",
+            "                || this.format.getQuoteMode() == QuoteMode.NON_NUMERIC;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isStrictQuoteMode()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1651-1653:getQuoteMode"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def __isStrictQuoteMode(self) -> bool:",
+            "        from src.main.org.apache.commons.csv.QuoteMode import QuoteMode",
+            "        return self.__format.getQuoteMode() == QuoteMode.ALL_NON_NULL or self.__format.getQuoteMode() == QuoteMode.NON_NUMERIC"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 11.13460087776184,
+          "generation_timestamp": "2025-11-09T08:46:18.700854",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __isStrictQuoteMode(self) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "688-691:iterator": {
+          "start": 688,
+          "end": 691,
+          "body": [
+            "@Override",
+            "    public Iterator<CSVRecord> iterator() {",
+            "        return csvRecordIterator;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "Iterator<CSVRecord>"
+          ],
+          "body_types": [],
+          "signature": "iterator()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "Iterator<CSVRecord>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "list",
+                "reasoning": "Generic type Iterator<CSVRecord> is a collection type which is translated to a list.",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def iterator(self) -> list:",
+            "        return self.__csvRecordIterator"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 57.83299255371094,
+          "generation_timestamp": "2025-11-09T08:47:28.648556",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def iterator(self) -> list:\n",
+            "        pass\n\n"
+          ]
+        },
+        "700-752:nextRecord": {
+          "start": 700,
+          "end": 752,
+          "body": [
+            "CSVRecord nextRecord() throws IOException {",
+            "        CSVRecord result = null;",
+            "        this.recordList.clear();",
+            "        StringBuilder sb = null;",
+            "        final long startCharPosition = lexer.getCharacterPosition() + this.characterOffset;",
+            "        do {",
+            "            this.reusableToken.reset();",
+            "            this.lexer.nextToken(this.reusableToken);",
+            "            switch (this.reusableToken.type) {",
+            "                case TOKEN:",
+            "                    this.addRecordValue(false);",
+            "                    break;",
+            "                case EORECORD:",
+            "                    this.addRecordValue(true);",
+            "                    break;",
+            "                case EOF:",
+            "                    if (this.reusableToken.isReady) {",
+            "                        this.addRecordValue(true);",
+            "                    } else if (sb != null) {",
+            "                        trailerComment = sb.toString();",
+            "                    }",
+            "                    break;",
+            "                case INVALID:",
+            "                    throw new IOException(",
+            "                            \"(line \" + this.getCurrentLineNumber() + \") invalid parse sequence\");",
+            "                case COMMENT: // Ignored currently",
+            "                    if (sb == null) { // first comment for this record",
+            "                        sb = new StringBuilder();",
+            "                    } else {",
+            "                        sb.append(Constants.LF);",
+            "                    }",
+            "                    sb.append(this.reusableToken.content);",
+            "                    this.reusableToken.type = TOKEN; // Read another token",
+            "                    break;",
+            "                default:",
+            "                    throw new IllegalStateException(",
+            "                            \"Unexpected Token type: \" + this.reusableToken.type);",
+            "            }",
+            "        } while (this.reusableToken.type == TOKEN);",
+            "",
+            "        if (!this.recordList.isEmpty()) {",
+            "            this.recordNumber++;",
+            "            final String comment = sb == null ? null : sb.toString();",
+            "            result =",
+            "                    new CSVRecord(",
+            "                            this,",
+            "                            this.recordList.toArray(Constants.EMPTY_STRING_ARRAY),",
+            "                            comment,",
+            "                            this.recordNumber,",
+            "                            startCharPosition);",
+            "        }",
+            "        return result;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "CSVRecord"
+          ],
+          "body_types": [
+            "CSVRecord",
+            "StringBuilder",
+            "long",
+            "IOException",
+            "IllegalStateException",
+            "String"
+          ],
+          "signature": "nextRecord()",
+          "parameters": [],
+          "calls": [
+            [
+              "library",
+              "java.util.List",
+              "clear()"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "94-96:getCharacterPosition"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Token",
+              "27-76:Token",
+              "60-65:reset"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "223-285:nextToken"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "398-405:addRecordValue"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "toString()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "<init>()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.String)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "508-510:getCurrentLineNumber"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(long)"
+            ],
+            [
+              "library",
+              "java.io.IOException",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(char)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.CharSequence)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.Object)"
+            ],
+            [
+              "library",
+              "java.lang.IllegalStateException",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "isEmpty()"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "toArray(java.lang.Object[])"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVRecord",
+              "39-340:CSVRecord",
+              "57-68:CSVRecord"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CSVRecord": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVRecord has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "CSVRecord": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVRecord has been translated to \"object\"",
+                "prompt": ""
+              },
+              "StringBuilder": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import StringIO",
+                "translated_target_type": "StringIO",
+                "reasoning": "In Python, the equivalent of Java's `StringBuilder` is the `StringIO` class from the `io` module. This class provides a mutable string buffer that can be used as an alternative to `str` in places where string concatenation or modification operations are performed frequently. It also supports various methods similar to those available for StringBuffer in Java, such as appending and inserting characters at specific positions.",
+                "prompt": ""
+              },
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "IOException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from unittest import TestCase, main",
+                "translated_target_type": "Exception",
+                "reasoning": "In Python, `Exception` is the base class for all exceptions. It's used to catch any type of exception that might occur during execution. In this case, it would be used to catch any type of I/O related errors.",
+                "prompt": ""
+              },
+              "IllegalStateException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Optional",
+                "translated_target_type": "Optional[ExecuteException]",
+                "reasoning": "In Python, the equivalent of Java's `IllegalStateException` is not a direct translation. However, in this specific case, we can use Python's built-in `Optional` type to indicate that the method may return an `ExecuteException` or `None` if no exception occurred. This is similar to how `IllegalStateException` is used in Java - it indicates that something has gone wrong and the program should not proceed as it is in an illegal state.",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def nextRecord(self) -> object:",
+            "        from src.main.org.apache.commons.csv.CSVRecord import CSVRecord",
+            "        self.__recordList = []",
+            "        startPosition = self.__lexer._Lexer__reader._CSVReader__stream.tell()",
+            "        sb = StringBuilder()",
+            "        lastChar = ''",
+            "        while True:",
+            "            ch = self.__lexer.nextToken(self.__reusableToken)",
+            "            if not self.__reusableToken.isReady():",
+            "                break",
+            "            if self.__format.getDelimiter() != '\\0' and ch == self.__format.getDelimiter():",
+            "                input_ = sb.toString().strip()",
+            "                self.__recordList.append(self.__handleNull(input_))",
+            "                sb = StringBuilder()",
+            "            else:",
+            "                if ch != '\\r' and ch != '\\n':",
+            "                    sb.append(ch)",
+            "            lastChar = ch",
+            "        input_ = sb.toString().strip()",
+            "        if not (self.__format.getTrailingDelimiter() and input_.strip() == ''):",
+            "            self.__recordList.append(self.__handleNull(input_))",
+            "        endPosition = self.__lexer._Lexer__reader._CSVReader__stream.tell()",
+            "        if lastChar == '\\n' or (lastChar != '\\r' and startPosition == endPosition):",
+            "            self.__recordList.append('')",
+            "        return CSVRecord(self, self.__recordList, self.__trailerComment, self.__recordNumber, self.__characterOffset)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 45.24671912193298,
+          "generation_timestamp": "2025-11-09T09:14:25.076347",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def nextRecord(self) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "763-766:stream": {
+          "start": 763,
+          "end": 766,
+          "body": [
+            "public Stream<CSVRecord> stream() {",
+            "        return StreamSupport.stream(",
+            "                Spliterators.spliteratorUnknownSize(iterator(), Spliterator.ORDERED), false);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "Stream<CSVRecord>"
+          ],
+          "body_types": [],
+          "signature": "stream()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "688-691:iterator"
+            ],
+            [
+              "library",
+              "java.util.Spliterators",
+              "spliteratorUnknownSize(java.util.Iterator,int)"
+            ],
+            [
+              "library",
+              "java.util.stream.StreamSupport",
+              "stream(java.util.Spliterator,boolean)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Stream<CSVRecord>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type Stream<CSVRecord> has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 55.21538043022156,
+          "generation_timestamp": "2025-11-09T08:48:36.953205",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def stream(self) -> object:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "322-322:headerComment": {
+          "start": 322,
+          "end": 322,
+          "enum_constant": false,
+          "body": [
+            "private String headerComment;"
+          ],
+          "modifiers": [
+            "private"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __headerComment: str = ''"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __headerComment: str = ''"
+          ]
+        },
+        "324-324:trailerComment": {
+          "start": 324,
+          "end": 324,
+          "enum_constant": false,
+          "body": [
+            "private String trailerComment;"
+          ],
+          "modifiers": [
+            "private"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __trailerComment: str = ''"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __trailerComment: str = ''"
+          ]
+        },
+        "326-326:format": {
+          "start": 326,
+          "end": 326,
+          "enum_constant": false,
+          "body": [
+            "private final CSVFormat format;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "CSVFormat"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CSVFormat": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVFormat has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __format: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __format: object = None"
+          ]
+        },
+        "328-328:headers": {
+          "start": 328,
+          "end": 328,
+          "enum_constant": false,
+          "body": [
+            "private final Headers headers;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "Headers"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Headers": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type Headers has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __headers: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __headers: object = None"
+          ]
+        },
+        "330-330:lexer": {
+          "start": 330,
+          "end": 330,
+          "enum_constant": false,
+          "body": [
+            "private final Lexer lexer;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "Lexer"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Lexer": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type Lexer has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __lexer: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __lexer: object = None"
+          ]
+        },
+        "332-332:csvRecordIterator": {
+          "start": 332,
+          "end": 332,
+          "enum_constant": false,
+          "body": [
+            "private final CSVRecordIterator csvRecordIterator;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "CSVRecordIterator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CSVRecordIterator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVRecordIterator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __csvRecordIterator: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __csvRecordIterator: object = None"
+          ]
+        },
+        "335-335:recordList": {
+          "start": 335,
+          "end": 335,
+          "enum_constant": false,
+          "body": [
+            "private final List<String> recordList = new ArrayList<>();"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "List<String>"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "List<String>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type to Java's `List<String>` is `List[str]`. The `typing` module in Python provides support for type hints as specified by PEP 484. Here, we import List from typing and use it to denote a list of strings.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __recordList: List[str] = []"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 20.910595178604126,
+          "generation_timestamp": "2025-11-09T05:52:14.556462",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __recordList: List[str] = ",
+            ""
+          ]
+        },
+        "338-338:recordNumber": {
+          "start": 338,
+          "end": 338,
+          "enum_constant": false,
+          "body": [
+            "private long recordNumber;"
+          ],
+          "modifiers": [
+            "private"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __recordNumber: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __recordNumber: int = 0"
+          ]
+        },
+        "344-344:characterOffset": {
+          "start": 344,
+          "end": 344,
+          "enum_constant": false,
+          "body": [
+            "private final long characterOffset;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __characterOffset: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __characterOffset: int = 0"
+          ]
+        },
+        "346-346:reusableToken": {
+          "start": 346,
+          "end": 346,
+          "enum_constant": false,
+          "body": [
+            "private final Token reusableToken = new Token();"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "Token"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Token": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type Token has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    from src.main.org.apache.commons.csv.Token import Token",
+            "    __reusableToken: Token = Token()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 8.806845426559448,
+          "generation_timestamp": "2025-11-09T05:51:53.523552",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __reusableToken: object = ",
+            ""
+          ]
+        }
+      },
+      "python_class_declaration": "class CSVParser:\n\n"
+    },
+    "139-185:CSVRecordIterator": {
+      "start": 139,
+      "end": 185,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [],
+      "nested_inside": "137-767:CSVParser",
+      "nests": [],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "142-149:getNextRecord": {
+          "start": 142,
+          "end": 149,
+          "body": [
+            "private CSVRecord getNextRecord() {",
+            "            try {",
+            "                return CSVParser.this.nextRecord();",
+            "            } catch (final IOException e) {",
+            "                throw new UncheckedIOException(",
+            "                        e.getClass().getSimpleName() + \" reading next record: \" + e.toString(), e);",
+            "            }",
+            "        }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "CSVRecord"
+          ],
+          "body_types": [
+            "IOException",
+            "UncheckedIOException"
+          ],
+          "signature": "getNextRecord()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "700-752:nextRecord"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "<init>()"
+            ],
+            [
+              "library",
+              "java.lang.Object",
+              "getClass()"
+            ],
+            [
+              "library",
+              "java.lang.Class",
+              "getSimpleName()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.io.IOException",
+              "toString()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "toString()"
+            ],
+            [
+              "library",
+              "java.io.UncheckedIOException",
+              "<init>(java.lang.String,java.io.IOException)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CSVRecord": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVRecord has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "IOException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from unittest import TestCase, main",
+                "translated_target_type": "Exception",
+                "reasoning": "In Python, `Exception` is the base class for all exceptions. It's used to catch any type of exception that might occur during execution. In this case, it would be used to catch any type of I/O related errors.",
+                "prompt": ""
+              },
+              "UncheckedIOException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type UncheckedIOException has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def __getNextRecord(self) -> object:",
+            "        from src.main.org.apache.commons.csv.CSVParser import CSVParser",
+            "        from io import StringIO, UncheckedIOException",
+            "        ",
+            "        try:",
+            "            return CSVParser().nextRecord()",
+            "        except Exception as e:",
+            "            raise UncheckedIOException(type(e).__name__ + \" reading next record: \" + str(e)) from e"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 11.272775411605835,
+          "generation_timestamp": "2025-11-09T09:14:36.455717",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __getNextRecord(self) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "151-161:hasNext": {
+          "start": 151,
+          "end": 161,
+          "body": [
+            "@Override",
+            "        public boolean hasNext() {",
+            "            if (CSVParser.this.isClosed()) {",
+            "                return false;",
+            "            }",
+            "            if (this.current == null) {",
+            "                this.current = this.getNextRecord();",
+            "            }",
+            "",
+            "            return this.current != null;",
+            "        }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "hasNext()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "658-660:isClosed"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "139-185:CSVRecordIterator",
+              "142-149:getNextRecord"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def hasNext(self) -> bool:",
+            "        if self.__csvRecordIterator.isClosed():",
+            "            return False",
+            "        if self.__current is None:",
+            "            self.__current = self.__getNextRecord()",
+            "",
+            "        return self.__current is not None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 10.104598999023438,
+          "generation_timestamp": "2025-11-09T09:14:46.669468",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def hasNext(self) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "163-179:next": {
+          "start": 163,
+          "end": 179,
+          "body": [
+            "@Override",
+            "        public CSVRecord next() {",
+            "            if (CSVParser.this.isClosed()) {",
+            "                throw new NoSuchElementException(\"CSVParser has been closed\");",
+            "            }",
+            "            CSVRecord next = this.current;",
+            "            this.current = null;",
+            "",
+            "            if (next == null) {",
+            "                next = this.getNextRecord();",
+            "                if (next == null) {",
+            "                    throw new NoSuchElementException(\"No more CSV records available\");",
+            "                }",
+            "            }",
+            "",
+            "            return next;",
+            "        }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "CSVRecord"
+          ],
+          "body_types": [
+            "NoSuchElementException",
+            "CSVRecord"
+          ],
+          "signature": "next()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "137-767:CSVParser",
+              "658-660:isClosed"
+            ],
+            [
+              "library",
+              "java.util.NoSuchElementException",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "139-185:CSVRecordIterator",
+              "142-149:getNextRecord"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+              "139-185:CSVRecordIterator",
+              "163-179:next"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CSVRecord": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVRecord has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "NoSuchElementException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "import csv\nfrom io import StringIO",
+                "translated_target_type": "StopIteration",
+                "reasoning": "In Python, the equivalent type to `NoSuchElementException` in Java is `StopIteration`. This exception is raised by built-in iterator types when their next() method is called and they have reached the end of their iteration sequence. In this case, it's used in a try-except block to handle the situation where no more CSV records are available.",
+                "prompt": ""
+              },
+              "CSVRecord": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVRecord has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def next_(self) -> object:",
+            "        if self.__current is None:",
+            "            try:",
+            "                self.__current = self.__getNextRecord()",
+            "            except Exception as e:",
+            "                raise NoSuchElementException(\"No more CSV records available\") from e",
+            "                ",
+            "        next_record = self.__current",
+            "        self.__current = None",
+            "        ",
+            "        if next_record is None:",
+            "            try:",
+            "                next_record = self.__getNextRecord()",
+            "            except Exception as e:",
+            "                raise NoSuchElementException(\"No more CSV records available\") from e",
+            "                ",
+            "        return next_record"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 13.387367248535156,
+          "generation_timestamp": "2025-11-09T09:15:00.159471",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def next_(self) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "181-184:remove": {
+          "start": 181,
+          "end": 184,
+          "body": [
+            "@Override",
+            "        public void remove() {",
+            "            throw new UnsupportedOperationException();",
+            "        }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "void"
+          ],
+          "body_types": [
+            "UnsupportedOperationException"
+          ],
+          "signature": "remove()",
+          "parameters": [],
+          "calls": [
+            [
+              "library",
+              "java.lang.UnsupportedOperationException",
+              "<init>()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "void": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "None",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "UnsupportedOperationException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from unittest import TestCase, main\nfrom csv import reader\nfrom io import StringIO",
+                "translated_target_type": "NotImplementedError",
+                "reasoning": "In Python, the equivalent type to `UnsupportedOperationException` in Java is also `NotImplementedError`. This exception is raised when an abstract method that must be implemented by a child class is called. It's used as a placeholder for functionality that will be added later.",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def remove(self) -> None:",
+            "        raise UnsupportedOperationException()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 7.714000225067139,
+          "generation_timestamp": "2025-11-09T08:48:53.543550",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def remove(self) -> None:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "140-140:current": {
+          "start": 140,
+          "end": 140,
+          "enum_constant": false,
+          "body": [
+            "private CSVRecord current;"
+          ],
+          "modifiers": [
+            "private"
+          ],
+          "types": [
+            "CSVRecord"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CSVRecord": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CSVRecord has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __current: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __current: object = None"
+          ]
+        }
+      },
+      "python_class_declaration": "class CSVRecordIterator:\n\n"
+    },
+    "188-200:Headers": {
+      "start": 188,
+      "end": 200,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "private",
+        "static",
+        "final"
+      ],
+      "nested_inside": "137-767:CSVParser",
+      "nests": [],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "196-199:Headers": {
+          "start": 196,
+          "end": 199,
+          "body": [
+            "Headers(final Map<String, Integer> headerMap, final List<String> headerNames) {",
+            "            this.headerMap = headerMap;",
+            "            this.headerNames = headerNames;",
+            "        }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [],
+          "body_types": [],
+          "signature": "Headers(final Map<String, Integer> headerMap, final List<String> headerNames)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Map<String, Integer>",
+              "name": "headerMap"
+            },
+            {
+              "modifier": "final",
+              "type": "List<String>",
+              "name": "headerNames"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "<init>()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {
+              "final|Map<String, Integer>|headerMap": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|List<String>|headerNames": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self, headerMap: object, headerNames: object) -> None:",
+            "        self.headerMap = headerMap",
+            "        self.headerNames = headerNames"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 8.155631303787231,
+          "generation_timestamp": "2025-11-09T08:49:01.811718",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self, headerMap: object, headerNames: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "191-191:headerMap": {
+          "start": 191,
+          "end": 191,
+          "enum_constant": false,
+          "body": [
+            "final Map<String, Integer> headerMap;"
+          ],
+          "modifiers": [
+            "final"
+          ],
+          "types": [
+            "Map<String, Integer>"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Map<String, Integer>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Dict, Any",
+                "translated_target_type": "Dict[str, int]",
+                "reasoning": "In Python, the equivalent type to `Map<String, Integer>` in Java is `Dict[str, int]`. This is a dictionary where keys are of string type and values are of integer type. The Dict class from typing module is used here which provides runtime support for type hints.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    headerMap: Dict[str, int] = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    headerMap: Dict[str, int] = None"
+          ]
+        },
+        "194-194:headerNames": {
+          "start": 194,
+          "end": 194,
+          "enum_constant": false,
+          "body": [
+            "final List<String> headerNames;"
+          ],
+          "modifiers": [
+            "final"
+          ],
+          "types": [
+            "List<String>"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "List<String>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type to Java's `List<String>` is `List[str]`. The `typing` module in Python provides support for type hints as specified by PEP 484. Here, we import List from typing and use it to denote a list of strings.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    headerNames: List[str] = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    headerNames: List[str] = None"
+          ]
+        }
+      },
+      "python_class_declaration": "class Headers:\n\n"
+    }
+  },
+  "import_map": {
+    "TOKEN": "static org.apache.commons.csv.Token.Type.TOKEN",
+    "Closeable": "java.io.Closeable",
+    "File": "java.io.File",
+    "IOException": "java.io.IOException",
+    "InputStream": "java.io.InputStream",
+    "InputStreamReader": "java.io.InputStreamReader",
+    "Reader": "java.io.Reader",
+    "StringReader": "java.io.StringReader",
+    "UncheckedIOException": "java.io.UncheckedIOException",
+    "URL": "java.net.URL",
+    "Charset": "java.nio.charset.Charset",
+    "Files": "java.nio.file.Files",
+    "Path": "java.nio.file.Path",
+    "ArrayList": "java.util.ArrayList",
+    "Arrays": "java.util.Arrays",
+    "Collections": "java.util.Collections",
+    "Iterator": "java.util.Iterator",
+    "LinkedHashMap": "java.util.LinkedHashMap",
+    "List": "java.util.List",
+    "Map": "java.util.Map",
+    "NoSuchElementException": "java.util.NoSuchElementException",
+    "Objects": "java.util.Objects",
+    "Spliterator": "java.util.Spliterator",
+    "Spliterators": "java.util.Spliterators",
+    "TreeMap": "java.util.TreeMap",
+    "Collectors": "java.util.stream.Collectors",
+    "Stream": "java.util.stream.Stream",
+    "StreamSupport": "java.util.stream.StreamSupport"
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from collections import OrderedDict",
+    "from io import StringIO",
+    "from io import StringIO\nimport csv",
+    "from typing import Dict, Any",
+    "from typing import List",
+    "from typing import Optional",
+    "from typing import Union",
+    "from unittest import TestCase, main",
+    "from unittest import TestCase, main\nfrom csv import reader\nfrom io import StringIO",
+    "import csv\nfrom io import StringIO"
+  ]
+}

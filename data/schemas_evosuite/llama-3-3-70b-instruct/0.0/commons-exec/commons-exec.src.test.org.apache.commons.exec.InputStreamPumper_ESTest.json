@@ -1,0 +1,620 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-exec/src/test/java/org/apache/commons/exec/InputStreamPumper_ESTest.java",
+    "imports": {
+        "22-22:import org.junit.Test;": {
+            "start": 22,
+            "end": 22,
+            "body": "import org.junit.Test;"
+        },
+        "23-23:import static org.junit.Assert.*;": {
+            "start": 23,
+            "end": 23,
+            "body": "import static org.junit.Assert.*;"
+        },
+        "24-24:import static org.evosuite.shaded.org.mockito.Mockito.*;": {
+            "start": 24,
+            "end": 24,
+            "body": "import static org.evosuite.shaded.org.mockito.Mockito.*;"
+        },
+        "25-25:import java.io.DataInputStream;": {
+            "start": 25,
+            "end": 25,
+            "body": "import java.io.DataInputStream;"
+        },
+        "26-26:import java.io.File;": {
+            "start": 26,
+            "end": 26,
+            "body": "import java.io.File;"
+        },
+        "27-27:import java.io.OutputStream;": {
+            "start": 27,
+            "end": 27,
+            "body": "import java.io.OutputStream;"
+        },
+        "28-28:import java.io.PipedInputStream;": {
+            "start": 28,
+            "end": 28,
+            "body": "import java.io.PipedInputStream;"
+        },
+        "29-29:import java.io.SequenceInputStream;": {
+            "start": 29,
+            "end": 29,
+            "body": "import java.io.SequenceInputStream;"
+        },
+        "30-30:import java.util.Enumeration;": {
+            "start": 30,
+            "end": 30,
+            "body": "import java.util.Enumeration;"
+        },
+        "31-31:import org.apache.commons.exec.InputStreamPumper;": {
+            "start": 31,
+            "end": 31,
+            "body": "import org.apache.commons.exec.InputStreamPumper;"
+        },
+        "32-32:import org.evosuite.runtime.EvoRunner;": {
+            "start": 32,
+            "end": 32,
+            "body": "import org.evosuite.runtime.EvoRunner;"
+        },
+        "33-33:import org.evosuite.runtime.EvoRunnerParameters;": {
+            "start": 33,
+            "end": 33,
+            "body": "import org.evosuite.runtime.EvoRunnerParameters;"
+        },
+        "34-34:import org.evosuite.runtime.ViolatedAssumptionAnswer;": {
+            "start": 34,
+            "end": 34,
+            "body": "import org.evosuite.runtime.ViolatedAssumptionAnswer;"
+        },
+        "35-35:import org.evosuite.runtime.mock.java.io.MockFile;": {
+            "start": 35,
+            "end": 35,
+            "body": "import org.evosuite.runtime.mock.java.io.MockFile;"
+        },
+        "36-36:import org.evosuite.runtime.mock.java.io.MockFileInputStream;": {
+            "start": 36,
+            "end": 36,
+            "body": "import org.evosuite.runtime.mock.java.io.MockFileInputStream;"
+        },
+        "37-37:import org.evosuite.runtime.mock.java.io.MockFileOutputStream;": {
+            "start": 37,
+            "end": 37,
+            "body": "import org.evosuite.runtime.mock.java.io.MockFileOutputStream;"
+        },
+        "38-38:import org.junit.runner.RunWith;": {
+            "start": 38,
+            "end": 38,
+            "body": "import org.junit.runner.RunWith;"
+        }
+    },
+    "classes": {
+        "40-72:InputStreamPumper_ESTest": {
+            "start": 40,
+            "end": 72,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@RunWith(EvoRunner.class)",
+                "@EvoRunnerParameters(mockJVMNonDeterminism = true, useVFS = true, useVNET = true, resetStaticState = true)",
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "43-52:test0": {
+                    "start": 43,
+                    "end": 52,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test0()  throws Throwable  {",
+                        "      File file0 = MockFile.createTempFile(\"Got exception while reading/writing the stream\", \":WB=UH_5qOzP_2i5\");",
+                        "      MockFileInputStream mockFileInputStream0 = new MockFileInputStream(file0);",
+                        "      MockFileOutputStream mockFileOutputStream0 = new MockFileOutputStream(file0);",
+                        "      mockFileOutputStream0.write(927);",
+                        "      InputStreamPumper inputStreamPumper0 = new InputStreamPumper(mockFileInputStream0, mockFileOutputStream0);",
+                        "      inputStreamPumper0.run();",
+                        "      assertEquals(10000L, file0.length());",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "File",
+                        "MockFileInputStream",
+                        "MockFileOutputStream",
+                        "InputStreamPumper"
+                    ],
+                    "signature": "test0()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.mock.java.io.MockFile",
+                            "createTempFile(java.lang.String,java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.mock.java.io.MockFileInputStream",
+                            "<init>(java.io.File)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.mock.java.io.MockFileOutputStream",
+                            "<init>(java.io.File)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.mock.java.io.MockFileOutputStream",
+                            "write(int)"
+                        ],
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.InputStreamPumper",
+                            "28-82:InputStreamPumper",
+                            "50-54:InputStreamPumper"
+                        ],
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.InputStreamPumper",
+                            "28-82:InputStreamPumper",
+                            "59-73:run"
+                        ],
+                        [
+                            "library",
+                            "java.io.File",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertEquals(long,long)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"checkException\" does not return any value, the equivalent Python type would be \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "File": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import pathlib",
+                                "translated_target_type": "pathlib.Path",
+                                "reasoning": "The JAVA TYPE \"File\" is an abstract representation of file and directory pathnames. In Python, the equivalent type that maintains the same functionality is \"pathlib.Path\". This class provides a way to represent and manipulate file and directory paths in a platform-independent manner, similar to the JAVA \"File\" class. The \"pathlib\" module is part of the Python standard library, making it a suitable choice for this translation.",
+                                "prompt": ""
+                            },
+                            "MockFileInputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type MockFileInputStream has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "MockFileOutputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type MockFileOutputStream has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InputStreamPumper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InputStreamPumper",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test0(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "54-60:test1": {
+                    "start": 54,
+                    "end": 60,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test1()  throws Throwable  {",
+                        "      PipedInputStream pipedInputStream0 = new PipedInputStream();",
+                        "      InputStreamPumper inputStreamPumper0 = new InputStreamPumper(pipedInputStream0, (OutputStream) null);",
+                        "      inputStreamPumper0.run();",
+                        "      assertEquals(100, InputStreamPumper.SLEEPING_TIME);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "PipedInputStream",
+                        "InputStreamPumper",
+                        "OutputStream"
+                    ],
+                    "signature": "test1()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.io.PipedInputStream",
+                            "<init>()"
+                        ],
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.InputStreamPumper",
+                            "28-82:InputStreamPumper",
+                            "50-54:InputStreamPumper"
+                        ],
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.InputStreamPumper",
+                            "28-82:InputStreamPumper",
+                            "59-73:run"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertEquals(long,long)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"checkException\" does not return any value, the equivalent Python type would be \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "PipedInputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import queue\nimport threading",
+                                "translated_target_type": "queue.Queue",
+                                "reasoning": "The PipedInputStream in Java is used for inter-thread communication, where one thread writes to a PipedOutputStream and another thread reads from the connected PipedInputStream. In Python, this functionality can be achieved using the Queue class from the queue module, which is a thread-safe class that allows for First-In-First-Out (FIFO) ordering of elements. The Queue class provides methods for putting and getting elements, similar to how PipedInputStream and PipedOutputStream work in Java. However, note that Python's Queue is more flexible and can be used for more general-purpose inter-thread communication, not just for streaming data.",
+                                "prompt": ""
+                            },
+                            "InputStreamPumper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InputStreamPumper",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "OutputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import io",
+                                "translated_target_type": "io.BytesIO",
+                                "reasoning": "The JAVA TYPE \"OutputStream\" is an abstract class representing an output stream of bytes. In Python, the equivalent type that maintains the same functionality is \"io.BytesIO\". This is because \"io.BytesIO\" is a binary stream that can be used for reading and writing bytes, similar to how \"OutputStream\" is used in Java. The \"io\" module needs to be imported to use \"io.BytesIO\".",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test1(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "62-71:test2": {
+                    "start": 62,
+                    "end": 71,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test2()  throws Throwable  {",
+                        "      Enumeration<DataInputStream> enumeration0 = (Enumeration<DataInputStream>) mock(Enumeration.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(false).when(enumeration0).hasMoreElements();",
+                        "      SequenceInputStream sequenceInputStream0 = new SequenceInputStream(enumeration0);",
+                        "      InputStreamPumper inputStreamPumper0 = new InputStreamPumper(sequenceInputStream0, (OutputStream) null);",
+                        "      inputStreamPumper0.stopProcessing();",
+                        "      inputStreamPumper0.run();",
+                        "      assertEquals(100, InputStreamPumper.SLEEPING_TIME);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Enumeration<DataInputStream>",
+                        "Enumeration",
+                        "ViolatedAssumptionAnswer",
+                        "SequenceInputStream",
+                        "InputStreamPumper",
+                        "OutputStream"
+                    ],
+                    "signature": "test2()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Boolean",
+                            "valueOf(boolean)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Enumeration",
+                            "hasMoreElements()"
+                        ],
+                        [
+                            "library",
+                            "java.io.SequenceInputStream",
+                            "<init>(java.util.Enumeration)"
+                        ],
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.InputStreamPumper",
+                            "28-82:InputStreamPumper",
+                            "50-54:InputStreamPumper"
+                        ],
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.InputStreamPumper",
+                            "28-82:InputStreamPumper",
+                            "78-80:stopProcessing"
+                        ],
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.InputStreamPumper",
+                            "28-82:InputStreamPumper",
+                            "59-73:run"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertEquals(long,long)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"checkException\" does not return any value, the equivalent Python type would be \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Enumeration<DataInputStream>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "list",
+                                "reasoning": "Generic type Enumeration<DataInputStream> is a collection type which is translated to a list.",
+                                "prompt": ""
+                            },
+                            "Enumeration": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from collections.abc import Iterable",
+                                "translated_target_type": "Iterable",
+                                "reasoning": "The Enumeration interface in Java is used to generate a series of elements, one at a time. In Python, the equivalent type that maintains the same functionality is the Iterable. An Iterable is an object that can return its members one at a time, allowing it to be iterated over in a loop, which is similar to the behavior of Java's Enumeration interface. Therefore, the Iterable type in Python is the corresponding type for Java's Enumeration interface.",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "SequenceInputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type SequenceInputStream has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InputStreamPumper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InputStreamPumper",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "OutputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import io",
+                                "translated_target_type": "io.BytesIO",
+                                "reasoning": "The JAVA TYPE \"OutputStream\" is an abstract class representing an output stream of bytes. In Python, the equivalent type that maintains the same functionality is \"io.BytesIO\". This is because \"io.BytesIO\" is a binary stream that can be used for reading and writing bytes, similar to how \"OutputStream\" is used in Java. The \"io\" module needs to be imported to use \"io.BytesIO\".",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test2(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class InputStreamPumper_ESTest(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from collections.abc import Iterable",
+        "import io",
+        "import pathlib",
+        "import pytest",
+        "import queue\nimport threading",
+        "import unittest"
+    ]
+}

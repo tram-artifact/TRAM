@@ -1,0 +1,663 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-pool/src/test/java/org/apache/commons/pool2/impl/InterruptibleReentrantLock_ESTest.java",
+    "imports": {
+        "26-26:import org.junit.Test;": {
+            "start": 26,
+            "end": 26,
+            "body": "import org.junit.Test;"
+        },
+        "27-27:import static org.junit.Assert.*;": {
+            "start": 27,
+            "end": 27,
+            "body": "import static org.junit.Assert.*;"
+        },
+        "28-28:import static org.evosuite.shaded.org.mockito.Mockito.*;": {
+            "start": 28,
+            "end": 28,
+            "body": "import static org.evosuite.shaded.org.mockito.Mockito.*;"
+        },
+        "29-29:import static org.evosuite.runtime.EvoAssertions.*;": {
+            "start": 29,
+            "end": 29,
+            "body": "import static org.evosuite.runtime.EvoAssertions.*;"
+        },
+        "30-30:import java.util.concurrent.locks.AbstractQueuedLongSynchronizer;": {
+            "start": 30,
+            "end": 30,
+            "body": "import java.util.concurrent.locks.AbstractQueuedLongSynchronizer;"
+        },
+        "31-31:import java.util.concurrent.locks.Condition;": {
+            "start": 31,
+            "end": 31,
+            "body": "import java.util.concurrent.locks.Condition;"
+        },
+        "32-32:import org.apache.commons.pool2.impl.InterruptibleReentrantLock;": {
+            "start": 32,
+            "end": 32,
+            "body": "import org.apache.commons.pool2.impl.InterruptibleReentrantLock;"
+        },
+        "33-33:import org.evosuite.runtime.EvoRunner;": {
+            "start": 33,
+            "end": 33,
+            "body": "import org.evosuite.runtime.EvoRunner;"
+        },
+        "34-34:import org.evosuite.runtime.EvoRunnerParameters;": {
+            "start": 34,
+            "end": 34,
+            "body": "import org.evosuite.runtime.EvoRunnerParameters;"
+        },
+        "35-35:import org.evosuite.runtime.ViolatedAssumptionAnswer;": {
+            "start": 35,
+            "end": 35,
+            "body": "import org.evosuite.runtime.ViolatedAssumptionAnswer;"
+        },
+        "36-36:import org.junit.runner.RunWith;": {
+            "start": 36,
+            "end": 36,
+            "body": "import org.junit.runner.RunWith;"
+        }
+    },
+    "classes": {
+        "38-99:InterruptibleReentrantLock_ESTest": {
+            "start": 38,
+            "end": 99,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@RunWith(EvoRunner.class)",
+                "@EvoRunnerParameters(mockJVMNonDeterminism = true, useVFS = true, useVNET = true, resetStaticState = true)",
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "41-47:test0": {
+                    "start": 41,
+                    "end": 47,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test0()  throws Throwable  {",
+                        "      InterruptibleReentrantLock interruptibleReentrantLock0 = new InterruptibleReentrantLock(true);",
+                        "      interruptibleReentrantLock0.tryLock();",
+                        "      Condition condition0 = interruptibleReentrantLock0.newCondition();",
+                        "      interruptibleReentrantLock0.interruptWaiters(condition0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "InterruptibleReentrantLock",
+                        "Condition"
+                    ],
+                    "signature": "test0()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.InterruptibleReentrantLock",
+                            "30-52:InterruptibleReentrantLock",
+                            "40-42:InterruptibleReentrantLock"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.InterruptibleReentrantLock",
+                            "30-52:InterruptibleReentrantLock",
+                            "49-51:interruptWaiters"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "InterruptibleReentrantLock": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InterruptibleReentrantLock",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Condition": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import threading",
+                                "translated_target_type": "threading.Condition",
+                                "reasoning": "The Java `Condition` interface is used to factor out the object monitor methods, providing a way to have multiple wait-sets per object. In Python, the `threading.Condition` class serves a similar purpose, allowing threads to wait until a particular condition occurs. It is used in conjunction with a `threading.Lock` to provide a way for threads to wait and notify each other. Therefore, `threading.Condition` is the equivalent type in Python.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test0(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "49-63:test1": {
+                    "start": 49,
+                    "end": 63,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test1()  throws Throwable  {",
+                        "      InterruptibleReentrantLock interruptibleReentrantLock0 = new InterruptibleReentrantLock(true);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        interruptibleReentrantLock0.interruptWaiters((Condition) null);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"java.util.concurrent.locks.ReentrantLock\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "InterruptibleReentrantLock",
+                        "Condition",
+                        "NullPointerException"
+                    ],
+                    "signature": "test1()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.InterruptibleReentrantLock",
+                            "30-52:InterruptibleReentrantLock",
+                            "40-42:InterruptibleReentrantLock"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.InterruptibleReentrantLock",
+                            "30-52:InterruptibleReentrantLock",
+                            "49-51:interruptWaiters"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "InterruptibleReentrantLock": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InterruptibleReentrantLock",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Condition": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import threading",
+                                "translated_target_type": "threading.Condition",
+                                "reasoning": "The Java `Condition` interface is used to factor out the object monitor methods, providing a way to have multiple wait-sets per object. In Python, the `threading.Condition` class serves a similar purpose, allowing threads to wait until a particular condition occurs. It is used in conjunction with a `threading.Lock` to provide a way for threads to wait and notify each other. Therefore, `threading.Condition` is the equivalent type in Python.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "TypeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an operation or function is applied to an object of an inappropriate type. Although Python has a specific exception called AttributeError for attribute-related errors and TypeError for type-related errors, the closest equivalent to Java's NullPointerException in terms of intent (indicating an error due to a null or None value being used where an object is expected) would be a TypeError, especially in contexts where None is passed to a function expecting an object, or when trying to perform an operation on None that requires an object. However, it's worth noting that Python also has a specific exception called AttributeError which might be more directly related to attribute access on None, but in the context of the provided Java code and description, TypeError aligns more closely with the general concept of using None where an object is required.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test1(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "65-81:test2": {
+                    "start": 65,
+                    "end": 81,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test2()  throws Throwable  {",
+                        "      InterruptibleReentrantLock interruptibleReentrantLock0 = new InterruptibleReentrantLock(true);",
+                        "      AbstractQueuedLongSynchronizer abstractQueuedLongSynchronizer0 = mock(AbstractQueuedLongSynchronizer.class, new ViolatedAssumptionAnswer());",
+                        "      AbstractQueuedLongSynchronizer.ConditionObject abstractQueuedLongSynchronizer_ConditionObject0 = abstractQueuedLongSynchronizer0.new ConditionObject();",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        interruptibleReentrantLock0.interruptWaiters(abstractQueuedLongSynchronizer_ConditionObject0);",
+                        "        fail(\"Expecting exception: IllegalArgumentException\");",
+                        "      ",
+                        "      } catch(IllegalArgumentException e) {",
+                        "         //",
+                        "         // not owner",
+                        "         //",
+                        "         verifyException(\"java.util.concurrent.locks.ReentrantLock\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "InterruptibleReentrantLock",
+                        "AbstractQueuedLongSynchronizer",
+                        "ViolatedAssumptionAnswer",
+                        "AbstractQueuedLongSynchronizer.ConditionObject",
+                        "ConditionObject",
+                        "IllegalArgumentException"
+                    ],
+                    "signature": "test2()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.InterruptibleReentrantLock",
+                            "30-52:InterruptibleReentrantLock",
+                            "40-42:InterruptibleReentrantLock"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Objects",
+                            "requireNonNull(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.locks.AbstractQueuedLongSynchronizer",
+                            "<init>(java.util.concurrent.locks.AbstractQueuedLongSynchronizer)"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.InterruptibleReentrantLock",
+                            "30-52:InterruptibleReentrantLock",
+                            "49-51:interruptWaiters"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "InterruptibleReentrantLock": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InterruptibleReentrantLock",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "AbstractQueuedLongSynchronizer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type AbstractQueuedLongSynchronizer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "AbstractQueuedLongSynchronizer.ConditionObject": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type AbstractQueuedLongSynchronizer.ConditionObject has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ConditionObject": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ConditionObject has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "IllegalArgumentException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import List, Any",
+                                "translated_target_type": "ValueError",
+                                "reasoning": "The given JAVA TYPE is `IllegalArgumentException`, which is thrown when a method is passed an illegal or inappropriate argument. In Python, the equivalent type that maintains the same functionality is `ValueError`. This is because `ValueError` is raised when a function or operation receives an argument that has an incorrect value, such as an out-of-range value or an invalid combination of values. The provided JAVA CODE also supports this translation, as it throws `IllegalArgumentException` when the `name` parameter is `null`, which is a similar use case to when `ValueError` would be raised in Python.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test2(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "83-98:test3": {
+                    "start": 83,
+                    "end": 98,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test3()  throws Throwable  {",
+                        "      InterruptibleReentrantLock interruptibleReentrantLock0 = new InterruptibleReentrantLock(true);",
+                        "      Condition condition0 = interruptibleReentrantLock0.newCondition();",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        interruptibleReentrantLock0.interruptWaiters(condition0);",
+                        "        fail(\"Expecting exception: IllegalMonitorStateException\");",
+                        "      ",
+                        "      } catch(IllegalMonitorStateException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "InterruptibleReentrantLock",
+                        "Condition",
+                        "IllegalMonitorStateException"
+                    ],
+                    "signature": "test3()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.InterruptibleReentrantLock",
+                            "30-52:InterruptibleReentrantLock",
+                            "40-42:InterruptibleReentrantLock"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.InterruptibleReentrantLock",
+                            "30-52:InterruptibleReentrantLock",
+                            "49-51:interruptWaiters"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "InterruptibleReentrantLock": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InterruptibleReentrantLock",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Condition": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import threading",
+                                "translated_target_type": "threading.Condition",
+                                "reasoning": "The Java `Condition` interface is used to factor out the object monitor methods, providing a way to have multiple wait-sets per object. In Python, the `threading.Condition` class serves a similar purpose, allowing threads to wait until a particular condition occurs. It is used in conjunction with a `threading.Lock` to provide a way for threads to wait and notify each other. Therefore, `threading.Condition` is the equivalent type in Python.",
+                                "prompt": ""
+                            },
+                            "IllegalMonitorStateException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type IllegalMonitorStateException has been translated to \"object\"",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test3(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class InterruptibleReentrantLock_ESTest(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from typing import List, Any",
+        "import pytest",
+        "import threading",
+        "import unittest"
+    ]
+}

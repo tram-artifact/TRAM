@@ -1,0 +1,898 @@
+{
+    "path": "java_projects/cleaned_final_projects_decomposed_tests/commons-graph/src/benchmarks/java/org/apache/commons/graph/spanning/MinimumSpanningTreeBenchmarkTestCase.java",
+    "imports": {
+        "22-22:import static org.apache.commons.graph.CommonsGraph.minimumSpanningTree;": {
+            "start": 22,
+            "end": 22,
+            "body": "import static org.apache.commons.graph.CommonsGraph.minimumSpanningTree;"
+        },
+        "23-23:import static org.apache.commons.graph.CommonsGraph.newUndirectedMutableGraph;": {
+            "start": 23,
+            "end": 23,
+            "body": "import static org.apache.commons.graph.CommonsGraph.newUndirectedMutableGraph;"
+        },
+        "24-24:import static org.junit.Assert.assertTrue;": {
+            "start": 24,
+            "end": 24,
+            "body": "import static org.junit.Assert.assertTrue;"
+        },
+        "26-26:import static java.lang.String.format;": {
+            "start": 26,
+            "end": 26,
+            "body": "import static java.lang.String.format;"
+        },
+        "27-27:import static java.lang.String.valueOf;": {
+            "start": 27,
+            "end": 27,
+            "body": "import static java.lang.String.valueOf;"
+        },
+        "29-29:import org.apache.commons.graph.GraphException;": {
+            "start": 29,
+            "end": 29,
+            "body": "import org.apache.commons.graph.GraphException;"
+        },
+        "30-30:import org.apache.commons.graph.Mapper;": {
+            "start": 30,
+            "end": 30,
+            "body": "import org.apache.commons.graph.Mapper;"
+        },
+        "31-31:import org.apache.commons.graph.SpanningTree;": {
+            "start": 31,
+            "end": 31,
+            "body": "import org.apache.commons.graph.SpanningTree;"
+        },
+        "32-32:import org.apache.commons.graph.builder.AbstractGraphConnection;": {
+            "start": 32,
+            "end": 32,
+            "body": "import org.apache.commons.graph.builder.AbstractGraphConnection;"
+        },
+        "33-33:import org.apache.commons.graph.model.BaseLabeledVertex;": {
+            "start": 33,
+            "end": 33,
+            "body": "import org.apache.commons.graph.model.BaseLabeledVertex;"
+        },
+        "34-34:import org.apache.commons.graph.model.BaseLabeledWeightedEdge;": {
+            "start": 34,
+            "end": 34,
+            "body": "import org.apache.commons.graph.model.BaseLabeledWeightedEdge;"
+        },
+        "35-35:import org.apache.commons.graph.model.UndirectedMutableGraph;": {
+            "start": 35,
+            "end": 35,
+            "body": "import org.apache.commons.graph.model.UndirectedMutableGraph;"
+        },
+        "36-36:import org.apache.commons.graph.weight.primitive.DoubleWeightBaseOperations;": {
+            "start": 36,
+            "end": 36,
+            "body": "import org.apache.commons.graph.weight.primitive.DoubleWeightBaseOperations;"
+        },
+        "37-37:import org.junit.BeforeClass;": {
+            "start": 37,
+            "end": 37,
+            "body": "import org.junit.BeforeClass;"
+        },
+        "38-38:import org.junit.Test;": {
+            "start": 38,
+            "end": 38,
+            "body": "import org.junit.Test;"
+        },
+        "40-40:import java.util.ArrayList;": {
+            "start": 40,
+            "end": 40,
+            "body": "import java.util.ArrayList;"
+        },
+        "41-41:import java.util.List;": {
+            "start": 41,
+            "end": 41,
+            "body": "import java.util.List;"
+        },
+        "42-42:import java.util.Random;": {
+            "start": 42,
+            "end": 42,
+            "body": "import java.util.Random;"
+        }
+    },
+    "classes": {
+        "44-138:MinimumSpanningTreeBenchmarkTestCase": {
+            "start": 44,
+            "end": 138,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public",
+                "final"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "52-104:setUp": {
+                    "start": 52,
+                    "end": 104,
+                    "body": [
+                        "@BeforeClass",
+                        "    public static void setUp() {",
+                        "        weightedEdges =",
+                        "                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {",
+                        "",
+                        "                    public Double map(BaseLabeledWeightedEdge<Double> input) {",
+                        "                        return input.getWeight();",
+                        "                    }",
+                        "                };",
+                        "",
+                        "        graph =",
+                        "                newUndirectedMutableGraph(",
+                        "                        new AbstractGraphConnection<",
+                        "                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {",
+                        "                            Random r = new Random();",
+                        "",
+                        "                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {",
+                        "                                try {",
+                        "                                    addEdge(",
+                        "                                                    new BaseLabeledWeightedEdge<Double>(",
+                        "                                                            format(\"%s -> %s\", src, dst),",
+                        "                                                            (double) r.nextInt(10)))",
+                        "                                            .from(src)",
+                        "                                            .to(dst);",
+                        "                                    return true;",
+                        "                                } catch (GraphException e) {",
+                        "                                    return false;",
+                        "                                }",
+                        "                            }",
+                        "",
+                        "                            public void connect0() {",
+                        "                                List<BaseLabeledVertex> vertices =",
+                        "                                        new ArrayList<BaseLabeledVertex>();",
+                        "                                for (int i = 0; i < NODES; i++) {",
+                        "                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));",
+                        "                                    addVertex(v);",
+                        "                                    vertices.add(v);",
+                        "                                }",
+                        "",
+                        "                                for (int i = 0; i < NODES - 1; i++) {",
+                        "                                    addEdge(vertices.get(i), vertices.get(i + 1));",
+                        "                                }",
+                        "",
+                        "                                addEdge(vertices.get(NODES - 1), vertices.get(0));",
+                        "                                int maxEdges = Math.max(0, EDGES - NODES);",
+                        "                                for (int i = 0; i < maxEdges; i++) {",
+                        "                                    while (!addEdge(",
+                        "                                            vertices.get(r.nextInt(NODES)),",
+                        "                                            vertices.get(r.nextInt(NODES)))) {}",
+                        "                                }",
+                        "                            }",
+                        "                        });",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@BeforeClass"
+                    ],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Mapper<BaseLabeledWeightedEdge<Double>, Double>",
+                        "BaseLabeledWeightedEdge<Double>",
+                        "Double",
+                        "AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>",
+                        "Random",
+                        "boolean",
+                        "BaseLabeledVertex",
+                        "double",
+                        "GraphException",
+                        "void",
+                        "List<BaseLabeledVertex>",
+                        "ArrayList<BaseLabeledVertex>",
+                        "int"
+                    ],
+                    "signature": "setUp()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 20:37:03",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" represents the absence of a return type for a method. In Python, there is no explicit equivalent to \"void\" because Python methods that do not return a value implicitly return \"None\". Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the absence of a return type for a method. In Python, there is no explicit equivalent to \"void\" because Python methods that do not return a value implicitly return \"None\". Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "Mapper<BaseLabeledWeightedEdge<Double>, Double>": {
+                                "identifier": "Mapper<BaseLabeledWeightedEdge<Double>, Double>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:37:54",
+                                "source_type": "Mapper<BaseLabeledWeightedEdge<Double>, Double>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Callable\n```\n\nPYTHON TRANSLATION:\n```python\nCallable[[BaseLabeledWeightedEdge], float]\n```\n\nREASONING:\nThe error message indicates that BaseLabeledWeightedEdge is not subscriptable, meaning it cannot be used with square brackets [] to specify a type parameter. This suggests that in the Python version, BaseLabeledWeightedEdge is not a generic type. Therefore, the correct translation is to use Callable with BaseLabeledWeightedEdge as the input type and float as the return type, without attempting to specify a type parameter for BaseLabeledWeightedEdge.",
+                                "imports": "from typing import Callable",
+                                "translated_target_type": "Callable[[BaseLabeledWeightedEdge], float]",
+                                "reasoning": "The error message indicates that BaseLabeledWeightedEdge is not subscriptable, meaning it cannot be used with square brackets [] to specify a type parameter. This suggests that in the Python version, BaseLabeledWeightedEdge is not a generic type. Therefore, the correct translation is to use Callable with BaseLabeledWeightedEdge as the input type and float as the return type, without attempting to specify a type parameter for BaseLabeledWeightedEdge.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMapper<BaseLabeledWeightedEdge<Double>, Double>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type 'BaseLabeledWeightedEdge' is not subscriptable\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledWeightedEdge<Double>": {
+                                "identifier": "BaseLabeledWeightedEdge<Double>",
+                                "translated": false,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:39:01",
+                                "source_type": "BaseLabeledWeightedEdge<Double>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nBaseLabeledWeightedEdge[float]\n```\n\nREASONING:\nThe Java type `BaseLabeledWeightedEdge<Double>` represents a class with a type parameter `Double`, which is equivalent to `float` in Python. In Python, we can represent this type using the `BaseLabeledWeightedEdge` class with a type parameter `float`. Note that Python does not have a direct equivalent of Java's `Double` class, but `float` serves the same purpose for representing floating-point numbers.",
+                                "imports": "",
+                                "translated_target_type": "",
+                                "reasoning": "",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBaseLabeledWeightedEdge<Double>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "Double": {
+                                "identifier": "Double",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:40:03",
+                                "source_type": "Double",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Union\n```\n\nPYTHON TRANSLATION:\n```\nfloat\n```\n\nREASONING:\nThe Java type \"Double\" is a wrapper class for the primitive type \"double\". In Python, the equivalent type is \"float\", which is the standard type for floating-point numbers. Python does not have a separate wrapper class like Java's Double, and the \"float\" type serves the same purpose. Therefore, the equivalent type in Python is simply \"float\".",
+                                "imports": "from typing import Union",
+                                "translated_target_type": "float",
+                                "reasoning": "The Java type \"Double\" is a wrapper class for the primitive type \"double\". In Python, the equivalent type is \"float\", which is the standard type for floating-point numbers. Python does not have a separate wrapper class like Java's Double, and the \"float\" type serves the same purpose. Therefore, the equivalent type in Python is simply \"float\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nDouble\n```\n\nJAVA TYPE DESCRIPTION:\nThe Double class wraps a value of the primitive type\n double in an object. An object of type\n Double contains a single field whose type is\n double.\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>": {
+                                "identifier": "AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>",
+                                "translated": false,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:40:09",
+                                "source_type": "AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nAbstractGraphConnection[BaseLabeledVertex, BaseLabeledWeightedEdge]\n```\n\nREASONING:\nThe error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it's not a generic type in Python. Therefore, we should not use the subscript syntax (`[]`) with it. The correct translation is to simply use `BaseLabeledWeightedEdge` as the second type parameter of `AbstractGraphConnection`. This assumes that `BaseLabeledWeightedEdge` is a class that can hold a weight of type `float` or other numeric type, similar to the Java `Double` type.",
+                                "imports": "",
+                                "translated_target_type": "",
+                                "reasoning": "",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nAbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type 'BaseLabeledWeightedEdge' is not subscriptable\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "Random": {
+                                "identifier": "Random",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:41:09",
+                                "source_type": "Random",
+                                "generation": "PYTHON IMPORTS:\n```\nimport random\n```\n\nPYTHON TRANSLATION:\n```\nrandom.Random\n```\n\nREASONING:\nThe Java `Random` class is used to generate a stream of pseudorandom numbers. In Python, the equivalent class is `random.Random`, which is also used to generate random numbers. The `random` module in Python provides functionality for generating random numbers, and the `Random` class within this module is the closest equivalent to Java's `Random` class.",
+                                "imports": "import random",
+                                "translated_target_type": "random.Random",
+                                "reasoning": "The Java `Random` class is used to generate a stream of pseudorandom numbers. In Python, the equivalent class is `random.Random`, which is also used to generate random numbers. The `random` module in Python provides functionality for generating random numbers, and the `Random` class within this module is the closest equivalent to Java's `Random` class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nRandom\n```\n\nJAVA TYPE DESCRIPTION:\nAn instance of this class is used to generate a stream of\n pseudorandom numbers; its period is only 248.\n The class uses a 48-bit seed, which is\n modified using a linear congruential formula. (See Donald E. Knuth,\n The Art of Computer Programming, Volume 2, Third\n edition: Seminumerical Algorithms, Section 3.2.1.)\n \n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:41:12",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the Java code to represent the return value of the addEdge method, indicating whether the edge was successfully added or not. In Python, the same functionality can be achieved using the bool type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the Java code to represent the return value of the addEdge method, indicating whether the edge was successfully added or not. In Python, the same functionality can be achieved using the bool type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledVertex": {
+                                "identifier": "BaseLabeledVertex",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:41:14",
+                                "source_type": "BaseLabeledVertex",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseLabeledVertex",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "double": {
+                                "identifier": "double",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:41:14",
+                                "source_type": "double",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeAlias\n```\n\nPYTHON TRANSLATION:\n```\nfloat\n```\n\nREASONING:\nThe Java type \"double\" is equivalent to Python's \"float\" type, which is used to represent floating-point numbers. In Python, the \"float\" type can handle the same range of values as Java's \"double\" type. Therefore, when translating Java code to Python, \"double\" can be replaced with \"float\" to maintain the same functionality.",
+                                "imports": "from typing import TypeAlias",
+                                "translated_target_type": "float",
+                                "reasoning": "The Java type \"double\" is equivalent to Python's \"float\" type, which is used to represent floating-point numbers. In Python, the \"float\" type can handle the same range of values as Java's \"double\" type. Therefore, when translating Java code to Python, \"double\" can be replaced with \"float\" to maintain the same functionality.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\ndouble\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "GraphException": {
+                                "identifier": "GraphException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:42:13",
+                                "source_type": "GraphException",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "GraphException",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:42:13",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" represents the absence of a return type for a method. In Python, there is no explicit equivalent to \"void\" because Python methods that do not return a value implicitly return \"None\". Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the absence of a return type for a method. In Python, there is no explicit equivalent to \"void\" because Python methods that do not return a value implicitly return \"None\". Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "List<BaseLabeledVertex>": {
+                                "identifier": "List<BaseLabeledVertex>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:42:15",
+                                "source_type": "List<BaseLabeledVertex>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nList['BaseLabeledVertex']\n```\n\nREASONING:\nThe given Java type is `List<BaseLabeledVertex>`, which represents an ordered collection of `BaseLabeledVertex` objects. In Python, the equivalent type can be represented using the `List` type from the `typing` module, with the type parameter set to `'BaseLabeledVertex'`. This maintains the same functionality as the Java type, allowing for an ordered collection of elements with precise control over insertion and access by integer index.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List['BaseLabeledVertex']",
+                                "reasoning": "The given Java type is `List<BaseLabeledVertex>`, which represents an ordered collection of `BaseLabeledVertex` objects. In Python, the equivalent type can be represented using the `List` type from the `typing` module, with the type parameter set to `'BaseLabeledVertex'`. This maintains the same functionality as the Java type, allowing for an ordered collection of elements with precise control over insertion and access by integer index.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nList<BaseLabeledVertex>\n```\n\nJAVA TYPE DESCRIPTION:\nAn ordered collection, where the user has precise control over where in the\n list each element is inserted.  The user can access elements by their integer\n index (position in the list), and search for elements in the list.\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "ArrayList<BaseLabeledVertex>": {
+                                "identifier": "ArrayList<BaseLabeledVertex>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:42:18",
+                                "source_type": "ArrayList<BaseLabeledVertex>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nList['BaseLabeledVertex']\n```\n\nREASONING:\nThe given Java type is an ArrayList of BaseLabeledVertex objects. In Python, the equivalent type would be a list of BaseLabeledVertex objects. Python's typing module provides the List type which can be used to represent a list of a specific type. Therefore, the equivalent Python type is List['BaseLabeledVertex']. Note that in Python, we don't need to explicitly specify the type of the list when creating it, but using the typing module can help with static type checking and code readability.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List['BaseLabeledVertex']",
+                                "reasoning": "The given Java type is an ArrayList of BaseLabeledVertex objects. In Python, the equivalent type would be a list of BaseLabeledVertex objects. Python's typing module provides the List type which can be used to represent a list of a specific type. Therefore, the equivalent Python type is List['BaseLabeledVertex']. Note that in Python, we don't need to explicitly specify the type of the list when creating it, but using the typing module can help with static type checking and code readability.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nArrayList<BaseLabeledVertex>\n```\n\nJAVA TYPE DESCRIPTION:\nResizable-array implementation of the List interface.  Implements\n all optional list operations, and permits all elements, including\n null.  In addition to implementing the List interface,\n this class provides methods to manipulate the size of the array that is\n used internally to store the list.  (This class is roughly equivalent to\n Vector, except that it is unsynchronized.)\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:42:22",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given Java type is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most equivalent type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given Java type is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most equivalent type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @BeforeClass\n    public static void setUp() {\n        weightedEdges =\n                new Mapper<BaseLabeledWeightedEdge<Double>, Double>() {\n\n                    public Double map(BaseLabeledWeightedEdge<Double> input) {\n                        return input.getWeight();\n                    }\n                };\n\n        graph =\n                newUndirectedMutableGraph(\n                        new AbstractGraphConnection<\n                                BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>() {\n                            Random r = new Random();\n\n                            private boolean addEdge(BaseLabeledVertex src, BaseLabeledVertex dst) {\n                                try {\n                                    addEdge(\n                                                    new BaseLabeledWeightedEdge<Double>(\n                                                            format(\"%s -> %s\", src, dst),\n                                                            (double) r.nextInt(10)))\n                                            .from(src)\n                                            .to(dst);\n                                    return true;\n                                } catch (GraphException e) {\n                                    return false;\n                                }\n                            }\n\n                            public void connect0() {\n                                List<BaseLabeledVertex> vertices =\n                                        new ArrayList<BaseLabeledVertex>();\n                                for (int i = 0; i < NODES; i++) {\n                                    BaseLabeledVertex v = new BaseLabeledVertex(valueOf(i));\n                                    addVertex(v);\n                                    vertices.add(v);\n                                }\n\n                                for (int i = 0; i < NODES - 1; i++) {\n                                    addEdge(vertices.get(i), vertices.get(i + 1));\n                                }\n\n                                addEdge(vertices.get(NODES - 1), vertices.get(0));\n                                int maxEdges = Math.max(0, EDGES - NODES);\n                                for (int i = 0; i < maxEdges; i++) {\n                                    while (!addEdge(\n                                            vertices.get(r.nextInt(NODES)),\n                                            vertices.get(r.nextInt(NODES)))) {}\n                                }\n                            }\n                        });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": ""
+                },
+                "106-115:testPerformBoruvka": {
+                    "start": 106,
+                    "end": 115,
+                    "body": [
+                        "@Test",
+                        "    public void testPerformBoruvka() {",
+                        "        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =",
+                        "                minimumSpanningTree(graph)",
+                        "                        .whereEdgesHaveWeights(weightedEdges)",
+                        "                        .fromArbitrarySource()",
+                        "                        .applyingBoruvkaAlgorithm(new DoubleWeightBaseOperations());",
+                        "",
+                        "        assertTrue(actual.getSize() > 0);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>",
+                        "BaseLabeledWeightedEdge<Double>",
+                        "DoubleWeightBaseOperations"
+                    ],
+                    "signature": "testPerformBoruvka()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 20:42:25",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type. Instead, if a function does not return any value, it implicitly returns None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type. Instead, if a function does not return any value, it implicitly returns None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testPerformBoruvka() {\n        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =\n                minimumSpanningTree(graph)\n                        .whereEdgesHaveWeights(weightedEdges)\n                        .fromArbitrarySource()\n                        .applyingBoruvkaAlgorithm(new DoubleWeightBaseOperations());\n\n        assertTrue(actual.getSize() > 0);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>": {
+                                "identifier": "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>",
+                                "translated": false,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:42:33",
+                                "source_type": "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nSpanningTree[BaseLabeledVertex, BaseLabeledWeightedEdge, float]\n```\n\nREASONING:\nThe error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it's not a generic type in Python. Therefore, we should not use square brackets `[]` with it. The `Double` type in Java is equivalent to `float` in Python, so we can replace `Double` with `float` in the type translation. This results in the equivalent Python type `SpanningTree[BaseLabeledVertex, BaseLabeledWeightedEdge, float]`.",
+                                "imports": "",
+                                "translated_target_type": "",
+                                "reasoning": "",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nSpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testPerformBoruvka() {\n        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =\n                minimumSpanningTree(graph)\n                        .whereEdgesHaveWeights(weightedEdges)\n                        .fromArbitrarySource()\n                        .applyingBoruvkaAlgorithm(new DoubleWeightBaseOperations());\n\n        assertTrue(actual.getSize() > 0);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type 'BaseLabeledWeightedEdge' is not subscriptable\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledWeightedEdge<Double>": {
+                                "identifier": "BaseLabeledWeightedEdge<Double>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:42:40",
+                                "source_type": "BaseLabeledWeightedEdge<Double>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```python\nBaseLabeledWeightedEdge\n```\n\nREASONING:\nThe error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it does not support the syntax `BaseLabeledWeightedEdge[float]`. This suggests that `BaseLabeledWeightedEdge` is a class that does not take a type parameter, so the equivalent Python type would be simply `BaseLabeledWeightedEdge`.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "BaseLabeledWeightedEdge",
+                                "reasoning": "The error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it does not support the syntax `BaseLabeledWeightedEdge[float]`. This suggests that `BaseLabeledWeightedEdge` is a class that does not take a type parameter, so the equivalent Python type would be simply `BaseLabeledWeightedEdge`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBaseLabeledWeightedEdge<Double>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testPerformBoruvka() {\n        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =\n                minimumSpanningTree(graph)\n                        .whereEdgesHaveWeights(weightedEdges)\n                        .fromArbitrarySource()\n                        .applyingBoruvkaAlgorithm(new DoubleWeightBaseOperations());\n\n        assertTrue(actual.getSize() > 0);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type 'BaseLabeledWeightedEdge' is not subscriptable\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "DoubleWeightBaseOperations": {
+                                "identifier": "DoubleWeightBaseOperations",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:42:42",
+                                "source_type": "DoubleWeightBaseOperations",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DoubleWeightBaseOperations",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": ""
+                },
+                "117-126:testPerformKruskal": {
+                    "start": 117,
+                    "end": 126,
+                    "body": [
+                        "@Test",
+                        "    public void testPerformKruskal() {",
+                        "        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =",
+                        "                minimumSpanningTree(graph)",
+                        "                        .whereEdgesHaveWeights(weightedEdges)",
+                        "                        .fromArbitrarySource()",
+                        "                        .applyingKruskalAlgorithm(new DoubleWeightBaseOperations());",
+                        "",
+                        "        assertTrue(actual.getSize() > 0);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>",
+                        "BaseLabeledWeightedEdge<Double>",
+                        "DoubleWeightBaseOperations"
+                    ],
+                    "signature": "testPerformKruskal()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 20:42:42",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type. Instead, if a function does not return any value, it implicitly returns None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type. Instead, if a function does not return any value, it implicitly returns None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testPerformKruskal() {\n        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =\n                minimumSpanningTree(graph)\n                        .whereEdgesHaveWeights(weightedEdges)\n                        .fromArbitrarySource()\n                        .applyingKruskalAlgorithm(new DoubleWeightBaseOperations());\n\n        assertTrue(actual.getSize() > 0);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>": {
+                                "identifier": "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>",
+                                "translated": false,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:43:23",
+                                "source_type": "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nSpanningTree[BaseLabeledVertex, BaseLabeledWeightedEdge, float]\n```\n\nREASONING:\nThe error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it's not a generic type in Python. Therefore, we should not use the subscript syntax on it. The corrected translation maintains the same functionality as the original Java type, representing a spanning tree with the specified vertex, edge, and weight types, where the edge type is `BaseLabeledWeightedEdge` and the weight type is `float`, equivalent to Java's `Double`.",
+                                "imports": "",
+                                "translated_target_type": "",
+                                "reasoning": "",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nSpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testPerformKruskal() {\n        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =\n                minimumSpanningTree(graph)\n                        .whereEdgesHaveWeights(weightedEdges)\n                        .fromArbitrarySource()\n                        .applyingKruskalAlgorithm(new DoubleWeightBaseOperations());\n\n        assertTrue(actual.getSize() > 0);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type 'BaseLabeledWeightedEdge' is not subscriptable\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledWeightedEdge<Double>": {
+                                "identifier": "BaseLabeledWeightedEdge<Double>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:43:30",
+                                "source_type": "BaseLabeledWeightedEdge<Double>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nBaseLabeledWeightedEdge\n```\n\nREASONING:\nThe error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it's not a generic type in Python. Therefore, the equivalent type in Python would be `BaseLabeledWeightedEdge` without any type parameters, assuming that the `BaseLabeledWeightedEdge` class is defined to work with a specific type, such as `float` or a custom weight type, internally.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "BaseLabeledWeightedEdge",
+                                "reasoning": "The error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it's not a generic type in Python. Therefore, the equivalent type in Python would be `BaseLabeledWeightedEdge` without any type parameters, assuming that the `BaseLabeledWeightedEdge` class is defined to work with a specific type, such as `float` or a custom weight type, internally.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBaseLabeledWeightedEdge<Double>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testPerformKruskal() {\n        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =\n                minimumSpanningTree(graph)\n                        .whereEdgesHaveWeights(weightedEdges)\n                        .fromArbitrarySource()\n                        .applyingKruskalAlgorithm(new DoubleWeightBaseOperations());\n\n        assertTrue(actual.getSize() > 0);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type 'BaseLabeledWeightedEdge' is not subscriptable\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "DoubleWeightBaseOperations": {
+                                "identifier": "DoubleWeightBaseOperations",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:43:34",
+                                "source_type": "DoubleWeightBaseOperations",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DoubleWeightBaseOperations",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": ""
+                },
+                "128-137:testPerformPrim": {
+                    "start": 128,
+                    "end": 137,
+                    "body": [
+                        "@Test",
+                        "    public void testPerformPrim() {",
+                        "        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =",
+                        "                minimumSpanningTree(graph)",
+                        "                        .whereEdgesHaveWeights(weightedEdges)",
+                        "                        .fromArbitrarySource()",
+                        "                        .applyingPrimAlgorithm(new DoubleWeightBaseOperations());",
+                        "",
+                        "        assertTrue(actual.getSize() > 0);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>",
+                        "BaseLabeledWeightedEdge<Double>",
+                        "DoubleWeightBaseOperations"
+                    ],
+                    "signature": "testPerformPrim()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 20:43:34",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value. In the context of the given Java code, the method \"testPerformPrim\" is a test method annotated with \"@Test\" and does not return any value, so the equivalent Python type would be \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value. In the context of the given Java code, the method \"testPerformPrim\" is a test method annotated with \"@Test\" and does not return any value, so the equivalent Python type would be \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testPerformPrim() {\n        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =\n                minimumSpanningTree(graph)\n                        .whereEdgesHaveWeights(weightedEdges)\n                        .fromArbitrarySource()\n                        .applyingPrimAlgorithm(new DoubleWeightBaseOperations());\n\n        assertTrue(actual.getSize() > 0);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>": {
+                                "identifier": "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>",
+                                "translated": false,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:43:42",
+                                "source_type": "SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nSpanningTree[BaseLabeledVertex, BaseLabeledWeightedEdge, float]\n```\n\nREASONING:\nThe error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it's not a generic type in Python. Therefore, we should not use square brackets `[]` with `BaseLabeledWeightedEdge`. The `Double` type in Java corresponds to `float` in Python, so we keep `float` as the third type parameter. The corrected translation is `SpanningTree[BaseLabeledVertex, BaseLabeledWeightedEdge, float]`.",
+                                "imports": "",
+                                "translated_target_type": "",
+                                "reasoning": "",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nSpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testPerformPrim() {\n        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =\n                minimumSpanningTree(graph)\n                        .whereEdgesHaveWeights(weightedEdges)\n                        .fromArbitrarySource()\n                        .applyingPrimAlgorithm(new DoubleWeightBaseOperations());\n\n        assertTrue(actual.getSize() > 0);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type 'BaseLabeledWeightedEdge' is not subscriptable\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BaseLabeledWeightedEdge<Double>": {
+                                "identifier": "BaseLabeledWeightedEdge<Double>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:43:50",
+                                "source_type": "BaseLabeledWeightedEdge<Double>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nBaseLabeledWeightedEdge\n```\n\nREASONING:\nThe error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it's not a generic type in Python. Therefore, the equivalent type in Python would be `BaseLabeledWeightedEdge` without any type parameters, as Python's type system does not require explicit type parameters for this type. The weight type is likely defined within the `BaseLabeledWeightedEdge` class itself, similar to how it's defined in the Java code with `Double` as the type parameter.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "BaseLabeledWeightedEdge",
+                                "reasoning": "The error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it's not a generic type in Python. Therefore, the equivalent type in Python would be `BaseLabeledWeightedEdge` without any type parameters, as Python's type system does not require explicit type parameters for this type. The weight type is likely defined within the `BaseLabeledWeightedEdge` class itself, similar to how it's defined in the Java code with `Double` as the type parameter.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBaseLabeledWeightedEdge<Double>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testPerformPrim() {\n        SpanningTree<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>, Double> actual =\n                minimumSpanningTree(graph)\n                        .whereEdgesHaveWeights(weightedEdges)\n                        .fromArbitrarySource()\n                        .applyingPrimAlgorithm(new DoubleWeightBaseOperations());\n\n        assertTrue(actual.getSize() > 0);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type 'BaseLabeledWeightedEdge' is not subscriptable\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "DoubleWeightBaseOperations": {
+                                "identifier": "DoubleWeightBaseOperations",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 20:43:53",
+                                "source_type": "DoubleWeightBaseOperations",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DoubleWeightBaseOperations",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": ""
+                }
+            },
+            "fields": {
+                "45-45:NODES": {
+                    "start": 45,
+                    "end": 45,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final int NODES = 1000;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 20:36:01",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\", as both represent a 32-bit signed integer. In the given Java code, the variable NODES is declared as a static final int, which can be directly translated to Python as a constant integer value, maintaining the same functionality.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\", as both represent a 32-bit signed integer. In the given Java code, the variable NODES is declared as a static final int, which can be directly translated to Python as a constant integer value, maintaining the same functionality.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final int NODES = 1000;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": ""
+                },
+                "46-46:EDGES": {
+                    "start": 46,
+                    "end": 46,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final int EDGES = 6000;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 20:36:03",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\", as both represent a whole number. In the given Java code, \"EDGES\" is declared as a static final integer variable, which can be directly translated to Python using the same type \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\", as both represent a whole number. In the given Java code, \"EDGES\" is declared as a static final integer variable, which can be directly translated to Python using the same type \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final int EDGES = 6000;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": ""
+                },
+                "48-48:graph": {
+                    "start": 48,
+                    "end": 48,
+                    "enum_constant": false,
+                    "body": [
+                        "private static UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>> graph;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static"
+                    ],
+                    "types": [
+                        "UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>": {
+                                "identifier": "UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 20:36:52",
+                                "source_type": "UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic, Dict\n```\n\nPYTHON TRANSLATION:\n```\nDict[str, Dict[str, float]]\n```\n\nREASONING:\nThe UndirectedMutableGraph in Java can be represented as a dictionary in Python where the keys are the vertex labels and the values are dictionaries representing the adjacency list with edge weights. This translation assumes that the vertex labels are strings and the edge weights are floats, which is equivalent to the Double type in Java. The outer dictionary represents the graph, and the inner dictionaries represent the adjacency list for each vertex.",
+                                "imports": "from typing import TypeVar, Generic, Dict",
+                                "translated_target_type": "Dict[str, Dict[str, float]]",
+                                "reasoning": "The UndirectedMutableGraph in Java can be represented as a dictionary in Python where the keys are the vertex labels and the values are dictionaries representing the adjacency list with edge weights. This translation assumes that the vertex labels are strings and the edge weights are floats, which is equivalent to the Double type in Java. The outer dictionary represents the graph, and the inner dictionaries represent the adjacency list for each vertex.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nUndirectedMutableGraph<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static UndirectedMutableGraph<BaseLabeledVertex, BaseLabeledWeightedEdge<Double>> graph;\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'networkx'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": ""
+                },
+                "50-50:weightedEdges": {
+                    "start": 50,
+                    "end": 50,
+                    "enum_constant": false,
+                    "body": [
+                        "private static Mapper<BaseLabeledWeightedEdge<Double>, Double> weightedEdges;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static"
+                    ],
+                    "types": [
+                        "Mapper<BaseLabeledWeightedEdge<Double>, Double>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Mapper<BaseLabeledWeightedEdge<Double>, Double>": {
+                                "identifier": "Mapper<BaseLabeledWeightedEdge<Double>, Double>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 20:37:00",
+                                "source_type": "Mapper<BaseLabeledWeightedEdge<Double>, Double>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Callable\n```\n\nPYTHON TRANSLATION:\n```python\nCallable[[BaseLabeledWeightedEdge], float]\n```\n\nREASONING:\nThe error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it's not a generic type in Python. Therefore, we should not use square brackets `[]` with it. The corrected translation uses `BaseLabeledWeightedEdge` as is, assuming it's a custom class, and `float` as the return type, equivalent to Java's `Double`.",
+                                "imports": "from typing import Callable",
+                                "translated_target_type": "Callable[[BaseLabeledWeightedEdge], float]",
+                                "reasoning": "The error message indicates that `BaseLabeledWeightedEdge` is not subscriptable, meaning it's not a generic type in Python. Therefore, we should not use square brackets `[]` with it. The corrected translation uses `BaseLabeledWeightedEdge` as is, assuming it's a custom class, and `float` as the return type, equivalent to Java's `Double`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMapper<BaseLabeledWeightedEdge<Double>, Double>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static Mapper<BaseLabeledWeightedEdge<Double>, Double> weightedEdges;\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type 'BaseLabeledWeightedEdge' is not subscriptable\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": ""
+                }
+            }
+        }
+    }
+}

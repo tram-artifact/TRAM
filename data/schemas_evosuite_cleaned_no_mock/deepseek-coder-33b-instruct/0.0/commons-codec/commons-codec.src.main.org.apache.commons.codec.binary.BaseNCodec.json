@@ -1,0 +1,5242 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-codec/src/main/java/org/apache/commons/codec/binary/BaseNCodec.java",
+  "imports": {
+    "20-20:import org.apache.commons.codec.BinaryDecoder;": {
+      "start": 20,
+      "end": 20,
+      "body": "import org.apache.commons.codec.BinaryDecoder;"
+    },
+    "21-21:import org.apache.commons.codec.BinaryEncoder;": {
+      "start": 21,
+      "end": 21,
+      "body": "import org.apache.commons.codec.BinaryEncoder;"
+    },
+    "22-22:import org.apache.commons.codec.CodecPolicy;": {
+      "start": 22,
+      "end": 22,
+      "body": "import org.apache.commons.codec.CodecPolicy;"
+    },
+    "23-23:import org.apache.commons.codec.DecoderException;": {
+      "start": 23,
+      "end": 23,
+      "body": "import org.apache.commons.codec.DecoderException;"
+    },
+    "24-24:import org.apache.commons.codec.EncoderException;": {
+      "start": 24,
+      "end": 24,
+      "body": "import org.apache.commons.codec.EncoderException;"
+    },
+    "26-26:import java.util.Arrays;": {
+      "start": 26,
+      "end": 26,
+      "body": "import java.util.Arrays;"
+    },
+    "27-27:import java.util.Objects;": {
+      "start": 27,
+      "end": 27,
+      "body": "import java.util.Objects;"
+    }
+  },
+  "classes": {
+    "48-687:BaseNCodec": {
+      "start": 48,
+      "end": 687,
+      "is_abstract": true,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "public",
+        "abstract"
+      ],
+      "nested_inside": "",
+      "nests": [
+        "57-122:Context"
+      ],
+      "implements": [
+        "BinaryEncoder",
+        "BinaryDecoder"
+      ],
+      "extends": [],
+      "methods": {
+        "205-207:compareUnsigned": {
+          "start": 205,
+          "end": 207,
+          "body": [
+            "private static int compareUnsigned(final int x, final int y) {",
+            "        return Integer.compare(x + Integer.MIN_VALUE, y + Integer.MIN_VALUE);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private",
+            "static"
+          ],
+          "return_types": [
+            "int"
+          ],
+          "body_types": [],
+          "signature": "compareUnsigned(final int x, final int y)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "x"
+            },
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "y"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.Integer",
+              "compare(int,int)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|int|x": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|int|y": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def __compareUnsigned(x: object, y: object) -> int:",
+            "        return (x + pow(2,31)) % pow(2,32) - (y + pow(2,31)) % pow(2,32)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 63.070422410964966,
+          "generation_timestamp": "2025-11-08T00:37:33.024947",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def __compareUnsigned(x: object, y: object) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "217-223:createPositiveCapacity": {
+          "start": 217,
+          "end": 223,
+          "body": [
+            "private static int createPositiveCapacity(final int minCapacity) {",
+            "        if (minCapacity < 0) {",
+            "            throw new OutOfMemoryError(",
+            "                    \"Unable to allocate array size: \" + (minCapacity & 0xffffffffL));",
+            "        }",
+            "        return (minCapacity > MAX_BUFFER_SIZE) ? minCapacity : MAX_BUFFER_SIZE;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private",
+            "static"
+          ],
+          "return_types": [
+            "int"
+          ],
+          "body_types": [
+            "OutOfMemoryError"
+          ],
+          "signature": "createPositiveCapacity(final int minCapacity)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "minCapacity"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(long)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "toString()"
+            ],
+            [
+              "library",
+              "java.lang.OutOfMemoryError",
+              "<init>(java.lang.String)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "OutOfMemoryError": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type OutOfMemoryError has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|int|minCapacity": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def __createPositiveCapacity(minCapacity: object) -> int:",
+            "        if minCapacity < 0:",
+            "            raise OutOfMemoryError(\"Unable to allocate array size: \" + str(minCapacity))",
+            "        return minCapacity if minCapacity > BaseNCodec.__MAX_BUFFER_SIZE else BaseNCodec.__MAX_BUFFER_SIZE"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 90.3844907283783,
+          "generation_timestamp": "2025-11-08T00:39:03.546762",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def __createPositiveCapacity(minCapacity: object) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "232-234:getChunkSeparator": {
+          "start": 232,
+          "end": 234,
+          "body": [
+            "public static byte[] getChunkSeparator() {",
+            "        return CHUNK_SEPARATOR.clone();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "byte[]"
+          ],
+          "body_types": [],
+          "signature": "getChunkSeparator()",
+          "parameters": [],
+          "calls": [
+            [
+              "library",
+              "byte[]",
+              "clone()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def getChunkSeparator() -> BytesIO:",
+            "        return BaseNCodec.CHUNK_SEPARATOR"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 41.21648120880127,
+          "generation_timestamp": "2025-11-08T00:39:44.880903",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def getChunkSeparator() -> BytesIO:\n",
+            "        pass\n\n"
+          ]
+        },
+        "242-252:isWhiteSpace": {
+          "start": 242,
+          "end": 252,
+          "body": [
+            "protected static boolean isWhiteSpace(final byte byteToCheck) {",
+            "        switch (byteToCheck) {",
+            "            case ' ':",
+            "            case '\\n':",
+            "            case '\\r':",
+            "            case '\\t':",
+            "                return true;",
+            "            default:",
+            "                return false;",
+            "        }",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected",
+            "static"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isWhiteSpace(final byte byteToCheck)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte",
+              "name": "byteToCheck"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|byte|byteToCheck": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def _isWhiteSpace(byteToCheck: bytes) -> bool:",
+            "        if byteToCheck in [b' ', b'\\n', b'\\r', b'\\t']:",
+            "            return True",
+            "        else:",
+            "            return False"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 42.126280307769775,
+          "generation_timestamp": "2025-11-08T00:40:27.128509",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def _isWhiteSpace(byteToCheck: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "262-276:resizeBuffer": {
+          "start": 262,
+          "end": 276,
+          "body": [
+            "private static byte[] resizeBuffer(final Context context, final int minCapacity) {",
+            "        final int oldCapacity = context.buffer.length;",
+            "        int newCapacity = oldCapacity * DEFAULT_BUFFER_RESIZE_FACTOR;",
+            "        if (compareUnsigned(newCapacity, minCapacity) < 0) {",
+            "            newCapacity = minCapacity;",
+            "        }",
+            "        if (compareUnsigned(newCapacity, MAX_BUFFER_SIZE) > 0) {",
+            "            newCapacity = createPositiveCapacity(minCapacity);",
+            "        }",
+            "",
+            "        final byte[] b = new byte[newCapacity];",
+            "        System.arraycopy(context.buffer, 0, b, 0, context.buffer.length);",
+            "        context.buffer = b;",
+            "        return b;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private",
+            "static"
+          ],
+          "return_types": [
+            "byte[]"
+          ],
+          "body_types": [
+            "int",
+            "byte[]",
+            "byte"
+          ],
+          "signature": "resizeBuffer(final Context context, final int minCapacity)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Context",
+              "name": "context"
+            },
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "minCapacity"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "205-207:compareUnsigned"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "217-223:createPositiveCapacity"
+            ],
+            [
+              "library",
+              "java.lang.System",
+              "arraycopy(java.lang.Object,int,java.lang.Object,int,int)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              },
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Context|context": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|int|minCapacity": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def __resizeBuffer(context: object, minCapacity: object) -> BytesIO:",
+            "        oldCapacity = len(context.buffer.getvalue())",
+            "        newCapacity = oldCapacity * BaseNCodec.__DEFAULT_BUFFER_RESIZE_FACTOR",
+            "        if BaseNCodec.__compareUnsigned(newCapacity, minCapacity) < 0:",
+            "            newCapacity = minCapacity",
+            "        if BaseNCodec.__compareUnsigned(newCapacity, BaseNCodec.__MAX_BUFFER_SIZE) > 0:",
+            "            newCapacity = BaseNCodec.__createPositiveCapacity(minCapacity)",
+            "        ",
+            "        b = BytesIO()",
+            "        context.buffer.seek(0)",
+            "        b.write(context.buffer.read())",
+            "        context.buffer = b",
+            "        return b"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 40.10057067871094,
+          "generation_timestamp": "2025-11-08T00:41:45.790062",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def __resizeBuffer(context: object, minCapacity: object) -> BytesIO:\n",
+            "        pass\n\n"
+          ]
+        },
+        "333-357:BaseNCodec": {
+          "start": 333,
+          "end": 357,
+          "body": [
+            "protected BaseNCodec(",
+            "            int constructorId,",
+            "            final int unencodedBlockSize,",
+            "            final int encodedBlockSize,",
+            "            final int lineLength,",
+            "            final int chunkSeparatorLength,",
+            "            final byte pad,",
+            "            final CodecPolicy decodingPolicy) {",
+            "        this.unencodedBlockSize = unencodedBlockSize;",
+            "        this.encodedBlockSize = encodedBlockSize;",
+            "        final boolean useChunking = lineLength > 0 && chunkSeparatorLength > 0;",
+            "        this.lineLength = useChunking ? (lineLength / encodedBlockSize) * encodedBlockSize : 0;",
+            "        this.chunkSeparatorLength = chunkSeparatorLength;",
+            "        if (constructorId == 0) {",
+            "            this.pad = PAD_DEFAULT;",
+            "        } else {",
+            "            this.pad = pad;",
+            "        }",
+            "",
+            "        if (constructorId == 2) {",
+            "            this.decodingPolicy = Objects.requireNonNull(decodingPolicy, \"codecPolicy\");",
+            "        } else {",
+            "            this.decodingPolicy = DECODING_POLICY_DEFAULT;",
+            "        }",
+            "    }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [],
+          "body_types": [
+            "boolean"
+          ],
+          "signature": "BaseNCodec( int constructorId, final int unencodedBlockSize, final int encodedBlockSize, final int lineLength, final int chunkSeparatorLength, final byte pad, final CodecPolicy decodingPolicy)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "constructorId"
+            },
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "unencodedBlockSize"
+            },
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "encodedBlockSize"
+            },
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "lineLength"
+            },
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "chunkSeparatorLength"
+            },
+            {
+              "modifier": "final",
+              "type": "byte",
+              "name": "pad"
+            },
+            {
+              "modifier": "final",
+              "type": "CodecPolicy",
+              "name": "decodingPolicy"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "<init>()"
+            ],
+            [
+              "library",
+              "java.util.Objects",
+              "requireNonNull(java.lang.Object,java.lang.String)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|int|constructorId": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|int|unencodedBlockSize": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|int|encodedBlockSize": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|int|lineLength": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|int|chunkSeparatorLength": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|byte|pad": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|CodecPolicy|decodingPolicy": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self, constructorId: object, unencodedBlockSize: object, encodedBlockSize: object, lineLength: object, chunkSeparatorLength: object, pad: object, decodingPolicy: object) -> None:",
+            "        from src.main.org.apache.commons.codec.CodecPolicy import CodecPolicy",
+            "        self.__unencodedBlockSize = unencodedBlockSize",
+            "        self.__encodedBlockSize = encodedBlockSize",
+            "        useChunking = lineLength > 0 and chunkSeparatorLength > 0",
+            "        self._lineLength = (lineLength // encodedBlockSize) * encodedBlockSize if useChunking else 0",
+            "        self.__chunkSeparatorLength = chunkSeparatorLength",
+            "        ",
+            "        if constructorId == 0:",
+            "            self._pad = BaseNCodec._PAD_DEFAULT",
+            "        else:",
+            "            self._pad = pad",
+            "            ",
+            "        if constructorId == 2:",
+            "            self.__decodingPolicy = decodingPolicy if decodingPolicy is not None else CodecPolicy.LENIENT",
+            "        else:",
+            "            self.__decodingPolicy = BaseNCodec._DECODING_POLICY_DEFAULT"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 41.428096532821655,
+          "generation_timestamp": "2025-11-08T00:42:27.346553",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self, constructorId: object, unencodedBlockSize: object, encodedBlockSize: object, lineLength: object, chunkSeparatorLength: object, pad: object, decodingPolicy: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "365-367:available": {
+          "start": 365,
+          "end": 367,
+          "body": [
+            "int available(final Context context) { // package protected for access from I/O streams",
+            "        return hasData(context) ? context.pos - context.readPos : 0;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "int"
+          ],
+          "body_types": [],
+          "signature": "available(final Context context)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Context",
+              "name": "context"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "603-605:hasData"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|Context|context": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def available(self, context: object) -> int:",
+            "        return self.hasData(context) if hasattr(context, 'pos') and hasattr(context, 'readPos') else 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 75.50103759765625,
+          "generation_timestamp": "2025-11-08T00:56:03.425469",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def available(self, context: object) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "378-388:containsAlphabetOrPad": {
+          "start": 378,
+          "end": 388,
+          "body": [
+            "protected boolean containsAlphabetOrPad(final byte[] arrayOctet) {",
+            "        if (arrayOctet == null) {",
+            "            return false;",
+            "        }",
+            "        for (final byte element : arrayOctet) {",
+            "            if (pad == element || isInAlphabet0(element)) {",
+            "                return true;",
+            "            }",
+            "        }",
+            "        return false;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "byte"
+          ],
+          "signature": "containsAlphabetOrPad(final byte[] arrayOctet)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "arrayOctet"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "615-615:isInAlphabet0"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|byte[]|arrayOctet": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def _containsAlphabetOrPad(self, arrayOctet: object) -> bool:",
+            "        if arrayOctet is None:",
+            "            return False",
+            "        for element in arrayOctet:",
+            "            if self._pad == element or self._isInAlphabet0(element):",
+            "                return True",
+            "        return False"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 36.637012243270874,
+          "generation_timestamp": "2025-11-08T00:56:40.513116",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _containsAlphabetOrPad(self, arrayOctet: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "396-399:decode": {
+          "start": 396,
+          "end": 399,
+          "body": [
+            "@Override",
+            "    public byte[] decode(final byte[] pArray) {",
+            "        return decode0(pArray);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "byte[]"
+          ],
+          "body_types": [],
+          "signature": "decode(final byte[] pArray)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "pArray"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "401-411:decode0"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "430-439:decode2"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": false,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|byte[]|pArray": {
+                "identifier": "",
+                "translated": false,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [],
+          "translation_status": "pending",
+          "syntactic_validation": "pending",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "is_overload": true
+        },
+        "401-411:decode0": {
+          "start": 401,
+          "end": 411,
+          "body": [
+            "public byte[] decode0(final byte[] pArray) {",
+            "        if (pArray == null || pArray.length == 0) {",
+            "            return pArray;",
+            "        }",
+            "        final Context context = new Context();",
+            "        decode1(pArray, 0, pArray.length, context);",
+            "        decode1(pArray, 0, EOF, context); // Notify decoder of EOF.",
+            "        final byte[] result = new byte[context.pos];",
+            "        readResults(result, 0, result.length, context);",
+            "        return result;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "byte[]"
+          ],
+          "body_types": [
+            "Context",
+            "byte[]",
+            "byte"
+          ],
+          "signature": "decode0(final byte[] pArray)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "pArray"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "57-122:Context",
+              "99-99:Context"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "413-413:decode1"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "675-686:readResults"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "Context": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "Context",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              },
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|byte[]|pArray": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def decode0(self, pArray: object) -> BytesIO:",
+            "        if pArray is None or len(pArray) == 0:",
+            "            return pArray",
+            "        context = Context()",
+            "        self.decode1(pArray, 0, len(pArray), context)",
+            "        self.decode1(pArray, 0, BaseNCodec.EOF, context)  ",
+            "        result = bytearray(context.pos)",
+            "        self.readResults(result, 0, len(result), context)",
+            "        return BytesIO(result)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 46.15331816673279,
+          "generation_timestamp": "2025-11-08T01:23:30.277564",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def decode0(self, pArray: object) -> BytesIO:\n",
+            "        pass\n\n"
+          ]
+        },
+        "413-413:decode1": {
+          "start": 413,
+          "end": 413,
+          "body": [
+            "abstract void decode1(byte[] pArray, int i, int length, Context context);"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "abstract"
+          ],
+          "return_types": [
+            "void"
+          ],
+          "body_types": [],
+          "signature": "decode1( byte[] pArray,  int i,  int length,  Context context)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "byte[]",
+              "name": "pArray"
+            },
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "i"
+            },
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "length"
+            },
+            {
+              "modifier": "",
+              "type": "Context",
+              "name": "context"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "void": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "None",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|byte[]|pArray": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int|i": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int|length": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|Context|context": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def decode1(self, pArray: object, i: object, length: object, context: object) -> None:\n",
+            "        pass\n\n"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 0.24026775360107422,
+          "generation_timestamp": "2025-11-08T00:48:32.402935",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def decode1(self, pArray: object, i: object, length: object, context: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "425-428:decode": {
+          "start": 425,
+          "end": 428,
+          "body": [
+            "@Override",
+            "    public Object decode(final Object obj) throws DecoderException {",
+            "        return decode2(obj);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "Object"
+          ],
+          "body_types": [],
+          "signature": "decode(final Object obj)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Object",
+              "name": "obj"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "Object": {
+                "identifier": "",
+                "translated": false,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|Object|obj": {
+                "identifier": "",
+                "translated": false,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [],
+          "translation_status": "pending",
+          "syntactic_validation": "pending",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "is_overload": true
+        },
+        "430-439:decode2": {
+          "start": 430,
+          "end": 439,
+          "body": [
+            "public Object decode2(final Object obj) throws DecoderException {",
+            "        if (obj instanceof byte[]) {",
+            "            return decode0((byte[]) obj);",
+            "        }",
+            "        if (obj instanceof String) {",
+            "            return decode3((String) obj);",
+            "        }",
+            "        throw new DecoderException(",
+            "                \"Parameter supplied to Base-N decode is not a byte[] or a String\", null);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "Object"
+          ],
+          "body_types": [
+            "byte[]",
+            "byte",
+            "String",
+            "DecoderException"
+          ],
+          "signature": "decode2(final Object obj)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Object",
+              "name": "obj"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "401-411:decode0"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "447-449:decode3"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.DecoderException",
+              "25-79:DecoderException",
+              "63-65:DecoderException"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Object": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Any, List",
+                "translated_target_type": "List[Any]",
+                "reasoning": "In the Java code provided, an ArrayList of type Object is used. In Python, we can use a list with elements of any type (`Any`). Therefore, `ArrayList<Object>` in Java translates to `List[Any]` in Python.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              },
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "DecoderException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type DecoderException has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Object|obj": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def decode2(self, obj: object) -> List[Any]:",
+            "        from src.main.org.apache.commons.codec.DecoderException import DecoderException",
+            "        if isinstance(obj, bytearray):",
+            "            return self.decode0(obj)",
+            "        elif isinstance(obj, str):",
+            "            return self.decode3(obj)",
+            "        else:",
+            "            raise DecoderException(\"Parameter supplied to Base-N decode is not a byte[] or a String\", None)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 36.23168063163757,
+          "generation_timestamp": "2025-11-08T09:25:33.378608",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def decode2(self, obj: object) -> List[Any]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "447-449:decode3": {
+          "start": 447,
+          "end": 449,
+          "body": [
+            "public byte[] decode3(final String pArray) {",
+            "        return decode0(StringUtils.getBytesUtf8(pArray));",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "byte[]"
+          ],
+          "body_types": [],
+          "signature": "decode3(final String pArray)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "String",
+              "name": "pArray"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.StringUtils",
+              "41-399:StringUtils",
+              "258-260:getBytesUtf8"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "401-411:decode0"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|String|pArray": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def decode3(self, pArray: object) -> BytesIO:",
+            "        from src.main.org.apache.commons.codec.binary.StringUtils import StringUtils",
+            "        return self.decode0(StringUtils.getBytesUtf8(pArray))"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 63.20517349243164,
+          "generation_timestamp": "2025-11-08T01:26:52.542383",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def decode3(self, pArray: object) -> BytesIO:\n",
+            "        pass\n\n"
+          ]
+        },
+        "457-460:encode": {
+          "start": 457,
+          "end": 460,
+          "body": [
+            "@Override",
+            "    public byte[] encode(final byte[] pArray) {",
+            "        return encode0(pArray);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "byte[]"
+          ],
+          "body_types": [],
+          "signature": "encode(final byte[] pArray)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "pArray"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "462-467:encode0"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "507-512:encode3"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": false,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|byte[]|pArray": {
+                "identifier": "",
+                "translated": false,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [],
+          "translation_status": "pending",
+          "syntactic_validation": "pending",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "is_overload": true
+        },
+        "462-467:encode0": {
+          "start": 462,
+          "end": 467,
+          "body": [
+            "public byte[] encode0(final byte[] pArray) {",
+            "        if (pArray == null || pArray.length == 0) {",
+            "            return pArray;",
+            "        }",
+            "        return encode1(pArray, 0, pArray.length);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "byte[]"
+          ],
+          "body_types": [],
+          "signature": "encode0(final byte[] pArray)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "pArray"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "478-488:encode1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|byte[]|pArray": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def encode0(self, pArray: object) -> BytesIO:",
+            "        if pArray is None or len(pArray) == 0:",
+            "            return pArray",
+            "        context = Context()",
+            "        self.encode2(pArray, 0, len(pArray), context)",
+            "        self.encode2(pArray, 0, BaseNCodec.EOF, context)     # Notify encoder of EOF.",
+            "        buf = bytearray(context.pos - context.readPos)",
+            "        self.readResults(buf, 0, len(buf), context)",
+            "        return BytesIO(buf)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 78.41521310806274,
+          "generation_timestamp": "2025-11-08T01:34:14.797258",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def encode0(self, pArray: object) -> BytesIO:\n",
+            "        pass\n\n"
+          ]
+        },
+        "478-488:encode1": {
+          "start": 478,
+          "end": 488,
+          "body": [
+            "public byte[] encode1(final byte[] pArray, final int offset, final int length) {",
+            "        if (pArray == null || pArray.length == 0) {",
+            "            return pArray;",
+            "        }",
+            "        final Context context = new Context();",
+            "        encode2(pArray, offset, length, context);",
+            "        encode2(pArray, offset, EOF, context); // Notify encoder of EOF.",
+            "        final byte[] buf = new byte[context.pos - context.readPos];",
+            "        readResults(buf, 0, buf.length, context);",
+            "        return buf;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "byte[]"
+          ],
+          "body_types": [
+            "Context",
+            "byte[]",
+            "byte"
+          ],
+          "signature": "encode1(final byte[] pArray, final int offset, final int length)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "pArray"
+            },
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "offset"
+            },
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "length"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "57-122:Context",
+              "99-99:Context"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "490-490:encode2"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "675-686:readResults"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "Context": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "Context",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              },
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|byte[]|pArray": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|int|offset": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|int|length": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def encode1(self, pArray: object, offset: object, length: object) -> BytesIO:",
+            "        if pArray is None or len(pArray) == 0:",
+            "            return pArray",
+            "        context = Context()",
+            "        self.encode2(pArray, offset, length, context)",
+            "        self.encode2(pArray, offset, BaseNCodec.EOF, context)   # Notify encoder of EOF.",
+            "        buf = bytearray(context.pos - context.readPos)",
+            "        self.readResults(buf, 0, len(buf), context)",
+            "        return BytesIO(buf)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 63.58583092689514,
+          "generation_timestamp": "2025-11-08T01:28:11.879423",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def encode1(self, pArray: object, offset: object, length: object) -> BytesIO:\n",
+            "        pass\n\n"
+          ]
+        },
+        "490-490:encode2": {
+          "start": 490,
+          "end": 490,
+          "body": [
+            "abstract void encode2(byte[] pArray, int i, int length, Context context);"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "abstract"
+          ],
+          "return_types": [
+            "void"
+          ],
+          "body_types": [],
+          "signature": "encode2( byte[] pArray,  int i,  int length,  Context context)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "byte[]",
+              "name": "pArray"
+            },
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "i"
+            },
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "length"
+            },
+            {
+              "modifier": "",
+              "type": "Context",
+              "name": "context"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "void": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "None",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|byte[]|pArray": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int|i": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int|length": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|Context|context": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def encode2(self, pArray: object, i: object, length: object, context: object) -> None:\n",
+            "        pass\n\n"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 0.1920642852783203,
+          "generation_timestamp": "2025-11-08T00:48:32.719029",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def encode2(self, pArray: object, i: object, length: object, context: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "502-505:encode": {
+          "start": 502,
+          "end": 505,
+          "body": [
+            "@Override",
+            "    public Object encode(final Object obj) throws EncoderException {",
+            "        return encode3(obj);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "Object"
+          ],
+          "body_types": [],
+          "signature": "encode(final Object obj)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Object",
+              "name": "obj"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "Object": {
+                "identifier": "",
+                "translated": false,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|Object|obj": {
+                "identifier": "",
+                "translated": false,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [],
+          "translation_status": "pending",
+          "syntactic_validation": "pending",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "is_overload": true
+        },
+        "507-512:encode3": {
+          "start": 507,
+          "end": 512,
+          "body": [
+            "public Object encode3(final Object obj) throws EncoderException {",
+            "        if (!(obj instanceof byte[])) {",
+            "            throw new EncoderException(\"Parameter supplied to Base-N encode is not a byte[]\", null);",
+            "        }",
+            "        return encode0((byte[]) obj);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "Object"
+          ],
+          "body_types": [
+            "byte[]",
+            "byte",
+            "EncoderException"
+          ],
+          "signature": "encode3(final Object obj)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Object",
+              "name": "obj"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.EncoderException",
+              "25-78:EncoderException",
+              "62-64:EncoderException"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "462-467:encode0"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Object": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Any, List",
+                "translated_target_type": "List[Any]",
+                "reasoning": "In the Java code provided, an ArrayList of type Object is used. In Python, we can use a list with elements of any type (`Any`). Therefore, `ArrayList<Object>` in Java translates to `List[Any]` in Python.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              },
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "EncoderException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type EncoderException has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Object|obj": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def encode3(self, obj: object) -> List[Any]:",
+            "        from src.main.org.apache.commons.codec.EncoderException import EncoderException",
+            "        if not isinstance(obj, bytearray):",
+            "            raise EncoderException(\"Parameter supplied to Base-N encode is not a byte[]\", None)",
+            "        return self.encode0(obj)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 43.123291969299316,
+          "generation_timestamp": "2025-11-08T07:45:58.188566",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def encode3(self, obj: object) -> List[Any]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "523-525:encodeAsString": {
+          "start": 523,
+          "end": 525,
+          "body": [
+            "public String encodeAsString(final byte[] pArray) {",
+            "        return StringUtils.newStringUtf8(encode0(pArray));",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [],
+          "signature": "encodeAsString(final byte[] pArray)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "pArray"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "462-467:encode0"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.StringUtils",
+              "41-399:StringUtils",
+              "396-398:newStringUtf8"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|byte[]|pArray": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def encodeAsString(self, pArray: object) -> str:",
+            "        from src.main.org.apache.commons.codec.binary.StringUtils import StringUtils",
+            "        return StringUtils.newStringUtf8(self.encode0(pArray))"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 41.994452476501465,
+          "generation_timestamp": "2025-11-08T01:39:29.704518",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def encodeAsString(self, pArray: object) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "534-536:encodeToString": {
+          "start": 534,
+          "end": 536,
+          "body": [
+            "public String encodeToString(final byte[] pArray) {",
+            "        return StringUtils.newStringUtf8(encode0(pArray));",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [],
+          "signature": "encodeToString(final byte[] pArray)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "pArray"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "462-467:encode0"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.StringUtils",
+              "41-399:StringUtils",
+              "396-398:newStringUtf8"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|byte[]|pArray": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def encodeToString(self, pArray: object) -> str:",
+            "        from src.main.org.apache.commons.codec.binary.StringUtils import StringUtils",
+            "        if pArray is None or len(pArray) == 0:",
+            "            return StringUtils.newStringUtf8(pArray)",
+            "        context = Context()",
+            "        self.encode2(pArray, 0, len(pArray), context)",
+            "        self.encode2(pArray, 0, BaseNCodec.EOF, context)      # Notify encoder of EOF.",
+            "        buf = bytearray(context.pos - context.readPos)",
+            "        self.readResults(buf, 0, len(buf), context)",
+            "        return StringUtils.newStringUtf8(BytesIO(buf))"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 38.815802812576294,
+          "generation_timestamp": "2025-11-08T01:40:53.572789",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def encodeToString(self, pArray: object) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "545-555:ensureBufferSize": {
+          "start": 545,
+          "end": 555,
+          "body": [
+            "protected byte[] ensureBufferSize(final int size, final Context context) {",
+            "        if (context.buffer == null) {",
+            "            context.buffer = new byte[Math.max(size, getDefaultBufferSize())];",
+            "            context.pos = 0;",
+            "            context.readPos = 0;",
+            "",
+            "        } else if (context.pos + size - context.buffer.length > 0) {",
+            "            return resizeBuffer(context, context.pos + size);",
+            "        }",
+            "        return context.buffer;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "byte[]"
+          ],
+          "body_types": [
+            "byte"
+          ],
+          "signature": "ensureBufferSize(final int size, final Context context)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "size"
+            },
+            {
+              "modifier": "final",
+              "type": "Context",
+              "name": "context"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "576-578:getDefaultBufferSize"
+            ],
+            [
+              "library",
+              "java.lang.Math",
+              "max(int,int)"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "262-276:resizeBuffer"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|int|size": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|Context|context": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def _ensureBufferSize(self, size: object, context: object) -> BytesIO:",
+            "        if context.buffer is None:",
+            "            context.buffer = BytesIO()",
+            "            context.pos = 0",
+            "            context.readPos = 0",
+            "",
+            "        elif len(context.buffer.getvalue()) + size - context.buffer.tell() > 0:",
+            "            return self.__resizeBuffer(context, context.pos + size)",
+            "        ",
+            "        return context.buffer"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 42.522517919540405,
+          "generation_timestamp": "2025-11-08T00:52:04.930895",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _ensureBufferSize(self, size: object, context: object) -> BytesIO:\n",
+            "        pass\n\n"
+          ]
+        },
+        "567-569:getCodecPolicy": {
+          "start": 567,
+          "end": 569,
+          "body": [
+            "public CodecPolicy getCodecPolicy() {",
+            "        return decodingPolicy;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "CodecPolicy"
+          ],
+          "body_types": [],
+          "signature": "getCodecPolicy()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "CodecPolicy": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodecPolicy has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getCodecPolicy(self) -> object:",
+            "        return self.__decodingPolicy"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 39.15970849990845,
+          "generation_timestamp": "2025-11-08T00:50:31.555030",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getCodecPolicy(self) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "576-578:getDefaultBufferSize": {
+          "start": 576,
+          "end": 578,
+          "body": [
+            "protected int getDefaultBufferSize() {",
+            "        return DEFAULT_BUFFER_SIZE;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "int"
+          ],
+          "body_types": [],
+          "signature": "getDefaultBufferSize()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def _getDefaultBufferSize(self) -> int:",
+            "        return self.__DEFAULT_BUFFER_SIZE"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 35.166165590286255,
+          "generation_timestamp": "2025-11-08T00:51:22.261364",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _getDefaultBufferSize(self) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "587-595:getEncodedLength": {
+          "start": 587,
+          "end": 595,
+          "body": [
+            "public long getEncodedLength(final byte[] pArray) {",
+            "        long len =",
+            "                ((pArray.length + unencodedBlockSize - 1) / unencodedBlockSize)",
+            "                        * (long) encodedBlockSize;",
+            "        if (lineLength > 0) { // We're using chunking",
+            "            len += ((len + lineLength - 1) / lineLength) * chunkSeparatorLength;",
+            "        }",
+            "        return len;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "long"
+          ],
+          "body_types": [
+            "long"
+          ],
+          "signature": "getEncodedLength(final byte[] pArray)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "pArray"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|byte[]|pArray": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def getEncodedLength(self, pArray: object) -> int:",
+            "        len = ((len(pArray) + self.__unencodedBlockSize - 1) // self.__unencodedBlockSize) * self.__encodedBlockSize",
+            "        if self._lineLength > 0:  ",
+            "            len += ((len + self._lineLength - 1) // self._lineLength) * self.__chunkSeparatorLength",
+            "        ",
+            "        return len"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 63.674567222595215,
+          "generation_timestamp": "2025-11-08T00:53:08.725231",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getEncodedLength(self, pArray: object) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "603-605:hasData": {
+          "start": 603,
+          "end": 605,
+          "body": [
+            "boolean hasData(final Context context) { // package protected for access from I/O streams",
+            "        return context.pos > context.readPos;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "hasData(final Context context)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Context",
+              "name": "context"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|Context|context": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def hasData(self, context: object) -> bool:",
+            "        return context.pos > context.readPos"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 35.23219275474548,
+          "generation_timestamp": "2025-11-08T00:54:47.804688",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def hasData(self, context: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "615-615:isInAlphabet0": {
+          "start": 615,
+          "end": 615,
+          "body": [
+            "protected abstract boolean isInAlphabet0(byte value);"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected",
+            "abstract"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isInAlphabet0( byte value)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "byte",
+              "name": "value"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|byte|value": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def _isInAlphabet0(self, value: object) -> bool:\n",
+            "        pass\n\n"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 0.22784018516540527,
+          "generation_timestamp": "2025-11-08T00:56:03.768683",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _isInAlphabet0(self, value: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "626-633:isInAlphabet1": {
+          "start": 626,
+          "end": 633,
+          "body": [
+            "public boolean isInAlphabet1(final byte[] arrayOctet, final boolean allowWSPad) {",
+            "        for (final byte octet : arrayOctet) {",
+            "            if (!isInAlphabet0(octet) && (!allowWSPad || (octet != pad) && !isWhiteSpace(octet))) {",
+            "                return false;",
+            "            }",
+            "        }",
+            "        return true;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "byte"
+          ],
+          "signature": "isInAlphabet1(final byte[] arrayOctet, final boolean allowWSPad)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "arrayOctet"
+            },
+            {
+              "modifier": "final",
+              "type": "boolean",
+              "name": "allowWSPad"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "615-615:isInAlphabet0"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "242-252:isWhiteSpace"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|byte[]|arrayOctet": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|boolean|allowWSPad": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isInAlphabet1(self, arrayOctet: object, allowWSPad: object) -> bool:",
+            "        for octet in arrayOctet:",
+            "            if not self._isInAlphabet0(octet) and (not allowWSPad or (octet != self._pad and not self._isWhiteSpace(octet))):",
+            "                return False",
+            "        return True"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 36.91829872131348,
+          "generation_timestamp": "2025-11-08T00:58:11.986202",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isInAlphabet1(self, arrayOctet: object, allowWSPad: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "644-646:isInAlphabet2": {
+          "start": 644,
+          "end": 646,
+          "body": [
+            "public boolean isInAlphabet2(final String basen) {",
+            "        return isInAlphabet1(StringUtils.getBytesUtf8(basen), true);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isInAlphabet2(final String basen)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "String",
+              "name": "basen"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.StringUtils",
+              "41-399:StringUtils",
+              "258-260:getBytesUtf8"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "626-633:isInAlphabet1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|String|basen": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isInAlphabet2(self, basen: object) -> bool:",
+            "        from src.main.org.apache.commons.codec.binary.StringUtils import StringUtils",
+            "        return self.isInAlphabet1(StringUtils.getBytesUtf8(basen), True)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 36.72362017631531,
+          "generation_timestamp": "2025-11-08T00:59:35.451747",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isInAlphabet2(self, basen: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "658-660:isStrictDecoding": {
+          "start": 658,
+          "end": 660,
+          "body": [
+            "public boolean isStrictDecoding() {",
+            "        return decodingPolicy == CodecPolicy.STRICT;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isStrictDecoding()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def isStrictDecoding(self) -> bool:",
+            "        from src.main.org.apache.commons.codec.CodecPolicy import CodecPolicy",
+            "        return self.__decodingPolicy == CodecPolicy.STRICT"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 45.91422653198242,
+          "generation_timestamp": "2025-11-08T01:00:21.492198",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isStrictDecoding(self) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "675-686:readResults": {
+          "start": 675,
+          "end": 686,
+          "body": [
+            "int readResults(final byte[] b, final int bPos, final int bAvail, final Context context) {",
+            "        if (hasData(context)) {",
+            "            final int len = Math.min(available(context), bAvail);",
+            "            System.arraycopy(context.buffer, context.readPos, b, bPos, len);",
+            "            context.readPos += len;",
+            "            if (!hasData(context)) {",
+            "                context.pos = context.readPos = 0;",
+            "            }",
+            "            return len;",
+            "        }",
+            "        return context.eof ? EOF : 0;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "int"
+          ],
+          "body_types": [
+            "int"
+          ],
+          "signature": "readResults(final byte[] b, final int bPos, final int bAvail, final Context context)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "byte[]",
+              "name": "b"
+            },
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "bPos"
+            },
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "bAvail"
+            },
+            {
+              "modifier": "final",
+              "type": "Context",
+              "name": "context"
+            }
+          ],
+          "calls": [
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "603-605:hasData"
+            ],
+            [
+              "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+              "48-687:BaseNCodec",
+              "365-367:available"
+            ],
+            [
+              "library",
+              "java.lang.Math",
+              "min(int,int)"
+            ],
+            [
+              "library",
+              "java.lang.System",
+              "arraycopy(java.lang.Object,int,java.lang.Object,int,int)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|byte[]|b": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|int|bPos": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|int|bAvail": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|Context|context": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def readResults(self, b: object, bPos: object, bAvail: object, context: object) -> int:",
+            "        if self.hasData(context):",
+            "            len = min(self.available(context), bAvail)",
+            "            b[bPos : bPos + len] = context.buffer[context.readPos : context.readPos + len]",
+            "            context.readPos += len",
+            "            if not self.hasData(context):",
+            "                context.pos = context.readPos = 0",
+            "            return len",
+            "        return context.eof and BaseNCodec.EOF or 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 41.81119751930237,
+          "generation_timestamp": "2025-11-08T01:03:20.967921",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def readResults(self, b: object, bPos: object, bAvail: object, context: object) -> int:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "129-129:EOF": {
+          "start": 129,
+          "end": 129,
+          "enum_constant": false,
+          "body": [
+            "static final int EOF = -1;"
+          ],
+          "modifiers": [
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    EOF: int = -1"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 50.08654189109802,
+          "generation_timestamp": "2025-11-07T15:29:39.172623",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    EOF: int = ",
+            ""
+          ]
+        },
+        "139-139:MIME_CHUNK_SIZE": {
+          "start": 139,
+          "end": 139,
+          "enum_constant": false,
+          "body": [
+            "public static final int MIME_CHUNK_SIZE = 76;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    MIME_CHUNK_SIZE: int = 76"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 70.83120775222778,
+          "generation_timestamp": "2025-11-07T15:28:48.979384",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    MIME_CHUNK_SIZE: int = ",
+            ""
+          ]
+        },
+        "149-149:PEM_CHUNK_SIZE": {
+          "start": 149,
+          "end": 149,
+          "enum_constant": false,
+          "body": [
+            "public static final int PEM_CHUNK_SIZE = 64;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    PEM_CHUNK_SIZE: int = 64"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 61.346702098846436,
+          "generation_timestamp": "2025-11-07T15:27:38.001805",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    PEM_CHUNK_SIZE: int = ",
+            ""
+          ]
+        },
+        "151-151:DEFAULT_BUFFER_RESIZE_FACTOR": {
+          "start": 151,
+          "end": 151,
+          "enum_constant": false,
+          "body": [
+            "private static final int DEFAULT_BUFFER_RESIZE_FACTOR = 2;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __DEFAULT_BUFFER_RESIZE_FACTOR: int = 2"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 38.25183892250061,
+          "generation_timestamp": "2025-11-07T15:26:36.499927",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __DEFAULT_BUFFER_RESIZE_FACTOR: int = ",
+            ""
+          ]
+        },
+        "157-157:DEFAULT_BUFFER_SIZE": {
+          "start": 157,
+          "end": 157,
+          "enum_constant": false,
+          "body": [
+            "private static final int DEFAULT_BUFFER_SIZE = 8192;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __DEFAULT_BUFFER_SIZE: int = 8192"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 33.59118700027466,
+          "generation_timestamp": "2025-11-07T15:25:58.129629",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __DEFAULT_BUFFER_SIZE: int = ",
+            ""
+          ]
+        },
+        "171-171:MAX_BUFFER_SIZE": {
+          "start": 171,
+          "end": 171,
+          "enum_constant": false,
+          "body": [
+            "private static final int MAX_BUFFER_SIZE = Integer.MAX_VALUE - 8;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __MAX_BUFFER_SIZE: int = sys.maxsize - 8"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 86.18838906288147,
+          "generation_timestamp": "2025-11-07T15:25:24.414112",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __MAX_BUFFER_SIZE: int = ",
+            ""
+          ]
+        },
+        "174-174:MASK_8BITS": {
+          "start": 174,
+          "end": 174,
+          "enum_constant": false,
+          "body": [
+            "protected static final int MASK_8BITS = 0xff;"
+          ],
+          "modifiers": [
+            "protected",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    _MASK_8BITS: int = 0xff"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 65.1021819114685,
+          "generation_timestamp": "2025-11-07T15:23:58.107206",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    _MASK_8BITS: int = ",
+            ""
+          ]
+        },
+        "177-177:PAD_DEFAULT": {
+          "start": 177,
+          "end": 177,
+          "enum_constant": false,
+          "body": [
+            "protected static final byte PAD_DEFAULT = '=';"
+          ],
+          "modifiers": [
+            "protected",
+            "static",
+            "final"
+          ],
+          "types": [
+            "byte"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    _PAD_DEFAULT: int = ord('=')"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 33.684139251708984,
+          "generation_timestamp": "2025-11-07T15:22:52.871593",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    _PAD_DEFAULT: int = ",
+            ""
+          ]
+        },
+        "184-184:DECODING_POLICY_DEFAULT": {
+          "start": 184,
+          "end": 184,
+          "enum_constant": false,
+          "body": [
+            "protected static final CodecPolicy DECODING_POLICY_DEFAULT = CodecPolicy.LENIENT;"
+          ],
+          "modifiers": [
+            "protected",
+            "static",
+            "final"
+          ],
+          "types": [
+            "CodecPolicy"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CodecPolicy": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodecPolicy has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    from src.main.org.apache.commons.codec.CodecPolicy import CodecPolicy",
+            "    _DECODING_POLICY_DEFAULT: CodecPolicy = CodecPolicy.LENIENT"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 35.439258337020874,
+          "generation_timestamp": "2025-11-07T15:22:19.056806",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    _DECODING_POLICY_DEFAULT: object = ",
+            ""
+          ]
+        },
+        "191-191:CHUNK_SEPARATOR": {
+          "start": 191,
+          "end": 191,
+          "enum_constant": false,
+          "body": [
+            "static final byte[] CHUNK_SEPARATOR = {'\\r', '\\n'};"
+          ],
+          "modifiers": [
+            "static",
+            "final"
+          ],
+          "types": [
+            "byte[]"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    CHUNK_SEPARATOR: BytesIO = BytesIO(b'\\r\\n')"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 63.471940755844116,
+          "generation_timestamp": "2025-11-07T15:21:43.490458",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    CHUNK_SEPARATOR: BytesIO = ",
+            ""
+          ]
+        },
+        "281-282:PAD": {
+          "start": 281,
+          "end": 282,
+          "enum_constant": false,
+          "body": [
+            "@Deprecated",
+            "    protected final byte PAD = PAD_DEFAULT;"
+          ],
+          "modifiers": [
+            "@Deprecated",
+            "protected",
+            "final"
+          ],
+          "types": [
+            "byte"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    _PAD: int = BaseNCodec._PAD_DEFAULT"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 34.24021100997925,
+          "generation_timestamp": "2025-11-07T15:20:39.882405",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    _PAD: int = ",
+            ""
+          ]
+        },
+        "284-284:pad": {
+          "start": 284,
+          "end": 284,
+          "enum_constant": false,
+          "body": [
+            "protected final byte pad;"
+          ],
+          "modifiers": [
+            "protected",
+            "final"
+          ],
+          "types": [
+            "byte"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "byte": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    _pad: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    _pad: int = 0"
+          ]
+        },
+        "287-287:unencodedBlockSize": {
+          "start": 287,
+          "end": 287,
+          "enum_constant": false,
+          "body": [
+            "private final int unencodedBlockSize;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __unencodedBlockSize: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __unencodedBlockSize: int = 0"
+          ]
+        },
+        "290-290:encodedBlockSize": {
+          "start": 290,
+          "end": 290,
+          "enum_constant": false,
+          "body": [
+            "private final int encodedBlockSize;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __encodedBlockSize: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __encodedBlockSize: int = 0"
+          ]
+        },
+        "296-296:lineLength": {
+          "start": 296,
+          "end": 296,
+          "enum_constant": false,
+          "body": [
+            "protected final int lineLength;"
+          ],
+          "modifiers": [
+            "protected",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    _lineLength: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    _lineLength: int = 0"
+          ]
+        },
+        "299-299:chunkSeparatorLength": {
+          "start": 299,
+          "end": 299,
+          "enum_constant": false,
+          "body": [
+            "private final int chunkSeparatorLength;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __chunkSeparatorLength: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __chunkSeparatorLength: int = 0"
+          ]
+        },
+        "319-319:decodingPolicy": {
+          "start": 319,
+          "end": 319,
+          "enum_constant": false,
+          "body": [
+            "private final CodecPolicy decodingPolicy;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "CodecPolicy"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CodecPolicy": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodecPolicy has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __decodingPolicy: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __decodingPolicy: object = None"
+          ]
+        }
+      },
+      "python_class_declaration": "class BaseNCodec(BinaryEncoder, BinaryDecoder, ABC):\n\n"
+    },
+    "57-122:Context": {
+      "start": 57,
+      "end": 122,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "static"
+      ],
+      "nested_inside": "48-687:BaseNCodec",
+      "nests": [],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "99-99:Context": {
+          "start": 99,
+          "end": 99,
+          "body": [
+            "Context() {}"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [],
+          "body_types": [],
+          "signature": "Context()",
+          "parameters": [],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "<init>()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self) -> None:",
+            "        pass"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/codec/binary/BaseNCodecInputStream_ESTest.py::BaseNCodecInputStream_ESTest::test09": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-codec/src/test/org/apache/commons/codec/binary/BaseNCodecInputStream_ESTest.py\", line 73, in test09\n    pytest.fail(\"Expecting exception: NullPointerException\")\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/site-packages/_pytest/outcomes.py\", line 177, in fail\n    raise Failed(msg=reason, pytrace=pytrace)\nFailed: Expecting exception: NullPointerException",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+                  "class_name": "57-122:Context",
+                  "fragment_name": "99-99:Context"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodecInputStream",
+                  "class_name": "34-221:BaseNCodecInputStream",
+                  "fragment_name": "46-52:BaseNCodecInputStream"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodecInputStream",
+                  "class_name": "34-221:BaseNCodecInputStream",
+                  "fragment_name": "76-78:isStrictDecoding"
+                },
+                {
+                  "schema_name": "commons-codec.src.test.org.apache.commons.codec.binary.BaseNCodecInputStream_ESTest",
+                  "class_name": "23-386:BaseNCodecInputStream_ESTest",
+                  "fragment_name": "164-179:test09"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/codec/binary/Base64OutputStream_ESTest.py::Base64OutputStream_ESTest::test4": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-codec/src/test/org/apache/commons/codec/binary/Base64OutputStream_ESTest.py\", line 42, in test4\n    base64OutputStream0 = Base64OutputStream(\n                          ^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-codec/src/main/org/apache/commons/codec/binary/Base64OutputStream.py\", line 38, in __init__\n    super().__init__(out, Base64(), doEncode)\n                          ^^^^^^^^\nTypeError: Base64.__init__() missing 4 required positional arguments: 'lineLength', 'lineSeparator', 'urlSafe', and 'decodingPolicy'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+                  "class_name": "57-122:Context",
+                  "fragment_name": "99-99:Context"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.Base64OutputStream",
+                  "class_name": "64-132:Base64OutputStream",
+                  "fragment_name": "124-131:Base64OutputStream"
+                },
+                {
+                  "schema_name": "commons-codec.src.test.org.apache.commons.codec.binary.Base64OutputStream_ESTest",
+                  "class_name": "32-89:Base64OutputStream_ESTest",
+                  "fragment_name": "82-88:test4"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/codec/binary/Base64OutputStream_ESTest.py::Base64OutputStream_ESTest::test0": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-codec/src/test/org/apache/commons/codec/binary/Base64OutputStream_ESTest.py\", line 30, in test0\n    pytest.fail(\"Expecting exception: IllegalArgumentException\")\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/site-packages/_pytest/outcomes.py\", line 177, in fail\n    raise Failed(msg=reason, pytrace=pytrace)\nFailed: Expecting exception: IllegalArgumentException\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-codec/src/test/org/apache/commons/codec/binary/Base64OutputStream_ESTest.py\", line 31, in test0\n    except IllegalArgumentException as e:\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nNameError: name 'IllegalArgumentException' is not defined",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.Base64",
+                  "class_name": "54-787:Base64",
+                  "fragment_name": "465-467:Base642"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+                  "class_name": "57-122:Context",
+                  "fragment_name": "99-99:Context"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.Base64OutputStream",
+                  "class_name": "64-132:Base64OutputStream",
+                  "fragment_name": "101-107:Base64OutputStream2"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodecOutputStream",
+                  "class_name": "39-184:BaseNCodecOutputStream",
+                  "fragment_name": "56-61:BaseNCodecOutputStream"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodecOutputStream",
+                  "class_name": "39-184:BaseNCodecOutputStream",
+                  "fragment_name": "73-78:close"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodecOutputStream",
+                  "class_name": "39-184:BaseNCodecOutputStream",
+                  "fragment_name": "86-92:eof"
+                },
+                {
+                  "schema_name": "commons-codec.src.test.org.apache.commons.codec.binary.Base64OutputStream_ESTest",
+                  "class_name": "32-89:Base64OutputStream_ESTest",
+                  "fragment_name": "34-49:test0"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/codec/binary/Base64OutputStream_ESTest.py::Base64OutputStream_ESTest::test3": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-codec/src/test/org/apache/commons/codec/binary/Base64OutputStream_ESTest.py\", line 47, in test3\n    baseNCodecOutputStream0 = Base64OutputStream.Base64OutputStream2(\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-codec/src/main/org/apache/commons/codec/binary/Base64OutputStream.py\", line 27, in Base64OutputStream2\n    return BaseNCodecOutputStream(\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-codec/src/main/org/apache/commons/codec/binary/BaseNCodecOutputStream.py\", line 27, in __init__\n    super().__init__(output)\nAttributeError: 'NoneType' object has no attribute 'writable'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.Base64",
+                  "class_name": "54-787:Base64",
+                  "fragment_name": "465-467:Base642"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodec",
+                  "class_name": "57-122:Context",
+                  "fragment_name": "99-99:Context"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.Base64OutputStream",
+                  "class_name": "64-132:Base64OutputStream",
+                  "fragment_name": "101-107:Base64OutputStream2"
+                },
+                {
+                  "schema_name": "commons-codec.src.main.org.apache.commons.codec.binary.BaseNCodecOutputStream",
+                  "class_name": "39-184:BaseNCodecOutputStream",
+                  "fragment_name": "56-61:BaseNCodecOutputStream"
+                },
+                {
+                  "schema_name": "commons-codec.src.test.org.apache.commons.codec.binary.Base64OutputStream_ESTest",
+                  "class_name": "32-89:Base64OutputStream_ESTest",
+                  "fragment_name": "76-80:test3"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 39.706453800201416,
+          "generation_timestamp": "2025-11-08T01:08:54.296462",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "106-121:toString": {
+          "start": 106,
+          "end": 121,
+          "body": [
+            "@SuppressWarnings(\"boxing\") // OK to ignore boxing here",
+            "        @Override",
+            "        public String toString() {",
+            "            return String.format(",
+            "                    \"%s[buffer=%s, currentLinePos=%s, eof=%s, ibitWorkArea=%s, lbitWorkArea=%s, \"",
+            "                            + \"modulus=%s, pos=%s, readPos=%s]\",",
+            "                    this.getClass().getSimpleName(),",
+            "                    Arrays.toString(buffer),",
+            "                    currentLinePos,",
+            "                    eof,",
+            "                    ibitWorkArea,",
+            "                    lbitWorkArea,",
+            "                    modulus,",
+            "                    pos,",
+            "                    readPos);",
+            "        }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@SuppressWarnings(\"boxing\")",
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [],
+          "signature": "toString()",
+          "parameters": [],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "getClass()"
+            ],
+            [
+              "library",
+              "java.lang.Class",
+              "getSimpleName()"
+            ],
+            [
+              "library",
+              "java.util.Arrays",
+              "toString(byte[])"
+            ],
+            [
+              "library",
+              "java.lang.Integer",
+              "valueOf(int)"
+            ],
+            [
+              "library",
+              "java.lang.Boolean",
+              "valueOf(boolean)"
+            ],
+            [
+              "library",
+              "java.lang.Long",
+              "valueOf(long)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "format(java.lang.String,java.lang.Object[])"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def toString(self) -> str:",
+            "        return \"{}[buffer={}, currentLinePos={}, eof={}, ibitWorkArea={}, lbitWorkArea={}, modulus={}, pos={}, readPos={}]\".format(",
+            "            self.__class__.getSimpleName(),",
+            "            str(self.buffer),",
+            "            self.currentLinePos,",
+            "            self.eof,",
+            "            self.ibitWorkArea,",
+            "            self.lbitWorkArea,",
+            "            self.modulus,",
+            "            self.pos,",
+            "            self.readPos)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 73.54620051383972,
+          "generation_timestamp": "2025-11-08T01:30:03.518516",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def toString(self) -> str:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "63-63:ibitWorkArea": {
+          "start": 63,
+          "end": 63,
+          "enum_constant": false,
+          "body": [
+            "int ibitWorkArea;"
+          ],
+          "modifiers": [],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    ibitWorkArea: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    ibitWorkArea: int = 0"
+          ]
+        },
+        "69-69:lbitWorkArea": {
+          "start": 69,
+          "end": 69,
+          "enum_constant": false,
+          "body": [
+            "long lbitWorkArea;"
+          ],
+          "modifiers": [],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    lbitWorkArea: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    lbitWorkArea: int = 0"
+          ]
+        },
+        "72-72:buffer": {
+          "start": 72,
+          "end": 72,
+          "enum_constant": false,
+          "body": [
+            "byte[] buffer;"
+          ],
+          "modifiers": [],
+          "types": [
+            "byte[]"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "byte[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import BytesIO, SEEK_CUR\nimport pytest",
+                "translated_target_type": "BytesIO",
+                "reasoning": "In Python, the equivalent type for `byte[]` in Java is `BytesIO` from the `io` module. This class provides a stream of bytes that can be read and written to. It's used here because it has methods like `seek()` and `write()` which are similar to the ones used in the Java code.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    buffer: BytesIO = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    buffer: BytesIO = None"
+          ]
+        },
+        "75-75:pos": {
+          "start": 75,
+          "end": 75,
+          "enum_constant": false,
+          "body": [
+            "int pos;"
+          ],
+          "modifiers": [],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    pos: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    pos: int = 0"
+          ]
+        },
+        "78-78:readPos": {
+          "start": 78,
+          "end": 78,
+          "enum_constant": false,
+          "body": [
+            "int readPos;"
+          ],
+          "modifiers": [],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    readPos: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    readPos: int = 0"
+          ]
+        },
+        "84-84:eof": {
+          "start": 84,
+          "end": 84,
+          "enum_constant": false,
+          "body": [
+            "boolean eof;"
+          ],
+          "modifiers": [],
+          "types": [
+            "boolean"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    eof: bool = False"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    eof: bool = False"
+          ]
+        },
+        "91-91:currentLinePos": {
+          "start": 91,
+          "end": 91,
+          "enum_constant": false,
+          "body": [
+            "int currentLinePos;"
+          ],
+          "modifiers": [],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    currentLinePos: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    currentLinePos: int = 0"
+          ]
+        },
+        "97-97:modulus": {
+          "start": 97,
+          "end": 97,
+          "enum_constant": false,
+          "body": [
+            "int modulus;"
+          ],
+          "modifiers": [],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    modulus: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    modulus: int = 0"
+          ]
+        }
+      },
+      "python_class_declaration": "class Context:\n\n"
+    }
+  },
+  "import_map": {
+    "BinaryDecoder": "org.apache.commons.codec.BinaryDecoder",
+    "BinaryEncoder": "org.apache.commons.codec.BinaryEncoder",
+    "CodecPolicy": "org.apache.commons.codec.CodecPolicy",
+    "DecoderException": "org.apache.commons.codec.DecoderException",
+    "EncoderException": "org.apache.commons.codec.EncoderException",
+    "Arrays": "java.util.Arrays",
+    "Objects": "java.util.Objects"
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from abc import ABC",
+    "from io import BytesIO, SEEK_CUR\nimport pytest",
+    "from src.main.org.apache.commons.codec.BinaryDecoder import BinaryDecoder",
+    "from src.main.org.apache.commons.codec.BinaryEncoder import BinaryEncoder",
+    "from typing import Any, List"
+  ]
+}

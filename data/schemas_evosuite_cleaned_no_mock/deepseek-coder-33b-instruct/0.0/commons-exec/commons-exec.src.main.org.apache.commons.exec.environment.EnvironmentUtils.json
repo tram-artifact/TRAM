@@ -1,0 +1,1201 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-exec/src/main/java/org/apache/commons/exec/environment/EnvironmentUtils.java",
+  "imports": {
+    "20-20:import java.io.IOException;": {
+      "start": 20,
+      "end": 20,
+      "body": "import java.io.IOException;"
+    },
+    "21-21:import java.util.Map;": {
+      "start": 21,
+      "end": 21,
+      "body": "import java.util.Map;"
+    },
+    "22-22:import java.util.Objects;": {
+      "start": 22,
+      "end": 22,
+      "body": "import java.util.Objects;"
+    }
+  },
+  "classes": {
+    "27-98:EnvironmentUtils": {
+      "start": 27,
+      "end": 98,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "public"
+      ],
+      "nested_inside": "",
+      "nests": [],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "41-44:addVariableToEnvironment": {
+          "start": 41,
+          "end": 44,
+          "body": [
+            "public static void addVariableToEnvironment(final Map<String, String> environment, final String keyAndValue) {",
+            "        final String[] parsedVariable = parseEnvironmentVariable(keyAndValue);",
+            "        environment.put(parsedVariable[0], parsedVariable[1]);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "void"
+          ],
+          "body_types": [
+            "String[]"
+          ],
+          "signature": "addVariableToEnvironment(final Map<String, String> environment, final String keyAndValue)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Map<String, String>",
+              "name": "environment"
+            },
+            {
+              "modifier": "final",
+              "type": "String",
+              "name": "keyAndValue"
+            }
+          ],
+          "calls": [
+            [
+              "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+              "27-98:EnvironmentUtils",
+              "63-72:parseEnvironmentVariable"
+            ],
+            [
+              "library",
+              "java.util.Map",
+              "put(java.lang.Object,java.lang.Object)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "void": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "None",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "String[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java String array is a list of strings. The 'typing' module in Python provides support for type hints as specified by PEP 484. Here, we use List from typing to denote that it is a list and str inside the square brackets denotes that each element in the list is a string.",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Map<String, String>|environment": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|String|keyAndValue": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def addVariableToEnvironment(environment: object, keyAndValue: object) -> None:",
+            "        parsed_variable = EnvironmentUtils.__parseEnvironmentVariable(keyAndValue)",
+            "        environment[parsed_variable[0]] = parsed_variable[1]"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py::EnvironmentUtils_ESTest::test3": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py\", line 38, in test3\n    EnvironmentUtils.addVariableToEnvironment(hashMap0, \")|\")\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/EnvironmentUtils.py\", line 25, in addVariableToEnvironment\n    parsed_variable = EnvironmentUtils.__parseEnvironmentVariable(keyAndValue)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/EnvironmentUtils.py\", line 35, in __parseEnvironmentVariable\n    index = keyAndValue.indexOf(\"=\")\n            ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'indexOf'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py\", line 40, in test3\n    except IllegalArgumentException as e:\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nNameError: name 'IllegalArgumentException' is not defined",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "41-44:addVariableToEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "63-72:parseEnvironmentVariable"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtils_ESTest",
+                  "class_name": "15-73:EnvironmentUtils_ESTest",
+                  "fragment_name": "45-58:test3"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 14.06570315361023,
+          "generation_timestamp": "2025-11-09T07:33:26.222581",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def addVariableToEnvironment(environment: object, keyAndValue: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "53-55:getProcEnvironment": {
+          "start": 53,
+          "end": 55,
+          "body": [
+            "public static Map<String, String> getProcEnvironment() throws IOException {",
+            "        return ENVIRONMENT.getProcEnvironment();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "Map<String, String>"
+          ],
+          "body_types": [],
+          "signature": "getProcEnvironment()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+              "33-153:DefaultProcessingEnvironment",
+              "123-133:getProcEnvironment"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Map<String, String>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from collections import OrderedDict",
+                "translated_target_type": "OrderedDict[str, str]",
+                "reasoning": "In Python, the equivalent type to `Map<String, String>` in Java is `OrderedDict` from the collections module. This type maintains the same functionality as a map in Java, where each key maps to at most one value and cannot contain duplicate keys. The OrderedDict preserves the order of elements inserted into it, which is similar to LinkedHashMap in Java.",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def getProcEnvironment() -> OrderedDict[str, str]:",
+            "        return EnvironmentUtils.__ENVIRONMENT.getProcEnvironment()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py::EnvironmentUtils_ESTest::test1": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py\", line 33, in test1\n    map0 = EnvironmentUtils.getProcEnvironment()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/EnvironmentUtils.py\", line 30, in getProcEnvironment\n    return EnvironmentUtils.__ENVIRONMENT.getProcEnvironment()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 66, in getProcEnvironment\n    self._procEnvironment = self.__createEnvironmentMap()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 23, in __createEnvironmentMap\n    if OS.isFamilyWindows():\n       ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 78, in isFamilyWindows\n    return OS.__isFamily(OS.FAMILY_WINDOWS)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 38, in __isFamily\n    return OS().isOs(family, None, None, None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 102, in isOs\n    isWindows = OS.__OS_NAME.find(OS.FAMILY_WINDOWS) != -1\n                ^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'find'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "101-103:isFamily"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "191-193:isFamilyWindows"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "232-305:isOs"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "320-321:OS"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "53-55:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "43-48:createEnvironmentMap"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "123-133:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtils_ESTest",
+                  "class_name": "15-73:EnvironmentUtils_ESTest",
+                  "fragment_name": "24-37:test1"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py::EnvironmentUtils_ESTest::test4": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py\", line 65, in test4\n    map0 = EnvironmentUtils.getProcEnvironment()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/EnvironmentUtils.py\", line 30, in getProcEnvironment\n    return EnvironmentUtils.__ENVIRONMENT.getProcEnvironment()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 66, in getProcEnvironment\n    self._procEnvironment = self.__createEnvironmentMap()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 23, in __createEnvironmentMap\n    if OS.isFamilyWindows():\n       ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 78, in isFamilyWindows\n    return OS.__isFamily(OS.FAMILY_WINDOWS)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 38, in __isFamily\n    return OS().isOs(family, None, None, None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 102, in isOs\n    isWindows = OS.__OS_NAME.find(OS.FAMILY_WINDOWS) != -1\n                ^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'find'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "101-103:isFamily"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "191-193:isFamilyWindows"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "232-305:isOs"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "320-321:OS"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "53-55:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "43-48:createEnvironmentMap"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "123-133:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtils_ESTest",
+                  "class_name": "15-73:EnvironmentUtils_ESTest",
+                  "fragment_name": "60-65:test4"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py::EnvironmentUtils_ESTest::test5": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py\", line 74, in test5\n    map0 = EnvironmentUtils.getProcEnvironment()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/EnvironmentUtils.py\", line 30, in getProcEnvironment\n    return EnvironmentUtils.__ENVIRONMENT.getProcEnvironment()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 66, in getProcEnvironment\n    self._procEnvironment = self.__createEnvironmentMap()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 23, in __createEnvironmentMap\n    if OS.isFamilyWindows():\n       ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 78, in isFamilyWindows\n    return OS.__isFamily(OS.FAMILY_WINDOWS)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 38, in __isFamily\n    return OS().isOs(family, None, None, None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 102, in isOs\n    isWindows = OS.__OS_NAME.find(OS.FAMILY_WINDOWS) != -1\n                ^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'find'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "101-103:isFamily"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "191-193:isFamilyWindows"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "232-305:isOs"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "320-321:OS"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "53-55:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "43-48:createEnvironmentMap"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "123-133:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtils_ESTest",
+                  "class_name": "15-73:EnvironmentUtils_ESTest",
+                  "fragment_name": "67-72:test5"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/exec/util/MapUtilTest.py::MapUtilTest::testMergeMap": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/util/MapUtilTest.py\", line 36, in testMergeMap\n    procEnvironment = EnvironmentUtils.getProcEnvironment()\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/EnvironmentUtils.py\", line 30, in getProcEnvironment\n    return EnvironmentUtils.__ENVIRONMENT.getProcEnvironment()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 66, in getProcEnvironment\n    self._procEnvironment = self.__createEnvironmentMap()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 23, in __createEnvironmentMap\n    if OS.isFamilyWindows():\n       ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 78, in isFamilyWindows\n    return OS.__isFamily(OS.FAMILY_WINDOWS)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 38, in __isFamily\n    return OS().isOs(family, None, None, None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 102, in isOs\n    isWindows = OS.__OS_NAME.find(OS.FAMILY_WINDOWS) != -1\n                ^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'find'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "101-103:isFamily"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "191-193:isFamilyWindows"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "232-305:isOs"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "320-321:OS"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "53-55:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "43-48:createEnvironmentMap"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "123-133:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.util.MapUtilTest",
+                  "class_name": "31-79:MapUtilTest",
+                  "fragment_name": "54-64:testMergeMap"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtilsTest.py::EnvironmentUtilsTest::testCaseInsensitiveVariableLookup": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtilsTest.py\", line 21, in testCaseInsensitiveVariableLookup\n    procEnvironment = EnvironmentUtils.getProcEnvironment()\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/EnvironmentUtils.py\", line 30, in getProcEnvironment\n    return EnvironmentUtils.__ENVIRONMENT.getProcEnvironment()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 66, in getProcEnvironment\n    self._procEnvironment = self.__createEnvironmentMap()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 23, in __createEnvironmentMap\n    if OS.isFamilyWindows():\n       ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 78, in isFamilyWindows\n    return OS.__isFamily(OS.FAMILY_WINDOWS)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 38, in __isFamily\n    return OS().isOs(family, None, None, None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 102, in isOs\n    isWindows = OS.__OS_NAME.find(OS.FAMILY_WINDOWS) != -1\n                ^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'find'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "101-103:isFamily"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "191-193:isFamilyWindows"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "232-305:isOs"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "320-321:OS"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "53-55:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "43-48:createEnvironmentMap"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "123-133:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtilsTest",
+                  "class_name": "39-147:EnvironmentUtilsTest",
+                  "fragment_name": "47-53:testCaseInsensitiveVariableLookup"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtilsTest.py::EnvironmentUtilsTest::testGetProcEnvironment": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtilsTest.py\", line 31, in testGetProcEnvironment\n    proc_environment = EnvironmentUtils.getProcEnvironment()\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/EnvironmentUtils.py\", line 30, in getProcEnvironment\n    return EnvironmentUtils.__ENVIRONMENT.getProcEnvironment()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 66, in getProcEnvironment\n    self._procEnvironment = self.__createEnvironmentMap()\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/DefaultProcessingEnvironment.py\", line 23, in __createEnvironmentMap\n    if OS.isFamilyWindows():\n       ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 78, in isFamilyWindows\n    return OS.__isFamily(OS.FAMILY_WINDOWS)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 38, in __isFamily\n    return OS().isOs(family, None, None, None)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/OS.py\", line 102, in isOs\n    isWindows = OS.__OS_NAME.find(OS.FAMILY_WINDOWS) != -1\n                ^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'find'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "101-103:isFamily"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "191-193:isFamilyWindows"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "232-305:isOs"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.OS",
+                  "class_name": "27-322:OS",
+                  "fragment_name": "320-321:OS"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "53-55:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "43-48:createEnvironmentMap"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment",
+                  "class_name": "33-153:DefaultProcessingEnvironment",
+                  "fragment_name": "123-133:getProcEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtilsTest",
+                  "class_name": "39-147:EnvironmentUtilsTest",
+                  "fragment_name": "60-72:testGetProcEnvironment"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 20.109297037124634,
+          "generation_timestamp": "2025-11-09T09:47:39.569771",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def getProcEnvironment() -> OrderedDict[str, str]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "63-72:parseEnvironmentVariable": {
+          "start": 63,
+          "end": 72,
+          "body": [
+            "private static String[] parseEnvironmentVariable(final String keyAndValue) {",
+            "        final int index = keyAndValue.indexOf('=');",
+            "        if (index == -1) {",
+            "            throw new IllegalArgumentException(\"Environment variable for this platform must contain an equals sign ('=')\");",
+            "        }",
+            "        final String[] result = new String[2];",
+            "        result[0] = keyAndValue.substring(0, index);",
+            "        result[1] = keyAndValue.substring(index + 1);",
+            "        return result;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private",
+            "static"
+          ],
+          "return_types": [
+            "String[]"
+          ],
+          "body_types": [
+            "int",
+            "IllegalArgumentException",
+            "String[]",
+            "String"
+          ],
+          "signature": "parseEnvironmentVariable(final String keyAndValue)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "String",
+              "name": "keyAndValue"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.String",
+              "indexOf(int)"
+            ],
+            [
+              "library",
+              "java.lang.IllegalArgumentException",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "substring(int,int)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "substring(int)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "String[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java String array is a list of strings. The 'typing' module in Python provides support for type hints as specified by PEP 484. Here, we use List from typing to denote that it is a list and str inside the square brackets denotes that each element in the list is a string.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "IllegalArgumentException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Union",
+                "translated_target_type": "Union[bool, str]",
+                "reasoning": "In the Java code provided, the method `getBoolean(String name)` is trying to get a system property and convert it into a boolean. If the property value cannot be converted into a boolean or if the property does not exist, an exception is caught and ignored. In Python, we can use the `Union` type from the typing module to indicate that the method may return either a boolean or a string (if the property does not exist). The Union type is used to specify that the function could potentially return one of several types.",
+                "prompt": ""
+              },
+              "String[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java String array is a list of strings. The 'typing' module in Python provides support for type hints as specified by PEP 484. Here, we use List from typing to denote that it is a list and str inside the square brackets denotes that each element in the list is a string.",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|String|keyAndValue": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def __parseEnvironmentVariable(keyAndValue: object) -> List[str]:",
+            "        index = keyAndValue.indexOf('=')",
+            "        if index == -1:",
+            "            raise IllegalArgumentException(\"Environment variable for this platform must contain an equals sign ('=')\")",
+            "        result = [None]*2",
+            "        result[0] = keyAndValue[:index]",
+            "        result[1] = keyAndValue[index+1:]",
+            "        return result"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py::EnvironmentUtils_ESTest::test3": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py\", line 38, in test3\n    EnvironmentUtils.addVariableToEnvironment(hashMap0, \")|\")\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/EnvironmentUtils.py\", line 25, in addVariableToEnvironment\n    parsed_variable = EnvironmentUtils.__parseEnvironmentVariable(keyAndValue)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/main/org/apache/commons/exec/environment/EnvironmentUtils.py\", line 35, in __parseEnvironmentVariable\n    index = keyAndValue.indexOf(\"=\")\n            ^^^^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'indexOf'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py\", line 40, in test3\n    except IllegalArgumentException as e:\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nNameError: name 'IllegalArgumentException' is not defined",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "41-44:addVariableToEnvironment"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "63-72:parseEnvironmentVariable"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtils_ESTest",
+                  "class_name": "15-73:EnvironmentUtils_ESTest",
+                  "fragment_name": "45-58:test3"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 15.605297088623047,
+          "generation_timestamp": "2025-11-09T07:33:12.031016",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def __parseEnvironmentVariable(keyAndValue: object) -> List[str]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "74-76:toString": {
+          "start": 74,
+          "end": 76,
+          "body": [
+            "private static String toString(final String value) {",
+            "        return Objects.toString(value, \"\");",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private",
+            "static"
+          ],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [],
+          "signature": "toString(final String value)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "String",
+              "name": "value"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.util.Objects",
+              "toString(java.lang.Object,java.lang.String)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|String|value": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def __toString(value: object) -> str:",
+            "        return value if value is not None else \"\""
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 12.925422668457031,
+          "generation_timestamp": "2025-11-09T07:34:01.500954",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def __toString(value: object) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "84-89:toStrings": {
+          "start": 84,
+          "end": 89,
+          "body": [
+            "public static String[] toStrings(final Map<String, String> environment) {",
+            "        if (environment == null) {",
+            "            return null;",
+            "        }",
+            "        return environment.entrySet().stream().map(e -> toString(e.getKey()) + \"=\" + toString(e.getValue())).toArray(String[]::new);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "String[]"
+          ],
+          "body_types": [
+            "String[]"
+          ],
+          "signature": "toStrings(final Map<String, String> environment)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Map<String, String>",
+              "name": "environment"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.util.Map",
+              "entrySet()"
+            ],
+            [
+              "library",
+              "java.util.Set",
+              "stream()"
+            ],
+            [
+              "library",
+              "java.util.function.Function",
+              "apply()"
+            ],
+            [
+              "library",
+              "java.util.stream.Stream",
+              "map(java.util.function.Function)"
+            ],
+            [
+              "library",
+              "java.util.function.IntFunction",
+              "apply()"
+            ],
+            [
+              "library",
+              "java.util.stream.Stream",
+              "toArray(java.util.function.IntFunction)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "String[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java String array is a list of strings. The 'typing' module in Python provides support for type hints as specified by PEP 484. Here, we use List from typing to denote that it is a list and str inside the square brackets denotes that each element in the list is a string.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "String[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java String array is a list of strings. The 'typing' module in Python provides support for type hints as specified by PEP 484. Here, we use List from typing to denote that it is a list and str inside the square brackets denotes that each element in the list is a string.",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Map<String, String>|environment": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def toStrings(environment: object) -> List[str]:",
+            "        if environment is None:",
+            "            return None",
+            "        return [f\"{k}={v}\" for k, v in environment.items()]"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py::EnvironmentUtils_ESTest::test0": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "84-89:toStrings"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtils_ESTest",
+                  "class_name": "15-73:EnvironmentUtils_ESTest",
+                  "fragment_name": "17-22:test0"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtils_ESTest.py::EnvironmentUtils_ESTest::test2": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "84-89:toStrings"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtils_ESTest",
+                  "class_name": "15-73:EnvironmentUtils_ESTest",
+                  "fragment_name": "39-43:test2"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtilsTest.py::EnvironmentUtilsTest::testToStrings": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "84-89:toStrings"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "94-96:EnvironmentUtils"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtilsTest",
+                  "class_name": "39-147:EnvironmentUtilsTest",
+                  "fragment_name": "106-121:testToStrings"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtilsTest.py::EnvironmentUtilsTest::testToStringWithNullKey": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtilsTest.py\", line 51, in testToStringWithNullKey\n    self.assertEqual(\"=TheNullKey\", strings[0])\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 873, in assertEqual\n    assertion_func(first, second, msg=msg)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 1253, in assertMultiLineEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 703, in fail\n    raise self.failureException(msg)\nAssertionError: '=TheNullKey' != 'None=TheNullKey'\n- =TheNullKey\n+ None=TheNullKey\n? ++++",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "84-89:toStrings"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtilsTest",
+                  "class_name": "39-147:EnvironmentUtilsTest",
+                  "fragment_name": "126-133:testToStringWithNullKey"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtilsTest.py::EnvironmentUtilsTest::testToStringWithNullValue": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-exec/src/test/org/apache/commons/exec/environment/EnvironmentUtilsTest.py\", line 62, in testToStringWithNullValue\n    self.assertEqual(\"key=\", strings[0])\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 873, in assertEqual\n    assertion_func(first, second, msg=msg)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 1253, in assertMultiLineEqual\n    self.fail(self._formatMessage(msg, standardMsg))\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 703, in fail\n    raise self.failureException(msg)\nAssertionError: 'key=' != 'key=None'\n- key=\n+ key=None",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "84-89:toStrings"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtilsTest",
+                  "class_name": "39-147:EnvironmentUtilsTest",
+                  "fragment_name": "138-145:testToStringWithNullValue"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 15.954790830612183,
+          "generation_timestamp": "2025-11-09T07:34:17.583397",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def toStrings(environment: object) -> List[str]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "94-96:EnvironmentUtils": {
+          "start": 94,
+          "end": 96,
+          "body": [
+            "private EnvironmentUtils() {",
+            "        // empty",
+            "    }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [],
+          "body_types": [],
+          "signature": "EnvironmentUtils()",
+          "parameters": [],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "<init>()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self) -> None:",
+            "        pass"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/exec/environment/EnvironmentUtilsTest.py::EnvironmentUtilsTest::testToStrings": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "84-89:toStrings"
+                },
+                {
+                  "schema_name": "commons-exec.src.main.org.apache.commons.exec.environment.EnvironmentUtils",
+                  "class_name": "27-98:EnvironmentUtils",
+                  "fragment_name": "94-96:EnvironmentUtils"
+                },
+                {
+                  "schema_name": "commons-exec.src.test.org.apache.commons.exec.environment.EnvironmentUtilsTest",
+                  "class_name": "39-147:EnvironmentUtilsTest",
+                  "fragment_name": "106-121:testToStrings"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 15.85176420211792,
+          "generation_timestamp": "2025-11-09T07:35:21.155902",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self) -> None:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "29-29:ENVIRONMENT": {
+          "start": 29,
+          "end": 29,
+          "enum_constant": false,
+          "body": [
+            "private static final DefaultProcessingEnvironment ENVIRONMENT;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "DefaultProcessingEnvironment"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "DefaultProcessingEnvironment": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type DefaultProcessingEnvironment has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __ENVIRONMENT: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __ENVIRONMENT: object = None"
+          ]
+        }
+      },
+      "static_initializers": {
+        "31-33:run_static_init": {
+          "start": 31,
+          "end": 33,
+          "body": [
+            "static {",
+            "        ENVIRONMENT = new DefaultProcessingEnvironment();",
+            "    }"
+          ],
+          "type_translations": {},
+          "translation": [
+            "    def run_static_init():",
+            "        from src.main.org.apache.commons.exec.environment.DefaultProcessingEnvironment import DefaultProcessingEnvironment",
+            "        EnvironmentUtils.__ENVIRONMENT = DefaultProcessingEnvironment()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 18.54546546936035,
+          "generation_timestamp": "2025-11-09T05:45:35.521533",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": []
+        }
+      },
+      "python_class_declaration": "class EnvironmentUtils:\n\n"
+    }
+  },
+  "import_map": {
+    "IOException": "java.io.IOException",
+    "Map": "java.util.Map",
+    "Objects": "java.util.Objects"
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from collections import OrderedDict",
+    "from typing import List",
+    "from typing import Union"
+  ]
+}

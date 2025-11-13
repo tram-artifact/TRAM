@@ -1,0 +1,3963 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-validator/src/main/java/org/apache/commons/validator/routines/UrlValidator.java",
+  "imports": {
+    "19-19:import java.io.Serializable;": {
+      "start": 19,
+      "end": 19,
+      "body": "import java.io.Serializable;"
+    },
+    "20-20:import java.net.URI;": {
+      "start": 20,
+      "end": 20,
+      "body": "import java.net.URI;"
+    },
+    "21-21:import java.net.URISyntaxException;": {
+      "start": 21,
+      "end": 21,
+      "body": "import java.net.URISyntaxException;"
+    },
+    "22-22:import java.util.Collections;": {
+      "start": 22,
+      "end": 22,
+      "body": "import java.util.Collections;"
+    },
+    "23-23:import java.util.HashSet;": {
+      "start": 23,
+      "end": 23,
+      "body": "import java.util.HashSet;"
+    },
+    "24-24:import java.util.Locale;": {
+      "start": 24,
+      "end": 24,
+      "body": "import java.util.Locale;"
+    },
+    "25-25:import java.util.Set;": {
+      "start": 25,
+      "end": 25,
+      "body": "import java.util.Set;"
+    },
+    "26-26:import java.util.regex.Matcher;": {
+      "start": 26,
+      "end": 26,
+      "body": "import java.util.regex.Matcher;"
+    },
+    "27-27:import java.util.regex.Pattern;": {
+      "start": 27,
+      "end": 27,
+      "body": "import java.util.regex.Pattern;"
+    }
+  },
+  "classes": {
+    "74-542:UrlValidator": {
+      "start": 74,
+      "end": 542,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "public"
+      ],
+      "nested_inside": "",
+      "nests": [],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "165-167:getInstance": {
+          "start": 165,
+          "end": 167,
+          "body": [
+            "public static UrlValidator getInstance() {",
+            "        return DEFAULT_URL_VALIDATOR;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "UrlValidator"
+          ],
+          "body_types": [],
+          "signature": "getInstance()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "UrlValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type UrlValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def getInstance() -> object:",
+            "        return UrlValidator.__DEFAULT_URL_VALIDATOR"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 46.6561803817749,
+          "generation_timestamp": "2025-11-07T21:19:42.449832",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def getInstance() -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "172-200:UrlValidator": {
+          "start": 172,
+          "end": 200,
+          "body": [
+            "public UrlValidator(",
+            "            String[] schemes,",
+            "            RegexValidator authorityValidator,",
+            "            long options,",
+            "            DomainValidator domainValidator) {",
+            "        this.options = options;",
+            "        if (domainValidator == null) {",
+            "            throw new IllegalArgumentException(\"DomainValidator must not be null\");",
+            "        }",
+            "        if (domainValidator.isAllowLocal() != ((options & ALLOW_LOCAL_URLS) > 0)) {",
+            "            throw new IllegalArgumentException(",
+            "                    \"DomainValidator disagrees with ALLOW_LOCAL_URLS setting\");",
+            "        }",
+            "        this.domainValidator = domainValidator;",
+            "",
+            "        if (isOn0(ALLOW_ALL_SCHEMES)) {",
+            "            allowedSchemes = Collections.emptySet();",
+            "        } else {",
+            "            if (schemes == null) {",
+            "                schemes = DEFAULT_SCHEMES;",
+            "            }",
+            "            allowedSchemes = new HashSet<>(schemes.length);",
+            "            for (int i = 0; i < schemes.length; i++) {",
+            "                allowedSchemes.add(schemes[i].toLowerCase(Locale.ENGLISH));",
+            "            }",
+            "        }",
+            "",
+            "        this.authorityValidator = authorityValidator;",
+            "    }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [],
+          "body_types": [
+            "IllegalArgumentException",
+            "HashSet<>",
+            "int"
+          ],
+          "signature": "UrlValidator( String[] schemes,  RegexValidator authorityValidator,  long options,  DomainValidator domainValidator)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String[]",
+              "name": "schemes"
+            },
+            {
+              "modifier": "",
+              "type": "RegexValidator",
+              "name": "authorityValidator"
+            },
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "options"
+            },
+            {
+              "modifier": "",
+              "type": "DomainValidator",
+              "name": "domainValidator"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "<init>()"
+            ],
+            [
+              "library",
+              "java.lang.IllegalArgumentException",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.DomainValidator",
+              "55-2190:DomainValidator",
+              "342-344:isAllowLocal"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "516-518:isOn0"
+            ],
+            [
+              "library",
+              "java.util.Collections",
+              "emptySet()"
+            ],
+            [
+              "library",
+              "java.util.HashSet",
+              "<init>(int)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "toLowerCase(java.util.Locale)"
+            ],
+            [
+              "library",
+              "java.util.Set",
+              "add(java.lang.Object)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {
+              "IllegalArgumentException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Union",
+                "translated_target_type": "Union[bool, str]",
+                "reasoning": "In the Java code provided, the method `getBoolean(String name)` is trying to get a system property and convert it into a boolean. If the property value cannot be converted into a boolean or if the property does not exist, an exception is caught and ignored. In Python, we can use the `Union` type from the typing module to indicate that the method may return either a boolean or a string (if the property does not exist). The Union type is used to specify that the function could potentially return one of several types.",
+                "prompt": ""
+              },
+              "HashSet<>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Set",
+                "translated_target_type": "Set[str]",
+                "reasoning": "In Python, the equivalent type to Java's `HashSet<>` is a set. In this case, it appears that the HashSet is being used as a Set of Strings (`Set[str]`). The `<>` in Java are replaced with square brackets and the type inside them in Python.",
+                "prompt": ""
+              },
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String[]|schemes": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|RegexValidator|authorityValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|long|options": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|DomainValidator|domainValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self, schemes: object, authorityValidator: object, options: object, domainValidator: object) -> None:",
+            "        from src.main.org.apache.commons.validator.routines.DomainValidator import DomainValidator",
+            "        self.__options = options",
+            "",
+            "        if isinstance(domainValidator, DomainValidator):",
+            "            if not domainValidator.isAllowLocal() == ((self.__options & UrlValidator.ALLOW_LOCAL_URLS) > 0):",
+            "                raise IllegalArgumentException(\"DomainValidator disagrees with ALLOW_LOCAL_URLS setting\")",
+            "        else:",
+            "            raise IllegalArgumentException(\"DomainValidator must not be null\")",
+            "        ",
+            "        self.__domainValidator = domainValidator",
+            "",
+            "        if self.__isOn0(UrlValidator.ALLOW_ALL_SCHEMES):",
+            "            self.__allowedSchemes = set()",
+            "        else:",
+            "            if schemes is None:",
+            "                schemes = UrlValidator.__DEFAULT_SCHEMES",
+            "            ",
+            "            self.__allowedSchemes = set([scheme.lower() for scheme in schemes])",
+            "        ",
+            "        self.__authorityValidator = authorityValidator"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 39.7517306804657,
+          "generation_timestamp": "2025-11-08T06:23:32.901128",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self, schemes: object, authorityValidator: object, options: object, domainValidator: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "202-209:UrlValidator1": {
+          "start": 202,
+          "end": 209,
+          "body": [
+            "public static UrlValidator UrlValidator1(",
+            "            String[] schemes, RegexValidator authorityValidator, long options) {",
+            "        return new UrlValidator(",
+            "                schemes,",
+            "                authorityValidator,",
+            "                options,",
+            "                DomainValidator.getInstance1(isOn1(ALLOW_LOCAL_URLS, options)));",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "UrlValidator"
+          ],
+          "body_types": [
+            "UrlValidator"
+          ],
+          "signature": "UrlValidator1( String[] schemes,  RegexValidator authorityValidator,  long options)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String[]",
+              "name": "schemes"
+            },
+            {
+              "modifier": "",
+              "type": "RegexValidator",
+              "name": "authorityValidator"
+            },
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "options"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "528-530:isOn1"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.DomainValidator",
+              "55-2190:DomainValidator",
+              "115-121:getInstance1"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "172-200:UrlValidator"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "UrlValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type UrlValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "UrlValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type UrlValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String[]|schemes": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|RegexValidator|authorityValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|long|options": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def UrlValidator1(schemes: object, authorityValidator: object, options: object) -> object:",
+            "        from src.main.org.apache.commons.validator.routines.DomainValidator import DomainValidator",
+            "        return UrlValidator(",
+            "            schemes,",
+            "            authorityValidator,",
+            "            options,",
+            "            DomainValidator.getInstance1(UrlValidator.__isOn1(UrlValidator.ALLOW_LOCAL_URLS, options))",
+            "        )"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 32.60639142990112,
+          "generation_timestamp": "2025-11-08T06:27:40.433496",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def UrlValidator1(schemes: object, authorityValidator: object, options: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "211-213:UrlValidator2": {
+          "start": 211,
+          "end": 213,
+          "body": [
+            "public static UrlValidator UrlValidator2(RegexValidator authorityValidator, long options) {",
+            "        return UrlValidator1(null, authorityValidator, options);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "UrlValidator"
+          ],
+          "body_types": [],
+          "signature": "UrlValidator2( RegexValidator authorityValidator,  long options)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "RegexValidator",
+              "name": "authorityValidator"
+            },
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "options"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "202-209:UrlValidator1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "UrlValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type UrlValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|RegexValidator|authorityValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|long|options": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def UrlValidator2(authorityValidator: object, options: object) -> object:",
+            "        return UrlValidator1(None, authorityValidator, options)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 29.150346755981445,
+          "generation_timestamp": "2025-11-08T06:28:32.505314",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def UrlValidator2(authorityValidator: object, options: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "215-217:UrlValidator3": {
+          "start": 215,
+          "end": 217,
+          "body": [
+            "public static UrlValidator UrlValidator3(String[] schemes, long options) {",
+            "        return UrlValidator1(schemes, null, options);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "UrlValidator"
+          ],
+          "body_types": [],
+          "signature": "UrlValidator3( String[] schemes,  long options)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String[]",
+              "name": "schemes"
+            },
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "options"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "202-209:UrlValidator1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "UrlValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type UrlValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|String[]|schemes": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|long|options": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def UrlValidator3(schemes: object, options: object) -> object:",
+            "        return UrlValidator.UrlValidator1(schemes, None, options)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 29.329689502716064,
+          "generation_timestamp": "2025-11-08T06:29:11.862135",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def UrlValidator3(schemes: object, options: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "219-221:UrlValidator4": {
+          "start": 219,
+          "end": 221,
+          "body": [
+            "public static UrlValidator UrlValidator4(long options) {",
+            "        return UrlValidator1(null, null, options);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "UrlValidator"
+          ],
+          "body_types": [],
+          "signature": "UrlValidator4( long options)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "options"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "202-209:UrlValidator1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "UrlValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type UrlValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|long|options": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def UrlValidator4(options: object) -> object:",
+            "        return UrlValidator.UrlValidator1(None, None, options)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 28.721306562423706,
+          "generation_timestamp": "2025-11-08T06:30:32.027616",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def UrlValidator4(options: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "223-225:UrlValidator5": {
+          "start": 223,
+          "end": 225,
+          "body": [
+            "public static UrlValidator UrlValidator5(String[] schemes) {",
+            "        return UrlValidator3(schemes, 0L);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "UrlValidator"
+          ],
+          "body_types": [],
+          "signature": "UrlValidator5( String[] schemes)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String[]",
+              "name": "schemes"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "215-217:UrlValidator3"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "UrlValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type UrlValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|String[]|schemes": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def UrlValidator5(schemes: object) -> object:",
+            "        def add(self, a: int, b: int) -> int:",
+            "            return a + b"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 33.51802444458008,
+          "generation_timestamp": "2025-11-08T06:31:05.650420",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def UrlValidator5(schemes: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "227-229:UrlValidator6": {
+          "start": 227,
+          "end": 229,
+          "body": [
+            "public static UrlValidator UrlValidator6() {",
+            "        return UrlValidator5(null);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "UrlValidator"
+          ],
+          "body_types": [],
+          "signature": "UrlValidator6()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "223-225:UrlValidator5"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "UrlValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type UrlValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def UrlValidator6() -> object:",
+            "        return UrlValidator5(None)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.938706636428833,
+          "generation_timestamp": "2025-11-08T06:31:53.074442",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def UrlValidator6() -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "297-340:isValid": {
+          "start": 297,
+          "end": 340,
+          "body": [
+            "public boolean isValid(String value) {",
+            "        if (value == null) {",
+            "            return false;",
+            "        }",
+            "",
+            "        URI uri; // ensure value is a valid URI",
+            "        try {",
+            "            uri = new URI(value);",
+            "        } catch (URISyntaxException e) {",
+            "            return false;",
+            "        }",
+            "",
+            "        String scheme = uri.getScheme();",
+            "        if (!isValidScheme(scheme)) {",
+            "            return false;",
+            "        }",
+            "",
+            "        String authority = uri.getRawAuthority();",
+            "        if (\"file\".equals(scheme)",
+            "                && (authority == null",
+            "                        || \"\".equals(authority))) { // Special case - file: allows an empty",
+            "            return true; // this is a local file - nothing more to do here",
+            "        } else if (\"file\".equals(scheme) && authority != null && authority.contains(\":\")) {",
+            "            return false;",
+            "        } else {",
+            "            if (!isValidAuthority(authority)) {",
+            "                return false;",
+            "            }",
+            "        }",
+            "",
+            "        if (!isValidPath(uri.getRawPath())) {",
+            "            return false;",
+            "        }",
+            "",
+            "        if (!isValidQuery(uri.getRawQuery())) {",
+            "            return false;",
+            "        }",
+            "",
+            "        if (!isValidFragment(uri.getRawFragment())) {",
+            "            return false;",
+            "        }",
+            "",
+            "        return true;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "URI",
+            "URISyntaxException",
+            "String"
+          ],
+          "signature": "isValid( String value)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "value"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.net.URI",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.net.URI",
+              "getScheme()"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "349-364:isValidScheme"
+            ],
+            [
+              "library",
+              "java.net.URI",
+              "getRawAuthority()"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "equals(java.lang.Object)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "contains(java.lang.CharSequence)"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "377-425:isValidAuthority"
+            ],
+            [
+              "library",
+              "java.net.URI",
+              "getRawPath()"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "433-459:isValidPath"
+            ],
+            [
+              "library",
+              "java.net.URI",
+              "getRawQuery()"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "467-473:isValidQuery"
+            ],
+            [
+              "library",
+              "java.net.URI",
+              "getRawFragment()"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "481-487:isValidFragment"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "URI": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type URI has been translated to \"object\"",
+                "prompt": ""
+              },
+              "URISyntaxException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from urllib.error import URLError",
+                "translated_target_type": "URLError",
+                "reasoning": "In Python, the equivalent type for `java.net.URISyntaxException` is `urllib.error.URLError`. This exception is raised when there's an issue with a URL. In this case, it's used to handle exceptions related to invalid URI syntax in the Java code translated into Python.",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String|value": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isValid(self, value: object) -> bool:",
+            "        if value is None:",
+            "            return False",
+            "",
+            "        try:",
+            "            uri = URI('localhost', str(value), None)",
+            "        except URLError as e:",
+            "            return False",
+            "",
+            "        scheme = uri.getScheme()",
+            "        if not self._isValidScheme(scheme):",
+            "            return False",
+            "",
+            "        authority = uri.getRawAuthority()",
+            "        if \"file\".lower() == scheme and (authority is None or len(str(authority)) == 0):",
+            "            return True",
+            "        elif \"file\".lower() == scheme and authority is not None and ':' in str(authority):",
+            "            return False",
+            "        else:",
+            "            if not self._isValidAuthority(authority):",
+            "                return False",
+            "",
+            "        if not self._isValidPath(uri.getRawPath()):",
+            "            return False",
+            "",
+            "        if not self._isValidQuery(uri.getRawQuery()):",
+            "            return False",
+            "",
+            "        if not self._isValidFragment(uri.getRawFragment()):",
+            "            return False",
+            "",
+            "        return True"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 48.41854238510132,
+          "generation_timestamp": "2025-11-08T11:05:14.421403",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isValid(self, value: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "349-364:isValidScheme": {
+          "start": 349,
+          "end": 364,
+          "body": [
+            "protected boolean isValidScheme(String scheme) {",
+            "        if (scheme == null) {",
+            "            return false;",
+            "        }",
+            "",
+            "        if (!SCHEME_PATTERN.matcher(scheme).matches()) {",
+            "            return false;",
+            "        }",
+            "",
+            "        if (isOff(ALLOW_ALL_SCHEMES)",
+            "                && !allowedSchemes.contains(scheme.toLowerCase(Locale.ENGLISH))) {",
+            "            return false;",
+            "        }",
+            "",
+            "        return true;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isValidScheme( String scheme)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "scheme"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.util.regex.Pattern",
+              "matcher(java.lang.CharSequence)"
+            ],
+            [
+              "library",
+              "java.util.regex.Matcher",
+              "matches()"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "539-541:isOff"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "toLowerCase(java.util.Locale)"
+            ],
+            [
+              "library",
+              "java.util.Set",
+              "contains(java.lang.Object)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|String|scheme": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def _isValidScheme(self, scheme: object) -> bool:",
+            "        if scheme is None:",
+            "            return False",
+            "",
+            "        if not self.__SCHEME_PATTERN.match(scheme):",
+            "            return False",
+            "",
+            "        if self.__isOff(self.ALLOW_ALL_SCHEMES) and scheme.lower() not in self.__allowedSchemes:",
+            "            return False",
+            "",
+            "        return True"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 33.68286991119385,
+          "generation_timestamp": "2025-11-07T21:24:09.197256",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _isValidScheme(self, scheme: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "377-425:isValidAuthority": {
+          "start": 377,
+          "end": 425,
+          "body": [
+            "protected boolean isValidAuthority(String authority) {",
+            "        if (authority == null) {",
+            "            return false;",
+            "        }",
+            "",
+            "        if (authorityValidator != null && authorityValidator.isValid(authority)) {",
+            "            return true;",
+            "        }",
+            "        final String authorityASCII = DomainValidator.unicodeToASCII(authority);",
+            "",
+            "        Matcher authorityMatcher = AUTHORITY_PATTERN.matcher(authorityASCII);",
+            "        if (!authorityMatcher.matches()) {",
+            "            return false;",
+            "        }",
+            "",
+            "        String ipv6 = authorityMatcher.group(PARSE_AUTHORITY_IPV6);",
+            "        if (ipv6 != null) {",
+            "            InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();",
+            "            if (!inetAddressValidator.isValidInet6Address(ipv6)) {",
+            "                return false;",
+            "            }",
+            "        } else {",
+            "            String hostLocation = authorityMatcher.group(PARSE_AUTHORITY_HOST_IP);",
+            "            if (!this.domainValidator.isValid(hostLocation)) {",
+            "                InetAddressValidator inetAddressValidator = InetAddressValidator.getInstance();",
+            "                if (!inetAddressValidator.isValidInet4Address(hostLocation)) {",
+            "                    return false;",
+            "                }",
+            "            }",
+            "            String port = authorityMatcher.group(PARSE_AUTHORITY_PORT);",
+            "            if (port != null && port.length() > 0) {",
+            "                try {",
+            "                    int iPort = Integer.parseInt(port);",
+            "                    if (iPort < 0 || iPort > MAX_UNSIGNED_16_BIT_INT) {",
+            "                        return false;",
+            "                    }",
+            "                } catch (NumberFormatException nfe) {",
+            "                    return false; // this can happen for big numbers",
+            "                }",
+            "            }",
+            "        }",
+            "",
+            "        String extra = authorityMatcher.group(PARSE_AUTHORITY_EXTRA);",
+            "        if (extra != null && extra.trim().length() > 0) {",
+            "            return false;",
+            "        }",
+            "",
+            "        return true;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "String",
+            "Matcher",
+            "InetAddressValidator",
+            "int",
+            "NumberFormatException"
+          ],
+          "signature": "isValidAuthority( String authority)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "authority"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.RegexValidator",
+              "64-219:RegexValidator",
+              "132-142:isValid"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.DomainValidator",
+              "55-2190:DomainValidator",
+              "2127-2153:unicodeToASCII"
+            ],
+            [
+              "library",
+              "java.util.regex.Pattern",
+              "matcher(java.lang.CharSequence)"
+            ],
+            [
+              "library",
+              "java.util.regex.Matcher",
+              "matches()"
+            ],
+            [
+              "library",
+              "java.util.regex.Matcher",
+              "group(int)"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.InetAddressValidator",
+              "36-208:InetAddressValidator",
+              "63-65:getInstance"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.InetAddressValidator",
+              "36-208:InetAddressValidator",
+              "122-207:isValidInet6Address"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.DomainValidator",
+              "55-2190:DomainValidator",
+              "237-250:isValid"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.InetAddressValidator",
+              "36-208:InetAddressValidator",
+              "83-113:isValidInet4Address"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "length()"
+            ],
+            [
+              "library",
+              "java.lang.Integer",
+              "parseInt(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "trim()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "Matcher": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from re import compile, Match",
+                "translated_target_type": "Match",
+                "reasoning": "In Python, the equivalent type to Java's `Matcher` is `re.Match` from the `re` module. This type represents the result of matching a regular expression pattern against a string. It provides methods for accessing the start and end indices of the match, as well as any captured groups within the pattern.",
+                "prompt": ""
+              },
+              "InetAddressValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type InetAddressValidator has been translated to \"object\"",
+                "prompt": ""
+              },
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "NumberFormatException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type NumberFormatException has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String|authority": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def _isValidAuthority(self, authority: object) -> bool:",
+            "        if self.__authorityValidator is not None and self.__authorityValidator.matches():",
+            "            return True",
+            "",
+            "        if authority is None or len(str(authority)) == 0:",
+            "            return False",
+            "",
+            "        matcher = self.__AUTHORITY_PATTERN.matcher(authority)",
+            "        ",
+            "        if not matcher.matches():",
+            "            return False",
+            "",
+            "        ipv6Group = matcher.group(self.__PARSE_AUTHORITY_IPV6)",
+            "        hostIpGroup = matcher.group(self.__PARSE_AUTHORITY_HOST_IP)",
+            "        portGroup = matcher.group(self.__PARSE_AUTHORITY_PORT)",
+            "        extraGroup = matcher.group(self.__PARSE_AUTHORITY_EXTRA)",
+            "        ",
+            "        if ipv6Group is not None and len(ipv6Group) > 0:",
+            "            return self._isValidInet6Address(ipv6Group)",
+            "",
+            "        if hostIpGroup is not None and len(hostIpGroup.strip()) > 0:",
+            "            return self._isValidHost(hostIpGroup)",
+            "        ",
+            "        if portGroup is not None and len(portGroup.strip()) > 0:",
+            "            try:",
+            "                port = int(portGroup)",
+            "                if port < 0 or port > self.__MAX_UNSIGNED_16_BIT_INT:",
+            "                    return False",
+            "            except ValueError:",
+            "                return False",
+            "        ",
+            "        if extraGroup is not None and len(extraGroup.strip()) > 0:",
+            "            return False",
+            "        ",
+            "        return True"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 45.45866084098816,
+          "generation_timestamp": "2025-11-08T11:00:16.024346",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _isValidAuthority(self, authority: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "433-459:isValidPath": {
+          "start": 433,
+          "end": 459,
+          "body": [
+            "protected boolean isValidPath(String path) {",
+            "        if (path == null) {",
+            "            return false;",
+            "        }",
+            "",
+            "        if (!PATH_PATTERN.matcher(path).matches()) {",
+            "            return false;",
+            "        }",
+            "",
+            "        try {",
+            "            URI uri = new URI(null, \"localhost\", path, null);",
+            "            String norm = uri.normalize().getPath();",
+            "            if (norm.startsWith(\"/../\") // Trying to go via the parent dir",
+            "                    || norm.equals(\"/..\")) { // Trying to go to the parent dir",
+            "                return false;",
+            "            }",
+            "        } catch (URISyntaxException e) {",
+            "            return false;",
+            "        }",
+            "",
+            "        int slash2Count = countToken(\"//\", path);",
+            "        if (isOff(ALLOW_2_SLASHES) && (slash2Count > 0)) {",
+            "            return false;",
+            "        }",
+            "",
+            "        return true;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "URI",
+            "String",
+            "URISyntaxException",
+            "int"
+          ],
+          "signature": "isValidPath( String path)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "path"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.util.regex.Pattern",
+              "matcher(java.lang.CharSequence)"
+            ],
+            [
+              "library",
+              "java.util.regex.Matcher",
+              "matches()"
+            ],
+            [
+              "library",
+              "java.net.URI",
+              "<init>(java.lang.String,java.lang.String,java.lang.String,java.lang.String)"
+            ],
+            [
+              "library",
+              "java.net.URI",
+              "normalize()"
+            ],
+            [
+              "library",
+              "java.net.URI",
+              "getPath()"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "startsWith(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "equals(java.lang.Object)"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "496-507:countToken"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "539-541:isOff"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "URI": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type URI has been translated to \"object\"",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "URISyntaxException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from urllib.error import URLError",
+                "translated_target_type": "URLError",
+                "reasoning": "In Python, the equivalent type for `java.net.URISyntaxException` is `urllib.error.URLError`. This exception is raised when there's an issue with a URL. In this case, it's used to handle exceptions related to invalid URI syntax in the Java code translated into Python.",
+                "prompt": ""
+              },
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String|path": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def _isValidPath(self, path: object) -> bool:",
+            "        if path is None:",
+            "            return False",
+            "",
+            "        pattern = re.compile(\"^(/[-\\\\w:@&?=+,.!/~*'%$_;\\\\(\\\\)])?$\")",
+            "        matcher = pattern.matcher(path)",
+            "        if not matcher.matches():",
+            "            return False",
+            "",
+            "        try:",
+            "            uri = URI('localhost', path, None)",
+            "            norm = uri.normalize().getPath()",
+            "            if norm.startsWith(\"/../\") or norm.equals(\"/..\"):",
+            "                return False",
+            "        except URLError as e:",
+            "            return False",
+            "",
+            "        slash2Count = self._countToken(\"//\", path)",
+            "        if not self.__isOff(self.ALLOW_2_SLASHES) and (slash2Count > 0):",
+            "            return False",
+            "",
+            "        return True"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 35.57997679710388,
+          "generation_timestamp": "2025-11-07T21:24:44.895104",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _isValidPath(self, path: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "467-473:isValidQuery": {
+          "start": 467,
+          "end": 473,
+          "body": [
+            "protected boolean isValidQuery(String query) {",
+            "        if (query == null) {",
+            "            return true;",
+            "        }",
+            "",
+            "        return QUERY_PATTERN.matcher(query).matches();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isValidQuery( String query)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "query"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.util.regex.Pattern",
+              "matcher(java.lang.CharSequence)"
+            ],
+            [
+              "library",
+              "java.util.regex.Matcher",
+              "matches()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|String|query": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def _isValidQuery(self, query: object) -> bool:",
+            "        if query is None:",
+            "            return True",
+            "",
+            "        return self.__QUERY_PATTERN.match(query) is not None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 31.173970222473145,
+          "generation_timestamp": "2025-11-07T21:20:13.727397",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _isValidQuery(self, query: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "481-487:isValidFragment": {
+          "start": 481,
+          "end": 487,
+          "body": [
+            "protected boolean isValidFragment(String fragment) {",
+            "        if (fragment == null) {",
+            "            return true;",
+            "        }",
+            "",
+            "        return isOff(NO_FRAGMENTS);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isValidFragment( String fragment)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "fragment"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.UrlValidator",
+              "74-542:UrlValidator",
+              "539-541:isOff"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|String|fragment": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def _isValidFragment(self, fragment: str) -> bool:",
+            "        if fragment is None:",
+            "            return True",
+            "",
+            "        return self.__isOff(self.NO_FRAGMENTS)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 29.32651948928833,
+          "generation_timestamp": "2025-11-07T21:25:23.615395",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _isValidFragment(self, fragment: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "496-507:countToken": {
+          "start": 496,
+          "end": 507,
+          "body": [
+            "protected int countToken(String token, String target) {",
+            "        int tokenIndex = 0;",
+            "        int count = 0;",
+            "        while (tokenIndex != -1) {",
+            "            tokenIndex = target.indexOf(token, tokenIndex);",
+            "            if (tokenIndex > -1) {",
+            "                tokenIndex++;",
+            "                count++;",
+            "            }",
+            "        }",
+            "        return count;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "int"
+          ],
+          "body_types": [
+            "int"
+          ],
+          "signature": "countToken( String token,  String target)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "token"
+            },
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "target"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.String",
+              "indexOf(java.lang.String,int)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String|token": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|String|target": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def _countToken(self, token: object, target: object) -> int:",
+            "        count = 0",
+            "        tokenIndex = 0",
+            "        while tokenIndex != -1:",
+            "            tokenIndex = target.find(token, tokenIndex)",
+            "            if tokenIndex > -1:",
+            "                tokenIndex += 1",
+            "                count += 1",
+            "        return count"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 87.73983716964722,
+          "generation_timestamp": "2025-11-07T21:21:41.580240",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _countToken(self, token: object, target: object) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "516-518:isOn0": {
+          "start": 516,
+          "end": 518,
+          "body": [
+            "private boolean isOn0(long flag) {",
+            "        return (options & flag) > 0;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isOn0( long flag)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "flag"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|long|flag": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __isOn0(self, flag: object) -> bool:",
+            "        return (self.__options & flag) > 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 39.27696251869202,
+          "generation_timestamp": "2025-11-07T21:22:20.980096",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __isOn0(self, flag: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "528-530:isOn1": {
+          "start": 528,
+          "end": 530,
+          "body": [
+            "private static boolean isOn1(long flag, long options) {",
+            "        return (options & flag) > 0;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private",
+            "static"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isOn1( long flag,  long options)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "flag"
+            },
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "options"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|long|flag": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|long|options": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def __isOn1(flag: int, options: int) -> bool:",
+            "        return (options & flag) > 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 43.48702144622803,
+          "generation_timestamp": "2025-11-07T21:23:04.604968",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def __isOn1(flag: object, options: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "539-541:isOff": {
+          "start": 539,
+          "end": 541,
+          "body": [
+            "private boolean isOff(long flag) {",
+            "        return (options & flag) == 0;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isOff( long flag)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "flag"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|long|flag": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __isOff(self, flag: int) -> bool:",
+            "        return (self.__options & flag) == 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 30.669334411621094,
+          "generation_timestamp": "2025-11-07T21:23:35.388169",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __isOff(self, flag: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "76-76:serialVersionUID": {
+          "start": 76,
+          "end": 76,
+          "enum_constant": false,
+          "body": [
+            "private static final long serialVersionUID = 7557161713937335013L;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __serialVersionUID: int = 7557161713937335013"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 41.77064228057861,
+          "generation_timestamp": "2025-11-07T18:06:52.852403",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __serialVersionUID: int = ",
+            ""
+          ]
+        },
+        "78-78:MAX_UNSIGNED_16_BIT_INT": {
+          "start": 78,
+          "end": 78,
+          "enum_constant": false,
+          "body": [
+            "private static final int MAX_UNSIGNED_16_BIT_INT = 0xFFFF;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __MAX_UNSIGNED_16_BIT_INT: int = 0xFFFF"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 47.35043668746948,
+          "generation_timestamp": "2025-11-07T18:06:10.972434",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __MAX_UNSIGNED_16_BIT_INT: int = ",
+            ""
+          ]
+        },
+        "84-84:ALLOW_ALL_SCHEMES": {
+          "start": 84,
+          "end": 84,
+          "enum_constant": false,
+          "body": [
+            "public static final long ALLOW_ALL_SCHEMES = 1 << 0;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    ALLOW_ALL_SCHEMES: int = 1 << 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 39.498636960983276,
+          "generation_timestamp": "2025-11-07T18:05:23.516318",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    ALLOW_ALL_SCHEMES: int = ",
+            ""
+          ]
+        },
+        "87-87:ALLOW_2_SLASHES": {
+          "start": 87,
+          "end": 87,
+          "enum_constant": false,
+          "body": [
+            "public static final long ALLOW_2_SLASHES = 1 << 1;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    ALLOW_2_SLASHES: int = 1 << 1"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 38.2977979183197,
+          "generation_timestamp": "2025-11-07T18:04:43.914346",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    ALLOW_2_SLASHES: int = ",
+            ""
+          ]
+        },
+        "90-90:NO_FRAGMENTS": {
+          "start": 90,
+          "end": 90,
+          "enum_constant": false,
+          "body": [
+            "public static final long NO_FRAGMENTS = 1 << 2;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    NO_FRAGMENTS: int = 1 << 2"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.53407883644104,
+          "generation_timestamp": "2025-11-07T18:04:05.496339",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    NO_FRAGMENTS: int = ",
+            ""
+          ]
+        },
+        "97-97:ALLOW_LOCAL_URLS": {
+          "start": 97,
+          "end": 97,
+          "enum_constant": false,
+          "body": [
+            "public static final long ALLOW_LOCAL_URLS = 1 << 3;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    ALLOW_LOCAL_URLS: int = 1 << 3"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.806302070617676,
+          "generation_timestamp": "2025-11-07T18:03:36.835234",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    ALLOW_LOCAL_URLS: int = ",
+            ""
+          ]
+        },
+        "100-100:SCHEME_REGEX": {
+          "start": 100,
+          "end": 100,
+          "enum_constant": false,
+          "body": [
+            "private static final String SCHEME_REGEX = \"^\\\\p{Alpha}[\\\\p{Alnum}\\\\+\\\\-\\\\.]*\";"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.91738986968994,
+          "generation_timestamp": "2025-11-07T18:03:07.922195",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __SCHEME_REGEX: str = ",
+            ""
+          ]
+        },
+        "102-102:SCHEME_PATTERN": {
+          "start": 102,
+          "end": 102,
+          "enum_constant": false,
+          "body": [
+            "private static final Pattern SCHEME_PATTERN = Pattern.compile(SCHEME_REGEX);"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "Pattern"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Pattern": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "import re",
+                "translated_target_type": "re.Pattern",
+                "reasoning": "In Python, the equivalent type for `java.util.regex.Pattern` is `re.Pattern` in the `re` module. This type represents a compiled regular expression and can be used to match or substitute patterns within strings.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 37.18308472633362,
+          "generation_timestamp": "2025-11-07T18:02:38.882808",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __SCHEME_PATTERN: re.Pattern = ",
+            ""
+          ]
+        },
+        "104-105:AUTHORITY_CHARS_REGEX": {
+          "start": 104,
+          "end": 105,
+          "enum_constant": false,
+          "body": [
+            "private static final String AUTHORITY_CHARS_REGEX =",
+            "            \"\\\\p{Alnum}\\\\-\\\\.\";"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __AUTHORITY_CHARS_REGEX: str = \"\\\\p{Alnum}\\\\-\\\\.\""
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 31.63882875442505,
+          "generation_timestamp": "2025-11-07T18:02:01.568800",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __AUTHORITY_CHARS_REGEX: str = ",
+            ""
+          ]
+        },
+        "106-107:IPV6_REGEX": {
+          "start": 106,
+          "end": 107,
+          "enum_constant": false,
+          "body": [
+            "private static final String IPV6_REGEX =",
+            "            \"::FFFF:(?:\\\\d{1,3}\\\\.){3}\\\\d{1,3}|[0-9a-fA-F:]+\";"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __IPV6_REGEX: str = \"::FFFF:(?:\\\\d{1,3}\\\\.){3}\\\\d{1,3}|[0-9a-fA-F:]+\""
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 45.154969692230225,
+          "generation_timestamp": "2025-11-07T18:01:29.814679",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __IPV6_REGEX: str = ",
+            ""
+          ]
+        },
+        "109-109:USERINFO_CHARS_REGEX": {
+          "start": 109,
+          "end": 109,
+          "enum_constant": false,
+          "body": [
+            "private static final String USERINFO_CHARS_REGEX = \"[a-zA-Z0-9%-._~!$&'()*+,;=]\";"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __USERINFO_CHARS_REGEX: str = \"[a-zA-Z0-9%-._~\\\\x21$&'()*+,;=]\""
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 44.907124519348145,
+          "generation_timestamp": "2025-11-07T18:00:44.512259",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __USERINFO_CHARS_REGEX: str = ",
+            ""
+          ]
+        },
+        "110-116:USERINFO_FIELD_REGEX": {
+          "start": 110,
+          "end": 116,
+          "enum_constant": false,
+          "body": [
+            "private static final String USERINFO_FIELD_REGEX =",
+            "            USERINFO_CHARS_REGEX",
+            "                    + \"+\"",
+            "                    + // At least one character for the name",
+            "                    \"(?::\"",
+            "                    + USERINFO_CHARS_REGEX",
+            "                    + \"*)?@\";"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 83.08421635627747,
+          "generation_timestamp": "2025-11-07T17:59:59.464601",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __USERINFO_FIELD_REGEX: str = ",
+            ""
+          ]
+        },
+        "117-124:AUTHORITY_REGEX": {
+          "start": 117,
+          "end": 124,
+          "enum_constant": false,
+          "body": [
+            "private static final String AUTHORITY_REGEX =",
+            "            \"(?:\\\\[(\"",
+            "                    + IPV6_REGEX",
+            "                    + \")\\\\]|(?:(?:\"",
+            "                    + USERINFO_FIELD_REGEX",
+            "                    + \")?([\"",
+            "                    + AUTHORITY_CHARS_REGEX",
+            "                    + \"]*)))(?::(\\\\d*))?(.*)?\";"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    from src.main.org.apache.commons.validator.UrlValidator import UrlValidator",
+            "    __AUTHORITY_CHARS_REGEX = r\"\\\\p{Alnum}\\\\-\\\\.\"",
+            "    __IPV6_REGEX = r\"::FFFF:(?:\\\\d{1,3}\\\\.){3}\\\\d{1,3}|[0-9a-fA-F:]+\"",
+            "    __USERINFO_CHARS_REGEX = r\"...\"   # You need to define this based on your Java code",
+            "    __USERINFO_FIELD_REGEX = r\"(?:\" + UrlValidator.__USERINFO_CHARS_REGEX + \"+(?::\" + UrlValidator.__USERINFO_CHARS_REGEX + \"*)?@)\"",
+            "    ",
+            "    # \u2026 rest of the class definition"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "failed",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 208.1526448726654,
+          "generation_timestamp": "2025-11-07T17:58:36.266623",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __AUTHORITY_REGEX: str = ",
+            ""
+          ]
+        },
+        "125-125:AUTHORITY_PATTERN": {
+          "start": 125,
+          "end": 125,
+          "enum_constant": false,
+          "body": [
+            "private static final Pattern AUTHORITY_PATTERN = Pattern.compile(AUTHORITY_REGEX);"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "Pattern"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Pattern": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "import re",
+                "translated_target_type": "re.Pattern",
+                "reasoning": "In Python, the equivalent type for `java.util.regex.Pattern` is `re.Pattern` in the `re` module. This type represents a compiled regular expression and can be used to match or substitute patterns within strings.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 31.078791618347168,
+          "generation_timestamp": "2025-11-07T17:55:07.989600",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __AUTHORITY_PATTERN: re.Pattern = ",
+            ""
+          ]
+        },
+        "127-127:PARSE_AUTHORITY_IPV6": {
+          "start": 127,
+          "end": 127,
+          "enum_constant": false,
+          "body": [
+            "private static final int PARSE_AUTHORITY_IPV6 = 1;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __PARSE_AUTHORITY_IPV6: int = 1"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 33.23945474624634,
+          "generation_timestamp": "2025-11-07T17:54:36.794078",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __PARSE_AUTHORITY_IPV6: int = ",
+            ""
+          ]
+        },
+        "129-129:PARSE_AUTHORITY_HOST_IP": {
+          "start": 129,
+          "end": 129,
+          "enum_constant": false,
+          "body": [
+            "private static final int PARSE_AUTHORITY_HOST_IP = 2;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __PARSE_AUTHORITY_HOST_IP: int = 2"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 42.19421076774597,
+          "generation_timestamp": "2025-11-07T17:54:03.416965",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __PARSE_AUTHORITY_HOST_IP: int = ",
+            ""
+          ]
+        },
+        "131-131:PARSE_AUTHORITY_PORT": {
+          "start": 131,
+          "end": 131,
+          "enum_constant": false,
+          "body": [
+            "private static final int PARSE_AUTHORITY_PORT = 3;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __PARSE_AUTHORITY_PORT: int = 3"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 152.11520290374756,
+          "generation_timestamp": "2025-11-07T17:53:21.116499",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __PARSE_AUTHORITY_PORT: int = ",
+            ""
+          ]
+        },
+        "134-134:PARSE_AUTHORITY_EXTRA": {
+          "start": 134,
+          "end": 134,
+          "enum_constant": false,
+          "body": [
+            "private static final int PARSE_AUTHORITY_EXTRA = 4;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __PARSE_AUTHORITY_EXTRA: int = 4"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 42.36161518096924,
+          "generation_timestamp": "2025-11-07T17:50:48.887364",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __PARSE_AUTHORITY_EXTRA: int = ",
+            ""
+          ]
+        },
+        "136-136:PATH_REGEX": {
+          "start": 136,
+          "end": 136,
+          "enum_constant": false,
+          "body": [
+            "private static final String PATH_REGEX = \"^(/[-\\\\w:@&?=+,.!/~*'%$_;\\\\(\\\\)]*)?$\";"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    \"^(/[-\\\\w:@&?=+,.!/~*'%$_;\\\\(\\\\)])?$\""
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 32.88828682899475,
+          "generation_timestamp": "2025-11-07T17:50:06.420309",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __PATH_REGEX: str = ",
+            ""
+          ]
+        },
+        "137-137:PATH_PATTERN": {
+          "start": 137,
+          "end": 137,
+          "enum_constant": false,
+          "body": [
+            "private static final Pattern PATH_PATTERN = Pattern.compile(PATH_REGEX);"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "Pattern"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Pattern": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "import re",
+                "translated_target_type": "re.Pattern",
+                "reasoning": "In Python, the equivalent type for `java.util.regex.Pattern` is `re.Pattern` in the `re` module. This type represents a compiled regular expression and can be used to match or substitute patterns within strings.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    re.compile(\"^(/[-\\\\w:@&?=+,.!/~*'%$_;\\\\(\\\\)])?$\")"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 29.02031421661377,
+          "generation_timestamp": "2025-11-07T17:49:33.395411",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __PATH_PATTERN: re.Pattern = ",
+            ""
+          ]
+        },
+        "139-139:QUERY_REGEX": {
+          "start": 139,
+          "end": 139,
+          "enum_constant": false,
+          "body": [
+            "private static final String QUERY_REGEX = \"^(\\\\S*)$\";"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __QUERY_REGEX: str = \"^(\\\\S*)$\""
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 34.93186902999878,
+          "generation_timestamp": "2025-11-07T17:49:04.252432",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __QUERY_REGEX: str = ",
+            ""
+          ]
+        },
+        "140-140:QUERY_PATTERN": {
+          "start": 140,
+          "end": 140,
+          "enum_constant": false,
+          "body": [
+            "private static final Pattern QUERY_PATTERN = Pattern.compile(QUERY_REGEX);"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "Pattern"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Pattern": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "import re",
+                "translated_target_type": "re.Pattern",
+                "reasoning": "In Python, the equivalent type for `java.util.regex.Pattern` is `re.Pattern` in the `re` module. This type represents a compiled regular expression and can be used to match or substitute patterns within strings.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 56.432687759399414,
+          "generation_timestamp": "2025-11-07T17:48:29.173281",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __QUERY_PATTERN: re.Pattern = ",
+            ""
+          ]
+        },
+        "143-143:options": {
+          "start": 143,
+          "end": 143,
+          "enum_constant": false,
+          "body": [
+            "private final long options;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __options: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __options: int = 0"
+          ]
+        },
+        "146-146:allowedSchemes": {
+          "start": 146,
+          "end": 146,
+          "enum_constant": false,
+          "body": [
+            "private final Set<String> allowedSchemes;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "Set<String>"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Set<String>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Set, List",
+                "translated_target_type": "Set[str]",
+                "reasoning": "In Python, the equivalent type for `Set<String>` in Java is `Set[str]`. The `typing` module from Python's standard library provides support for type hints as specified by PEP 484. Here, we import `Set` and `List` from the typing module to define a set of strings (`Set[str]`) and a list of strings (`List[str]`).",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __allowedSchemes: Set[str] = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __allowedSchemes: Set[str] = None"
+          ]
+        },
+        "152-152:authorityValidator": {
+          "start": 152,
+          "end": 152,
+          "enum_constant": false,
+          "body": [
+            "private final RegexValidator authorityValidator;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "RegexValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "RegexValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type RegexValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __authorityValidator: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __authorityValidator: object = None"
+          ]
+        },
+        "155-155:DEFAULT_SCHEMES": {
+          "start": 155,
+          "end": 155,
+          "enum_constant": false,
+          "body": [
+            "private static final String[] DEFAULT_SCHEMES = {\"http\", \"https\", \"ftp\"};"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String[]"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java String array is a list of strings. The 'typing' module in Python provides support for type hints as specified by PEP 484. Here, we use List from typing to denote that it is a list and str inside the square brackets denotes that each element in the list is a string.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __DEFAULT_SCHEMES: List[str] = [\"http\", \"https\", \"ftp\"]"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 54.68071222305298,
+          "generation_timestamp": "2025-11-07T17:47:32.603100",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __DEFAULT_SCHEMES: List[str] = ",
+            ""
+          ]
+        },
+        "158-158:DEFAULT_URL_VALIDATOR": {
+          "start": 158,
+          "end": 158,
+          "enum_constant": false,
+          "body": [
+            "private static final UrlValidator DEFAULT_URL_VALIDATOR = UrlValidator.UrlValidator6();"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "UrlValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "UrlValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type UrlValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 160.97514081001282,
+          "generation_timestamp": "2025-11-07T17:46:37.789813",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __DEFAULT_URL_VALIDATOR: object = ",
+            ""
+          ]
+        },
+        "169-169:domainValidator": {
+          "start": 169,
+          "end": 169,
+          "enum_constant": false,
+          "body": [
+            "private final DomainValidator domainValidator;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "DomainValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "DomainValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type DomainValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __domainValidator: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __domainValidator: object = None"
+          ]
+        }
+      },
+      "python_class_declaration": "class UrlValidator:\n\n"
+    }
+  },
+  "import_map": {
+    "Serializable": "java.io.Serializable",
+    "URI": "java.net.URI",
+    "URISyntaxException": "java.net.URISyntaxException",
+    "Collections": "java.util.Collections",
+    "HashSet": "java.util.HashSet",
+    "Locale": "java.util.Locale",
+    "Set": "java.util.Set",
+    "Matcher": "java.util.regex.Matcher",
+    "Pattern": "java.util.regex.Pattern"
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from re import compile, Match",
+    "from typing import List",
+    "from typing import Set",
+    "from typing import Set, List",
+    "from typing import Union",
+    "from urllib.error import URLError",
+    "import re"
+  ]
+}

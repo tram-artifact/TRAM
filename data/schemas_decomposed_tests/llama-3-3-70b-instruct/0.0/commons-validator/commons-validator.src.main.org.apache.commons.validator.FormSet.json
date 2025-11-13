@@ -1,0 +1,2119 @@
+{
+    "path": "java_projects/cleaned_final_projects_decomposed_tests/commons-validator/src/main/java/org/apache/commons/validator/FormSet.java",
+    "imports": {
+        "19-19:import org.apache.commons.logging.Log;": {
+            "start": 19,
+            "end": 19,
+            "body": "import org.apache.commons.logging.Log;"
+        },
+        "20-20:import org.apache.commons.logging.LogFactory;": {
+            "start": 20,
+            "end": 20,
+            "body": "import org.apache.commons.logging.LogFactory;"
+        },
+        "22-22:import java.io.Serializable;": {
+            "start": 22,
+            "end": 22,
+            "body": "import java.io.Serializable;"
+        },
+        "23-23:import java.util.Collections;": {
+            "start": 23,
+            "end": 23,
+            "body": "import java.util.Collections;"
+        },
+        "24-24:import java.util.HashMap;": {
+            "start": 24,
+            "end": 24,
+            "body": "import java.util.HashMap;"
+        },
+        "25-25:import java.util.Iterator;": {
+            "start": 25,
+            "end": 25,
+            "body": "import java.util.Iterator;"
+        },
+        "26-26:import java.util.Map;": {
+            "start": 26,
+            "end": 26,
+            "body": "import java.util.Map;"
+        }
+    },
+    "classes": {
+        "35-342:FormSet": {
+            "start": 35,
+            "end": 342,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "96-98:isMerged": {
+                    "start": 96,
+                    "end": 98,
+                    "body": [
+                        "protected boolean isMerged() {",
+                        "        return merged;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "protected"
+                    ],
+                    "return_types": [
+                        "boolean"
+                    ],
+                    "body_types": [],
+                    "signature": "isMerged()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:13:33",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"isMerged()\" returns a boolean value indicating whether something is merged, and this can be directly translated to Python using the \"bool\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"isMerged()\" returns a boolean value indicating whether something is merged, and this can be directly translated to Python using the \"bool\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    protected boolean isMerged() {\n        return merged;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def _isMerged(self) -> bool:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "109-127:getType": {
+                    "start": 109,
+                    "end": 127,
+                    "body": [
+                        "protected int getType() {",
+                        "        if (getVariant() != null) {",
+                        "            if (getLanguage() == null || getCountry() == null) {",
+                        "                throw new NullPointerException(",
+                        "                        \"When variant is specified, country and language must be specified.\");",
+                        "            }",
+                        "            return VARIANT_FORMSET;",
+                        "        } else if (getCountry() != null) {",
+                        "            if (getLanguage() == null) {",
+                        "                throw new NullPointerException(",
+                        "                        \"When country is specified, language must be specified.\");",
+                        "            }",
+                        "            return COUNTRY_FORMSET;",
+                        "        } else if (getLanguage() != null) {",
+                        "            return LANGUAGE_FORMSET;",
+                        "        } else {",
+                        "            return GLOBAL_FORMSET;",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "protected"
+                    ],
+                    "return_types": [
+                        "int"
+                    ],
+                    "body_types": [
+                        "NullPointerException"
+                    ],
+                    "signature": "getType()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.FormSet",
+                            "35-342:FormSet",
+                            "189-191:getVariant"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.FormSet",
+                            "35-342:FormSet",
+                            "153-155:getLanguage"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.FormSet",
+                            "35-342:FormSet",
+                            "171-173:getCountry"
+                        ],
+                        [
+                            "library",
+                            "java.lang.NullPointerException",
+                            "<init>(java.lang.String)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:13:35",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given Java type is \"int\", which is a primitive integer type in Java. In Python, the equivalent type is also \"int\", as Python's int type is used to represent integers. The provided Java code snippet does not affect the translation of the type, as it only shows how the type is being used in a method, but does not change the type itself. Therefore, the equivalent type in Python remains \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given Java type is \"int\", which is a primitive integer type in Java. In Python, the equivalent type is also \"int\", as Python's int type is used to represent integers. The provided Java code snippet does not affect the translation of the type, as it only shows how the type is being used in a method, but does not change the type itself. Therefore, the equivalent type in Python remains \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    protected int getType() {\n        if (getVariant() != null) {\n            if (getLanguage() == null || getCountry() == null) {\n                throw new NullPointerException(\n                        \"When variant is specified, country and language must be specified.\");\n            }\n            return VARIANT_FORMSET;\n        } else if (getCountry() != null) {\n            if (getLanguage() == null) {\n                throw new NullPointerException(\n                        \"When country is specified, language must be specified.\");\n            }\n            return COUNTRY_FORMSET;\n        } else if (getLanguage() != null) {\n            return LANGUAGE_FORMSET;\n        } else {\n            return GLOBAL_FORMSET;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "NullPointerException": {
+                                "identifier": "NullPointerException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:13:38",
+                                "source_type": "NullPointerException",
+                                "generation": "PYTHON IMPORTS:\n```python\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```python\nAttributeError\n```\n\nREASONING:\nThe NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, the equivalent exception that is raised when an attribute reference or assignment fails is the AttributeError. Although Python has a specific exception for null object references, which is the AttributeError when trying to access an attribute of None, Python's None is a singleton and does not exactly match Java's null. However, in the context of the given Java code, where NullPointerException is used to indicate that a required object is null, Python's AttributeError or a ValueError with a descriptive message can be used to achieve similar functionality. But since AttributeError is more specific to attribute access and ValueError is more general, AttributeError is chosen here for its closer relation to the concept of \"object is required\" in the given Java context.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, the equivalent exception that is raised when an attribute reference or assignment fails is the AttributeError. Although Python has a specific exception for null object references, which is the AttributeError when trying to access an attribute of None, Python's None is a singleton and does not exactly match Java's null. However, in the context of the given Java code, where NullPointerException is used to indicate that a required object is null, Python's AttributeError or a ValueError with a descriptive message can be used to achieve similar functionality. But since AttributeError is more specific to attribute access and ValueError is more general, AttributeError is chosen here for its closer relation to the concept of \"object is required\" in the given Java context.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nNullPointerException\n```\n\nJAVA TYPE DESCRIPTION:\nThrown when an application attempts to use null in a\n case where an object is required. These include:\n \n\nJAVA CODE:\n```\n    protected int getType() {\n        if (getVariant() != null) {\n            if (getLanguage() == null || getCountry() == null) {\n                throw new NullPointerException(\n                        \"When variant is specified, country and language must be specified.\");\n            }\n            return VARIANT_FORMSET;\n        } else if (getCountry() != null) {\n            if (getLanguage() == null) {\n                throw new NullPointerException(\n                        \"When country is specified, language must be specified.\");\n            }\n            return COUNTRY_FORMSET;\n        } else if (getLanguage() != null) {\n            return LANGUAGE_FORMSET;\n        } else {\n            return GLOBAL_FORMSET;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def _getType(self) -> int:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "144-146:isProcessed": {
+                    "start": 144,
+                    "end": 146,
+                    "body": [
+                        "public boolean isProcessed() {",
+                        "        return processed;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "boolean"
+                    ],
+                    "body_types": [],
+                    "signature": "isProcessed()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:13:42",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"isProcessed()\" returns a boolean value indicating whether something has been processed. The equivalent Python type for this return value would be \"bool\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"isProcessed()\" returns a boolean value indicating whether something has been processed. The equivalent Python type for this return value would be \"bool\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public boolean isProcessed() {\n        return processed;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def isProcessed(self) -> bool:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "153-155:getLanguage": {
+                    "start": 153,
+                    "end": 155,
+                    "body": [
+                        "public String getLanguage() {",
+                        "        return language;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [],
+                    "signature": "getLanguage()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:13:44",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the getLanguage method returns a String, so the equivalent Python method would return a str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the getLanguage method returns a String, so the equivalent Python method would return a str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public String getLanguage() {\n        return language;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def getLanguage(self) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "162-164:setLanguage": {
+                    "start": 162,
+                    "end": 164,
+                    "body": [
+                        "public void setLanguage(String language) {",
+                        "        this.language = language;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [],
+                    "signature": "setLanguage( String language)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "language"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:13:45",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public void setLanguage(String language) {\n        this.language = language;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "|String|language": {
+                                "identifier": "|String|language",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:13:47",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the setLanguage method takes a String parameter, so the equivalent Python method would take a str parameter.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the setLanguage method takes a String parameter, so the equivalent Python method would take a str parameter.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public void setLanguage(String language) {\n        this.language = language;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def setLanguage(self, language: str) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "171-173:getCountry": {
+                    "start": 171,
+                    "end": 173,
+                    "body": [
+                        "public String getCountry() {",
+                        "        return country;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [],
+                    "signature": "getCountry()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:13:49",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the getCountry method returns a String, so the equivalent Python method would return a str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the getCountry method returns a String, so the equivalent Python method would return a str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public String getCountry() {\n        return country;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def getCountry(self) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "180-182:setCountry": {
+                    "start": 180,
+                    "end": 182,
+                    "body": [
+                        "public void setCountry(String country) {",
+                        "        this.country = country;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [],
+                    "signature": "setCountry( String country)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "country"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:13:50",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public void setCountry(String country) {\n        this.country = country;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "|String|country": {
+                                "identifier": "|String|country",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:13:52",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the setCountry method takes a String parameter, so the equivalent Python method would take a str parameter.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the setCountry method takes a String parameter, so the equivalent Python method would take a str parameter.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public void setCountry(String country) {\n        this.country = country;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def setCountry(self, country: str) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "189-191:getVariant": {
+                    "start": 189,
+                    "end": 191,
+                    "body": [
+                        "public String getVariant() {",
+                        "        return variant;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [],
+                    "signature": "getVariant()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:13:54",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the getVariant method returns a String, so the equivalent Python method would return a str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the getVariant method returns a String, so the equivalent Python method would return a str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public String getVariant() {\n        return variant;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def getVariant(self) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "198-200:setVariant": {
+                    "start": 198,
+                    "end": 200,
+                    "body": [
+                        "public void setVariant(String variant) {",
+                        "        this.variant = variant;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [],
+                    "signature": "setVariant( String variant)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "variant"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:13:55",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public void setVariant(String variant) {\n        this.variant = variant;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "|String|variant": {
+                                "identifier": "|String|variant",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:15:03",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the setVariant method takes a String parameter, so the equivalent Python method would take a str parameter.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the setVariant method takes a String parameter, so the equivalent Python method would take a str parameter.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public void setVariant(String variant) {\n        this.variant = variant;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def setVariant(self, variant: str) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "208-221:addConstant": {
+                    "start": 208,
+                    "end": 221,
+                    "body": [
+                        "public void addConstant(String name, String value) {",
+                        "",
+                        "        if (constants.containsKey(name)) {",
+                        "            getLog().error(",
+                        "                            \"Constant '\"",
+                        "                                    + name",
+                        "                                    + \"' already exists in FormSet[\"",
+                        "                                    + this.displayKey()",
+                        "                                    + \"] - ignoring.\");",
+                        "",
+                        "        } else {",
+                        "            constants.put(name, value);",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [],
+                    "signature": "addConstant( String name,  String value)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "name"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "value"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.Map",
+                            "containsKey(java.lang.Object)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.FormSet",
+                            "35-342:FormSet",
+                            "336-341:getLog"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.FormSet",
+                            "35-342:FormSet",
+                            "275-300:displayKey"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ],
+                        [
+                            "library",
+                            "org.apache.commons.logging.Log",
+                            "error(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "put(java.lang.Object,java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:15:05",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public void addConstant(String name, String value) {\n\n        if (constants.containsKey(name)) {\n            getLog().error(\n                            \"Constant '\"\n                                    + name\n                                    + \"' already exists in FormSet[\"\n                                    + this.displayKey()\n                                    + \"] - ignoring.\");\n\n        } else {\n            constants.put(name, value);\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "|String|name": {
+                                "identifier": "|String|name",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:15:07",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used for the name and value parameters of the addConstant method, indicating that these parameters are expected to be strings. Therefore, the equivalent type in Python would be str, which is the built-in string type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used for the name and value parameters of the addConstant method, indicating that these parameters are expected to be strings. Therefore, the equivalent type in Python would be str, which is the built-in string type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public void addConstant(String name, String value) {\n\n        if (constants.containsKey(name)) {\n            getLog().error(\n                            \"Constant '\"\n                                    + name\n                                    + \"' already exists in FormSet[\"\n                                    + this.displayKey()\n                                    + \"] - ignoring.\");\n\n        } else {\n            constants.put(name, value);\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|String|value": {
+                                "identifier": "|String|value",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:15:09",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used for the name and value parameters of the addConstant method, indicating that these parameters are expected to be strings. Therefore, the equivalent type in Python would be str, which is the built-in string type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used for the name and value parameters of the addConstant method, indicating that these parameters are expected to be strings. Therefore, the equivalent type in Python would be str, which is the built-in string type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public void addConstant(String name, String value) {\n\n        if (constants.containsKey(name)) {\n            getLog().error(\n                            \"Constant '\"\n                                    + name\n                                    + \"' already exists in FormSet[\"\n                                    + this.displayKey()\n                                    + \"] - ignoring.\");\n\n        } else {\n            constants.put(name, value);\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def addConstant(self, name: str, value: str) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "228-242:addForm": {
+                    "start": 228,
+                    "end": 242,
+                    "body": [
+                        "public void addForm(Form f) {",
+                        "",
+                        "        String formName = f.getName();",
+                        "        if (forms.containsKey(formName)) {",
+                        "            getLog().error(",
+                        "                            \"Form '\"",
+                        "                                    + formName",
+                        "                                    + \"' already exists in FormSet[\"",
+                        "                                    + this.displayKey()",
+                        "                                    + \"] - ignoring.\");",
+                        "",
+                        "        } else {",
+                        "            forms.put(f.getName(), f);",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "String"
+                    ],
+                    "signature": "addForm( Form f)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "Form",
+                            "name": "f"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.Form",
+                            "34-225:Form",
+                            "72-74:getName"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "containsKey(java.lang.Object)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.FormSet",
+                            "35-342:FormSet",
+                            "336-341:getLog"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.FormSet",
+                            "35-342:FormSet",
+                            "275-300:displayKey"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ],
+                        [
+                            "library",
+                            "org.apache.commons.logging.Log",
+                            "error(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "put(java.lang.Object,java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:15:35",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public void addForm(Form f) {\n\n        String formName = f.getName();\n        if (forms.containsKey(formName)) {\n            getLog().error(\n                            \"Form '\"\n                                    + formName\n                                    + \"' already exists in FormSet[\"\n                                    + this.displayKey()\n                                    + \"] - ignoring.\");\n\n        } else {\n            forms.put(f.getName(), f);\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:16:15",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used to store the name of a form, and it is used in a similar way that the str type would be used in Python. Therefore, the equivalent type in Python is str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used to store the name of a form, and it is used in a similar way that the str type would be used in Python. Therefore, the equivalent type in Python is str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public void addForm(Form f) {\n\n        String formName = f.getName();\n        if (forms.containsKey(formName)) {\n            getLog().error(\n                            \"Form '\"\n                                    + formName\n                                    + \"' already exists in FormSet[\"\n                                    + this.displayKey()\n                                    + \"] - ignoring.\");\n\n        } else {\n            forms.put(f.getName(), f);\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|Form|f": {
+                                "identifier": "|Form|f",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:16:15",
+                                "source_type": "Form",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Form",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def addForm(self, f: \"Form\") -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "250-252:getForm": {
+                    "start": 250,
+                    "end": 252,
+                    "body": [
+                        "public Form getForm(String formName) {",
+                        "        return this.forms.get(formName);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "Form"
+                    ],
+                    "body_types": [],
+                    "signature": "getForm( String formName)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "formName"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.Map",
+                            "get(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Form": {
+                                "identifier": "Form",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:16:17",
+                                "source_type": "Form",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Form",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "|String|formName": {
+                                "identifier": "|String|formName",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 08:16:17",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the method getForm takes a String parameter, so the equivalent Python method would take a str parameter.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the method getForm takes a String parameter, so the equivalent Python method would take a str parameter.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public Form getForm(String formName) {\n        return this.forms.get(formName);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def getForm(self, formName: str) -> \"Form\":\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "260-262:getForms": {
+                    "start": 260,
+                    "end": 262,
+                    "body": [
+                        "public Map<String, Form> getForms() {",
+                        "        return Collections.unmodifiableMap(forms);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "Map<String, Form>"
+                    ],
+                    "body_types": [],
+                    "signature": "getForms()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.Collections",
+                            "unmodifiableMap(java.util.Map)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Map<String, Form>": {
+                                "identifier": "Map<String, Form>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:17:24",
+                                "source_type": "Map<String, Form>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict\n```\n\nPYTHON TRANSLATION:\n```python\nDict[str, 'Form']\n```\n\nREASONING:\nThe Java type `Map<String, Form>` is equivalent to Python's `Dict[str, Form]`. The `Map` interface in Java is similar to Python's built-in `dict` type, which is a mutable data type that stores mappings of unique keys to values. The `Dict` type from the `typing` module is used to provide type hints for dictionaries. The `'Form'` in the translation is assumed to be a class or type that has been defined elsewhere in the code, as its definition is not provided in the given context.",
+                                "imports": "from typing import Dict",
+                                "translated_target_type": "Dict[str, 'Form']",
+                                "reasoning": "The Java type `Map<String, Form>` is equivalent to Python's `Dict[str, Form]`. The `Map` interface in Java is similar to Python's built-in `dict` type, which is a mutable data type that stores mappings of unique keys to values. The `Dict` type from the `typing` module is used to provide type hints for dictionaries. The `'Form'` in the translation is assumed to be a class or type that has been defined elsewhere in the code, as its definition is not provided in the given context.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMap<String, Form>\n```\n\nJAVA TYPE DESCRIPTION:\nAn object that maps keys to values.  A map cannot contain duplicate keys;\n each key can map to at most one value.\n\n\nJAVA CODE:\n```\n    public Map<String, Form> getForms() {\n        return Collections.unmodifiableMap(forms);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def getForms(self) -> Dict[str, 'Form']:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "275-300:displayKey": {
+                    "start": 275,
+                    "end": 300,
+                    "body": [
+                        "public String displayKey() {",
+                        "        StringBuilder results = new StringBuilder();",
+                        "        if (language != null && language.length() > 0) {",
+                        "            results.append(\"language=\");",
+                        "            results.append(language);",
+                        "        }",
+                        "        if (country != null && country.length() > 0) {",
+                        "            if (results.length() > 0) {",
+                        "                results.append(\", \");",
+                        "            }",
+                        "            results.append(\"country=\");",
+                        "            results.append(country);",
+                        "        }",
+                        "        if (variant != null && variant.length() > 0) {",
+                        "            if (results.length() > 0) {",
+                        "                results.append(\", \");",
+                        "            }",
+                        "            results.append(\"variant=\");",
+                        "            results.append(variant);",
+                        "        }",
+                        "        if (results.length() == 0) {",
+                        "            results.append(\"default\");",
+                        "        }",
+                        "",
+                        "        return results.toString();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [
+                        "StringBuilder"
+                    ],
+                    "signature": "displayKey()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:17:27",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Optional\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the Python str type. In the provided Java code, the displayKey method returns a string, so the equivalent type in Python would be str. The use of StringBuilder in Java is similar to string concatenation in Python, and the resulting string is returned, which can be represented by the str type in Python.",
+                                "imports": "from typing import Optional",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the Python str type. In the provided Java code, the displayKey method returns a string, so the equivalent type in Python would be str. The use of StringBuilder in Java is similar to string concatenation in Python, and the resulting string is returned, which can be represented by the str type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public String displayKey() {\n        StringBuilder results = new StringBuilder();\n        if (language != null && language.length() > 0) {\n            results.append(\"language=\");\n            results.append(language);\n        }\n        if (country != null && country.length() > 0) {\n            if (results.length() > 0) {\n                results.append(\", \");\n            }\n            results.append(\"country=\");\n            results.append(country);\n        }\n        if (variant != null && variant.length() > 0) {\n            if (results.length() > 0) {\n                results.append(\", \");\n            }\n            results.append(\"variant=\");\n            results.append(variant);\n        }\n        if (results.length() == 0) {\n            results.append(\"default\");\n        }\n\n        return results.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "StringBuilder": {
+                                "identifier": "StringBuilder",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:17:29",
+                                "source_type": "StringBuilder",
+                                "generation": "PYTHON IMPORTS:\n```\nimport io\n```\n\nPYTHON TRANSLATION:\n```\nio.StringIO\n```\n\nREASONING:\nThe Java type `StringBuilder` is a mutable sequence of characters. In Python, the closest equivalent is `io.StringIO`, which is a file-like object that allows you to write and read strings. However, a more common and Pythonic way to achieve the same functionality as the provided Java code would be to use string concatenation or f-strings, or the `str.join()` method. But if you need a mutable string buffer, `io.StringIO` is the closest match.",
+                                "imports": "import io",
+                                "translated_target_type": "io.StringIO",
+                                "reasoning": "The Java type `StringBuilder` is a mutable sequence of characters. In Python, the closest equivalent is `io.StringIO`, which is a file-like object that allows you to write and read strings. However, a more common and Pythonic way to achieve the same functionality as the provided Java code would be to use string concatenation or f-strings, or the `str.join()` method. But if you need a mutable string buffer, `io.StringIO` is the closest match.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nStringBuilder\n```\n\nJAVA TYPE DESCRIPTION:\nA mutable sequence of characters.  This class provides an API compatible\n with StringBuffer, but with no guarantee of synchronization.\n This class is designed for use as a drop-in replacement for\n StringBuffer in places where the string buffer was being\n used by a single thread (as is generally the case).   Where possible,\n it is recommended that this class be used in preference to\n StringBuffer as it will be faster under most implementations.\n\n\nJAVA CODE:\n```\n    public String displayKey() {\n        StringBuilder results = new StringBuilder();\n        if (language != null && language.length() > 0) {\n            results.append(\"language=\");\n            results.append(language);\n        }\n        if (country != null && country.length() > 0) {\n            if (results.length() > 0) {\n                results.append(\", \");\n            }\n            results.append(\"country=\");\n            results.append(country);\n        }\n        if (variant != null && variant.length() > 0) {\n            if (results.length() > 0) {\n                results.append(\", \");\n            }\n            results.append(\"variant=\");\n            results.append(variant);\n        }\n        if (results.length() == 0) {\n            results.append(\"default\");\n        }\n\n        return results.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def displayKey(self) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "307-326:toString": {
+                    "start": 307,
+                    "end": 326,
+                    "body": [
+                        "@Override",
+                        "    public String toString() {",
+                        "        StringBuilder results = new StringBuilder();",
+                        "",
+                        "        results.append(\"FormSet: language=\");",
+                        "        results.append(language);",
+                        "        results.append(\"  country=\");",
+                        "        results.append(country);",
+                        "        results.append(\"  variant=\");",
+                        "        results.append(variant);",
+                        "        results.append(\"\\n\");",
+                        "",
+                        "        for (Iterator<?> i = getForms().values().iterator(); i.hasNext(); ) {",
+                        "            results.append(\"   \");",
+                        "            results.append(i.next());",
+                        "            results.append(\"\\n\");",
+                        "        }",
+                        "",
+                        "        return results.toString();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [
+                        "StringBuilder",
+                        "Iterator<?>"
+                    ],
+                    "signature": "toString()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.FormSet",
+                            "35-342:FormSet",
+                            "260-262:getForms"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "values()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Collection",
+                            "iterator()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "hasNext()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "next()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:17:32",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Any, Iterator\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's str type, which also represents character strings. In the provided Java code, the toString method returns a string representation of an object, which can be achieved in Python using the __str__ method and returning a string. The str type in Python can be used to represent and manipulate character strings, similar to the Java String class.",
+                                "imports": "from typing import Any, Iterator",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's str type, which also represents character strings. In the provided Java code, the toString method returns a string representation of an object, which can be achieved in Python using the __str__ method and returning a string. The str type in Python can be used to represent and manipulate character strings, similar to the Java String class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    public String toString() {\n        StringBuilder results = new StringBuilder();\n\n        results.append(\"FormSet: language=\");\n        results.append(language);\n        results.append(\"  country=\");\n        results.append(country);\n        results.append(\"  variant=\");\n        results.append(variant);\n        results.append(\"\\n\");\n\n        for (Iterator<?> i = getForms().values().iterator(); i.hasNext(); ) {\n            results.append(\"   \");\n            results.append(i.next());\n            results.append(\"\\n\");\n        }\n\n        return results.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "StringBuilder": {
+                                "identifier": "StringBuilder",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:17:34",
+                                "source_type": "StringBuilder",
+                                "generation": "PYTHON IMPORTS:\n```\nimport io\n```\n\nPYTHON TRANSLATION:\n```\nio.StringIO\n```\n\nREASONING:\nThe Java StringBuilder class is a mutable sequence of characters, which is similar to the io.StringIO class in Python. However, a more direct equivalent in Python would be to use the built-in string concatenation or f-strings for simple cases, or the io.StringIO class for more complex scenarios where buffering is needed. In this specific case, since the StringBuilder is being used to efficiently build a string by appending multiple parts, io.StringIO can be used as a replacement. But for most use cases, a list of strings with join() method would be more \"pythonic\" and efficient.",
+                                "imports": "import io",
+                                "translated_target_type": "io.StringIO",
+                                "reasoning": "The Java StringBuilder class is a mutable sequence of characters, which is similar to the io.StringIO class in Python. However, a more direct equivalent in Python would be to use the built-in string concatenation or f-strings for simple cases, or the io.StringIO class for more complex scenarios where buffering is needed. In this specific case, since the StringBuilder is being used to efficiently build a string by appending multiple parts, io.StringIO can be used as a replacement. But for most use cases, a list of strings with join() method would be more \"pythonic\" and efficient.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nStringBuilder\n```\n\nJAVA TYPE DESCRIPTION:\nA mutable sequence of characters.  This class provides an API compatible\n with StringBuffer, but with no guarantee of synchronization.\n This class is designed for use as a drop-in replacement for\n StringBuffer in places where the string buffer was being\n used by a single thread (as is generally the case).   Where possible,\n it is recommended that this class be used in preference to\n StringBuffer as it will be faster under most implementations.\n\n\nJAVA CODE:\n```\n    @Override\n    public String toString() {\n        StringBuilder results = new StringBuilder();\n\n        results.append(\"FormSet: language=\");\n        results.append(language);\n        results.append(\"  country=\");\n        results.append(country);\n        results.append(\"  variant=\");\n        results.append(variant);\n        results.append(\"\\n\");\n\n        for (Iterator<?> i = getForms().values().iterator(); i.hasNext(); ) {\n            results.append(\"   \");\n            results.append(i.next());\n            results.append(\"\\n\");\n        }\n\n        return results.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "Iterator<?>": {
+                                "identifier": "Iterator<?>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:17:37",
+                                "source_type": "Iterator<?>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Iterator, Any\n```\n\nPYTHON TRANSLATION:\n```python\nIterator[Any]\n```\n\nREASONING:\nThe Java type `Iterator<?>` represents an iterator over a collection of unknown type. In Python, we can achieve similar functionality using the `Iterator` type from the `typing` module and `Any` type to represent the unknown type. The `Any` type is a special type in Python's type hinting system that represents a value of any type. By using `Iterator[Any]`, we are indicating that the iterator can yield values of any type, which is equivalent to the Java `Iterator<?>` type.",
+                                "imports": "from typing import Iterator, Any",
+                                "translated_target_type": "Iterator[Any]",
+                                "reasoning": "The Java type `Iterator<?>` represents an iterator over a collection of unknown type. In Python, we can achieve similar functionality using the `Iterator` type from the `typing` module and `Any` type to represent the unknown type. The `Any` type is a special type in Python's type hinting system that represents a value of any type. By using `Iterator[Any]`, we are indicating that the iterator can yield values of any type, which is equivalent to the Java `Iterator<?>` type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nIterator<?>\n```\n\nJAVA TYPE DESCRIPTION:\nAn iterator over a collection.  Iterator takes the place of\n Enumeration in the Java Collections Framework.  Iterators\n differ from enumerations in two ways:\n\n\nJAVA CODE:\n```\n    @Override\n    public String toString() {\n        StringBuilder results = new StringBuilder();\n\n        results.append(\"FormSet: language=\");\n        results.append(language);\n        results.append(\"  country=\");\n        results.append(country);\n        results.append(\"  variant=\");\n        results.append(variant);\n        results.append(\"\\n\");\n\n        for (Iterator<?> i = getForms().values().iterator(); i.hasNext(); ) {\n            results.append(\"   \");\n            results.append(i.next());\n            results.append(\"\\n\");\n        }\n\n        return results.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def toString(self) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "336-341:getLog": {
+                    "start": 336,
+                    "end": 341,
+                    "body": [
+                        "private Log getLog() {",
+                        "        if (log == null) {",
+                        "            log = LogFactory.getLog(FormSet.class);",
+                        "        }",
+                        "        return log;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [
+                        "Log"
+                    ],
+                    "body_types": [
+                        "FormSet"
+                    ],
+                    "signature": "getLog()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.apache.commons.logging.LogFactory",
+                            "getLog(java.lang.Class)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Log": {
+                                "identifier": "Log",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 08:17:40",
+                                "source_type": "Log",
+                                "generation": "PYTHON IMPORTS:\n```\nimport logging\n```\n\nPYTHON TRANSLATION:\n```\nlogging.Logger\n```\n\nREASONING:\nThe given Java type is \"Log\" which is used for logging purposes. In the provided Java code, it is used with \"LogFactory.getLog()\" method to get a logger instance. The equivalent type in Python for logging is \"logging.Logger\" from the logging module. This class provides the same functionality as the Java Log type, allowing for logging messages at different levels.",
+                                "imports": "import logging",
+                                "translated_target_type": "logging.Logger",
+                                "reasoning": "The given Java type is \"Log\" which is used for logging purposes. In the provided Java code, it is used with \"LogFactory.getLog()\" method to get a logger instance. The equivalent type in Python for logging is \"logging.Logger\" from the logging module. This class provides the same functionality as the Java Log type, allowing for logging messages at different levels.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nLog\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private Log getLog() {\n        if (log == null) {\n            log = LogFactory.getLog(FormSet.class);\n        }\n        return log;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "FormSet": {
+                                "identifier": "FormSet",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 08:18:21",
+                                "source_type": "FormSet",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "FormSet",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __getLog(self) -> logging.Logger:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "37-37:serialVersionUID": {
+                    "start": 37,
+                    "end": 37,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final long serialVersionUID = -8936513232763306055L;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "long"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:12:28",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrary-precision integers, which includes the range of Java's long type. Although Python has no explicit \"long\" type like Java, its \"int\" type serves the same purpose for integer values, including those that exceed the maximum limit of other languages' integer types.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrary-precision integers, which includes the range of Java's long type. Although Python has no explicit \"long\" type like Java, its \"int\" type serves the same purpose for integer values, including those that exceed the maximum limit of other languages' integer types.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final long serialVersionUID = -8936513232763306055L;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __serialVersionUID: int = ",
+                        ""
+                    ]
+                },
+                "40-40:log": {
+                    "start": 40,
+                    "end": 40,
+                    "enum_constant": false,
+                    "body": [
+                        "private transient Log log = LogFactory.getLog(FormSet.class);"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "transient"
+                    ],
+                    "types": [
+                        "Log"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Log": {
+                                "identifier": "Log",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:12:30",
+                                "source_type": "Log",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport logging\n```\n\nPYTHON TRANSLATION:\n```python\nlogging.Logger\n```\n\nREASONING:\nThe given Java type is \"Log\" which is used for logging purposes. In Python, the equivalent type for logging is \"logging.Logger\" from the logging module. The Java code snippet uses LogFactory to get a log instance, which is similar to how Python's logging module is used to create a logger instance. Therefore, the equivalent type in Python is logging.Logger.",
+                                "imports": "import logging",
+                                "translated_target_type": "logging.Logger",
+                                "reasoning": "The given Java type is \"Log\" which is used for logging purposes. In Python, the equivalent type for logging is \"logging.Logger\" from the logging module. The Java code snippet uses LogFactory to get a log instance, which is similar to how Python's logging module is used to create a logger instance. Therefore, the equivalent type in Python is logging.Logger.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nLog\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private transient Log log = LogFactory.getLog(FormSet.class);\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __log: logging.Logger = ",
+                        ""
+                    ]
+                },
+                "46-46:processed": {
+                    "start": 46,
+                    "end": 46,
+                    "enum_constant": false,
+                    "body": [
+                        "private boolean processed = false;"
+                    ],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "types": [
+                        "boolean"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:12:32",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which is a built-in type in Python that represents a boolean value, which can be either True or False.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which is a built-in type in Python that represents a boolean value, which can be either True or False.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private boolean processed = false;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __processed: bool = ",
+                        ""
+                    ]
+                },
+                "49-49:language": {
+                    "start": 49,
+                    "end": 49,
+                    "enum_constant": false,
+                    "body": [
+                        "private String language = null;"
+                    ],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:12:48",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In Python, string literals are also instances of the str class, similar to Java. Therefore, the private String language variable in Java can be translated to a variable of type str in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In Python, string literals are also instances of the str class, similar to Java. Therefore, the private String language variable in Java can be translated to a variable of type str in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private String language = null;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __language: str = ",
+                        ""
+                    ]
+                },
+                "52-52:country": {
+                    "start": 52,
+                    "end": 52,
+                    "enum_constant": false,
+                    "body": [
+                        "private String country = null;"
+                    ],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:12:50",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In Python, string literals are also instances of the str class, similar to Java. Therefore, the private String country = null; declaration in Java can be translated to Python as country: str = None, but since we are only looking for the equivalent type, the answer is str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In Python, string literals are also instances of the str class, similar to Java. Therefore, the private String country = null; declaration in Java can be translated to Python as country: str = None, but since we are only looking for the equivalent type, the answer is str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private String country = null;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __country: str = ",
+                        ""
+                    ]
+                },
+                "55-55:variant": {
+                    "start": 55,
+                    "end": 55,
+                    "enum_constant": false,
+                    "body": [
+                        "private String variant = null;"
+                    ],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:12:53",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In Python, string literals are also instances of the str class, similar to Java. Therefore, the private String variant = null; in Java can be translated to variant: str = None in Python, with str being the equivalent type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In Python, string literals are also instances of the str class, similar to Java. Therefore, the private String variant = null; in Java can be translated to variant: str = None in Python, with str being the equivalent type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private String variant = null;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __variant: str = ",
+                        ""
+                    ]
+                },
+                "61-61:forms": {
+                    "start": 61,
+                    "end": 61,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Map<String, Form> forms = new HashMap<String, Form>();"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Map<String, Form>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Map<String, Form>": {
+                                "identifier": "Map<String, Form>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:12:55",
+                                "source_type": "Map<String, Form>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict\n```\n\nPYTHON TRANSLATION:\n```python\nDict[str, 'Form']\n```\n\nREASONING:\nThe given Java type is a Map of String to Form. In Python, the equivalent type would be a dictionary. The Dict type from the typing module in Python is used to represent a dictionary with a specific key and value type. Since 'Form' is not defined in the given context, it is assumed to be a class or type that will be defined elsewhere in the code. The Dict[str, 'Form'] represents a dictionary where the keys are strings and the values are of type 'Form'. The 'Form' is enclosed in single quotes to indicate it is a forward reference, meaning it will be defined later in the code.",
+                                "imports": "from typing import Dict",
+                                "translated_target_type": "Dict[str, 'Form']",
+                                "reasoning": "The given Java type is a Map of String to Form. In Python, the equivalent type would be a dictionary. The Dict type from the typing module in Python is used to represent a dictionary with a specific key and value type. Since 'Form' is not defined in the given context, it is assumed to be a class or type that will be defined elsewhere in the code. The Dict[str, 'Form'] represents a dictionary where the keys are strings and the values are of type 'Form'. The 'Form' is enclosed in single quotes to indicate it is a forward reference, meaning it will be defined later in the code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMap<String, Form>\n```\n\nJAVA TYPE DESCRIPTION:\nAn object that maps keys to values.  A map cannot contain duplicate keys;\n each key can map to at most one value.\n\n\nJAVA CODE:\n```\n    private final Map<String, Form> forms = new HashMap<String, Form>();\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __forms: Dict[str, 'Form'] = ",
+                        ""
+                    ]
+                },
+                "67-67:constants": {
+                    "start": 67,
+                    "end": 67,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Map<String, String> constants = new HashMap<String, String>();"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Map<String, String>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Map<String, String>": {
+                                "identifier": "Map<String, String>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:12:58",
+                                "source_type": "Map<String, String>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict\n```\n\nPYTHON TRANSLATION:\n```python\nDict[str, str]\n```\n\nREASONING:\nThe given Java type is a Map of String keys to String values. In Python, the equivalent type is a dictionary, which can be represented using the Dict type from the typing module. The Dict type takes two type parameters: the key type and the value type. In this case, both key and value types are strings, so the equivalent Python type is Dict[str, str].",
+                                "imports": "from typing import Dict",
+                                "translated_target_type": "Dict[str, str]",
+                                "reasoning": "The given Java type is a Map of String keys to String values. In Python, the equivalent type is a dictionary, which can be represented using the Dict type from the typing module. The Dict type takes two type parameters: the key type and the value type. In this case, both key and value types are strings, so the equivalent Python type is Dict[str, str].",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMap<String, String>\n```\n\nJAVA TYPE DESCRIPTION:\nAn object that maps keys to values.  A map cannot contain duplicate keys;\n each key can map to at most one value.\n\n\nJAVA CODE:\n```\n    private final Map<String, String> constants = new HashMap<String, String>();\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __constants: Dict[str, str] = ",
+                        ""
+                    ]
+                },
+                "70-70:GLOBAL_FORMSET": {
+                    "start": 70,
+                    "end": 70,
+                    "enum_constant": false,
+                    "body": [
+                        "protected static final int GLOBAL_FORMSET = 1;"
+                    ],
+                    "modifiers": [
+                        "protected",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:13:00",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, \"GLOBAL_FORMSET\" is declared as a static final integer variable, which can be directly translated to Python using the same type \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, \"GLOBAL_FORMSET\" is declared as a static final integer variable, which can be directly translated to Python using the same type \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    protected static final int GLOBAL_FORMSET = 1;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    _GLOBAL_FORMSET: int = ",
+                        ""
+                    ]
+                },
+                "73-73:LANGUAGE_FORMSET": {
+                    "start": 73,
+                    "end": 73,
+                    "enum_constant": false,
+                    "body": [
+                        "protected static final int LANGUAGE_FORMSET = 2;"
+                    ],
+                    "modifiers": [
+                        "protected",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:13:03",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\", as both represent a 32-bit signed integer. In the given Java code, the variable LANGUAGE_FORMSET is declared as a static final int, which can be directly translated to Python as a constant integer. Python's int type can handle the same range of values as Java's int type, making it a suitable equivalent.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\", as both represent a 32-bit signed integer. In the given Java code, the variable LANGUAGE_FORMSET is declared as a static final int, which can be directly translated to Python as a constant integer. Python's int type can handle the same range of values as Java's int type, making it a suitable equivalent.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    protected static final int LANGUAGE_FORMSET = 2;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    _LANGUAGE_FORMSET: int = ",
+                        ""
+                    ]
+                },
+                "79-79:COUNTRY_FORMSET": {
+                    "start": 79,
+                    "end": 79,
+                    "enum_constant": false,
+                    "body": [
+                        "protected static final int COUNTRY_FORMSET = 3;"
+                    ],
+                    "modifiers": [
+                        "protected",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:13:05",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number. In the given Java code, the variable COUNTRY_FORMSET is declared as an integer and assigned the value 3. This can be directly translated to Python using the same type \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number. In the given Java code, the variable COUNTRY_FORMSET is declared as an integer and assigned the value 3. This can be directly translated to Python using the same type \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    protected static final int COUNTRY_FORMSET = 3;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    _COUNTRY_FORMSET: int = ",
+                        ""
+                    ]
+                },
+                "82-82:VARIANT_FORMSET": {
+                    "start": 82,
+                    "end": 82,
+                    "enum_constant": false,
+                    "body": [
+                        "protected static final int VARIANT_FORMSET = 4;"
+                    ],
+                    "modifiers": [
+                        "protected",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:13:07",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, the variable VARIANT_FORMSET is declared as an integer and assigned the value 4, which can be directly translated to Python using the same type and assignment.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, the variable VARIANT_FORMSET is declared as an integer and assigned the value 4, which can be directly translated to Python using the same type and assignment.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    protected static final int VARIANT_FORMSET = 4;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    _VARIANT_FORMSET: int = ",
+                        ""
+                    ]
+                },
+                "88-88:merged": {
+                    "start": 88,
+                    "end": 88,
+                    "enum_constant": false,
+                    "body": [
+                        "private boolean merged;"
+                    ],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "types": [
+                        "boolean"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 08:13:31",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the variable \"merged\" is declared as a boolean, indicating it will hold a true or false value, which is directly translatable to Python's bool type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the variable \"merged\" is declared as a boolean, indicating it will hold a true or false value, which is directly translatable to Python's bool type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private boolean merged;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __merged: bool = False"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __merged: bool = False"
+                    ]
+                }
+            },
+            "python_class_declaration": "class FormSet:\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from typing import Any, Iterator",
+        "from typing import Dict",
+        "from typing import Iterator, Any",
+        "from typing import Optional",
+        "import io",
+        "import logging"
+    ]
+}

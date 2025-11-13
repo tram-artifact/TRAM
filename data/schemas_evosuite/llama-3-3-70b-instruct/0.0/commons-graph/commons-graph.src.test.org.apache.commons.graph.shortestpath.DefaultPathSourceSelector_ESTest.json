@@ -1,0 +1,2291 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-graph/src/test/java/org/apache/commons/graph/shortestpath/DefaultPathSourceSelector_ESTest.java",
+    "imports": {
+        "22-22:import org.junit.Test;": {
+            "start": 22,
+            "end": 22,
+            "body": "import org.junit.Test;"
+        },
+        "23-23:import static org.junit.Assert.*;": {
+            "start": 23,
+            "end": 23,
+            "body": "import static org.junit.Assert.*;"
+        },
+        "24-24:import static org.evosuite.shaded.org.mockito.Mockito.*;": {
+            "start": 24,
+            "end": 24,
+            "body": "import static org.evosuite.shaded.org.mockito.Mockito.*;"
+        },
+        "25-25:import static org.evosuite.runtime.EvoAssertions.*;": {
+            "start": 25,
+            "end": 25,
+            "body": "import static org.evosuite.runtime.EvoAssertions.*;"
+        },
+        "26-26:import org.apache.commons.graph.Graph;": {
+            "start": 26,
+            "end": 26,
+            "body": "import org.apache.commons.graph.Graph;"
+        },
+        "27-27:import org.apache.commons.graph.Mapper;": {
+            "start": 27,
+            "end": 27,
+            "body": "import org.apache.commons.graph.Mapper;"
+        },
+        "28-28:import org.apache.commons.graph.VertexPair;": {
+            "start": 28,
+            "end": 28,
+            "body": "import org.apache.commons.graph.VertexPair;"
+        },
+        "29-29:import org.apache.commons.graph.model.DirectedMutableGraph;": {
+            "start": 29,
+            "end": 29,
+            "body": "import org.apache.commons.graph.model.DirectedMutableGraph;"
+        },
+        "30-30:import org.apache.commons.graph.model.InMemoryPath;": {
+            "start": 30,
+            "end": 30,
+            "body": "import org.apache.commons.graph.model.InMemoryPath;"
+        },
+        "31-31:import org.apache.commons.graph.model.MutableSpanningTree;": {
+            "start": 31,
+            "end": 31,
+            "body": "import org.apache.commons.graph.model.MutableSpanningTree;"
+        },
+        "32-32:import org.apache.commons.graph.model.UndirectedMutableGraph;": {
+            "start": 32,
+            "end": 32,
+            "body": "import org.apache.commons.graph.model.UndirectedMutableGraph;"
+        },
+        "33-33:import org.apache.commons.graph.shortestpath.AllVertexPairsShortestPath;": {
+            "start": 33,
+            "end": 33,
+            "body": "import org.apache.commons.graph.shortestpath.AllVertexPairsShortestPath;"
+        },
+        "34-34:import org.apache.commons.graph.shortestpath.DefaultPathSourceSelector;": {
+            "start": 34,
+            "end": 34,
+            "body": "import org.apache.commons.graph.shortestpath.DefaultPathSourceSelector;"
+        },
+        "35-35:import org.apache.commons.graph.shortestpath.TargetSourceSelector;": {
+            "start": 35,
+            "end": 35,
+            "body": "import org.apache.commons.graph.shortestpath.TargetSourceSelector;"
+        },
+        "36-36:import org.apache.commons.graph.weight.Monoid;": {
+            "start": 36,
+            "end": 36,
+            "body": "import org.apache.commons.graph.weight.Monoid;"
+        },
+        "37-37:import org.apache.commons.graph.weight.OrderedMonoid;": {
+            "start": 37,
+            "end": 37,
+            "body": "import org.apache.commons.graph.weight.OrderedMonoid;"
+        },
+        "38-38:import org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations;": {
+            "start": 38,
+            "end": 38,
+            "body": "import org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations;"
+        },
+        "39-39:import org.apache.commons.graph.weight.primitive.IntegerWeightBaseOperations;": {
+            "start": 39,
+            "end": 39,
+            "body": "import org.apache.commons.graph.weight.primitive.IntegerWeightBaseOperations;"
+        },
+        "40-40:import org.apache.commons.graph.weight.primitive.LongWeightBaseOperations;": {
+            "start": 40,
+            "end": 40,
+            "body": "import org.apache.commons.graph.weight.primitive.LongWeightBaseOperations;"
+        },
+        "41-41:import org.evosuite.runtime.EvoRunner;": {
+            "start": 41,
+            "end": 41,
+            "body": "import org.evosuite.runtime.EvoRunner;"
+        },
+        "42-42:import org.evosuite.runtime.EvoRunnerParameters;": {
+            "start": 42,
+            "end": 42,
+            "body": "import org.evosuite.runtime.EvoRunnerParameters;"
+        },
+        "43-43:import org.evosuite.runtime.ViolatedAssumptionAnswer;": {
+            "start": 43,
+            "end": 43,
+            "body": "import org.evosuite.runtime.ViolatedAssumptionAnswer;"
+        },
+        "44-44:import org.junit.runner.RunWith;": {
+            "start": 44,
+            "end": 44,
+            "body": "import org.junit.runner.RunWith;"
+        }
+    },
+    "classes": {
+        "46-159:DefaultPathSourceSelector_ESTest": {
+            "start": 46,
+            "end": 159,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@RunWith(EvoRunner.class)",
+                "@EvoRunnerParameters(mockJVMNonDeterminism = true, useVFS = true, useVNET = true, resetStaticState = true)",
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "49-71:test0": {
+                    "start": 49,
+                    "end": 71,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test0()  throws Throwable  {",
+                        "      UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations> undirectedMutableGraph0 = new UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>();",
+                        "      DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations> defaultPathSourceSelector0 = new DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>(undirectedMutableGraph0, (Mapper<LongWeightBaseOperations, LongWeightBaseOperations>) null);",
+                        "      Monoid<DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>> monoid0 = (Monoid<DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>>) mock(Monoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(defaultPathSourceSelector0).when(monoid0).identity();",
+                        "      MutableSpanningTree<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>> mutableSpanningTree0 = new MutableSpanningTree<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>>(monoid0, (Mapper<LongWeightBaseOperations, DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>>) null);",
+                        "      Mapper<LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>> mapper0 = (Mapper<LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultPathSourceSelector<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>> defaultPathSourceSelector1 = new DefaultPathSourceSelector<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>(mutableSpanningTree0, mapper0);",
+                        "      LongWeightBaseOperations longWeightBaseOperations0 = new LongWeightBaseOperations();",
+                        "      VertexPair<LongWeightBaseOperations> vertexPair0 = new VertexPair<LongWeightBaseOperations>(longWeightBaseOperations0, longWeightBaseOperations0);",
+                        "      mutableSpanningTree0.addVertex(vertexPair0);",
+                        "      Monoid<Object> monoid1 = (Monoid<Object>) mock(Monoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(monoid1).identity();",
+                        "      Mapper<LongWeightBaseOperations, Object> mapper1 = (Mapper<LongWeightBaseOperations, Object>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      MutableSpanningTree<LongWeightBaseOperations, LongWeightBaseOperations, Object> mutableSpanningTree1 = new MutableSpanningTree<LongWeightBaseOperations, LongWeightBaseOperations, Object>(monoid1, mapper1);",
+                        "      OrderedMonoid<UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>> orderedMonoid0 = (OrderedMonoid<UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(0).when(orderedMonoid0).compare(any(org.apache.commons.graph.model.UndirectedMutableGraph.class) , any(org.apache.commons.graph.model.UndirectedMutableGraph.class));",
+                        "      doReturn((Object) null).when(orderedMonoid0).append(any(org.apache.commons.graph.model.UndirectedMutableGraph.class) , any(org.apache.commons.graph.model.UndirectedMutableGraph.class));",
+                        "      doReturn((Object) null, (Object) null, (Object) null).when(orderedMonoid0).identity();",
+                        "      AllVertexPairsShortestPath<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>> allVertexPairsShortestPath0 = defaultPathSourceSelector1.applyingFloydWarshall(orderedMonoid0);",
+                        "      assertNotNull(allVertexPairsShortestPath0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>",
+                        "DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>",
+                        "Mapper<LongWeightBaseOperations, LongWeightBaseOperations>",
+                        "Monoid<DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>>",
+                        "Monoid",
+                        "ViolatedAssumptionAnswer",
+                        "MutableSpanningTree<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>>",
+                        "VertexPair<LongWeightBaseOperations>",
+                        "Mapper<LongWeightBaseOperations, DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>>",
+                        "Mapper<LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>",
+                        "Mapper",
+                        "DefaultPathSourceSelector<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>",
+                        "LongWeightBaseOperations",
+                        "Monoid<Object>",
+                        "Object",
+                        "Mapper<LongWeightBaseOperations, Object>",
+                        "MutableSpanningTree<LongWeightBaseOperations, LongWeightBaseOperations, Object>",
+                        "OrderedMonoid<UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>",
+                        "OrderedMonoid",
+                        "org.apache.commons.graph.model.UndirectedMutableGraph",
+                        "org.apache.commons.graph.model",
+                        "org.apache.commons.graph",
+                        "org.apache.commons",
+                        "org.apache",
+                        "org",
+                        "apache",
+                        "commons",
+                        "graph",
+                        "model",
+                        "UndirectedMutableGraph",
+                        "AllVertexPairsShortestPath<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>"
+                    ],
+                    "signature": "test0()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "40-43:DefaultPathSourceSelector"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.weight.Monoid",
+                            "29-55:Monoid",
+                            "46-46:identity"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.MutableSpanningTree",
+                            "35-76:MutableSpanningTree",
+                            "52-57:MutableSpanningTree"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.VertexPair",
+                            "35-96:VertexPair",
+                            "50-53:VertexPair"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Integer",
+                            "valueOf(int)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any(java.lang.Class)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object,java.lang.Object[])"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "46-110:applyingFloydWarshall"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertNotNull(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultPathSourceSelector",
+                                "reasoning": "Custom type DefaultPathSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<LongWeightBaseOperations, LongWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Monoid<DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Monoid",
+                                "reasoning": "Custom type Monoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Monoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Monoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "MutableSpanningTree<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "MutableSpanningTree",
+                                "reasoning": "Custom type MutableSpanningTree is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "VertexPair<LongWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VertexPair",
+                                "reasoning": "Custom type VertexPair is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<LongWeightBaseOperations, DefaultPathSourceSelector<LongWeightBaseOperations, LongWeightBaseOperations, LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultPathSourceSelector<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultPathSourceSelector",
+                                "reasoning": "Custom type DefaultPathSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "LongWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LongWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Monoid<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Monoid",
+                                "reasoning": "Custom type Monoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "Mapper<LongWeightBaseOperations, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "MutableSpanningTree<LongWeightBaseOperations, LongWeightBaseOperations, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "MutableSpanningTree",
+                                "reasoning": "Custom type MutableSpanningTree is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph.model.UndirectedMutableGraph": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph.model.UndirectedMutableGraph has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph.model": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph.model has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "apache": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type apache has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "commons": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type commons has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "graph": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type graph has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "model": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type model has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "UndirectedMutableGraph": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type UndirectedMutableGraph has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "AllVertexPairsShortestPath<VertexPair<LongWeightBaseOperations>, LongWeightBaseOperations, UndirectedMutableGraph<LongWeightBaseOperations, LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "AllVertexPairsShortestPath",
+                                "reasoning": "Custom type AllVertexPairsShortestPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test0(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "73-88:test1": {
+                    "start": 73,
+                    "end": 88,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test1()  throws Throwable  {",
+                        "      Mapper<UndirectedMutableGraph<Object, Object>, OrderedMonoid<Object>> mapper0 = (Mapper<UndirectedMutableGraph<Object, Object>, OrderedMonoid<Object>>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultPathSourceSelector<Object, UndirectedMutableGraph<Object, Object>, OrderedMonoid<Object>> defaultPathSourceSelector0 = new DefaultPathSourceSelector<Object, UndirectedMutableGraph<Object, Object>, OrderedMonoid<Object>>((Graph<Object, UndirectedMutableGraph<Object, Object>>) null, mapper0);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultPathSourceSelector0.from((Object) null);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // Shortest path can not be calculated from a null source",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Mapper<UndirectedMutableGraph<Object, Object>, OrderedMonoid<Object>>",
+                        "UndirectedMutableGraph<Object, Object>",
+                        "OrderedMonoid<Object>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultPathSourceSelector<Object, UndirectedMutableGraph<Object, Object>, OrderedMonoid<Object>>",
+                        "Graph<Object, UndirectedMutableGraph<Object, Object>>",
+                        "Object",
+                        "NullPointerException"
+                    ],
+                    "signature": "test1()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "40-43:DefaultPathSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "113-116:from"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Mapper<UndirectedMutableGraph<Object, Object>, OrderedMonoid<Object>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "UndirectedMutableGraph<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultPathSourceSelector<Object, UndirectedMutableGraph<Object, Object>, OrderedMonoid<Object>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultPathSourceSelector",
+                                "reasoning": "Custom type DefaultPathSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Graph<Object, UndirectedMutableGraph<Object, Object>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Graph",
+                                "reasoning": "Custom type Graph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test1(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "90-106:test2": {
+                    "start": 90,
+                    "end": 106,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test2()  throws Throwable  {",
+                        "      Mapper<FloatWeightBaseOperations, VertexPair<FloatWeightBaseOperations>> mapper0 = (Mapper<FloatWeightBaseOperations, VertexPair<FloatWeightBaseOperations>>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultPathSourceSelector<UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>, FloatWeightBaseOperations, VertexPair<FloatWeightBaseOperations>> defaultPathSourceSelector0 = new DefaultPathSourceSelector<UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>, FloatWeightBaseOperations, VertexPair<FloatWeightBaseOperations>>((Graph<UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>, FloatWeightBaseOperations>) null, mapper0);",
+                        "      OrderedMonoid<VertexPair<FloatWeightBaseOperations>> orderedMonoid0 = (OrderedMonoid<VertexPair<FloatWeightBaseOperations>>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultPathSourceSelector0.applyingFloydWarshall(orderedMonoid0);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.shortestpath.DefaultPathSourceSelector\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Mapper<FloatWeightBaseOperations, VertexPair<FloatWeightBaseOperations>>",
+                        "VertexPair<FloatWeightBaseOperations>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultPathSourceSelector<UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>, FloatWeightBaseOperations, VertexPair<FloatWeightBaseOperations>>",
+                        "UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Graph<UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>, FloatWeightBaseOperations>",
+                        "OrderedMonoid<VertexPair<FloatWeightBaseOperations>>",
+                        "OrderedMonoid",
+                        "NullPointerException"
+                    ],
+                    "signature": "test2()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "40-43:DefaultPathSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "46-110:applyingFloydWarshall"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Mapper<FloatWeightBaseOperations, VertexPair<FloatWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "VertexPair<FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VertexPair",
+                                "reasoning": "Custom type VertexPair is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultPathSourceSelector<UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>, FloatWeightBaseOperations, VertexPair<FloatWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultPathSourceSelector",
+                                "reasoning": "Custom type DefaultPathSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Graph<UndirectedMutableGraph<FloatWeightBaseOperations, FloatWeightBaseOperations>, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Graph",
+                                "reasoning": "Custom type Graph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<VertexPair<FloatWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test2(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "108-121:test3": {
+                    "start": 108,
+                    "end": 121,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test3()  throws Throwable  {",
+                        "      DirectedMutableGraph<DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>> directedMutableGraph0 = new DirectedMutableGraph<DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>>();",
+                        "      UndirectedMutableGraph<IntegerWeightBaseOperations, IntegerWeightBaseOperations> undirectedMutableGraph0 = new UndirectedMutableGraph<IntegerWeightBaseOperations, IntegerWeightBaseOperations>();",
+                        "      Mapper<IntegerWeightBaseOperations, IntegerWeightBaseOperations> mapper0 = (Mapper<IntegerWeightBaseOperations, IntegerWeightBaseOperations>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations> defaultPathSourceSelector0 = new DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>(undirectedMutableGraph0, mapper0);",
+                        "      directedMutableGraph0.addVertex(defaultPathSourceSelector0);",
+                        "      DefaultPathSourceSelector<DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>> defaultPathSourceSelector1 = new DefaultPathSourceSelector<DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>>(directedMutableGraph0, (Mapper<OrderedMonoid<IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>>) null);",
+                        "      OrderedMonoid<OrderedMonoid<IntegerWeightBaseOperations>> orderedMonoid0 = (OrderedMonoid<OrderedMonoid<IntegerWeightBaseOperations>>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(0).when(orderedMonoid0).compare(any(org.apache.commons.graph.weight.OrderedMonoid.class) , any(org.apache.commons.graph.weight.OrderedMonoid.class));",
+                        "      doReturn((Object) null).when(orderedMonoid0).append(any(org.apache.commons.graph.weight.OrderedMonoid.class) , any(org.apache.commons.graph.weight.OrderedMonoid.class));",
+                        "      doReturn((Object) null, (Object) null, (Object) null).when(orderedMonoid0).identity();",
+                        "      defaultPathSourceSelector1.applyingFloydWarshall(orderedMonoid0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>>",
+                        "DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>",
+                        "OrderedMonoid<IntegerWeightBaseOperations>",
+                        "UndirectedMutableGraph<IntegerWeightBaseOperations, IntegerWeightBaseOperations>",
+                        "Mapper<IntegerWeightBaseOperations, IntegerWeightBaseOperations>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultPathSourceSelector<DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>>",
+                        "Mapper<OrderedMonoid<IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>>",
+                        "OrderedMonoid<OrderedMonoid<IntegerWeightBaseOperations>>",
+                        "OrderedMonoid",
+                        "org.apache.commons.graph.weight.OrderedMonoid",
+                        "org.apache.commons.graph.weight",
+                        "org.apache.commons.graph",
+                        "org.apache.commons",
+                        "org.apache",
+                        "org",
+                        "apache",
+                        "commons",
+                        "graph",
+                        "weight",
+                        "Object"
+                    ],
+                    "signature": "test3()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "40-43:DefaultPathSourceSelector"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Integer",
+                            "valueOf(int)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any(java.lang.Class)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object,java.lang.Object[])"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "46-110:applyingFloydWarshall"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultPathSourceSelector",
+                                "reasoning": "Custom type DefaultPathSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<IntegerWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "UndirectedMutableGraph<IntegerWeightBaseOperations, IntegerWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<IntegerWeightBaseOperations, IntegerWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultPathSourceSelector<DefaultPathSourceSelector<IntegerWeightBaseOperations, IntegerWeightBaseOperations, IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultPathSourceSelector",
+                                "reasoning": "Custom type DefaultPathSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<OrderedMonoid<IntegerWeightBaseOperations>, OrderedMonoid<IntegerWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<OrderedMonoid<IntegerWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph.weight.OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph.weight.OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph.weight": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph.weight has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "apache": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type apache has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "commons": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type commons has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "graph": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type graph has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "weight": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type weight has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test3(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "123-148:test4": {
+                    "start": 123,
+                    "end": 148,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test4()  throws Throwable  {",
+                        "      OrderedMonoid<LongWeightBaseOperations> orderedMonoid0 = (OrderedMonoid<LongWeightBaseOperations>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      InMemoryPath<OrderedMonoid<LongWeightBaseOperations>, LongWeightBaseOperations> inMemoryPath0 = new InMemoryPath<OrderedMonoid<LongWeightBaseOperations>, LongWeightBaseOperations>(orderedMonoid0, orderedMonoid0);",
+                        "      LongWeightBaseOperations longWeightBaseOperations0 = new LongWeightBaseOperations();",
+                        "      OrderedMonoid<LongWeightBaseOperations> orderedMonoid1 = (OrderedMonoid<LongWeightBaseOperations>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      inMemoryPath0.addConnectionInTail(orderedMonoid1, longWeightBaseOperations0, orderedMonoid1);",
+                        "      OrderedMonoid<LongWeightBaseOperations> orderedMonoid2 = (OrderedMonoid<LongWeightBaseOperations>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      Mapper<LongWeightBaseOperations, OrderedMonoid<LongWeightBaseOperations>> mapper0 = (Mapper<LongWeightBaseOperations, OrderedMonoid<LongWeightBaseOperations>>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(mapper0).map(any(org.apache.commons.graph.weight.primitive.LongWeightBaseOperations.class));",
+                        "      DefaultPathSourceSelector<OrderedMonoid<LongWeightBaseOperations>, LongWeightBaseOperations, OrderedMonoid<LongWeightBaseOperations>> defaultPathSourceSelector0 = new DefaultPathSourceSelector<OrderedMonoid<LongWeightBaseOperations>, LongWeightBaseOperations, OrderedMonoid<LongWeightBaseOperations>>(inMemoryPath0, mapper0);",
+                        "      OrderedMonoid<LongWeightBaseOperations> orderedMonoid3 = (OrderedMonoid<LongWeightBaseOperations>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      inMemoryPath0.addConnectionInTail(orderedMonoid3, longWeightBaseOperations0, orderedMonoid3);",
+                        "      OrderedMonoid<OrderedMonoid<LongWeightBaseOperations>> orderedMonoid4 = (OrderedMonoid<OrderedMonoid<LongWeightBaseOperations>>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultPathSourceSelector0.applyingFloydWarshall(orderedMonoid4);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // Impossible to add a shortest distance with a null distance",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "OrderedMonoid<LongWeightBaseOperations>",
+                        "OrderedMonoid",
+                        "ViolatedAssumptionAnswer",
+                        "InMemoryPath<OrderedMonoid<LongWeightBaseOperations>, LongWeightBaseOperations>",
+                        "LongWeightBaseOperations",
+                        "Mapper<LongWeightBaseOperations, OrderedMonoid<LongWeightBaseOperations>>",
+                        "Mapper",
+                        "Object",
+                        "org.apache.commons.graph.weight.primitive.LongWeightBaseOperations",
+                        "org.apache.commons.graph.weight.primitive",
+                        "org.apache.commons.graph.weight",
+                        "org.apache.commons.graph",
+                        "org.apache.commons",
+                        "org.apache",
+                        "org",
+                        "apache",
+                        "commons",
+                        "graph",
+                        "weight",
+                        "primitive",
+                        "DefaultPathSourceSelector<OrderedMonoid<LongWeightBaseOperations>, LongWeightBaseOperations, OrderedMonoid<LongWeightBaseOperations>>",
+                        "OrderedMonoid<OrderedMonoid<LongWeightBaseOperations>>",
+                        "NullPointerException"
+                    ],
+                    "signature": "test4()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "109-118:addConnectionInTail"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any(java.lang.Class)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.Mapper",
+                            "30-39:Mapper",
+                            "38-38:map"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "40-43:DefaultPathSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "46-110:applyingFloydWarshall"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "OrderedMonoid<LongWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<OrderedMonoid<LongWeightBaseOperations>, LongWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "LongWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LongWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Mapper<LongWeightBaseOperations, OrderedMonoid<LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph.weight.primitive.LongWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph.weight.primitive.LongWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph.weight.primitive": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph.weight.primitive has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph.weight": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph.weight has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons.graph": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons.graph has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache.commons": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache.commons has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org.apache": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org.apache has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "org": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type org has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "apache": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type apache has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "commons": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type commons has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "graph": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type graph has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "weight": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type weight has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "primitive": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type primitive has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultPathSourceSelector<OrderedMonoid<LongWeightBaseOperations>, LongWeightBaseOperations, OrderedMonoid<LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultPathSourceSelector",
+                                "reasoning": "Custom type DefaultPathSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<OrderedMonoid<LongWeightBaseOperations>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test4(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "150-158:test5": {
+                    "start": 150,
+                    "end": 158,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test5()  throws Throwable  {",
+                        "      FloatWeightBaseOperations floatWeightBaseOperations0 = new FloatWeightBaseOperations();",
+                        "      InMemoryPath<FloatWeightBaseOperations, FloatWeightBaseOperations> inMemoryPath0 = new InMemoryPath<FloatWeightBaseOperations, FloatWeightBaseOperations>(floatWeightBaseOperations0, floatWeightBaseOperations0);",
+                        "      Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations> mapper0 = (Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultPathSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> defaultPathSourceSelector0 = new DefaultPathSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>(inMemoryPath0, mapper0);",
+                        "      TargetSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations> targetSourceSelector0 = defaultPathSourceSelector0.from(floatWeightBaseOperations0);",
+                        "      assertNotNull(targetSourceSelector0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "FloatWeightBaseOperations",
+                        "InMemoryPath<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultPathSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>",
+                        "TargetSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>"
+                    ],
+                    "signature": "test5()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "40-43:DefaultPathSourceSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultPathSourceSelector",
+                            "34-131:DefaultPathSourceSelector",
+                            "113-116:from"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertNotNull(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "FloatWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type FloatWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultPathSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultPathSourceSelector",
+                                "reasoning": "Custom type DefaultPathSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "TargetSourceSelector<FloatWeightBaseOperations, FloatWeightBaseOperations, FloatWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "TargetSourceSelector",
+                                "reasoning": "Custom type TargetSourceSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test5(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class DefaultPathSourceSelector_ESTest(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "# No specific imports required for this translation",
+        "from typing import Any",
+        "import pytest",
+        "import unittest"
+    ]
+}

@@ -1,0 +1,1991 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-pool/src/test/java/org/apache/commons/pool2/impl/BaseGenericObjectPool_ESTest.java",
+    "imports": {
+        "8-8:import org.junit.Test;": {
+            "start": 8,
+            "end": 8,
+            "body": "import org.junit.Test;"
+        },
+        "9-9:import static org.junit.Assert.*;": {
+            "start": 9,
+            "end": 9,
+            "body": "import static org.junit.Assert.*;"
+        },
+        "10-10:import static org.evosuite.shaded.org.mockito.Mockito.*;": {
+            "start": 10,
+            "end": 10,
+            "body": "import static org.evosuite.shaded.org.mockito.Mockito.*;"
+        },
+        "11-11:import static org.evosuite.runtime.EvoAssertions.*;": {
+            "start": 11,
+            "end": 11,
+            "body": "import static org.evosuite.runtime.EvoAssertions.*;"
+        },
+        "12-12:import java.time.Duration;": {
+            "start": 12,
+            "end": 12,
+            "body": "import java.time.Duration;"
+        },
+        "13-13:import java.time.chrono.ChronoLocalDate;": {
+            "start": 13,
+            "end": 13,
+            "body": "import java.time.chrono.ChronoLocalDate;"
+        },
+        "14-14:import java.time.temporal.ChronoUnit;": {
+            "start": 14,
+            "end": 14,
+            "body": "import java.time.temporal.ChronoUnit;"
+        },
+        "15-15:import java.util.ArrayDeque;": {
+            "start": 15,
+            "end": 15,
+            "body": "import java.util.ArrayDeque;"
+        },
+        "16-16:import java.util.Deque;": {
+            "start": 16,
+            "end": 16,
+            "body": "import java.util.Deque;"
+        },
+        "17-17:import java.util.LinkedList;": {
+            "start": 17,
+            "end": 17,
+            "body": "import java.util.LinkedList;"
+        },
+        "18-18:import java.util.NoSuchElementException;": {
+            "start": 18,
+            "end": 18,
+            "body": "import java.util.NoSuchElementException;"
+        },
+        "19-19:import java.util.concurrent.ScheduledFuture;": {
+            "start": 19,
+            "end": 19,
+            "body": "import java.util.concurrent.ScheduledFuture;"
+        },
+        "20-20:import java.util.function.Consumer;": {
+            "start": 20,
+            "end": 20,
+            "body": "import java.util.function.Consumer;"
+        },
+        "21-21:import org.apache.commons.pool2.PooledObject;": {
+            "start": 21,
+            "end": 21,
+            "body": "import org.apache.commons.pool2.PooledObject;"
+        },
+        "22-22:import org.apache.commons.pool2.impl.BaseGenericObjectPool;": {
+            "start": 22,
+            "end": 22,
+            "body": "import org.apache.commons.pool2.impl.BaseGenericObjectPool;"
+        },
+        "23-23:import org.apache.commons.pool2.impl.DefaultEvictionPolicy;": {
+            "start": 23,
+            "end": 23,
+            "body": "import org.apache.commons.pool2.impl.DefaultEvictionPolicy;"
+        },
+        "24-24:import org.evosuite.runtime.EvoRunner;": {
+            "start": 24,
+            "end": 24,
+            "body": "import org.evosuite.runtime.EvoRunner;"
+        },
+        "25-25:import org.evosuite.runtime.EvoRunnerParameters;": {
+            "start": 25,
+            "end": 25,
+            "body": "import org.evosuite.runtime.EvoRunnerParameters;"
+        },
+        "26-26:import org.evosuite.runtime.ViolatedAssumptionAnswer;": {
+            "start": 26,
+            "end": 26,
+            "body": "import org.evosuite.runtime.ViolatedAssumptionAnswer;"
+        },
+        "27-27:import org.junit.runner.RunWith;": {
+            "start": 27,
+            "end": 27,
+            "body": "import org.junit.runner.RunWith;"
+        }
+    },
+    "classes": {
+        "29-126:BaseGenericObjectPool_ESTest": {
+            "start": 29,
+            "end": 126,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@RunWith(EvoRunner.class)",
+                "@EvoRunnerParameters(mockJVMNonDeterminism = true, useVFS = true, useVNET = true, resetStaticState = true, separateClassLoader = true)",
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "32-40:test0": {
+                    "start": 32,
+                    "end": 40,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test0()  throws Throwable  {",
+                        "      BaseGenericObjectPool<ChronoLocalDate> baseGenericObjectPool0 = (BaseGenericObjectPool<ChronoLocalDate>) mock(BaseGenericObjectPool.class, CALLS_REAL_METHODS);",
+                        "      BaseGenericObjectPool.Evictor baseGenericObjectPool_Evictor0 = baseGenericObjectPool0.new Evictor();",
+                        "      ScheduledFuture<Duration> scheduledFuture0 = (ScheduledFuture<Duration>) mock(ScheduledFuture.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(false).when(scheduledFuture0).cancel(anyBoolean());",
+                        "      baseGenericObjectPool_Evictor0.setScheduledFuture(scheduledFuture0);",
+                        "      baseGenericObjectPool_Evictor0.cancel();",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BaseGenericObjectPool<ChronoLocalDate>",
+                        "BaseGenericObjectPool",
+                        "BaseGenericObjectPool.Evictor",
+                        "Evictor",
+                        "ScheduledFuture<Duration>",
+                        "ScheduledFuture",
+                        "ViolatedAssumptionAnswer"
+                    ],
+                    "signature": "test0()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Objects",
+                            "requireNonNull(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Boolean",
+                            "valueOf(boolean)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "anyBoolean()"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.ScheduledFuture",
+                            "cancel(boolean)"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "107-132:Evictor",
+                            "129-131:setScheduledFuture"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "107-132:Evictor",
+                            "112-114:cancel"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "BaseGenericObjectPool<ChronoLocalDate>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool",
+                                "reasoning": "Custom type BaseGenericObjectPool is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool.Evictor": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool.Evictor has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Evictor": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Evictor",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "ScheduledFuture<Duration>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ScheduledFuture<Duration> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ScheduledFuture": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ScheduledFuture has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test0(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "42-53:test1": {
+                    "start": 42,
+                    "end": 53,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test1()  throws Throwable  {",
+                        "      BaseGenericObjectPool<ChronoLocalDate> baseGenericObjectPool0 = (BaseGenericObjectPool<ChronoLocalDate>) mock(BaseGenericObjectPool.class, CALLS_REAL_METHODS);",
+                        "      ArrayDeque<PooledObject<ChronoLocalDate>> arrayDeque0 = new ArrayDeque<PooledObject<ChronoLocalDate>>();",
+                        "      PooledObject<ChronoLocalDate> pooledObject0 = (PooledObject<ChronoLocalDate>) mock(PooledObject.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((String) null).when(pooledObject0).toString();",
+                        "      arrayDeque0.add(pooledObject0);",
+                        "      BaseGenericObjectPool.EvictionIterator baseGenericObjectPool_EvictionIterator0 = baseGenericObjectPool0.new EvictionIterator(arrayDeque0);",
+                        "      Consumer<Object> consumer0 = (Consumer<Object>) mock(Consumer.class, new ViolatedAssumptionAnswer());",
+                        "      baseGenericObjectPool_EvictionIterator0.forEachRemaining(consumer0);",
+                        "      baseGenericObjectPool_EvictionIterator0.remove();",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BaseGenericObjectPool<ChronoLocalDate>",
+                        "BaseGenericObjectPool",
+                        "ArrayDeque<PooledObject<ChronoLocalDate>>",
+                        "PooledObject<ChronoLocalDate>",
+                        "PooledObject",
+                        "ViolatedAssumptionAnswer",
+                        "String",
+                        "BaseGenericObjectPool.EvictionIterator",
+                        "EvictionIterator",
+                        "Consumer<Object>",
+                        "Consumer"
+                    ],
+                    "signature": "test1()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "java.util.ArrayDeque",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.PooledObject",
+                            "33-310:PooledObject",
+                            "305-306:toString"
+                        ],
+                        [
+                            "library",
+                            "java.util.ArrayDeque",
+                            "add(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Objects",
+                            "requireNonNull(java.lang.Object)"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "54-100:EvictionIterator",
+                            "64-72:EvictionIterator"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "54-100:EvictionIterator",
+                            "96-99:remove"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "BaseGenericObjectPool<ChronoLocalDate>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool",
+                                "reasoning": "Custom type BaseGenericObjectPool is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ArrayDeque<PooledObject<ChronoLocalDate>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ArrayDeque<PooledObject<ChronoLocalDate>> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "PooledObject<ChronoLocalDate>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "PooledObject",
+                                "reasoning": "Custom type PooledObject is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "PooledObject": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "PooledObject",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "String": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the variable \"name\" is declared as a String, so it would be translated to str in Python, maintaining the same functionality of holding a character string.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool.EvictionIterator": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool.EvictionIterator has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "EvictionIterator": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "EvictionIterator",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Consumer<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Consumer<Object> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Consumer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Consumer",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test1(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "55-64:test2": {
+                    "start": 55,
+                    "end": 64,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test2()  throws Throwable  {",
+                        "      DefaultEvictionPolicy<Object> defaultEvictionPolicy0 = new DefaultEvictionPolicy<Object>();",
+                        "      ChronoUnit chronoUnit0 = ChronoUnit.DAYS;",
+                        "      Duration duration0 = chronoUnit0.getDuration();",
+                        "      BaseGenericObjectPool.IdentityWrapper<DefaultEvictionPolicy<Object>> baseGenericObjectPool_IdentityWrapper0 = new BaseGenericObjectPool.IdentityWrapper<DefaultEvictionPolicy<Object>>(defaultEvictionPolicy0);",
+                        "      BaseGenericObjectPool.IdentityWrapper<Duration> baseGenericObjectPool_IdentityWrapper1 = new BaseGenericObjectPool.IdentityWrapper<Duration>(duration0);",
+                        "      boolean boolean0 = baseGenericObjectPool_IdentityWrapper1.equals(baseGenericObjectPool_IdentityWrapper0);",
+                        "      assertFalse(boolean0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DefaultEvictionPolicy<Object>",
+                        "ChronoUnit",
+                        "Duration",
+                        "BaseGenericObjectPool.IdentityWrapper<DefaultEvictionPolicy<Object>>",
+                        "BaseGenericObjectPool",
+                        "IdentityWrapper",
+                        "BaseGenericObjectPool.IdentityWrapper<Duration>",
+                        "boolean"
+                    ],
+                    "signature": "test2()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.time.temporal.ChronoUnit",
+                            "getDuration()"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "143-183:IdentityWrapper",
+                            "152-154:IdentityWrapper"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "143-183:IdentityWrapper",
+                            "156-161:equals"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertFalse(boolean)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DefaultEvictionPolicy<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultEvictionPolicy",
+                                "reasoning": "Custom type DefaultEvictionPolicy is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "ChronoUnit": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from datetime import timedelta",
+                                "translated_target_type": "timedelta",
+                                "reasoning": "The ChronoUnit in Java is used to represent a unit of time, such as days, hours, or seconds. In Python, the timedelta class from the datetime module serves a similar purpose, representing a duration, the difference between two dates or times. Although it doesn't provide an exact one-to-one mapping with all ChronoUnit values, it can be used to achieve similar functionality by specifying the unit of time (e.g., days, seconds, microseconds) when creating a timedelta object. For example, timedelta(days=1) for one day, timedelta(seconds=1) for one second, etc. This allows for the representation of various time units, aligning with the purpose of ChronoUnit in Java.",
+                                "prompt": ""
+                            },
+                            "Duration": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from datetime import timedelta",
+                                "translated_target_type": "timedelta",
+                                "reasoning": "The Java `Duration` class represents a time-based amount of time. In Python, the equivalent type is `timedelta` from the `datetime` module, which also represents a duration, the difference between two dates or times.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool.IdentityWrapper<DefaultEvictionPolicy<Object>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool.IdentityWrapper",
+                                "reasoning": "Custom type BaseGenericObjectPool.IdentityWrapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "IdentityWrapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IdentityWrapper",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool.IdentityWrapper<Duration>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool.IdentityWrapper",
+                                "reasoning": "Custom type BaseGenericObjectPool.IdentityWrapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "boolean": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the \"equals\" method returns a boolean value indicating whether two objects are equal, and this same functionality can be achieved in Python using the \"bool\" type.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test2(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "66-75:test3": {
+                    "start": 66,
+                    "end": 75,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test3()  throws Throwable  {",
+                        "      PooledObject<Duration> pooledObject0 = (PooledObject<Duration>) mock(PooledObject.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((String) null).when(pooledObject0).toString();",
+                        "      BaseGenericObjectPool.IdentityWrapper<PooledObject<Duration>> baseGenericObjectPool_IdentityWrapper0 = new BaseGenericObjectPool.IdentityWrapper<PooledObject<Duration>>(pooledObject0);",
+                        "      BaseGenericObjectPool.IdentityWrapper<Object> baseGenericObjectPool_IdentityWrapper1 = new BaseGenericObjectPool.IdentityWrapper<Object>(baseGenericObjectPool_IdentityWrapper0);",
+                        "      Object object0 = baseGenericObjectPool_IdentityWrapper1.getObject();",
+                        "      boolean boolean0 = baseGenericObjectPool_IdentityWrapper0.equals(object0);",
+                        "      assertTrue(boolean0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "PooledObject<Duration>",
+                        "PooledObject",
+                        "ViolatedAssumptionAnswer",
+                        "String",
+                        "BaseGenericObjectPool.IdentityWrapper<PooledObject<Duration>>",
+                        "BaseGenericObjectPool",
+                        "IdentityWrapper",
+                        "BaseGenericObjectPool.IdentityWrapper<Object>",
+                        "Object",
+                        "boolean"
+                    ],
+                    "signature": "test3()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.PooledObject",
+                            "33-310:PooledObject",
+                            "305-306:toString"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "143-183:IdentityWrapper",
+                            "152-154:IdentityWrapper"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "143-183:IdentityWrapper",
+                            "166-168:getObject"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "143-183:IdentityWrapper",
+                            "156-161:equals"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertTrue(boolean)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "PooledObject<Duration>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "PooledObject",
+                                "reasoning": "Custom type PooledObject is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "PooledObject": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "PooledObject",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "String": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the variable \"name\" is declared as a String, so it would be translated to str in Python, maintaining the same functionality of holding a character string.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool.IdentityWrapper<PooledObject<Duration>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool.IdentityWrapper",
+                                "reasoning": "Custom type BaseGenericObjectPool.IdentityWrapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "IdentityWrapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IdentityWrapper",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool.IdentityWrapper<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool.IdentityWrapper",
+                                "reasoning": "Custom type BaseGenericObjectPool.IdentityWrapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy, and every class in Java has Object as a superclass. In Python, the equivalent type is \"object\", which is the base class for all objects in Python. It serves a similar purpose as Java's Object class, providing a common base class for all objects, including arrays and other types. Therefore, the equivalent type in Python for Java's \"Object\" is \"object\".",
+                                "prompt": ""
+                            },
+                            "boolean": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the \"equals\" method returns a boolean value indicating whether two objects are equal, and this same functionality can be achieved in Python using the \"bool\" type.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test3(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "77-82:test4": {
+                    "start": 77,
+                    "end": 82,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test4()  throws Throwable  {",
+                        "      BaseGenericObjectPool.IdentityWrapper<Object> baseGenericObjectPool_IdentityWrapper0 = new BaseGenericObjectPool.IdentityWrapper<Object>((Object) null);",
+                        "      boolean boolean0 = baseGenericObjectPool_IdentityWrapper0.equals((Object) null);",
+                        "      assertFalse(boolean0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BaseGenericObjectPool.IdentityWrapper<Object>",
+                        "BaseGenericObjectPool",
+                        "IdentityWrapper",
+                        "Object",
+                        "boolean"
+                    ],
+                    "signature": "test4()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "143-183:IdentityWrapper",
+                            "152-154:IdentityWrapper"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "143-183:IdentityWrapper",
+                            "156-161:equals"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertFalse(boolean)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "BaseGenericObjectPool.IdentityWrapper<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool.IdentityWrapper",
+                                "reasoning": "Custom type BaseGenericObjectPool.IdentityWrapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "IdentityWrapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IdentityWrapper",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy, and every class in Java has Object as a superclass. In Python, the equivalent type is \"object\", which is the base class for all objects in Python. It serves a similar purpose as Java's Object class, providing a common base class for all objects, including arrays and other types. Therefore, the equivalent type in Python for Java's \"Object\" is \"object\".",
+                                "prompt": ""
+                            },
+                            "boolean": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the \"equals\" method returns a boolean value indicating whether two objects are equal, and this same functionality can be achieved in Python using the \"bool\" type.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test4(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "84-100:test5": {
+                    "start": 84,
+                    "end": 100,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test5()  throws Throwable  {",
+                        "      BaseGenericObjectPool<Duration> baseGenericObjectPool0 = (BaseGenericObjectPool<Duration>) mock(BaseGenericObjectPool.class, CALLS_REAL_METHODS);",
+                        "      LinkedList<PooledObject<Duration>> linkedList0 = new LinkedList<PooledObject<Duration>>();",
+                        "      BaseGenericObjectPool.EvictionIterator baseGenericObjectPool_EvictionIterator0 = baseGenericObjectPool0.new EvictionIterator(linkedList0);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        baseGenericObjectPool_EvictionIterator0.next();",
+                        "        fail(\"Expecting exception: NoSuchElementException\");",
+                        "      ",
+                        "      } catch(NoSuchElementException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"java.util.LinkedList$ListItr\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BaseGenericObjectPool<Duration>",
+                        "BaseGenericObjectPool",
+                        "LinkedList<PooledObject<Duration>>",
+                        "PooledObject<Duration>",
+                        "BaseGenericObjectPool.EvictionIterator",
+                        "EvictionIterator",
+                        "NoSuchElementException"
+                    ],
+                    "signature": "test5()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "java.util.LinkedList",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Objects",
+                            "requireNonNull(java.lang.Object)"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "54-100:EvictionIterator",
+                            "64-72:EvictionIterator"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "54-100:EvictionIterator",
+                            "90-93:next"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "BaseGenericObjectPool<Duration>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool",
+                                "reasoning": "Custom type BaseGenericObjectPool is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "LinkedList<PooledObject<Duration>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LinkedList<PooledObject<Duration>> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "PooledObject<Duration>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "PooledObject",
+                                "reasoning": "Custom type PooledObject is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool.EvictionIterator": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool.EvictionIterator has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "EvictionIterator": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "EvictionIterator",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "NoSuchElementException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from collections import deque",
+                                "translated_target_type": "StopIteration",
+                                "reasoning": "The NoSuchElementException in Java is equivalent to the StopIteration exception in Python. This exception is raised when the next() method of an iterator is called, but there are no more items to return. In the context of the given Java code, the deque.descendingIterator().next() call would raise a StopIteration exception in Python if the deque is empty, similar to how it raises a NoSuchElementException in Java.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test5(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "102-109:test6": {
+                    "start": 102,
+                    "end": 109,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test6()  throws Throwable  {",
+                        "      BaseGenericObjectPool<PooledObject<ChronoLocalDate>> baseGenericObjectPool0 = (BaseGenericObjectPool<PooledObject<ChronoLocalDate>>) mock(BaseGenericObjectPool.class, CALLS_REAL_METHODS);",
+                        "      LinkedList<PooledObject<PooledObject<ChronoLocalDate>>> linkedList0 = new LinkedList<PooledObject<PooledObject<ChronoLocalDate>>>();",
+                        "      BaseGenericObjectPool.EvictionIterator baseGenericObjectPool_EvictionIterator0 = baseGenericObjectPool0.new EvictionIterator(linkedList0);",
+                        "      boolean boolean0 = baseGenericObjectPool_EvictionIterator0.hasNext();",
+                        "      assertFalse(boolean0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BaseGenericObjectPool<PooledObject<ChronoLocalDate>>",
+                        "PooledObject<ChronoLocalDate>",
+                        "BaseGenericObjectPool",
+                        "LinkedList<PooledObject<PooledObject<ChronoLocalDate>>>",
+                        "PooledObject<PooledObject<ChronoLocalDate>>",
+                        "BaseGenericObjectPool.EvictionIterator",
+                        "EvictionIterator",
+                        "boolean"
+                    ],
+                    "signature": "test6()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "java.util.LinkedList",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Objects",
+                            "requireNonNull(java.lang.Object)"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "54-100:EvictionIterator",
+                            "64-72:EvictionIterator"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "54-100:EvictionIterator",
+                            "84-87:hasNext"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertFalse(boolean)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "BaseGenericObjectPool<PooledObject<ChronoLocalDate>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool",
+                                "reasoning": "Custom type BaseGenericObjectPool is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "PooledObject<ChronoLocalDate>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "PooledObject",
+                                "reasoning": "Custom type PooledObject is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "LinkedList<PooledObject<PooledObject<ChronoLocalDate>>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LinkedList<PooledObject<PooledObject<ChronoLocalDate>>> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "PooledObject<PooledObject<ChronoLocalDate>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "PooledObject",
+                                "reasoning": "Custom type PooledObject is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool.EvictionIterator": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool.EvictionIterator has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "EvictionIterator": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "EvictionIterator",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "boolean": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the \"equals\" method returns a boolean value indicating whether two objects are equal, and this same functionality can be achieved in Python using the \"bool\" type.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test6(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "111-118:test7": {
+                    "start": 111,
+                    "end": 118,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test7()  throws Throwable  {",
+                        "      BaseGenericObjectPool<ChronoLocalDate> baseGenericObjectPool0 = (BaseGenericObjectPool<ChronoLocalDate>) mock(BaseGenericObjectPool.class, CALLS_REAL_METHODS);",
+                        "      LinkedList<PooledObject<ChronoLocalDate>> linkedList0 = new LinkedList<PooledObject<ChronoLocalDate>>();",
+                        "      BaseGenericObjectPool.EvictionIterator baseGenericObjectPool_EvictionIterator0 = baseGenericObjectPool0.new EvictionIterator(linkedList0);",
+                        "      Deque<PooledObject<ChronoLocalDate>> deque0 = baseGenericObjectPool_EvictionIterator0.getIdleObjects();",
+                        "      assertEquals(0, deque0.size());",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BaseGenericObjectPool<ChronoLocalDate>",
+                        "BaseGenericObjectPool",
+                        "LinkedList<PooledObject<ChronoLocalDate>>",
+                        "PooledObject<ChronoLocalDate>",
+                        "BaseGenericObjectPool.EvictionIterator",
+                        "EvictionIterator",
+                        "Deque<PooledObject<ChronoLocalDate>>"
+                    ],
+                    "signature": "test7()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "java.util.LinkedList",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Objects",
+                            "requireNonNull(java.lang.Object)"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "54-100:EvictionIterator",
+                            "64-72:EvictionIterator"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "54-100:EvictionIterator",
+                            "79-81:getIdleObjects"
+                        ],
+                        [
+                            "library",
+                            "java.util.Deque",
+                            "size()"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertEquals(long,long)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "BaseGenericObjectPool<ChronoLocalDate>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool",
+                                "reasoning": "Custom type BaseGenericObjectPool is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "LinkedList<PooledObject<ChronoLocalDate>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type LinkedList<PooledObject<ChronoLocalDate>> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "PooledObject<ChronoLocalDate>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "PooledObject",
+                                "reasoning": "Custom type PooledObject is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool.EvictionIterator": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool.EvictionIterator has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "EvictionIterator": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "EvictionIterator",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Deque<PooledObject<ChronoLocalDate>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Deque<PooledObject<ChronoLocalDate>> has been translated to \"object\"",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test7(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "120-125:test8": {
+                    "start": 120,
+                    "end": 125,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test8()  throws Throwable  {",
+                        "      BaseGenericObjectPool.IdentityWrapper<Object> baseGenericObjectPool_IdentityWrapper0 = new BaseGenericObjectPool.IdentityWrapper<Object>((Object) null);",
+                        "      String string0 = baseGenericObjectPool_IdentityWrapper0.toString();",
+                        "      assertEquals(\"IdentityWrapper [instance=null]\", string0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BaseGenericObjectPool.IdentityWrapper<Object>",
+                        "BaseGenericObjectPool",
+                        "IdentityWrapper",
+                        "Object",
+                        "String"
+                    ],
+                    "signature": "test8()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "143-183:IdentityWrapper",
+                            "152-154:IdentityWrapper"
+                        ],
+                        [
+                            "commons-pool.src.main.org.apache.commons.pool2.impl.BaseGenericObjectPool",
+                            "143-183:IdentityWrapper",
+                            "175-182:toString"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertEquals(java.lang.Object,java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this can be represented by the absence of a return type or using \"None\" as the return type, since Python is dynamically typed and does not explicitly require type definitions for methods. The provided Java code defines a method \"setReturned\" that takes an Object as a parameter and does not return any value, which aligns with the \"void\" return type. In Python, the equivalent would be a method that does not include a return statement or implicitly returns None.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "BaseGenericObjectPool.IdentityWrapper<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BaseGenericObjectPool.IdentityWrapper",
+                                "reasoning": "Custom type BaseGenericObjectPool.IdentityWrapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BaseGenericObjectPool": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BaseGenericObjectPool has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "IdentityWrapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IdentityWrapper",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy, and every class in Java has Object as a superclass. In Python, the equivalent type is \"object\", which is the base class for all objects in Python. It serves a similar purpose as Java's Object class, providing a common base class for all objects, including arrays and other types. Therefore, the equivalent type in Python for Java's \"Object\" is \"object\".",
+                                "prompt": ""
+                            },
+                            "String": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the variable \"name\" is declared as a String, so it would be translated to str in Python, maintaining the same functionality of holding a character string.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test8(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class BaseGenericObjectPool_ESTest(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from collections import deque",
+        "from datetime import timedelta",
+        "from typing import Any",
+        "import pytest",
+        "import unittest"
+    ]
+}

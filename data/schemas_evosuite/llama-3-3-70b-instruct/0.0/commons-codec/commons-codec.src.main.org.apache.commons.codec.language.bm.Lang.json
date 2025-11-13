@@ -1,0 +1,1693 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-codec/src/main/java/org/apache/commons/codec/language/bm/Lang.java",
+    "imports": {
+        "20-20:import org.apache.commons.codec.Resources;": {
+            "start": 20,
+            "end": 20,
+            "body": "import org.apache.commons.codec.Resources;"
+        },
+        "22-22:import java.util.ArrayList;": {
+            "start": 22,
+            "end": 22,
+            "body": "import java.util.ArrayList;"
+        },
+        "23-23:import java.util.Arrays;": {
+            "start": 23,
+            "end": 23,
+            "body": "import java.util.Arrays;"
+        },
+        "24-24:import java.util.Collections;": {
+            "start": 24,
+            "end": 24,
+            "body": "import java.util.Collections;"
+        },
+        "25-25:import java.util.EnumMap;": {
+            "start": 25,
+            "end": 25,
+            "body": "import java.util.EnumMap;"
+        },
+        "26-26:import java.util.HashSet;": {
+            "start": 26,
+            "end": 26,
+            "body": "import java.util.HashSet;"
+        },
+        "27-27:import java.util.List;": {
+            "start": 27,
+            "end": 27,
+            "body": "import java.util.List;"
+        },
+        "28-28:import java.util.Locale;": {
+            "start": 28,
+            "end": 28,
+            "body": "import java.util.Locale;"
+        },
+        "29-29:import java.util.Map;": {
+            "start": 29,
+            "end": 29,
+            "body": "import java.util.Map;"
+        },
+        "30-30:import java.util.Scanner;": {
+            "start": 30,
+            "end": 30,
+            "body": "import java.util.Scanner;"
+        },
+        "31-31:import java.util.Set;": {
+            "start": 31,
+            "end": 31,
+            "body": "import java.util.Set;"
+        },
+        "32-32:import java.util.regex.Pattern;": {
+            "start": 32,
+            "end": 32,
+            "body": "import java.util.regex.Pattern;"
+        }
+    },
+    "classes": {
+        "79-228:Lang": {
+            "start": 79,
+            "end": 228,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [
+                "81-96:LangRule"
+            ],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "119-121:instance": {
+                    "start": 119,
+                    "end": 121,
+                    "body": [
+                        "public static Lang instance(final NameType nameType) {",
+                        "        return Langs.get(nameType);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "Lang"
+                    ],
+                    "body_types": [],
+                    "signature": "instance(final NameType nameType)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "NameType",
+                            "name": "nameType"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.Map",
+                            "get(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Lang": {
+                                "identifier": "Lang",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:52:15",
+                                "source_type": "Lang",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Lang",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "final|NameType|nameType": {
+                                "identifier": "final|NameType|nameType",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:52:15",
+                                "source_type": "NameType",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "NameType",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def instance(nameType: \"NameType\") -> \"Lang\":\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "134-183:loadFromResource": {
+                    "start": 134,
+                    "end": 183,
+                    "body": [
+                        "public static Lang loadFromResource(",
+                        "            final String languageRulesResourceName, final Languages languages) {",
+                        "        final List<LangRule> rules = new ArrayList<>();",
+                        "        try (final Scanner scanner =",
+                        "                new Scanner(",
+                        "                        Resources.getInputStream(languageRulesResourceName),",
+                        "                        ResourceConstants.ENCODING)) {",
+                        "            boolean inExtendedComment = false;",
+                        "            while (scanner.hasNextLine()) {",
+                        "                final String rawLine = scanner.nextLine();",
+                        "                String line = rawLine;",
+                        "                if (inExtendedComment) {",
+                        "                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {",
+                        "                        inExtendedComment = false;",
+                        "                    }",
+                        "                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {",
+                        "                    inExtendedComment = true;",
+                        "                } else {",
+                        "                    final int cmtI = line.indexOf(ResourceConstants.CMT);",
+                        "                    if (cmtI >= 0) {",
+                        "                        line = line.substring(0, cmtI);",
+                        "                    }",
+                        "",
+                        "                    line = line.trim();",
+                        "",
+                        "                    if (line.isEmpty()) {",
+                        "                        continue; // empty lines can be safely skipped",
+                        "                    }",
+                        "",
+                        "                    final String[] parts = line.split(\"\\\\s+\");",
+                        "",
+                        "                    if (parts.length != 3) {",
+                        "                        throw new IllegalArgumentException(",
+                        "                                \"Malformed line '\"",
+                        "                                        + rawLine",
+                        "                                        + \"' in language resource '\"",
+                        "                                        + languageRulesResourceName",
+                        "                                        + \"'\");",
+                        "                    }",
+                        "",
+                        "                    final Pattern pattern = Pattern.compile(parts[0]);",
+                        "                    final String[] langs = parts[1].split(\"\\\\+\");",
+                        "                    final boolean accept = parts[2].equals(\"true\");",
+                        "",
+                        "                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "        return new Lang(rules, languages);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "Lang"
+                    ],
+                    "body_types": [
+                        "List<LangRule>",
+                        "ArrayList<>",
+                        "Scanner",
+                        "boolean",
+                        "String",
+                        "int",
+                        "String[]",
+                        "IllegalArgumentException",
+                        "Pattern",
+                        "LangRule",
+                        "HashSet<>",
+                        "Lang"
+                    ],
+                    "signature": "loadFromResource(final String languageRulesResourceName, final Languages languages)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "String",
+                            "name": "languageRulesResourceName"
+                        },
+                        {
+                            "modifier": "final",
+                            "type": "Languages",
+                            "name": "languages"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.ArrayList",
+                            "<init>()"
+                        ],
+                        [
+                            "commons-codec.src.main.org.apache.commons.codec.Resources",
+                            "27-42:Resources",
+                            "35-41:getInputStream"
+                        ],
+                        [
+                            "library",
+                            "java.util.Scanner",
+                            "<init>(java.io.InputStream,java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Scanner",
+                            "hasNextLine()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Scanner",
+                            "nextLine()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "endsWith(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "startsWith(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "indexOf(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "trim()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "isEmpty()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "split(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.IllegalArgumentException",
+                            "<init>(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.util.regex.Pattern",
+                            "compile(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "equals(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Arrays",
+                            "asList(java.lang.Object[])"
+                        ],
+                        [
+                            "library",
+                            "java.util.HashSet",
+                            "<init>(java.util.Collection)"
+                        ],
+                        [
+                            "commons-codec.src.main.org.apache.commons.codec.language.bm.Lang",
+                            "81-96:LangRule",
+                            "86-91:LangRule"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "add(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Scanner",
+                            "close()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Throwable",
+                            "addSuppressed(java.lang.Throwable)"
+                        ],
+                        [
+                            "commons-codec.src.main.org.apache.commons.codec.language.bm.Lang",
+                            "79-228:Lang",
+                            "188-191:Lang"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Lang": {
+                                "identifier": "Lang",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:52:15",
+                                "source_type": "Lang",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Lang",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "List<LangRule>": {
+                                "identifier": "List<LangRule>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:52:19",
+                                "source_type": "List<LangRule>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nList[LangRule]\n```\n\nREASONING:\nThe given Java type is `List<LangRule>`, which represents an ordered collection of `LangRule` objects. In Python, we can achieve the same functionality using the `List` type from the `typing` module, which is a generic type that can be parameterized with a specific type, in this case, `LangRule`. Therefore, the equivalent Python type is `List[LangRule]`.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[LangRule]",
+                                "reasoning": "The given Java type is `List<LangRule>`, which represents an ordered collection of `LangRule` objects. In Python, we can achieve the same functionality using the `List` type from the `typing` module, which is a generic type that can be parameterized with a specific type, in this case, `LangRule`. Therefore, the equivalent Python type is `List[LangRule]`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nList<LangRule>\n```\n\nJAVA TYPE DESCRIPTION:\nAn ordered collection, where the user has precise control over where in the\n list each element is inserted.  The user can access elements by their integer\n index (position in the list), and search for elements in the list.\n\n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "ArrayList<>": {
+                                "identifier": "ArrayList<>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:52:24",
+                                "source_type": "ArrayList<>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nlist\n```\n\nREASONING:\nThe Java type `ArrayList<>` is a resizable-array implementation of the List interface. In Python, the equivalent type that maintains the same functionality is the built-in `list` type. The `list` type in Python is also a resizable array and can be used to store elements of any type, including null (or `None` in Python). It supports various methods to manipulate the list, such as `append`, `insert`, `remove`, and more. Therefore, the Python translation of `ArrayList<>` is simply `list`.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "list",
+                                "reasoning": "The Java type `ArrayList<>` is a resizable-array implementation of the List interface. In Python, the equivalent type that maintains the same functionality is the built-in `list` type. The `list` type in Python is also a resizable array and can be used to store elements of any type, including null (or `None` in Python). It supports various methods to manipulate the list, such as `append`, `insert`, `remove`, and more. Therefore, the Python translation of `ArrayList<>` is simply `list`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nArrayList<>\n```\n\nJAVA TYPE DESCRIPTION:\nResizable-array implementation of the List interface.  Implements\n all optional list operations, and permits all elements, including\n null.  In addition to implementing the List interface,\n this class provides methods to manipulate the size of the array that is\n used internally to store the list.  (This class is roughly equivalent to\n Vector, except that it is unsynchronized.)\n\n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "Scanner": {
+                                "identifier": "Scanner",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:52:30",
+                                "source_type": "Scanner",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport re\nfrom io import StringIO\n```\n\nPYTHON TRANSLATION:\n```python\nre.Scanner\n```\n\nREASONING:\nThe Java `Scanner` class is used to parse primitive types and strings using regular expressions. In Python, we can achieve similar functionality using the `re` module, which provides support for regular expressions. The `re.Scanner` class is not a direct equivalent, but we can use it to create a scanner that can parse strings using regular expressions. However, a more suitable equivalent would be to use the `re` module's functions in combination with a file or string input. For example, we can use the `re` module to compile patterns and then use the `StringIO` class to read from a string or file. In the context of the provided Java code, we can use the `re` module to compile patterns and then use a loop to read lines from a file or string, similar to how the Java `Scanner` class is used.",
+                                "imports": "import re\nfrom io import StringIO",
+                                "translated_target_type": "re.Scanner",
+                                "reasoning": "The Java `Scanner` class is used to parse primitive types and strings using regular expressions. In Python, we can achieve similar functionality using the `re` module, which provides support for regular expressions. The `re.Scanner` class is not a direct equivalent, but we can use it to create a scanner that can parse strings using regular expressions. However, a more suitable equivalent would be to use the `re` module's functions in combination with a file or string input. For example, we can use the `re` module to compile patterns and then use the `StringIO` class to read from a string or file. In the context of the provided Java code, we can use the `re` module to compile patterns and then use a loop to read lines from a file or string, similar to how the Java `Scanner` class is used.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nScanner\n```\n\nJAVA TYPE DESCRIPTION:\nA simple text scanner which can parse primitive types and strings using\n regular expressions.\n\n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:52:39",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the Java code to store the value of the \"accept\" variable, which is set to True if the string \"true\" is encountered, and is used to determine whether a certain condition is met. In Python, the same functionality can be achieved using the \"bool\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the Java code to store the value of the \"accept\" variable, which is set to True if the string \"true\" is encountered, and is used to determine whether a certain condition is met. In Python, the same functionality can be achieved using the \"bool\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:52:44",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent and manipulate character strings, similar to the Java String class.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent and manipulate character strings, similar to the Java String class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:52:48",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type is not exactly the same as Java's int type in terms of bit length, it serves the same purpose and can be used in similar contexts, making it the most equivalent type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type is not exactly the same as Java's int type in terms of bit length, it serves the same purpose and can be used in similar contexts, making it the most equivalent type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String[]": {
+                                "identifier": "String[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:52:57",
+                                "source_type": "String[]",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[str]\n```\n\nREASONING:\nThe given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality is `List[str]`. This is because Python's `list` data type is a dynamic array that can hold elements of any data type, including strings. The `List[str]` type hint indicates that the list contains only strings, which is equivalent to the Java `String[]` type.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[str]",
+                                "reasoning": "The given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality is `List[str]`. This is because Python's `list` data type is a dynamic array that can hold elements of any data type, including strings. The `List[str]` type hint indicates that the list contains only strings, which is equivalent to the Java `String[]` type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString[]\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "IllegalArgumentException": {
+                                "identifier": "IllegalArgumentException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:53:32",
+                                "source_type": "IllegalArgumentException",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import NoReturn\n```\n\nPYTHON TRANSLATION:\n```python\nValueError\n```\n\nREASONING:\nThe `IllegalArgumentException` in Java is used to indicate that a method has been passed an illegal or inappropriate argument. In Python, the equivalent exception type is `ValueError`, which is raised when a function or operation receives an argument with an incorrect value. This is often used to signal that a function or method has received an argument that is not valid or is outside the expected range.",
+                                "imports": "from typing import NoReturn",
+                                "translated_target_type": "ValueError",
+                                "reasoning": "The `IllegalArgumentException` in Java is used to indicate that a method has been passed an illegal or inappropriate argument. In Python, the equivalent exception type is `ValueError`, which is raised when a function or operation receives an argument with an incorrect value. This is often used to signal that a function or method has received an argument that is not valid or is outside the expected range.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nIllegalArgumentException\n```\n\nJAVA TYPE DESCRIPTION:\nThrown to indicate that a method has been passed an illegal or\n inappropriate argument.\n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "Pattern": {
+                                "identifier": "Pattern",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:53:42",
+                                "source_type": "Pattern",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport re\n```\n\nPYTHON TRANSLATION:\n```python\nre.Pattern\n```\n\nREASONING:\nThe Java `Pattern` class is used to compile regular expressions. In Python, the equivalent type is `re.Pattern` from the `re` module, which also represents a compiled regular expression. This type is returned by the `re.compile()` function, similar to how `Pattern.compile()` is used in the provided Java code.",
+                                "imports": "import re",
+                                "translated_target_type": "re.Pattern",
+                                "reasoning": "The Java `Pattern` class is used to compile regular expressions. In Python, the equivalent type is `re.Pattern` from the `re` module, which also represents a compiled regular expression. This type is returned by the `re.compile()` function, similar to how `Pattern.compile()` is used in the provided Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nPattern\n```\n\nJAVA TYPE DESCRIPTION:\nA compiled representation of a regular expression.\n\n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "LangRule": {
+                                "identifier": "LangRule",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:54:12",
+                                "source_type": "LangRule",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "LangRule",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "HashSet<>": {
+                                "identifier": "HashSet<>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:54:22",
+                                "source_type": "HashSet<>",
+                                "generation": "PYTHON IMPORTS:\n```\nimport typing\n```\n\nPYTHON TRANSLATION:\n```\nset\n```\n\nREASONING:\nThe error message indicates that \"Set\" is not a valid type, which suggests that the Python interpreter is not recognizing it as a built-in type. In Python, the correct built-in type for an unordered collection of unique elements is \"set\", not \"Set\". The \"set\" type is a built-in type in Python and does not require any imports. However, if type hints are needed, the \"typing\" module can be imported, but in this case, it's not necessary for the type translation itself.",
+                                "imports": "import typing",
+                                "translated_target_type": "set",
+                                "reasoning": "The error message indicates that \"Set\" is not a valid type, which suggests that the Python interpreter is not recognizing it as a built-in type. In Python, the correct built-in type for an unordered collection of unique elements is \"set\", not \"Set\". The \"set\" type is a built-in type in Python and does not require any imports. However, if type hints are needed, the \"typing\" module can be imported, but in this case, it's not necessary for the type translation itself.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nHashSet<>\n```\n\nJAVA TYPE DESCRIPTION:\nThis class implements the Set interface, backed by a hash table\n (actually a HashMap instance).  It makes no guarantees as to the\n iteration order of the set; in particular, it does not guarantee that the\n order will remain constant over time.  This class permits the null\n element.\n\n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nSet is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "Lang": {
+                                "identifier": "Lang",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:54:28",
+                                "source_type": "Lang",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Lang",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "final|String|languageRulesResourceName": {
+                                "identifier": "final|String|languageRulesResourceName",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:52:15",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent and manipulate character strings, similar to the Java String class.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent and manipulate character strings, similar to the Java String class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public static Lang loadFromResource(\n            final String languageRulesResourceName, final Languages languages) {\n        final List<LangRule> rules = new ArrayList<>();\n        try (final Scanner scanner =\n                new Scanner(\n                        Resources.getInputStream(languageRulesResourceName),\n                        ResourceConstants.ENCODING)) {\n            boolean inExtendedComment = false;\n            while (scanner.hasNextLine()) {\n                final String rawLine = scanner.nextLine();\n                String line = rawLine;\n                if (inExtendedComment) {\n                    if (line.endsWith(ResourceConstants.EXT_CMT_END)) {\n                        inExtendedComment = false;\n                    }\n                } else if (line.startsWith(ResourceConstants.EXT_CMT_START)) {\n                    inExtendedComment = true;\n                } else {\n                    final int cmtI = line.indexOf(ResourceConstants.CMT);\n                    if (cmtI >= 0) {\n                        line = line.substring(0, cmtI);\n                    }\n\n                    line = line.trim();\n\n                    if (line.isEmpty()) {\n                        continue; // empty lines can be safely skipped\n                    }\n\n                    final String[] parts = line.split(\"\\\\s+\");\n\n                    if (parts.length != 3) {\n                        throw new IllegalArgumentException(\n                                \"Malformed line '\"\n                                        + rawLine\n                                        + \"' in language resource '\"\n                                        + languageRulesResourceName\n                                        + \"'\");\n                    }\n\n                    final Pattern pattern = Pattern.compile(parts[0]);\n                    final String[] langs = parts[1].split(\"\\\\+\");\n                    final boolean accept = parts[2].equals(\"true\");\n\n                    rules.add(new LangRule(pattern, new HashSet<>(Arrays.asList(langs)), accept));\n                }\n            }\n        }\n        return new Lang(rules, languages);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "final|Languages|languages": {
+                                "identifier": "final|Languages|languages",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:52:19",
+                                "source_type": "Languages",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Languages",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def loadFromResource(languageRulesResourceName: str, languages: \"Languages\") -> \"Lang\":\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "188-191:Lang": {
+                    "start": 188,
+                    "end": 191,
+                    "body": [
+                        "private Lang(final List<LangRule> rules, final Languages languages) {",
+                        "        this.rules = Collections.unmodifiableList(rules);",
+                        "        this.languages = languages;",
+                        "    }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "Lang(final List<LangRule> rules, final Languages languages)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "List<LangRule>",
+                            "name": "rules"
+                        },
+                        {
+                            "modifier": "final",
+                            "type": "Languages",
+                            "name": "languages"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Collections",
+                            "unmodifiableList(java.util.List)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {
+                            "final|List<LangRule>|rules": {
+                                "identifier": "final|List<LangRule>|rules",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:54:28",
+                                "source_type": "List<LangRule>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nList[LangRule]\n```\n\nREASONING:\nThe given Java type is a List of LangRule objects. In Python, we can achieve the same functionality using the List type from the typing module, which is used for type hints. The equivalent type in Python would be List[LangRule], where LangRule is the type of the elements in the list. This maintains the same functionality as the Java List, allowing for an ordered collection with precise control over element insertion and access by integer index.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[LangRule]",
+                                "reasoning": "The given Java type is a List of LangRule objects. In Python, we can achieve the same functionality using the List type from the typing module, which is used for type hints. The equivalent type in Python would be List[LangRule], where LangRule is the type of the elements in the list. This maintains the same functionality as the Java List, allowing for an ordered collection with precise control over element insertion and access by integer index.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nList<LangRule>\n```\n\nJAVA TYPE DESCRIPTION:\nAn ordered collection, where the user has precise control over where in the\n list each element is inserted.  The user can access elements by their integer\n index (position in the list), and search for elements in the list.\n\n\nJAVA CODE:\n```\n    private Lang(final List<LangRule> rules, final Languages languages) {\n        this.rules = Collections.unmodifiableList(rules);\n        this.languages = languages;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "final|Languages|languages": {
+                                "identifier": "final|Languages|languages",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:54:34",
+                                "source_type": "Languages",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Languages",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self, rules: List[LangRule], languages: \"Languages\") -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "200-203:guessLanguage": {
+                    "start": 200,
+                    "end": 203,
+                    "body": [
+                        "public String guessLanguage(final String text) {",
+                        "        final Languages.LanguageSet ls = guessLanguages(text);",
+                        "        return ls.isSingleton() ? ls.getAny() : Languages.ANY;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [
+                        "Languages.LanguageSet",
+                        "Languages",
+                        "LanguageSet"
+                    ],
+                    "signature": "guessLanguage(final String text)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "String",
+                            "name": "text"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "commons-codec.src.main.org.apache.commons.codec.language.bm.Lang",
+                            "79-228:Lang",
+                            "211-227:guessLanguages"
+                        ],
+                        [
+                            "commons-codec.src.main.org.apache.commons.codec.language.bm.Languages",
+                            "62-79:LanguageSet",
+                            "74-74:isSingleton"
+                        ],
+                        [
+                            "commons-codec.src.main.org.apache.commons.codec.language.bm.Languages",
+                            "62-79:LanguageSet",
+                            "70-70:getAny"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:54:34",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In Python, str is the built-in type for strings, and it provides similar functionality to Java's String class. Therefore, the equivalent type in Python for the given Java type is str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In Python, str is the built-in type for strings, and it provides similar functionality to Java's String class. Therefore, the equivalent type in Python for the given Java type is str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public String guessLanguage(final String text) {\n        final Languages.LanguageSet ls = guessLanguages(text);\n        return ls.isSingleton() ? ls.getAny() : Languages.ANY;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "Languages.LanguageSet": {
+                                "identifier": "Languages.LanguageSet",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:54:47",
+                                "source_type": "Languages.LanguageSet",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Languages.LanguageSet",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Languages": {
+                                "identifier": "Languages",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:54:47",
+                                "source_type": "Languages",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Languages",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "LanguageSet": {
+                                "identifier": "LanguageSet",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:54:47",
+                                "source_type": "LanguageSet",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "LanguageSet",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "final|String|text": {
+                                "identifier": "final|String|text",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:54:42",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used as a method parameter and return type, indicating that it's being used to represent text. Python's str type serves the same purpose, making it the corresponding equivalent type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used as a method parameter and return type, indicating that it's being used to represent text. Python's str type serves the same purpose, making it the corresponding equivalent type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public String guessLanguage(final String text) {\n        final Languages.LanguageSet ls = guessLanguages(text);\n        return ls.isSingleton() ? ls.getAny() : Languages.ANY;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def guessLanguage(self, text: str) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "211-227:guessLanguages": {
+                    "start": 211,
+                    "end": 227,
+                    "body": [
+                        "public Languages.LanguageSet guessLanguages(final String input) {",
+                        "        final String text = input.toLowerCase(Locale.ENGLISH);",
+                        "",
+                        "        final Set<String> langs = new HashSet<>(this.languages.getLanguages());",
+                        "        for (final LangRule rule : this.rules) {",
+                        "            if (rule.matches(text)) {",
+                        "                if (rule.acceptOnMatch) {",
+                        "                    langs.retainAll(rule.languages);",
+                        "                } else {",
+                        "                    langs.removeAll(rule.languages);",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "",
+                        "        final Languages.LanguageSet ls = Languages.LanguageSet.from(langs);",
+                        "        return ls.equals(Languages.NO_LANGUAGES) ? Languages.ANY_LANGUAGE : ls;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "Languages.LanguageSet"
+                    ],
+                    "body_types": [
+                        "String",
+                        "Set<String>",
+                        "HashSet<>",
+                        "LangRule",
+                        "Languages.LanguageSet",
+                        "Languages",
+                        "LanguageSet"
+                    ],
+                    "signature": "guessLanguages(final String input)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "String",
+                            "name": "input"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.String",
+                            "toLowerCase(java.util.Locale)"
+                        ],
+                        [
+                            "commons-codec.src.main.org.apache.commons.codec.language.bm.Languages",
+                            "59-279:Languages",
+                            "276-278:getLanguages"
+                        ],
+                        [
+                            "library",
+                            "java.util.HashSet",
+                            "<init>(java.util.Collection)"
+                        ],
+                        [
+                            "library",
+                            "java.util.List",
+                            "iterator()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "hasNext()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "next()"
+                        ],
+                        [
+                            "commons-codec.src.main.org.apache.commons.codec.language.bm.Lang",
+                            "81-96:LangRule",
+                            "93-95:matches"
+                        ],
+                        [
+                            "library",
+                            "java.util.Set",
+                            "retainAll(java.util.Collection)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Set",
+                            "removeAll(java.util.Collection)"
+                        ],
+                        [
+                            "commons-codec.src.main.org.apache.commons.codec.language.bm.Languages",
+                            "62-79:LanguageSet",
+                            "64-66:from"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "equals(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Languages.LanguageSet": {
+                                "identifier": "Languages.LanguageSet",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:54:47",
+                                "source_type": "Languages.LanguageSet",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Languages.LanguageSet",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:54:59",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n \n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is also used to represent character strings. The import statement is not needed because \"str\" is a built-in type in Python.",
+                                "imports": "",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is also used to represent character strings. The import statement is not needed because \"str\" is a built-in type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public Languages.LanguageSet guessLanguages(final String input) {\n        final String text = input.toLowerCase(Locale.ENGLISH);\n\n        final Set<String> langs = new HashSet<>(this.languages.getLanguages());\n        for (final LangRule rule : this.rules) {\n            if (rule.matches(text)) {\n                if (rule.acceptOnMatch) {\n                    langs.retainAll(rule.languages);\n                } else {\n                    langs.removeAll(rule.languages);\n                }\n            }\n        }\n\n        final Languages.LanguageSet ls = Languages.LanguageSet.from(langs);\n        return ls.equals(Languages.NO_LANGUAGES) ? Languages.ANY_LANGUAGE : ls;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\ncannot import name 'str' from 'typing' (/home/ali/miniconda3/envs/alphatransplus/lib/python3.11/typing.py)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "Set<String>": {
+                                "identifier": "Set<String>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:55:02",
+                                "source_type": "Set<String>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Set\n```\n\nPYTHON TRANSLATION:\n```python\nSet[str]\n```\n\nREASONING:\nThe given Java type is `Set<String>`, which represents a collection of unique strings. In Python, this can be translated to `Set[str]`, where `Set` is a type from the `typing` module and `str` represents a string. This maintains the same functionality as the Java type, ensuring that the collection contains no duplicate elements.",
+                                "imports": "from typing import Set",
+                                "translated_target_type": "Set[str]",
+                                "reasoning": "The given Java type is `Set<String>`, which represents a collection of unique strings. In Python, this can be translated to `Set[str]`, where `Set` is a type from the `typing` module and `str` represents a string. This maintains the same functionality as the Java type, ensuring that the collection contains no duplicate elements.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nSet<String>\n```\n\nJAVA TYPE DESCRIPTION:\nA collection that contains no duplicate elements.  More formally, sets\n contain no pair of elements e1 and e2 such that\n e1.equals(e2), and at most one null element.  As implied by\n its name, this interface models the mathematical set abstraction.\n\n\nJAVA CODE:\n```\n    public Languages.LanguageSet guessLanguages(final String input) {\n        final String text = input.toLowerCase(Locale.ENGLISH);\n\n        final Set<String> langs = new HashSet<>(this.languages.getLanguages());\n        for (final LangRule rule : this.rules) {\n            if (rule.matches(text)) {\n                if (rule.acceptOnMatch) {\n                    langs.retainAll(rule.languages);\n                } else {\n                    langs.removeAll(rule.languages);\n                }\n            }\n        }\n\n        final Languages.LanguageSet ls = Languages.LanguageSet.from(langs);\n        return ls.equals(Languages.NO_LANGUAGES) ? Languages.ANY_LANGUAGE : ls;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "HashSet<>": {
+                                "identifier": "HashSet<>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:55:09",
+                                "source_type": "HashSet<>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Set\n```\n\nPYTHON TRANSLATION:\n```\nset\n```\n\nREASONING:\nThe JAVA TYPE \"HashSet\" is a class that implements the Set interface, which is equivalent to Python's built-in \"set\" data type. The \"set\" data type in Python is an unordered collection of unique elements, similar to the HashSet in Java. It does not maintain any particular order of elements and does not allow duplicate values, making it a suitable equivalent for HashSet in this context.",
+                                "imports": "from typing import Set",
+                                "translated_target_type": "set",
+                                "reasoning": "The JAVA TYPE \"HashSet\" is a class that implements the Set interface, which is equivalent to Python's built-in \"set\" data type. The \"set\" data type in Python is an unordered collection of unique elements, similar to the HashSet in Java. It does not maintain any particular order of elements and does not allow duplicate values, making it a suitable equivalent for HashSet in this context.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nHashSet<>\n```\n\nJAVA TYPE DESCRIPTION:\nThis class implements the Set interface, backed by a hash table\n (actually a HashMap instance).  It makes no guarantees as to the\n iteration order of the set; in particular, it does not guarantee that the\n order will remain constant over time.  This class permits the null\n element.\n\n\nJAVA CODE:\n```\n    public Languages.LanguageSet guessLanguages(final String input) {\n        final String text = input.toLowerCase(Locale.ENGLISH);\n\n        final Set<String> langs = new HashSet<>(this.languages.getLanguages());\n        for (final LangRule rule : this.rules) {\n            if (rule.matches(text)) {\n                if (rule.acceptOnMatch) {\n                    langs.retainAll(rule.languages);\n                } else {\n                    langs.removeAll(rule.languages);\n                }\n            }\n        }\n\n        final Languages.LanguageSet ls = Languages.LanguageSet.from(langs);\n        return ls.equals(Languages.NO_LANGUAGES) ? Languages.ANY_LANGUAGE : ls;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "LangRule": {
+                                "identifier": "LangRule",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:55:16",
+                                "source_type": "LangRule",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "LangRule",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Languages.LanguageSet": {
+                                "identifier": "Languages.LanguageSet",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:55:16",
+                                "source_type": "Languages.LanguageSet",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Languages.LanguageSet",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Languages": {
+                                "identifier": "Languages",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:55:16",
+                                "source_type": "Languages",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Languages",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "LanguageSet": {
+                                "identifier": "LanguageSet",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:55:16",
+                                "source_type": "LanguageSet",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "LanguageSet",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "final|String|input": {
+                                "identifier": "final|String|input",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:54:50",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n \n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is also used to represent character strings. The import statement is not needed because \"str\" is a built-in type in Python.",
+                                "imports": "",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is also used to represent character strings. The import statement is not needed because \"str\" is a built-in type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public Languages.LanguageSet guessLanguages(final String input) {\n        final String text = input.toLowerCase(Locale.ENGLISH);\n\n        final Set<String> langs = new HashSet<>(this.languages.getLanguages());\n        for (final LangRule rule : this.rules) {\n            if (rule.matches(text)) {\n                if (rule.acceptOnMatch) {\n                    langs.retainAll(rule.languages);\n                } else {\n                    langs.removeAll(rule.languages);\n                }\n            }\n        }\n\n        final Languages.LanguageSet ls = Languages.LanguageSet.from(langs);\n        return ls.equals(Languages.NO_LANGUAGES) ? Languages.ANY_LANGUAGE : ls;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\ncannot import name 'str' from 'typing' (/home/ali/miniconda3/envs/alphatransplus/lib/python3.11/typing.py)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def guessLanguages(self, input_: str) -> \"Languages.LanguageSet\":\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "98-98:Langs": {
+                    "start": 98,
+                    "end": 98,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final Map<NameType, Lang> Langs = new EnumMap<>(NameType.class);"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "Map<NameType, Lang>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Map<NameType, Lang>": {
+                                "identifier": "Map<NameType, Lang>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:51:52",
+                                "source_type": "Map<NameType, Lang>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom enum import Enum\nfrom typing import Dict\n```\n\nPYTHON TRANSLATION:\n```python\nDict[NameType, Lang]\n```\n\nREASONING:\nThe given Java type is a Map with NameType as the key and Lang as the value. In Python, the equivalent type would be a dictionary. Since NameType and Lang seem to be custom types (possibly enums), we use the Dict type from the typing module to represent the dictionary with specific key and value types. The Enum import is included in case NameType and Lang are indeed enums, but it's not directly used in the translation.",
+                                "imports": "from enum import Enum\nfrom typing import Dict",
+                                "translated_target_type": "Dict[NameType, Lang]",
+                                "reasoning": "The given Java type is a Map with NameType as the key and Lang as the value. In Python, the equivalent type would be a dictionary. Since NameType and Lang seem to be custom types (possibly enums), we use the Dict type from the typing module to represent the dictionary with specific key and value types. The Enum import is included in case NameType and Lang are indeed enums, but it's not directly used in the translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMap<NameType, Lang>\n```\n\nJAVA TYPE DESCRIPTION:\nAn object that maps keys to values.  A map cannot contain duplicate keys;\n each key can map to at most one value.\n\n\nJAVA CODE:\n```\n    private static final Map<NameType, Lang> Langs = new EnumMap<>(NameType.class);\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __Langs: Dict[NameType, Lang] = ",
+                        ""
+                    ]
+                },
+                "100-101:LANGUAGE_RULES_RN": {
+                    "start": 100,
+                    "end": 101,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final String LANGUAGE_RULES_RN =",
+                        "            \"org/apache/commons/codec/language/bm/%s_lang.txt\";"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:52:02",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the string literal is assigned to a variable, and the same functionality can be achieved in Python using the str type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the string literal is assigned to a variable, and the same functionality can be achieved in Python using the str type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static final String LANGUAGE_RULES_RN =\n            \"org/apache/commons/codec/language/bm/%s_lang.txt\";\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __LANGUAGE_RULES_RN: str = ",
+                        ""
+                    ]
+                },
+                "185-185:languages": {
+                    "start": 185,
+                    "end": 185,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Languages languages;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Languages"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Languages": {
+                                "identifier": "Languages",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:52:10",
+                                "source_type": "Languages",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Languages",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __languages: \"Languages\" = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __languages: \"Languages\" = None"
+                    ]
+                },
+                "186-186:rules": {
+                    "start": 186,
+                    "end": 186,
+                    "enum_constant": false,
+                    "body": [
+                        "private final List<LangRule> rules;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "List<LangRule>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "List<LangRule>": {
+                                "identifier": "List<LangRule>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:52:10",
+                                "source_type": "List<LangRule>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nList[LangRule]\n```\n\nREASONING:\nThe given Java type is a List of LangRule objects. In Python, we can achieve the same functionality using the List type from the typing module. The List type in Python is an ordered collection that allows users to control the position of each element and access them by their integer index. Therefore, the equivalent Python type for the given Java type is List[LangRule].",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[LangRule]",
+                                "reasoning": "The given Java type is a List of LangRule objects. In Python, we can achieve the same functionality using the List type from the typing module. The List type in Python is an ordered collection that allows users to control the position of each element and access them by their integer index. Therefore, the equivalent Python type for the given Java type is List[LangRule].",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nList<LangRule>\n```\n\nJAVA TYPE DESCRIPTION:\nAn ordered collection, where the user has precise control over where in the\n list each element is inserted.  The user can access elements by their integer\n index (position in the list), and search for elements in the list.\n\n\nJAVA CODE:\n```\n    private final List<LangRule> rules;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __rules: List[LangRule] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __rules: List[LangRule] = None"
+                    ]
+                }
+            },
+            "static_initializers": {
+                "103-111:run_static_init": {
+                    "start": 103,
+                    "end": 111,
+                    "body": [
+                        "static {",
+                        "        for (final NameType s : NameType.values()) {",
+                        "            Langs.put(",
+                        "                    s,",
+                        "                    loadFromResource(",
+                        "                            String.format(LANGUAGE_RULES_RN, s.getName()),",
+                        "                            Languages.getInstance0(s)));",
+                        "        }",
+                        "    }"
+                    ],
+                    "type_translations": {},
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": []
+                }
+            },
+            "python_class_declaration": "class Lang:\n\n"
+        },
+        "81-96:LangRule": {
+            "start": 81,
+            "end": 96,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "private",
+                "static",
+                "final"
+            ],
+            "nested_inside": "79-228:Lang",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "86-91:LangRule": {
+                    "start": 86,
+                    "end": 91,
+                    "body": [
+                        "private LangRule(",
+                        "                final Pattern pattern, final Set<String> languages, final boolean acceptOnMatch) {",
+                        "            this.pattern = pattern;",
+                        "            this.languages = languages;",
+                        "            this.acceptOnMatch = acceptOnMatch;",
+                        "        }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "LangRule(final Pattern pattern, final Set<String> languages, final boolean acceptOnMatch)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "Pattern",
+                            "name": "pattern"
+                        },
+                        {
+                            "modifier": "final",
+                            "type": "Set<String>",
+                            "name": "languages"
+                        },
+                        {
+                            "modifier": "final",
+                            "type": "boolean",
+                            "name": "acceptOnMatch"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ],
+                        [
+                            "commons-codec.src.main.org.apache.commons.codec.language.bm.Lang",
+                            "81-96:LangRule",
+                            "86-91:LangRule"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {
+                            "final|Pattern|pattern": {
+                                "identifier": "final|Pattern|pattern",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:55:58",
+                                "source_type": "Pattern",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport re\n```\n\nPYTHON TRANSLATION:\n```python\nre.Pattern\n```\n\nREASONING:\nThe Java `Pattern` class is used to represent a compiled regular expression. In Python, the equivalent type is `re.Pattern` from the `re` module, which also represents a compiled regular expression. This type is returned by the `re.compile()` function and can be used for matching using its `match()`, `search()`, and other methods.",
+                                "imports": "import re",
+                                "translated_target_type": "re.Pattern",
+                                "reasoning": "The Java `Pattern` class is used to represent a compiled regular expression. In Python, the equivalent type is `re.Pattern` from the `re` module, which also represents a compiled regular expression. This type is returned by the `re.compile()` function and can be used for matching using its `match()`, `search()`, and other methods.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nPattern\n```\n\nJAVA TYPE DESCRIPTION:\nA compiled representation of a regular expression.\n\n\nJAVA CODE:\n```\n    private LangRule(\n                final Pattern pattern, final Set<String> languages, final boolean acceptOnMatch) {\n            this.pattern = pattern;\n            this.languages = languages;\n            this.acceptOnMatch = acceptOnMatch;\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "final|Set<String>|languages": {
+                                "identifier": "final|Set<String>|languages",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:56:08",
+                                "source_type": "Set<String>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Set\n```\n\nPYTHON TRANSLATION:\n```python\nSet[str]\n```\n\nREASONING:\nThe given Java type is a Set of Strings, which means it's an unordered collection of unique strings. In Python, we can achieve the same functionality using the Set data type from the typing module, with str as the type parameter to represent strings. This ensures that the set contains no duplicate elements, similar to the Java Set interface.",
+                                "imports": "from typing import Set",
+                                "translated_target_type": "Set[str]",
+                                "reasoning": "The given Java type is a Set of Strings, which means it's an unordered collection of unique strings. In Python, we can achieve the same functionality using the Set data type from the typing module, with str as the type parameter to represent strings. This ensures that the set contains no duplicate elements, similar to the Java Set interface.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nSet<String>\n```\n\nJAVA TYPE DESCRIPTION:\nA collection that contains no duplicate elements.  More formally, sets\n contain no pair of elements e1 and e2 such that\n e1.equals(e2), and at most one null element.  As implied by\n its name, this interface models the mathematical set abstraction.\n\n\nJAVA CODE:\n```\n    private LangRule(\n                final Pattern pattern, final Set<String> languages, final boolean acceptOnMatch) {\n            this.pattern = pattern;\n            this.languages = languages;\n            this.acceptOnMatch = acceptOnMatch;\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "final|boolean|acceptOnMatch": {
+                                "identifier": "final|boolean|acceptOnMatch",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:56:17",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the \"acceptOnMatch\" parameter is of type \"boolean\", indicating that it expects a boolean value. This can be directly translated to Python's \"bool\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the \"acceptOnMatch\" parameter is of type \"boolean\", indicating that it expects a boolean value. This can be directly translated to Python's \"bool\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private LangRule(\n                final Pattern pattern, final Set<String> languages, final boolean acceptOnMatch) {\n            this.pattern = pattern;\n            this.languages = languages;\n            this.acceptOnMatch = acceptOnMatch;\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self, pattern: re.Pattern, languages: Set[str], acceptOnMatch: bool) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "93-95:matches": {
+                    "start": 93,
+                    "end": 95,
+                    "body": [
+                        "public boolean matches(final String txt) {",
+                        "            return this.pattern.matcher(txt).find();",
+                        "        }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "boolean"
+                    ],
+                    "body_types": [],
+                    "signature": "matches(final String txt)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "String",
+                            "name": "txt"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.regex.Pattern",
+                            "matcher(java.lang.CharSequence)"
+                        ],
+                        [
+                            "library",
+                            "java.util.regex.Matcher",
+                            "find()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:56:22",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\nimport re\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\". In the given Java code, the method \"matches\" returns a boolean value indicating whether the pattern is found in the given string. This functionality can be achieved in Python using the \"re\" module for regular expressions, and the return type would be \"bool\".",
+                                "imports": "import re",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\". In the given Java code, the method \"matches\" returns a boolean value indicating whether the pattern is found in the given string. This functionality can be achieved in Python using the \"re\" module for regular expressions, and the return type would be \"bool\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public boolean matches(final String txt) {\n            return this.pattern.matcher(txt).find();\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "final|String|txt": {
+                                "identifier": "final|String|txt",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:56:31",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\nimport re\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's str type, which also represents character strings. In the given Java code, the String parameter 'txt' is used as an input for a regular expression matcher. Python's str type can be used in a similar way with the re module, which provides support for regular expressions. Therefore, the equivalent type in Python is str.",
+                                "imports": "import re",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's str type, which also represents character strings. In the given Java code, the String parameter 'txt' is used as an input for a regular expression matcher. Python's str type can be used in a similar way with the re module, which provides support for regular expressions. Therefore, the equivalent type in Python is str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public boolean matches(final String txt) {\n            return this.pattern.matcher(txt).find();\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def matches(self, txt: str) -> bool:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "82-82:acceptOnMatch": {
+                    "start": 82,
+                    "end": 82,
+                    "enum_constant": false,
+                    "body": [
+                        "private final boolean acceptOnMatch;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "boolean"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:55:16",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the variable \"acceptOnMatch\" is declared as a boolean, indicating it will hold a boolean value, so the equivalent Python type is \"bool\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the variable \"acceptOnMatch\" is declared as a boolean, indicating it will hold a boolean value, so the equivalent Python type is \"bool\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private final boolean acceptOnMatch;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __acceptOnMatch: bool = False"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __acceptOnMatch: bool = False"
+                    ]
+                },
+                "83-83:languages": {
+                    "start": 83,
+                    "end": 83,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Set<String> languages;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Set<String>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Set<String>": {
+                                "identifier": "Set<String>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:55:20",
+                                "source_type": "Set<String>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Set\n```\n\nPYTHON TRANSLATION:\n```python\nSet[str]\n```\n\nREASONING:\nThe given Java type is a Set of Strings, which means it's an unordered collection of unique strings. In Python, we can achieve the same functionality using the Set data type from the typing module. The Set data type in Python is also an unordered collection of unique elements. Since Java's String class is equivalent to Python's str class, we can directly translate the Java type to Python as Set[str].",
+                                "imports": "from typing import Set",
+                                "translated_target_type": "Set[str]",
+                                "reasoning": "The given Java type is a Set of Strings, which means it's an unordered collection of unique strings. In Python, we can achieve the same functionality using the Set data type from the typing module. The Set data type in Python is also an unordered collection of unique elements. Since Java's String class is equivalent to Python's str class, we can directly translate the Java type to Python as Set[str].",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nSet<String>\n```\n\nJAVA TYPE DESCRIPTION:\nA collection that contains no duplicate elements.  More formally, sets\n contain no pair of elements e1 and e2 such that\n e1.equals(e2), and at most one null element.  As implied by\n its name, this interface models the mathematical set abstraction.\n\n\nJAVA CODE:\n```\n    private final Set<String> languages;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __languages: Set[str] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __languages: Set[str] = None"
+                    ]
+                },
+                "84-84:pattern": {
+                    "start": 84,
+                    "end": 84,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Pattern pattern;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Pattern"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Pattern": {
+                                "identifier": "Pattern",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:55:55",
+                                "source_type": "Pattern",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport re\n```\n\nPYTHON TRANSLATION:\n```python\nre.Pattern\n```\n\nREASONING:\nThe Java `Pattern` class is used to represent a compiled regular expression. In Python, the equivalent type is `re.Pattern` from the `re` module, which also represents a compiled regular expression.",
+                                "imports": "import re",
+                                "translated_target_type": "re.Pattern",
+                                "reasoning": "The Java `Pattern` class is used to represent a compiled regular expression. In Python, the equivalent type is `re.Pattern` from the `re` module, which also represents a compiled regular expression.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nPattern\n```\n\nJAVA TYPE DESCRIPTION:\nA compiled representation of a regular expression.\n\n\nJAVA CODE:\n```\n    private final Pattern pattern;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __pattern: re.Pattern = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __pattern: re.Pattern = None"
+                    ]
+                }
+            },
+            "python_class_declaration": "class LangRule:\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from enum import Enum\nfrom typing import Dict",
+        "from typing import List",
+        "from typing import NoReturn",
+        "from typing import Set",
+        "import re",
+        "import re\nfrom io import StringIO",
+        "import typing"
+    ]
+}

@@ -1,0 +1,1222 @@
+{
+    "path": "java_projects/cleaned_final_projects_decomposed_tests/commons-fileupload/src/main/java/org/apache/commons/fileupload/util/mime/MimeUtility.java",
+    "imports": {
+        "19-19:import java.io.ByteArrayOutputStream;": {
+            "start": 19,
+            "end": 19,
+            "body": "import java.io.ByteArrayOutputStream;"
+        },
+        "20-20:import java.io.IOException;": {
+            "start": 20,
+            "end": 20,
+            "body": "import java.io.IOException;"
+        },
+        "21-21:import java.io.UnsupportedEncodingException;": {
+            "start": 21,
+            "end": 21,
+            "body": "import java.io.UnsupportedEncodingException;"
+        },
+        "22-22:import java.util.HashMap;": {
+            "start": 22,
+            "end": 22,
+            "body": "import java.util.HashMap;"
+        },
+        "23-23:import java.util.Locale;": {
+            "start": 23,
+            "end": 23,
+            "body": "import java.util.Locale;"
+        },
+        "24-24:import java.util.Map;": {
+            "start": 24,
+            "end": 24,
+            "body": "import java.util.Map;"
+        }
+    },
+    "classes": {
+        "31-227:MimeUtility": {
+            "start": 31,
+            "end": 227,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public",
+                "final"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "68-68:MimeUtility": {
+                    "start": 68,
+                    "end": 68,
+                    "body": [
+                        "private MimeUtility() {}"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "MimeUtility()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "79-145:decodeText": {
+                    "start": 79,
+                    "end": 145,
+                    "body": [
+                        "public static String decodeText(String text) throws UnsupportedEncodingException {",
+                        "        if (text.indexOf(ENCODED_TOKEN_MARKER) < 0) {",
+                        "            return text;",
+                        "        }",
+                        "",
+                        "        int offset = 0;",
+                        "        int endOffset = text.length();",
+                        "",
+                        "        int startWhiteSpace = -1;",
+                        "        int endWhiteSpace = -1;",
+                        "",
+                        "        StringBuilder decodedText = new StringBuilder(text.length());",
+                        "",
+                        "        boolean previousTokenEncoded = false;",
+                        "",
+                        "        while (offset < endOffset) {",
+                        "            char ch = text.charAt(offset);",
+                        "",
+                        "            if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found",
+                        "                startWhiteSpace = offset;",
+                        "                while (offset < endOffset) {",
+                        "                    ch = text.charAt(offset);",
+                        "                    if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found",
+                        "                        offset++;",
+                        "                    } else {",
+                        "                        endWhiteSpace = offset;",
+                        "                        break;",
+                        "                    }",
+                        "                }",
+                        "            } else {",
+                        "                int wordStart = offset;",
+                        "",
+                        "                while (offset < endOffset) {",
+                        "                    ch = text.charAt(offset);",
+                        "                    if (LINEAR_WHITESPACE.indexOf(ch) == -1) { // not white space",
+                        "                        offset++;",
+                        "                    } else {",
+                        "                        break;",
+                        "                    }",
+                        "                }",
+                        "                String word = text.substring(wordStart, offset);",
+                        "                if (word.startsWith(ENCODED_TOKEN_MARKER)) {",
+                        "                    try {",
+                        "                        String decodedWord = decodeWord(word);",
+                        "",
+                        "                        if (!previousTokenEncoded && startWhiteSpace != -1) {",
+                        "                            decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));",
+                        "                            startWhiteSpace = -1;",
+                        "                        }",
+                        "                        previousTokenEncoded = true;",
+                        "                        decodedText.append(decodedWord);",
+                        "                        continue;",
+                        "",
+                        "                    } catch (ParseException e) {",
+                        "                    }",
+                        "                }",
+                        "                if (startWhiteSpace != -1) {",
+                        "                    decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));",
+                        "                    startWhiteSpace = -1;",
+                        "                }",
+                        "                previousTokenEncoded = false;",
+                        "                decodedText.append(word);",
+                        "            }",
+                        "        }",
+                        "",
+                        "        return decodedText.toString();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [
+                        "int",
+                        "StringBuilder",
+                        "boolean",
+                        "char",
+                        "String",
+                        "ParseException"
+                    ],
+                    "signature": "decodeText( String text)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "text"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.String",
+                            "indexOf(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "charAt(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "indexOf(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "startsWith(java.lang.String)"
+                        ],
+                        [
+                            "commons-fileupload.src.main.org.apache.commons.fileupload.util.mime.MimeUtility",
+                            "31-227:MimeUtility",
+                            "158-208:decodeWord"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 22:38:47",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In Python, \"str\" is the built-in string type that can be used to represent character strings, similar to Java's \"String\" class.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In Python, \"str\" is the built-in string type that can be used to represent character strings, similar to Java's \"String\" class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public static String decodeText(String text) throws UnsupportedEncodingException {\n        if (text.indexOf(ENCODED_TOKEN_MARKER) < 0) {\n            return text;\n        }\n\n        int offset = 0;\n        int endOffset = text.length();\n\n        int startWhiteSpace = -1;\n        int endWhiteSpace = -1;\n\n        StringBuilder decodedText = new StringBuilder(text.length());\n\n        boolean previousTokenEncoded = false;\n\n        while (offset < endOffset) {\n            char ch = text.charAt(offset);\n\n            if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                startWhiteSpace = offset;\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                        offset++;\n                    } else {\n                        endWhiteSpace = offset;\n                        break;\n                    }\n                }\n            } else {\n                int wordStart = offset;\n\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) == -1) { // not white space\n                        offset++;\n                    } else {\n                        break;\n                    }\n                }\n                String word = text.substring(wordStart, offset);\n                if (word.startsWith(ENCODED_TOKEN_MARKER)) {\n                    try {\n                        String decodedWord = decodeWord(word);\n\n                        if (!previousTokenEncoded && startWhiteSpace != -1) {\n                            decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                            startWhiteSpace = -1;\n                        }\n                        previousTokenEncoded = true;\n                        decodedText.append(decodedWord);\n                        continue;\n\n                    } catch (ParseException e) {\n                    }\n                }\n                if (startWhiteSpace != -1) {\n                    decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                    startWhiteSpace = -1;\n                }\n                previousTokenEncoded = false;\n                decodedText.append(word);\n            }\n        }\n\n        return decodedText.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:38:55",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most suitable equivalent type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most suitable equivalent type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static String decodeText(String text) throws UnsupportedEncodingException {\n        if (text.indexOf(ENCODED_TOKEN_MARKER) < 0) {\n            return text;\n        }\n\n        int offset = 0;\n        int endOffset = text.length();\n\n        int startWhiteSpace = -1;\n        int endWhiteSpace = -1;\n\n        StringBuilder decodedText = new StringBuilder(text.length());\n\n        boolean previousTokenEncoded = false;\n\n        while (offset < endOffset) {\n            char ch = text.charAt(offset);\n\n            if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                startWhiteSpace = offset;\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                        offset++;\n                    } else {\n                        endWhiteSpace = offset;\n                        break;\n                    }\n                }\n            } else {\n                int wordStart = offset;\n\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) == -1) { // not white space\n                        offset++;\n                    } else {\n                        break;\n                    }\n                }\n                String word = text.substring(wordStart, offset);\n                if (word.startsWith(ENCODED_TOKEN_MARKER)) {\n                    try {\n                        String decodedWord = decodeWord(word);\n\n                        if (!previousTokenEncoded && startWhiteSpace != -1) {\n                            decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                            startWhiteSpace = -1;\n                        }\n                        previousTokenEncoded = true;\n                        decodedText.append(decodedWord);\n                        continue;\n\n                    } catch (ParseException e) {\n                    }\n                }\n                if (startWhiteSpace != -1) {\n                    decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                    startWhiteSpace = -1;\n                }\n                previousTokenEncoded = false;\n                decodedText.append(word);\n            }\n        }\n\n        return decodedText.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "StringBuilder": {
+                                "identifier": "StringBuilder",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:39:01",
+                                "source_type": "StringBuilder",
+                                "generation": "PYTHON IMPORTS:\n```\nimport io\n```\n\nPYTHON TRANSLATION:\n```\nio.StringIO\n```\n\nREASONING:\nThe JAVA TYPE \"StringBuilder\" is a mutable sequence of characters. In Python, the equivalent type that maintains the same functionality is \"io.StringIO\". This is because \"io.StringIO\" is an in-memory text stream, which is similar to a mutable sequence of characters. However, a more common and suitable equivalent in Python would be to simply use the built-in string concatenation or a list of strings and then join them, as Python strings are immutable and concatenating them in a loop can be inefficient. But if we are looking for a direct equivalent of \"StringBuilder\", \"io.StringIO\" would be the closest match.",
+                                "imports": "import io",
+                                "translated_target_type": "io.StringIO",
+                                "reasoning": "The JAVA TYPE \"StringBuilder\" is a mutable sequence of characters. In Python, the equivalent type that maintains the same functionality is \"io.StringIO\". This is because \"io.StringIO\" is an in-memory text stream, which is similar to a mutable sequence of characters. However, a more common and suitable equivalent in Python would be to simply use the built-in string concatenation or a list of strings and then join them, as Python strings are immutable and concatenating them in a loop can be inefficient. But if we are looking for a direct equivalent of \"StringBuilder\", \"io.StringIO\" would be the closest match.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nStringBuilder\n```\n\nJAVA TYPE DESCRIPTION:\nA mutable sequence of characters.  This class provides an API compatible\n with StringBuffer, but with no guarantee of synchronization.\n This class is designed for use as a drop-in replacement for\n StringBuffer in places where the string buffer was being\n used by a single thread (as is generally the case).   Where possible,\n it is recommended that this class be used in preference to\n StringBuffer as it will be faster under most implementations.\n\n\nJAVA CODE:\n```\n    public static String decodeText(String text) throws UnsupportedEncodingException {\n        if (text.indexOf(ENCODED_TOKEN_MARKER) < 0) {\n            return text;\n        }\n\n        int offset = 0;\n        int endOffset = text.length();\n\n        int startWhiteSpace = -1;\n        int endWhiteSpace = -1;\n\n        StringBuilder decodedText = new StringBuilder(text.length());\n\n        boolean previousTokenEncoded = false;\n\n        while (offset < endOffset) {\n            char ch = text.charAt(offset);\n\n            if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                startWhiteSpace = offset;\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                        offset++;\n                    } else {\n                        endWhiteSpace = offset;\n                        break;\n                    }\n                }\n            } else {\n                int wordStart = offset;\n\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) == -1) { // not white space\n                        offset++;\n                    } else {\n                        break;\n                    }\n                }\n                String word = text.substring(wordStart, offset);\n                if (word.startsWith(ENCODED_TOKEN_MARKER)) {\n                    try {\n                        String decodedWord = decodeWord(word);\n\n                        if (!previousTokenEncoded && startWhiteSpace != -1) {\n                            decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                            startWhiteSpace = -1;\n                        }\n                        previousTokenEncoded = true;\n                        decodedText.append(decodedWord);\n                        continue;\n\n                    } catch (ParseException e) {\n                    }\n                }\n                if (startWhiteSpace != -1) {\n                    decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                    startWhiteSpace = -1;\n                }\n                previousTokenEncoded = false;\n                decodedText.append(word);\n            }\n        }\n\n        return decodedText.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:39:09",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the provided Java code as a variable \"previousTokenEncoded\" to track whether the previous token was encoded or not. In Python, the same functionality can be achieved using the \"bool\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the provided Java code as a variable \"previousTokenEncoded\" to track whether the previous token was encoded or not. In Python, the same functionality can be achieved using the \"bool\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static String decodeText(String text) throws UnsupportedEncodingException {\n        if (text.indexOf(ENCODED_TOKEN_MARKER) < 0) {\n            return text;\n        }\n\n        int offset = 0;\n        int endOffset = text.length();\n\n        int startWhiteSpace = -1;\n        int endWhiteSpace = -1;\n\n        StringBuilder decodedText = new StringBuilder(text.length());\n\n        boolean previousTokenEncoded = false;\n\n        while (offset < endOffset) {\n            char ch = text.charAt(offset);\n\n            if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                startWhiteSpace = offset;\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                        offset++;\n                    } else {\n                        endWhiteSpace = offset;\n                        break;\n                    }\n                }\n            } else {\n                int wordStart = offset;\n\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) == -1) { // not white space\n                        offset++;\n                    } else {\n                        break;\n                    }\n                }\n                String word = text.substring(wordStart, offset);\n                if (word.startsWith(ENCODED_TOKEN_MARKER)) {\n                    try {\n                        String decodedWord = decodeWord(word);\n\n                        if (!previousTokenEncoded && startWhiteSpace != -1) {\n                            decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                            startWhiteSpace = -1;\n                        }\n                        previousTokenEncoded = true;\n                        decodedText.append(decodedWord);\n                        continue;\n\n                    } catch (ParseException e) {\n                    }\n                }\n                if (startWhiteSpace != -1) {\n                    decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                    startWhiteSpace = -1;\n                }\n                previousTokenEncoded = false;\n                decodedText.append(word);\n            }\n        }\n\n        return decodedText.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "char": {
+                                "identifier": "char",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:39:48",
+                                "source_type": "char",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"char\" represents a single character. In Python, the equivalent type to represent a single character is \"str\" because Python does not have a separate character type. A single character in Python is represented as a string of length 1.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"char\" represents a single character. In Python, the equivalent type to represent a single character is \"str\" because Python does not have a separate character type. A single character in Python is represented as a string of length 1.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nchar\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public static String decodeText(String text) throws UnsupportedEncodingException {\n        if (text.indexOf(ENCODED_TOKEN_MARKER) < 0) {\n            return text;\n        }\n\n        int offset = 0;\n        int endOffset = text.length();\n\n        int startWhiteSpace = -1;\n        int endWhiteSpace = -1;\n\n        StringBuilder decodedText = new StringBuilder(text.length());\n\n        boolean previousTokenEncoded = false;\n\n        while (offset < endOffset) {\n            char ch = text.charAt(offset);\n\n            if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                startWhiteSpace = offset;\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                        offset++;\n                    } else {\n                        endWhiteSpace = offset;\n                        break;\n                    }\n                }\n            } else {\n                int wordStart = offset;\n\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) == -1) { // not white space\n                        offset++;\n                    } else {\n                        break;\n                    }\n                }\n                String word = text.substring(wordStart, offset);\n                if (word.startsWith(ENCODED_TOKEN_MARKER)) {\n                    try {\n                        String decodedWord = decodeWord(word);\n\n                        if (!previousTokenEncoded && startWhiteSpace != -1) {\n                            decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                            startWhiteSpace = -1;\n                        }\n                        previousTokenEncoded = true;\n                        decodedText.append(decodedWord);\n                        continue;\n\n                    } catch (ParseException e) {\n                    }\n                }\n                if (startWhiteSpace != -1) {\n                    decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                    startWhiteSpace = -1;\n                }\n                previousTokenEncoded = false;\n                decodedText.append(word);\n            }\n        }\n\n        return decodedText.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:39:57",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In Python, \"str\" is the built-in string type that can be used to represent character strings, similar to Java's String class. Therefore, the equivalent type in Python is \"str\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In Python, \"str\" is the built-in string type that can be used to represent character strings, similar to Java's String class. Therefore, the equivalent type in Python is \"str\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public static String decodeText(String text) throws UnsupportedEncodingException {\n        if (text.indexOf(ENCODED_TOKEN_MARKER) < 0) {\n            return text;\n        }\n\n        int offset = 0;\n        int endOffset = text.length();\n\n        int startWhiteSpace = -1;\n        int endWhiteSpace = -1;\n\n        StringBuilder decodedText = new StringBuilder(text.length());\n\n        boolean previousTokenEncoded = false;\n\n        while (offset < endOffset) {\n            char ch = text.charAt(offset);\n\n            if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                startWhiteSpace = offset;\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                        offset++;\n                    } else {\n                        endWhiteSpace = offset;\n                        break;\n                    }\n                }\n            } else {\n                int wordStart = offset;\n\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) == -1) { // not white space\n                        offset++;\n                    } else {\n                        break;\n                    }\n                }\n                String word = text.substring(wordStart, offset);\n                if (word.startsWith(ENCODED_TOKEN_MARKER)) {\n                    try {\n                        String decodedWord = decodeWord(word);\n\n                        if (!previousTokenEncoded && startWhiteSpace != -1) {\n                            decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                            startWhiteSpace = -1;\n                        }\n                        previousTokenEncoded = true;\n                        decodedText.append(decodedWord);\n                        continue;\n\n                    } catch (ParseException e) {\n                    }\n                }\n                if (startWhiteSpace != -1) {\n                    decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                    startWhiteSpace = -1;\n                }\n                previousTokenEncoded = false;\n                decodedText.append(word);\n            }\n        }\n\n        return decodedText.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "ParseException": {
+                                "identifier": "ParseException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:40:01",
+                                "source_type": "ParseException",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "ParseException",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "|String|text": {
+                                "identifier": "|String|text",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 22:38:51",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In Python, \"str\" is the built-in string type that can be used to represent character strings, similar to Java's String class. Therefore, the equivalent type in Python is \"str\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In Python, \"str\" is the built-in string type that can be used to represent character strings, similar to Java's String class. Therefore, the equivalent type in Python is \"str\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public static String decodeText(String text) throws UnsupportedEncodingException {\n        if (text.indexOf(ENCODED_TOKEN_MARKER) < 0) {\n            return text;\n        }\n\n        int offset = 0;\n        int endOffset = text.length();\n\n        int startWhiteSpace = -1;\n        int endWhiteSpace = -1;\n\n        StringBuilder decodedText = new StringBuilder(text.length());\n\n        boolean previousTokenEncoded = false;\n\n        while (offset < endOffset) {\n            char ch = text.charAt(offset);\n\n            if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                startWhiteSpace = offset;\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) != -1) { // whitespace found\n                        offset++;\n                    } else {\n                        endWhiteSpace = offset;\n                        break;\n                    }\n                }\n            } else {\n                int wordStart = offset;\n\n                while (offset < endOffset) {\n                    ch = text.charAt(offset);\n                    if (LINEAR_WHITESPACE.indexOf(ch) == -1) { // not white space\n                        offset++;\n                    } else {\n                        break;\n                    }\n                }\n                String word = text.substring(wordStart, offset);\n                if (word.startsWith(ENCODED_TOKEN_MARKER)) {\n                    try {\n                        String decodedWord = decodeWord(word);\n\n                        if (!previousTokenEncoded && startWhiteSpace != -1) {\n                            decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                            startWhiteSpace = -1;\n                        }\n                        previousTokenEncoded = true;\n                        decodedText.append(decodedWord);\n                        continue;\n\n                    } catch (ParseException e) {\n                    }\n                }\n                if (startWhiteSpace != -1) {\n                    decodedText.append(text.substring(startWhiteSpace, endWhiteSpace));\n                    startWhiteSpace = -1;\n                }\n                previousTokenEncoded = false;\n                decodedText.append(word);\n            }\n        }\n\n        return decodedText.toString();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def decodeText(text: str) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "158-208:decodeWord": {
+                    "start": 158,
+                    "end": 208,
+                    "body": [
+                        "private static String decodeWord(String word)",
+                        "            throws ParseException, UnsupportedEncodingException {",
+                        "",
+                        "        if (!word.startsWith(ENCODED_TOKEN_MARKER)) {",
+                        "            throw new ParseException(\"Invalid RFC 2047 encoded-word: \" + word);",
+                        "        }",
+                        "",
+                        "        int charsetPos = word.indexOf('?', 2);",
+                        "        if (charsetPos == -1) {",
+                        "            throw new ParseException(\"Missing charset in RFC 2047 encoded-word: \" + word);",
+                        "        }",
+                        "",
+                        "        String charset = word.substring(2, charsetPos).toLowerCase(Locale.ENGLISH);",
+                        "",
+                        "        int encodingPos = word.indexOf('?', charsetPos + 1);",
+                        "        if (encodingPos == -1) {",
+                        "            throw new ParseException(\"Missing encoding in RFC 2047 encoded-word: \" + word);",
+                        "        }",
+                        "",
+                        "        String encoding = word.substring(charsetPos + 1, encodingPos);",
+                        "",
+                        "        int encodedTextPos = word.indexOf(ENCODED_TOKEN_FINISHER, encodingPos + 1);",
+                        "        if (encodedTextPos == -1) {",
+                        "            throw new ParseException(\"Missing encoded text in RFC 2047 encoded-word: \" + word);",
+                        "        }",
+                        "",
+                        "        String encodedText = word.substring(encodingPos + 1, encodedTextPos);",
+                        "",
+                        "        if (encodedText.length() == 0) {",
+                        "            return \"\";",
+                        "        }",
+                        "",
+                        "        try {",
+                        "            ByteArrayOutputStream out = new ByteArrayOutputStream(encodedText.length());",
+                        "",
+                        "            byte[] encodedData = encodedText.getBytes(US_ASCII_CHARSET);",
+                        "",
+                        "            if (encoding.equals(BASE64_ENCODING_MARKER)) {",
+                        "                Base64Decoder.decode(encodedData, out);",
+                        "            } else if (encoding.equals(",
+                        "                    QUOTEDPRINTABLE_ENCODING_MARKER)) { // maybe quoted printable.",
+                        "                QuotedPrintableDecoder.decode(encodedData, out);",
+                        "            } else {",
+                        "                throw new UnsupportedEncodingException(\"Unknown RFC 2047 encoding: \" + encoding);",
+                        "            }",
+                        "            byte[] decodedData = out.toByteArray();",
+                        "            return new String(decodedData, javaCharset(charset));",
+                        "        } catch (IOException e) {",
+                        "            throw new UnsupportedEncodingException(\"Invalid RFC 2047 encoding\");",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private",
+                        "static"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [
+                        "ParseException",
+                        "int",
+                        "String",
+                        "ByteArrayOutputStream",
+                        "byte[]",
+                        "byte",
+                        "UnsupportedEncodingException",
+                        "IOException"
+                    ],
+                    "signature": "decodeWord( String word)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "word"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.String",
+                            "startsWith(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ],
+                        [
+                            "commons-fileupload.src.main.org.apache.commons.fileupload.util.mime.ParseException",
+                            "22-35:ParseException",
+                            "32-34:ParseException"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "indexOf(int,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "toLowerCase(java.util.Locale)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "indexOf(java.lang.String,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.io.ByteArrayOutputStream",
+                            "<init>(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "getBytes(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "equals(java.lang.Object)"
+                        ],
+                        [
+                            "commons-fileupload.src.main.org.apache.commons.fileupload.util.mime.Base64Decoder",
+                            "25-182:Base64Decoder",
+                            "138-181:decode"
+                        ],
+                        [
+                            "commons-fileupload.src.main.org.apache.commons.fileupload.util.mime.QuotedPrintableDecoder",
+                            "25-98:QuotedPrintableDecoder",
+                            "44-82:decode"
+                        ],
+                        [
+                            "library",
+                            "java.io.UnsupportedEncodingException",
+                            "<init>(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.io.ByteArrayOutputStream",
+                            "toByteArray()"
+                        ],
+                        [
+                            "commons-fileupload.src.main.org.apache.commons.fileupload.util.mime.MimeUtility",
+                            "31-227:MimeUtility",
+                            "216-226:javaCharset"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "<init>(byte[],java.lang.String)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 22:40:01",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Union\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent character strings, similar to Java's String class. No additional imports are required for this translation, but I added a general import for typing which might be useful in other parts of the code.",
+                                "imports": "from typing import Union",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent character strings, similar to Java's String class. No additional imports are required for this translation, but I added a general import for typing which might be useful in other parts of the code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static String decodeWord(String word)\n            throws ParseException, UnsupportedEncodingException {\n\n        if (!word.startsWith(ENCODED_TOKEN_MARKER)) {\n            throw new ParseException(\"Invalid RFC 2047 encoded-word: \" + word);\n        }\n\n        int charsetPos = word.indexOf('?', 2);\n        if (charsetPos == -1) {\n            throw new ParseException(\"Missing charset in RFC 2047 encoded-word: \" + word);\n        }\n\n        String charset = word.substring(2, charsetPos).toLowerCase(Locale.ENGLISH);\n\n        int encodingPos = word.indexOf('?', charsetPos + 1);\n        if (encodingPos == -1) {\n            throw new ParseException(\"Missing encoding in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encoding = word.substring(charsetPos + 1, encodingPos);\n\n        int encodedTextPos = word.indexOf(ENCODED_TOKEN_FINISHER, encodingPos + 1);\n        if (encodedTextPos == -1) {\n            throw new ParseException(\"Missing encoded text in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encodedText = word.substring(encodingPos + 1, encodedTextPos);\n\n        if (encodedText.length() == 0) {\n            return \"\";\n        }\n\n        try {\n            ByteArrayOutputStream out = new ByteArrayOutputStream(encodedText.length());\n\n            byte[] encodedData = encodedText.getBytes(US_ASCII_CHARSET);\n\n            if (encoding.equals(BASE64_ENCODING_MARKER)) {\n                Base64Decoder.decode(encodedData, out);\n            } else if (encoding.equals(\n                    QUOTEDPRINTABLE_ENCODING_MARKER)) { // maybe quoted printable.\n                QuotedPrintableDecoder.decode(encodedData, out);\n            } else {\n                throw new UnsupportedEncodingException(\"Unknown RFC 2047 encoding: \" + encoding);\n            }\n            byte[] decodedData = out.toByteArray();\n            return new String(decodedData, javaCharset(charset));\n        } catch (IOException e) {\n            throw new UnsupportedEncodingException(\"Invalid RFC 2047 encoding\");\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "ParseException": {
+                                "identifier": "ParseException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:40:16",
+                                "source_type": "ParseException",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "ParseException",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:40:16",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most suitable equivalent type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most suitable equivalent type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static String decodeWord(String word)\n            throws ParseException, UnsupportedEncodingException {\n\n        if (!word.startsWith(ENCODED_TOKEN_MARKER)) {\n            throw new ParseException(\"Invalid RFC 2047 encoded-word: \" + word);\n        }\n\n        int charsetPos = word.indexOf('?', 2);\n        if (charsetPos == -1) {\n            throw new ParseException(\"Missing charset in RFC 2047 encoded-word: \" + word);\n        }\n\n        String charset = word.substring(2, charsetPos).toLowerCase(Locale.ENGLISH);\n\n        int encodingPos = word.indexOf('?', charsetPos + 1);\n        if (encodingPos == -1) {\n            throw new ParseException(\"Missing encoding in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encoding = word.substring(charsetPos + 1, encodingPos);\n\n        int encodedTextPos = word.indexOf(ENCODED_TOKEN_FINISHER, encodingPos + 1);\n        if (encodedTextPos == -1) {\n            throw new ParseException(\"Missing encoded text in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encodedText = word.substring(encodingPos + 1, encodedTextPos);\n\n        if (encodedText.length() == 0) {\n            return \"\";\n        }\n\n        try {\n            ByteArrayOutputStream out = new ByteArrayOutputStream(encodedText.length());\n\n            byte[] encodedData = encodedText.getBytes(US_ASCII_CHARSET);\n\n            if (encoding.equals(BASE64_ENCODING_MARKER)) {\n                Base64Decoder.decode(encodedData, out);\n            } else if (encoding.equals(\n                    QUOTEDPRINTABLE_ENCODING_MARKER)) { // maybe quoted printable.\n                QuotedPrintableDecoder.decode(encodedData, out);\n            } else {\n                throw new UnsupportedEncodingException(\"Unknown RFC 2047 encoding: \" + encoding);\n            }\n            byte[] decodedData = out.toByteArray();\n            return new String(decodedData, javaCharset(charset));\n        } catch (IOException e) {\n            throw new UnsupportedEncodingException(\"Invalid RFC 2047 encoding\");\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:40:22",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Union\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent character strings, similar to Java's String class. No additional imports are required for this translation, but I have included a placeholder for imports in case any were needed.",
+                                "imports": "from typing import Union",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent character strings, similar to Java's String class. No additional imports are required for this translation, but I have included a placeholder for imports in case any were needed.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static String decodeWord(String word)\n            throws ParseException, UnsupportedEncodingException {\n\n        if (!word.startsWith(ENCODED_TOKEN_MARKER)) {\n            throw new ParseException(\"Invalid RFC 2047 encoded-word: \" + word);\n        }\n\n        int charsetPos = word.indexOf('?', 2);\n        if (charsetPos == -1) {\n            throw new ParseException(\"Missing charset in RFC 2047 encoded-word: \" + word);\n        }\n\n        String charset = word.substring(2, charsetPos).toLowerCase(Locale.ENGLISH);\n\n        int encodingPos = word.indexOf('?', charsetPos + 1);\n        if (encodingPos == -1) {\n            throw new ParseException(\"Missing encoding in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encoding = word.substring(charsetPos + 1, encodingPos);\n\n        int encodedTextPos = word.indexOf(ENCODED_TOKEN_FINISHER, encodingPos + 1);\n        if (encodedTextPos == -1) {\n            throw new ParseException(\"Missing encoded text in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encodedText = word.substring(encodingPos + 1, encodedTextPos);\n\n        if (encodedText.length() == 0) {\n            return \"\";\n        }\n\n        try {\n            ByteArrayOutputStream out = new ByteArrayOutputStream(encodedText.length());\n\n            byte[] encodedData = encodedText.getBytes(US_ASCII_CHARSET);\n\n            if (encoding.equals(BASE64_ENCODING_MARKER)) {\n                Base64Decoder.decode(encodedData, out);\n            } else if (encoding.equals(\n                    QUOTEDPRINTABLE_ENCODING_MARKER)) { // maybe quoted printable.\n                QuotedPrintableDecoder.decode(encodedData, out);\n            } else {\n                throw new UnsupportedEncodingException(\"Unknown RFC 2047 encoding: \" + encoding);\n            }\n            byte[] decodedData = out.toByteArray();\n            return new String(decodedData, javaCharset(charset));\n        } catch (IOException e) {\n            throw new UnsupportedEncodingException(\"Invalid RFC 2047 encoding\");\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "ByteArrayOutputStream": {
+                                "identifier": "ByteArrayOutputStream",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:40:27",
+                                "source_type": "ByteArrayOutputStream",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom io import BytesIO\n```\n\nPYTHON TRANSLATION:\n```python\nBytesIO\n```\n\nREASONING:\nThe ByteArrayOutputStream in Java is used to write data into a byte array, which can be retrieved later. In Python, the equivalent type is BytesIO from the io module, which is a binary stream that can be used to write and read bytes. It automatically grows as data is written to it, similar to ByteArrayOutputStream in Java. The getvalue() method of BytesIO can be used to retrieve the written data as bytes, similar to the toByteArray() method in Java.",
+                                "imports": "from io import BytesIO",
+                                "translated_target_type": "BytesIO",
+                                "reasoning": "The ByteArrayOutputStream in Java is used to write data into a byte array, which can be retrieved later. In Python, the equivalent type is BytesIO from the io module, which is a binary stream that can be used to write and read bytes. It automatically grows as data is written to it, similar to ByteArrayOutputStream in Java. The getvalue() method of BytesIO can be used to retrieve the written data as bytes, similar to the toByteArray() method in Java.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nByteArrayOutputStream\n```\n\nJAVA TYPE DESCRIPTION:\nThis class implements an output stream in which the data is\n written into a byte array. The buffer automatically grows as data\n is written to it.\n The data can be retrieved using toByteArray() and\n toString().\n \n\nJAVA CODE:\n```\n    private static String decodeWord(String word)\n            throws ParseException, UnsupportedEncodingException {\n\n        if (!word.startsWith(ENCODED_TOKEN_MARKER)) {\n            throw new ParseException(\"Invalid RFC 2047 encoded-word: \" + word);\n        }\n\n        int charsetPos = word.indexOf('?', 2);\n        if (charsetPos == -1) {\n            throw new ParseException(\"Missing charset in RFC 2047 encoded-word: \" + word);\n        }\n\n        String charset = word.substring(2, charsetPos).toLowerCase(Locale.ENGLISH);\n\n        int encodingPos = word.indexOf('?', charsetPos + 1);\n        if (encodingPos == -1) {\n            throw new ParseException(\"Missing encoding in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encoding = word.substring(charsetPos + 1, encodingPos);\n\n        int encodedTextPos = word.indexOf(ENCODED_TOKEN_FINISHER, encodingPos + 1);\n        if (encodedTextPos == -1) {\n            throw new ParseException(\"Missing encoded text in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encodedText = word.substring(encodingPos + 1, encodedTextPos);\n\n        if (encodedText.length() == 0) {\n            return \"\";\n        }\n\n        try {\n            ByteArrayOutputStream out = new ByteArrayOutputStream(encodedText.length());\n\n            byte[] encodedData = encodedText.getBytes(US_ASCII_CHARSET);\n\n            if (encoding.equals(BASE64_ENCODING_MARKER)) {\n                Base64Decoder.decode(encodedData, out);\n            } else if (encoding.equals(\n                    QUOTEDPRINTABLE_ENCODING_MARKER)) { // maybe quoted printable.\n                QuotedPrintableDecoder.decode(encodedData, out);\n            } else {\n                throw new UnsupportedEncodingException(\"Unknown RFC 2047 encoding: \" + encoding);\n            }\n            byte[] decodedData = out.toByteArray();\n            return new String(decodedData, javaCharset(charset));\n        } catch (IOException e) {\n            throw new UnsupportedEncodingException(\"Invalid RFC 2047 encoding\");\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "byte[]": {
+                                "identifier": "byte[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:40:38",
+                                "source_type": "byte[]",
+                                "generation": "PYTHON IMPORTS:\n```\n \n```\n\nPYTHON TRANSLATION:\n```\nbytes\n```\n\nREASONING:\nThe JAVA TYPE \"byte[]\" represents an array of bytes in Java. In Python, the equivalent type that maintains the same functionality is \"bytes\". This is because \"bytes\" in Python is an immutable sequence of integers in the range 0 <= x < 256, which is similar to a byte array in Java. It can be used to represent a sequence of bytes and provides methods to manipulate the bytes. The previous translation of \"bytearray\" was incorrect because \"bytearray\" is a mutable sequence of integers, whereas \"bytes\" is immutable and more equivalent to Java's \"byte[]\".",
+                                "imports": "",
+                                "translated_target_type": "bytes",
+                                "reasoning": "The JAVA TYPE \"byte[]\" represents an array of bytes in Java. In Python, the equivalent type that maintains the same functionality is \"bytes\". This is because \"bytes\" in Python is an immutable sequence of integers in the range 0 <= x < 256, which is similar to a byte array in Java. It can be used to represent a sequence of bytes and provides methods to manipulate the bytes. The previous translation of \"bytearray\" was incorrect because \"bytearray\" is a mutable sequence of integers, whereas \"bytes\" is immutable and more equivalent to Java's \"byte[]\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nbyte[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static String decodeWord(String word)\n            throws ParseException, UnsupportedEncodingException {\n\n        if (!word.startsWith(ENCODED_TOKEN_MARKER)) {\n            throw new ParseException(\"Invalid RFC 2047 encoded-word: \" + word);\n        }\n\n        int charsetPos = word.indexOf('?', 2);\n        if (charsetPos == -1) {\n            throw new ParseException(\"Missing charset in RFC 2047 encoded-word: \" + word);\n        }\n\n        String charset = word.substring(2, charsetPos).toLowerCase(Locale.ENGLISH);\n\n        int encodingPos = word.indexOf('?', charsetPos + 1);\n        if (encodingPos == -1) {\n            throw new ParseException(\"Missing encoding in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encoding = word.substring(charsetPos + 1, encodingPos);\n\n        int encodedTextPos = word.indexOf(ENCODED_TOKEN_FINISHER, encodingPos + 1);\n        if (encodedTextPos == -1) {\n            throw new ParseException(\"Missing encoded text in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encodedText = word.substring(encodingPos + 1, encodedTextPos);\n\n        if (encodedText.length() == 0) {\n            return \"\";\n        }\n\n        try {\n            ByteArrayOutputStream out = new ByteArrayOutputStream(encodedText.length());\n\n            byte[] encodedData = encodedText.getBytes(US_ASCII_CHARSET);\n\n            if (encoding.equals(BASE64_ENCODING_MARKER)) {\n                Base64Decoder.decode(encodedData, out);\n            } else if (encoding.equals(\n                    QUOTEDPRINTABLE_ENCODING_MARKER)) { // maybe quoted printable.\n                QuotedPrintableDecoder.decode(encodedData, out);\n            } else {\n                throw new UnsupportedEncodingException(\"Unknown RFC 2047 encoding: \" + encoding);\n            }\n            byte[] decodedData = out.toByteArray();\n            return new String(decodedData, javaCharset(charset));\n        } catch (IOException e) {\n            throw new UnsupportedEncodingException(\"Invalid RFC 2047 encoding\");\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'bytearray'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "byte": {
+                                "identifier": "byte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 04:59:01",
+                                "source_type": "byte",
+                                "generation": "PYTHON IMPORTS:\n```\nimport bytes\n```\n\nPYTHON TRANSLATION:\n```\nbytes\n```\n\nREASONING:\nThe Java type \"byte\" is used as an array of bytes in the given Java code. In Python, the equivalent type for a sequence of bytes is \"bytes\". This type is used to represent a sequence of integers in the range 0 <= x < 256, which is similar to the Java \"byte\" type. The \"bytes\" type in Python can be used to achieve the same functionality as the Java \"byte\" type in the context of the given Java code.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "np.int8",
+                                "reasoning": "The Java type \"byte\" is an 8-bit signed integer, which is equivalent to the Python type \"np.int8\" from the numpy library. This type maintains the same range and functionality as Java's \"byte\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nbyte\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static String decodeWord(String word)\n            throws ParseException, UnsupportedEncodingException {\n\n        if (!word.startsWith(ENCODED_TOKEN_MARKER)) {\n            throw new ParseException(\"Invalid RFC 2047 encoded-word: \" + word);\n        }\n\n        int charsetPos = word.indexOf('?', 2);\n        if (charsetPos == -1) {\n            throw new ParseException(\"Missing charset in RFC 2047 encoded-word: \" + word);\n        }\n\n        String charset = word.substring(2, charsetPos).toLowerCase(Locale.ENGLISH);\n\n        int encodingPos = word.indexOf('?', charsetPos + 1);\n        if (encodingPos == -1) {\n            throw new ParseException(\"Missing encoding in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encoding = word.substring(charsetPos + 1, encodingPos);\n\n        int encodedTextPos = word.indexOf(ENCODED_TOKEN_FINISHER, encodingPos + 1);\n        if (encodedTextPos == -1) {\n            throw new ParseException(\"Missing encoded text in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encodedText = word.substring(encodingPos + 1, encodedTextPos);\n\n        if (encodedText.length() == 0) {\n            return \"\";\n        }\n\n        try {\n            ByteArrayOutputStream out = new ByteArrayOutputStream(encodedText.length());\n\n            byte[] encodedData = encodedText.getBytes(US_ASCII_CHARSET);\n\n            if (encoding.equals(BASE64_ENCODING_MARKER)) {\n                Base64Decoder.decode(encodedData, out);\n            } else if (encoding.equals(\n                    QUOTEDPRINTABLE_ENCODING_MARKER)) { // maybe quoted printable.\n                QuotedPrintableDecoder.decode(encodedData, out);\n            } else {\n                throw new UnsupportedEncodingException(\"Unknown RFC 2047 encoding: \" + encoding);\n            }\n            byte[] decodedData = out.toByteArray();\n            return new String(decodedData, javaCharset(charset));\n        } catch (IOException e) {\n            throw new UnsupportedEncodingException(\"Invalid RFC 2047 encoding\");\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'bytearray'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "UnsupportedEncodingException": {
+                                "identifier": "UnsupportedEncodingException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:41:55",
+                                "source_type": "UnsupportedEncodingException",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport codecs\n```\n\nPYTHON TRANSLATION:\n```python\nUnicodeError\n```\n\nREASONING:\nThe `UnsupportedEncodingException` in Java is used to indicate that a character encoding is not supported. In Python, the equivalent exception for encoding-related issues is `UnicodeError` (or more specifically, `LookupError` for unknown encoding), which is raised when a Unicode-related error occurs, including encoding errors. The `codecs` module in Python also raises `LookupError` when an unknown encoding is encountered. However, `UnicodeError` is a more general exception that encompasses various Unicode-related errors, including encoding issues. Therefore, `UnicodeError` is the closest equivalent to `UnsupportedEncodingException` in Python.",
+                                "imports": "import codecs",
+                                "translated_target_type": "UnicodeError",
+                                "reasoning": "The `UnsupportedEncodingException` in Java is used to indicate that a character encoding is not supported. In Python, the equivalent exception for encoding-related issues is `UnicodeError` (or more specifically, `LookupError` for unknown encoding), which is raised when a Unicode-related error occurs, including encoding errors. The `codecs` module in Python also raises `LookupError` when an unknown encoding is encountered. However, `UnicodeError` is a more general exception that encompasses various Unicode-related errors, including encoding issues. Therefore, `UnicodeError` is the closest equivalent to `UnsupportedEncodingException` in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nUnsupportedEncodingException\n```\n\nJAVA TYPE DESCRIPTION:\nThe Character Encoding is not supported.\n\nJAVA CODE:\n```\n    private static String decodeWord(String word)\n            throws ParseException, UnsupportedEncodingException {\n\n        if (!word.startsWith(ENCODED_TOKEN_MARKER)) {\n            throw new ParseException(\"Invalid RFC 2047 encoded-word: \" + word);\n        }\n\n        int charsetPos = word.indexOf('?', 2);\n        if (charsetPos == -1) {\n            throw new ParseException(\"Missing charset in RFC 2047 encoded-word: \" + word);\n        }\n\n        String charset = word.substring(2, charsetPos).toLowerCase(Locale.ENGLISH);\n\n        int encodingPos = word.indexOf('?', charsetPos + 1);\n        if (encodingPos == -1) {\n            throw new ParseException(\"Missing encoding in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encoding = word.substring(charsetPos + 1, encodingPos);\n\n        int encodedTextPos = word.indexOf(ENCODED_TOKEN_FINISHER, encodingPos + 1);\n        if (encodedTextPos == -1) {\n            throw new ParseException(\"Missing encoded text in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encodedText = word.substring(encodingPos + 1, encodedTextPos);\n\n        if (encodedText.length() == 0) {\n            return \"\";\n        }\n\n        try {\n            ByteArrayOutputStream out = new ByteArrayOutputStream(encodedText.length());\n\n            byte[] encodedData = encodedText.getBytes(US_ASCII_CHARSET);\n\n            if (encoding.equals(BASE64_ENCODING_MARKER)) {\n                Base64Decoder.decode(encodedData, out);\n            } else if (encoding.equals(\n                    QUOTEDPRINTABLE_ENCODING_MARKER)) { // maybe quoted printable.\n                QuotedPrintableDecoder.decode(encodedData, out);\n            } else {\n                throw new UnsupportedEncodingException(\"Unknown RFC 2047 encoding: \" + encoding);\n            }\n            byte[] decodedData = out.toByteArray();\n            return new String(decodedData, javaCharset(charset));\n        } catch (IOException e) {\n            throw new UnsupportedEncodingException(\"Invalid RFC 2047 encoding\");\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "IOException": {
+                                "identifier": "IOException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:42:23",
+                                "source_type": "IOException",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport io\n```\n\nPYTHON TRANSLATION:\n```python\nIOError\n```\n\nREASONING:\nThe JAVA TYPE \"IOException\" is a general class of exceptions produced by failed or interrupted I/O operations. In Python, the equivalent type is \"IOError\" which is raised when an I/O operation (such as opening a file) fails. However, in Python 3, \"IOError\" has been merged with \"OSError\", so the correct translation would be \"OSError\" for Python 3. But considering the context of the given JAVA code and the fact that \"IOError\" is still available in Python 2, the translation provided is \"IOError\". For Python 3, it should be \"OSError\" from the \"OSError\" exception hierarchy which includes \"IOError\" as a subclass in Python 2 but not in Python 3. The correct Python 3 translation should be \"OSError\" or more specifically any of its subclasses like \"BlockingIOError\", \"ChildProcessError\", \"ConnectionError\", \"BrokenPipeError\", \"ConnectionAbortedError\", \"ConnectionRefusedError\", \"ConnectionResetError\", \"FileExistsError\", \"FileNotFoundError\", \"InterruptedError\", \"IsADirectoryError\", \"NotADirectoryError\", \"PermissionError\", \"ProcessLookupError\", \"TimeoutError\" depending on the specific I/O operation that failed.",
+                                "imports": "import io",
+                                "translated_target_type": "IOError",
+                                "reasoning": "The JAVA TYPE \"IOException\" is a general class of exceptions produced by failed or interrupted I/O operations. In Python, the equivalent type is \"IOError\" which is raised when an I/O operation (such as opening a file) fails. However, in Python 3, \"IOError\" has been merged with \"OSError\", so the correct translation would be \"OSError\" for Python 3. But considering the context of the given JAVA code and the fact that \"IOError\" is still available in Python 2, the translation provided is \"IOError\". For Python 3, it should be \"OSError\" from the \"OSError\" exception hierarchy which includes \"IOError\" as a subclass in Python 2 but not in Python 3. The correct Python 3 translation should be \"OSError\" or more specifically any of its subclasses like \"BlockingIOError\", \"ChildProcessError\", \"ConnectionError\", \"BrokenPipeError\", \"ConnectionAbortedError\", \"ConnectionRefusedError\", \"ConnectionResetError\", \"FileExistsError\", \"FileNotFoundError\", \"InterruptedError\", \"IsADirectoryError\", \"NotADirectoryError\", \"PermissionError\", \"ProcessLookupError\", \"TimeoutError\" depending on the specific I/O operation that failed.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nIOException\n```\n\nJAVA TYPE DESCRIPTION:\nSignals that an I/O exception of some sort has occurred. This\n class is the general class of exceptions produced by failed or\n interrupted I/O operations.\n\nJAVA CODE:\n```\n    private static String decodeWord(String word)\n            throws ParseException, UnsupportedEncodingException {\n\n        if (!word.startsWith(ENCODED_TOKEN_MARKER)) {\n            throw new ParseException(\"Invalid RFC 2047 encoded-word: \" + word);\n        }\n\n        int charsetPos = word.indexOf('?', 2);\n        if (charsetPos == -1) {\n            throw new ParseException(\"Missing charset in RFC 2047 encoded-word: \" + word);\n        }\n\n        String charset = word.substring(2, charsetPos).toLowerCase(Locale.ENGLISH);\n\n        int encodingPos = word.indexOf('?', charsetPos + 1);\n        if (encodingPos == -1) {\n            throw new ParseException(\"Missing encoding in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encoding = word.substring(charsetPos + 1, encodingPos);\n\n        int encodedTextPos = word.indexOf(ENCODED_TOKEN_FINISHER, encodingPos + 1);\n        if (encodedTextPos == -1) {\n            throw new ParseException(\"Missing encoded text in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encodedText = word.substring(encodingPos + 1, encodedTextPos);\n\n        if (encodedText.length() == 0) {\n            return \"\";\n        }\n\n        try {\n            ByteArrayOutputStream out = new ByteArrayOutputStream(encodedText.length());\n\n            byte[] encodedData = encodedText.getBytes(US_ASCII_CHARSET);\n\n            if (encoding.equals(BASE64_ENCODING_MARKER)) {\n                Base64Decoder.decode(encodedData, out);\n            } else if (encoding.equals(\n                    QUOTEDPRINTABLE_ENCODING_MARKER)) { // maybe quoted printable.\n                QuotedPrintableDecoder.decode(encodedData, out);\n            } else {\n                throw new UnsupportedEncodingException(\"Unknown RFC 2047 encoding: \" + encoding);\n            }\n            byte[] decodedData = out.toByteArray();\n            return new String(decodedData, javaCharset(charset));\n        } catch (IOException e) {\n            throw new UnsupportedEncodingException(\"Invalid RFC 2047 encoding\");\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|String|word": {
+                                "identifier": "|String|word",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 22:40:06",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Union\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent character strings, similar to Java's String class. No additional imports are required for this translation, but I added a general import for typing which might be useful in other parts of the code.",
+                                "imports": "from typing import Union",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent character strings, similar to Java's String class. No additional imports are required for this translation, but I added a general import for typing which might be useful in other parts of the code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static String decodeWord(String word)\n            throws ParseException, UnsupportedEncodingException {\n\n        if (!word.startsWith(ENCODED_TOKEN_MARKER)) {\n            throw new ParseException(\"Invalid RFC 2047 encoded-word: \" + word);\n        }\n\n        int charsetPos = word.indexOf('?', 2);\n        if (charsetPos == -1) {\n            throw new ParseException(\"Missing charset in RFC 2047 encoded-word: \" + word);\n        }\n\n        String charset = word.substring(2, charsetPos).toLowerCase(Locale.ENGLISH);\n\n        int encodingPos = word.indexOf('?', charsetPos + 1);\n        if (encodingPos == -1) {\n            throw new ParseException(\"Missing encoding in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encoding = word.substring(charsetPos + 1, encodingPos);\n\n        int encodedTextPos = word.indexOf(ENCODED_TOKEN_FINISHER, encodingPos + 1);\n        if (encodedTextPos == -1) {\n            throw new ParseException(\"Missing encoded text in RFC 2047 encoded-word: \" + word);\n        }\n\n        String encodedText = word.substring(encodingPos + 1, encodedTextPos);\n\n        if (encodedText.length() == 0) {\n            return \"\";\n        }\n\n        try {\n            ByteArrayOutputStream out = new ByteArrayOutputStream(encodedText.length());\n\n            byte[] encodedData = encodedText.getBytes(US_ASCII_CHARSET);\n\n            if (encoding.equals(BASE64_ENCODING_MARKER)) {\n                Base64Decoder.decode(encodedData, out);\n            } else if (encoding.equals(\n                    QUOTEDPRINTABLE_ENCODING_MARKER)) { // maybe quoted printable.\n                QuotedPrintableDecoder.decode(encodedData, out);\n            } else {\n                throw new UnsupportedEncodingException(\"Unknown RFC 2047 encoding: \" + encoding);\n            }\n            byte[] decodedData = out.toByteArray();\n            return new String(decodedData, javaCharset(charset));\n        } catch (IOException e) {\n            throw new UnsupportedEncodingException(\"Invalid RFC 2047 encoding\");\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def __decodeWord(word: str) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "216-226:javaCharset": {
+                    "start": 216,
+                    "end": 226,
+                    "body": [
+                        "private static String javaCharset(String charset) {",
+                        "        if (charset == null) {",
+                        "            return null;",
+                        "        }",
+                        "",
+                        "        String mappedCharset = MIME2JAVA.get(charset.toLowerCase(Locale.ENGLISH));",
+                        "        if (mappedCharset == null) {",
+                        "            return charset;",
+                        "        }",
+                        "        return mappedCharset;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private",
+                        "static"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [
+                        "String"
+                    ],
+                    "signature": "javaCharset( String charset)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "charset"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.String",
+                            "toLowerCase(java.util.Locale)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "get(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 22:47:19",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Optional\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the Python str type. In the given Java code, the function javaCharset takes a String as input and returns a String, so the equivalent Python type would be str. The function's logic and return type do not require any additional imports beyond the standard library, but an import for Optional is included for clarity, as the function can return None.",
+                                "imports": "from typing import Optional",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the Python str type. In the given Java code, the function javaCharset takes a String as input and returns a String, so the equivalent Python type would be str. The function's logic and return type do not require any additional imports beyond the standard library, but an import for Optional is included for clarity, as the function can return None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static String javaCharset(String charset) {\n        if (charset == null) {\n            return null;\n        }\n\n        String mappedCharset = MIME2JAVA.get(charset.toLowerCase(Locale.ENGLISH));\n        if (mappedCharset == null) {\n            return charset;\n        }\n        return mappedCharset;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:52:07",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Optional\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the Python str type. In the provided Java code, the function javaCharset takes a String as input and returns a String, so the equivalent Python type would be str. The function's logic and return type suggest that it is working with character strings, making str the most suitable equivalent type in Python.",
+                                "imports": "from typing import Optional",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the Python str type. In the provided Java code, the function javaCharset takes a String as input and returns a String, so the equivalent Python type would be str. The function's logic and return type suggest that it is working with character strings, making str the most suitable equivalent type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static String javaCharset(String charset) {\n        if (charset == null) {\n            return null;\n        }\n\n        String mappedCharset = MIME2JAVA.get(charset.toLowerCase(Locale.ENGLISH));\n        if (mappedCharset == null) {\n            return charset;\n        }\n        return mappedCharset;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|String|charset": {
+                                "identifier": "|String|charset",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 22:51:36",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Optional\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the Python str type. In the given Java code, the function javaCharset takes a String as input and returns a String, so the equivalent Python type would be str. The function's logic and return type do not require any additional imports beyond the standard library, but an import for Optional is included for clarity, as the function can return None.",
+                                "imports": "from typing import Optional",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the Python str type. In the given Java code, the function javaCharset takes a String as input and returns a String, so the equivalent Python type would be str. The function's logic and return type do not require any additional imports beyond the standard library, but an import for Optional is included for clarity, as the function can return None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static String javaCharset(String charset) {\n        if (charset == null) {\n            return null;\n        }\n\n        String mappedCharset = MIME2JAVA.get(charset.toLowerCase(Locale.ENGLISH));\n        if (mappedCharset == null) {\n            return charset;\n        }\n        return mappedCharset;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def __javaCharset(charset: str) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "34-34:US_ASCII_CHARSET": {
+                    "start": 34,
+                    "end": 34,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final String US_ASCII_CHARSET = \"US-ASCII\";"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:38:18",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the US_ASCII_CHARSET variable is assigned a string literal, which can be directly translated to Python's str type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the US_ASCII_CHARSET variable is assigned a string literal, which can be directly translated to Python's str type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static final String US_ASCII_CHARSET = \"US-ASCII\";\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __US_ASCII_CHARSET: str = ",
+                        ""
+                    ]
+                },
+                "37-37:BASE64_ENCODING_MARKER": {
+                    "start": 37,
+                    "end": 37,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final String BASE64_ENCODING_MARKER = \"B\";"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:38:21",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the BASE64_ENCODING_MARKER variable is assigned a string literal, which can be directly translated to Python using the str type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the BASE64_ENCODING_MARKER variable is assigned a string literal, which can be directly translated to Python using the str type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static final String BASE64_ENCODING_MARKER = \"B\";\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __BASE64_ENCODING_MARKER: str = ",
+                        ""
+                    ]
+                },
+                "40-40:QUOTEDPRINTABLE_ENCODING_MARKER": {
+                    "start": 40,
+                    "end": 40,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final String QUOTEDPRINTABLE_ENCODING_MARKER = \"Q\";"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:38:25",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to declare a constant string variable, and the same functionality can be achieved in Python using the str type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to declare a constant string variable, and the same functionality can be achieved in Python using the str type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static final String QUOTEDPRINTABLE_ENCODING_MARKER = \"Q\";\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __QUOTEDPRINTABLE_ENCODING_MARKER: str = ",
+                        ""
+                    ]
+                },
+                "43-43:ENCODED_TOKEN_MARKER": {
+                    "start": 43,
+                    "end": 43,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final String ENCODED_TOKEN_MARKER = \"=?\";"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:38:29",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to declare a constant string variable, and the same functionality can be achieved in Python using the str type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to declare a constant string variable, and the same functionality can be achieved in Python using the str type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static final String ENCODED_TOKEN_MARKER = \"=?\";\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __ENCODED_TOKEN_MARKER: str = ",
+                        ""
+                    ]
+                },
+                "46-46:ENCODED_TOKEN_FINISHER": {
+                    "start": 46,
+                    "end": 46,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final String ENCODED_TOKEN_FINISHER = \"?=\";"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:38:33",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to declare a constant string variable, so the equivalent Python type would be str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to declare a constant string variable, so the equivalent Python type would be str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static final String ENCODED_TOKEN_FINISHER = \"?=\";\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __ENCODED_TOKEN_FINISHER: str = ",
+                        ""
+                    ]
+                },
+                "49-49:LINEAR_WHITESPACE": {
+                    "start": 49,
+                    "end": 49,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final String LINEAR_WHITESPACE = \" \\t\\r\\n\";"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:38:37",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to define a constant string literal, and the same functionality can be achieved in Python using the str type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to define a constant string literal, and the same functionality can be achieved in Python using the str type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private static final String LINEAR_WHITESPACE = \" \\t\\r\\n\";\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __LINEAR_WHITESPACE: str = ",
+                        ""
+                    ]
+                },
+                "52-52:MIME2JAVA": {
+                    "start": 52,
+                    "end": 52,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final Map<String, String> MIME2JAVA = new HashMap<String, String>();"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "Map<String, String>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Map<String, String>": {
+                                "identifier": "Map<String, String>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:38:41",
+                                "source_type": "Map<String, String>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict\n```\n\nPYTHON TRANSLATION:\n```python\nDict[str, str]\n```\n\nREASONING:\nThe given Java type is a Map of String to String, which means it stores key-value pairs where both keys and values are strings. In Python, the equivalent type is a dictionary, which can be represented using the Dict type from the typing module. The Dict type takes two parameters: the type of the key and the type of the value. In this case, both are strings, so the equivalent Python type is Dict[str, str].",
+                                "imports": "from typing import Dict",
+                                "translated_target_type": "Dict[str, str]",
+                                "reasoning": "The given Java type is a Map of String to String, which means it stores key-value pairs where both keys and values are strings. In Python, the equivalent type is a dictionary, which can be represented using the Dict type from the typing module. The Dict type takes two parameters: the type of the key and the type of the value. In this case, both are strings, so the equivalent Python type is Dict[str, str].",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMap<String, String>\n```\n\nJAVA TYPE DESCRIPTION:\nAn object that maps keys to values.  A map cannot contain duplicate keys;\n each key can map to at most one value.\n\n\nJAVA CODE:\n```\n    private static final Map<String, String> MIME2JAVA = new HashMap<String, String>();\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __MIME2JAVA: Dict[str, str] = ",
+                        ""
+                    ]
+                }
+            },
+            "static_initializers": {
+                "54-65:run_static_init": {
+                    "start": 54,
+                    "end": 65,
+                    "body": [
+                        "static {",
+                        "        MIME2JAVA.put(\"iso-2022-cn\", \"ISO2022CN\");",
+                        "        MIME2JAVA.put(\"iso-2022-kr\", \"ISO2022KR\");",
+                        "        MIME2JAVA.put(\"utf-8\", \"UTF8\");",
+                        "        MIME2JAVA.put(\"utf8\", \"UTF8\");",
+                        "        MIME2JAVA.put(\"ja_jp.iso2022-7\", \"ISO2022JP\");",
+                        "        MIME2JAVA.put(\"ja_jp.eucjp\", \"EUCJIS\");",
+                        "        MIME2JAVA.put(\"euc-kr\", \"KSC5601\");",
+                        "        MIME2JAVA.put(\"euckr\", \"KSC5601\");",
+                        "        MIME2JAVA.put(\"us-ascii\", \"ISO-8859-1\");",
+                        "        MIME2JAVA.put(\"x-us-ascii\", \"ISO-8859-1\");",
+                        "    }"
+                    ],
+                    "type_translations": {},
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": []
+                }
+            },
+            "python_class_declaration": "class MimeUtility:\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from io import BytesIO",
+        "from typing import Dict",
+        "from typing import Optional",
+        "from typing import Union",
+        "import codecs",
+        "import io",
+        "import numpy as np"
+    ]
+}

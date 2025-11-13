@@ -1,0 +1,1276 @@
+{
+    "path": "java_projects/cleaned_final_projects_decomposed_tests/commons-csv/src/test/java/org/apache/commons/csv/CSVFileParserTest.java",
+    "imports": {
+        "20-20:import static org.junit.jupiter.api.Assertions.assertEquals;": {
+            "start": 20,
+            "end": 20,
+            "body": "import static org.junit.jupiter.api.Assertions.assertEquals;"
+        },
+        "21-21:import static org.junit.jupiter.api.Assertions.assertNotNull;": {
+            "start": 21,
+            "end": 21,
+            "body": "import static org.junit.jupiter.api.Assertions.assertNotNull;"
+        },
+        "22-22:import static org.junit.jupiter.api.Assertions.assertTrue;": {
+            "start": 22,
+            "end": 22,
+            "body": "import static org.junit.jupiter.api.Assertions.assertTrue;"
+        },
+        "23-23:import static org.junit.jupiter.api.Assertions.fail;": {
+            "start": 23,
+            "end": 23,
+            "body": "import static org.junit.jupiter.api.Assertions.fail;"
+        },
+        "25-25:import org.junit.jupiter.params.ParameterizedTest;": {
+            "start": 25,
+            "end": 25,
+            "body": "import org.junit.jupiter.params.ParameterizedTest;"
+        },
+        "26-26:import org.junit.jupiter.params.provider.MethodSource;": {
+            "start": 26,
+            "end": 26,
+            "body": "import org.junit.jupiter.params.provider.MethodSource;"
+        },
+        "28-28:import java.io.BufferedReader;": {
+            "start": 28,
+            "end": 28,
+            "body": "import java.io.BufferedReader;"
+        },
+        "29-29:import java.io.File;": {
+            "start": 29,
+            "end": 29,
+            "body": "import java.io.File;"
+        },
+        "30-30:import java.io.FileReader;": {
+            "start": 30,
+            "end": 30,
+            "body": "import java.io.FileReader;"
+        },
+        "31-31:import java.io.IOException;": {
+            "start": 31,
+            "end": 31,
+            "body": "import java.io.IOException;"
+        },
+        "32-32:import java.net.URL;": {
+            "start": 32,
+            "end": 32,
+            "body": "import java.net.URL;"
+        },
+        "33-33:import java.nio.charset.Charset;": {
+            "start": 33,
+            "end": 33,
+            "body": "import java.nio.charset.Charset;"
+        },
+        "34-34:import java.nio.charset.StandardCharsets;": {
+            "start": 34,
+            "end": 34,
+            "body": "import java.nio.charset.StandardCharsets;"
+        },
+        "35-35:import java.util.Arrays;": {
+            "start": 35,
+            "end": 35,
+            "body": "import java.util.Arrays;"
+        },
+        "36-36:import java.util.stream.Stream;": {
+            "start": 36,
+            "end": 36,
+            "body": "import java.util.stream.Stream;"
+        }
+    },
+    "classes": {
+        "39-155:CSVFileParserTest": {
+            "start": 39,
+            "end": 155,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "44-48:generateData": {
+                    "start": 44,
+                    "end": 48,
+                    "body": [
+                        "public static Stream<File> generateData() {",
+                        "        final File[] files =",
+                        "                BASE_DIR.listFiles((dir, name) -> name.startsWith(\"test\") && name.endsWith(\".txt\"));",
+                        "        return files != null ? Stream.of(files) : Stream.empty();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "Stream<File>"
+                    ],
+                    "body_types": [
+                        "File[]"
+                    ],
+                    "signature": "generateData()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.io.FilenameFilter",
+                            "accept()"
+                        ],
+                        [
+                            "library",
+                            "java.io.File",
+                            "listFiles(java.io.FilenameFilter)"
+                        ],
+                        [
+                            "library",
+                            "java.util.stream.Stream",
+                            "of(java.lang.Object[])"
+                        ],
+                        [
+                            "library",
+                            "java.util.stream.Stream",
+                            "empty()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Stream<File>": {
+                                "identifier": "Stream<File>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 02:44:19",
+                                "source_type": "Stream<File>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom pathlib import Path\nfrom typing import Iterator\n```\n\nPYTHON TRANSLATION:\n```python\nIterator[Path]\n```\n\nREASONING:\nThe Java type `Stream<File>` represents a sequence of file elements. In Python, the equivalent type is `Iterator[Path]`, where `Path` is from the `pathlib` module, which represents a file system path. The `Iterator` type from the `typing` module represents an iterator, which is similar to a Java stream. This translation maintains the same functionality as the original Java type.",
+                                "imports": "from pathlib import Path\nfrom typing import Iterator",
+                                "translated_target_type": "Iterator[Path]",
+                                "reasoning": "The Java type `Stream<File>` represents a sequence of file elements. In Python, the equivalent type is `Iterator[Path]`, where `Path` is from the `pathlib` module, which represents a file system path. The `Iterator` type from the `typing` module represents an iterator, which is similar to a Java stream. This translation maintains the same functionality as the original Java type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nStream<File>\n```\n\nJAVA TYPE DESCRIPTION:\nA sequence of elements supporting sequential and parallel aggregate\n operations.  The following example illustrates an aggregate operation using\n Stream and IntStream:\n\n\nJAVA CODE:\n```\n    public static Stream<File> generateData() {\n        final File[] files =\n                BASE_DIR.listFiles((dir, name) -> name.startsWith(\"test\") && name.endsWith(\".txt\"));\n        return files != null ? Stream.of(files) : Stream.empty();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nIterable is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "File[]": {
+                                "identifier": "File[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:44:24",
+                                "source_type": "File[]",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom pathlib import Path\n```\n\nPYTHON TRANSLATION:\n```python\nlist[Path]\n```\n\nREASONING:\nThe Java type `File[]` represents an array of file and directory pathnames. In Python, the equivalent type can be represented using the `Path` class from the `pathlib` module, which provides an object-oriented interface for working with file system paths. The `list[Path]` type indicates a list of `Path` objects, which can be used to store and manipulate file and directory pathnames in a similar way to the Java `File[]` type.",
+                                "imports": "from pathlib import Path",
+                                "translated_target_type": "list[Path]",
+                                "reasoning": "The Java type `File[]` represents an array of file and directory pathnames. In Python, the equivalent type can be represented using the `Path` class from the `pathlib` module, which provides an object-oriented interface for working with file system paths. The `list[Path]` type indicates a list of `Path` objects, which can be used to store and manipulate file and directory pathnames in a similar way to the Java `File[]` type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nFile[]\n```\n\nJAVA TYPE DESCRIPTION:\nAn abstract representation of file and directory pathnames.\n\n\nJAVA CODE:\n```\n    public static Stream<File> generateData() {\n        final File[] files =\n                BASE_DIR.listFiles((dir, name) -> name.startsWith(\"test\") && name.endsWith(\".txt\"));\n        return files != null ? Stream.of(files) : Stream.empty();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def generateData() -> Iterator[Path]:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "50-56:readTestData": {
+                    "start": 50,
+                    "end": 56,
+                    "body": [
+                        "private String readTestData(final BufferedReader reader) throws IOException {",
+                        "        String line;",
+                        "        do {",
+                        "            line = reader.readLine();",
+                        "        } while (line != null && line.startsWith(\"#\"));",
+                        "        return line;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [
+                        "String"
+                    ],
+                    "signature": "readTestData(final BufferedReader reader)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "BufferedReader",
+                            "name": "reader"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.io.BufferedReader",
+                            "readLine()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "startsWith(java.lang.String)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 02:44:28",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to read and store a line of text from a BufferedReader, which can be similarly achieved in Python using the str type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to read and store a line of text from a BufferedReader, which can be similarly achieved in Python using the str type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private String readTestData(final BufferedReader reader) throws IOException {\n        String line;\n        do {\n            line = reader.readLine();\n        } while (line != null && line.startsWith(\"#\"));\n        return line;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:44:42",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to read and store lines from a BufferedReader, which can be achieved in Python using the str type. Therefore, the equivalent type in Python is str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used to read and store lines from a BufferedReader, which can be achieved in Python using the str type. Therefore, the equivalent type in Python is str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private String readTestData(final BufferedReader reader) throws IOException {\n        String line;\n        do {\n            line = reader.readLine();\n        } while (line != null && line.startsWith(\"#\"));\n        return line;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "final|BufferedReader|reader": {
+                                "identifier": "final|BufferedReader|reader",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 02:44:35",
+                                "source_type": "BufferedReader",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport io\n```\n\nPYTHON TRANSLATION:\n```python\nio.TextIOWrapper\n```\n\nREASONING:\nThe Java `BufferedReader` class is used to read text from a character-input stream, buffering characters for efficient reading. In Python, the equivalent type is `io.TextIOWrapper`, which provides a buffered text interface to a file or other character stream. However, for a more direct equivalent, you can use the `io.BufferedReader` class in combination with `io.TextIOWrapper` to achieve similar functionality. But if we consider the context of the given Java code, `io.TextIOWrapper` can be used to read lines from a file, which is the primary functionality used in the provided Java code.",
+                                "imports": "import io",
+                                "translated_target_type": "io.TextIOWrapper",
+                                "reasoning": "The Java `BufferedReader` class is used to read text from a character-input stream, buffering characters for efficient reading. In Python, the equivalent type is `io.TextIOWrapper`, which provides a buffered text interface to a file or other character stream. However, for a more direct equivalent, you can use the `io.BufferedReader` class in combination with `io.TextIOWrapper` to achieve similar functionality. But if we consider the context of the given Java code, `io.TextIOWrapper` can be used to read lines from a file, which is the primary functionality used in the provided Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBufferedReader\n```\n\nJAVA TYPE DESCRIPTION:\nReads text from a character-input stream, buffering characters so as to\n provide for the efficient reading of characters, arrays, and lines.\n\n\nJAVA CODE:\n```\n    private String readTestData(final BufferedReader reader) throws IOException {\n        String line;\n        do {\n            line = reader.readLine();\n        } while (line != null && line.startsWith(\"#\"));\n        return line;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __readTestData(self, reader: io.TextIOWrapper) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "58-103:testCSVFile": {
+                    "start": 58,
+                    "end": 103,
+                    "body": [
+                        "@ParameterizedTest",
+                        "    @MethodSource(\"generateData\")",
+                        "    public void testCSVFile(final File testFile) throws Exception {",
+                        "        try (FileReader fr = new FileReader(testFile);",
+                        "                BufferedReader testData = new BufferedReader(fr)) {",
+                        "            String line = readTestData(testData);",
+                        "            assertNotNull(\"file must contain config line\", line);",
+                        "            final String[] split = line.split(\" \");",
+                        "            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");",
+                        "            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');",
+                        "            boolean checkComments = false;",
+                        "            for (int i = 1; i < split.length; i++) {",
+                        "                final String option = split[i];",
+                        "                final String[] option_parts = option.split(\"=\", 2);",
+                        "                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {",
+                        "                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));",
+                        "                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {",
+                        "                    format =",
+                        "                            format.withIgnoreSurroundingSpaces1(",
+                        "                                    Boolean.parseBoolean(option_parts[1]));",
+                        "                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {",
+                        "                    format = format.withCommentMarker0(option_parts[1].charAt(0));",
+                        "                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {",
+                        "                    checkComments = true;",
+                        "                } else {",
+                        "                    fail(testFile.getName() + \" unexpected option: \" + option);",
+                        "                }",
+                        "            }",
+                        "            line = readTestData(testData); // get string version of format",
+                        "            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");",
+                        "",
+                        "            try (final CSVParser parser =",
+                        "                    CSVParser.parse0(",
+                        "                            new File(BASE_DIR, split[0]), Charset.defaultCharset(), format)) {",
+                        "                for (final CSVRecord record : parser) {",
+                        "                    String parsed = Arrays.toString(record.values());",
+                        "                    final String comment = record.getComment();",
+                        "                    if (checkComments && comment != null) {",
+                        "                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");",
+                        "                    }",
+                        "                    final int count = record.size();",
+                        "                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@ParameterizedTest",
+                        "@MethodSource(\"generateData\")"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "FileReader",
+                        "BufferedReader",
+                        "String",
+                        "String[]",
+                        "CSVFormat",
+                        "boolean",
+                        "int",
+                        "CSVParser",
+                        "File",
+                        "CSVRecord"
+                    ],
+                    "signature": "testCSVFile(final File testFile)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "File",
+                            "name": "testFile"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.io.FileReader",
+                            "<init>(java.io.File)"
+                        ],
+                        [
+                            "library",
+                            "java.io.BufferedReader",
+                            "<init>(java.io.Reader)"
+                        ],
+                        [
+                            "commons-csv.src.test.org.apache.commons.csv.CSVFileParserTest",
+                            "39-155:CSVFileParserTest",
+                            "50-56:readTestData"
+                        ],
+                        [
+                            "library",
+                            "org.junit.jupiter.api.Assertions",
+                            "assertNotNull(java.lang.Object,java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "split(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.io.File",
+                            "getName()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ],
+                        [
+                            "library",
+                            "org.junit.jupiter.api.Assertions",
+                            "assertTrue(boolean,java.lang.String)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "1217-1239:newFormat"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "2752-2755:withQuote0"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "split(java.lang.String,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "equalsIgnoreCase(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Boolean",
+                            "parseBoolean(java.lang.String)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "2659-2662:withIgnoreEmptyLines1"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "2717-2720:withIgnoreSurroundingSpaces1"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "charAt(int)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "2432-2435:withCommentMarker0"
+                        ],
+                        [
+                            "library",
+                            "org.junit.jupiter.api.Assertions",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "2217-2264:toString"
+                        ],
+                        [
+                            "library",
+                            "org.junit.jupiter.api.Assertions",
+                            "assertEquals(java.lang.Object,java.lang.Object,java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.io.File",
+                            "<init>(java.io.File,java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.nio.charset.Charset",
+                            "defaultCharset()"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                            "137-767:CSVParser",
+                            "213-217:parse0"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                            "137-767:CSVParser",
+                            "688-691:iterator"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "hasNext()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "next()"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVRecord",
+                            "39-340:CSVRecord",
+                            "337-339:values"
+                        ],
+                        [
+                            "library",
+                            "java.util.Arrays",
+                            "toString(java.lang.Object[])"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVRecord",
+                            "39-340:CSVRecord",
+                            "149-151:getComment"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "replace(java.lang.CharSequence,java.lang.CharSequence)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVRecord",
+                            "39-340:CSVRecord",
+                            "276-278:size"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(int)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                            "137-767:CSVParser",
+                            "412-417:close"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Throwable",
+                            "addSuppressed(java.lang.Throwable)"
+                        ],
+                        [
+                            "library",
+                            "java.io.BufferedReader",
+                            "close()"
+                        ],
+                        [
+                            "library",
+                            "java.io.FileReader",
+                            "close()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 02:44:46",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit \"void\" type. Instead, Python uses the \"None\" type to represent the absence of a value. When a Python function does not explicitly return a value, it implicitly returns \"None\". Therefore, the equivalent type in Python for the Java \"void\" type is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit \"void\" type. Instead, Python uses the \"None\" type to represent the absence of a value. When a Python function does not explicitly return a value, it implicitly returns \"None\". Therefore, the equivalent type in Python for the Java \"void\" type is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVFile(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            try (final CSVParser parser =\n                    CSVParser.parse0(\n                            new File(BASE_DIR, split[0]), Charset.defaultCharset(), format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "FileReader": {
+                                "identifier": "FileReader",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:44:56",
+                                "source_type": "FileReader",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport io\n```\n\nPYTHON TRANSLATION:\n```python\nio.TextIOWrapper\n```\n\nREASONING:\nThe JAVA TYPE \"FileReader\" is used to read text from character files. In Python, the equivalent type that maintains the same functionality is \"io.TextIOWrapper\" which is a text stream that reads and writes strings. However, to use it for reading files, you would typically use it in conjunction with the \"open\" function, which returns a \"io.TextIOWrapper\" object. For example: open('file.txt', 'r'). The \"io\" module needs to be imported to use \"io.TextIOWrapper\".",
+                                "imports": "import io",
+                                "translated_target_type": "io.TextIOWrapper",
+                                "reasoning": "The JAVA TYPE \"FileReader\" is used to read text from character files. In Python, the equivalent type that maintains the same functionality is \"io.TextIOWrapper\" which is a text stream that reads and writes strings. However, to use it for reading files, you would typically use it in conjunction with the \"open\" function, which returns a \"io.TextIOWrapper\" object. For example: open('file.txt', 'r'). The \"io\" module needs to be imported to use \"io.TextIOWrapper\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nFileReader\n```\n\nJAVA TYPE DESCRIPTION:\nReads text from character files using a default buffer size. Decoding from bytes\n to characters uses either a specified charset\n or the default charset.\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVFile(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            try (final CSVParser parser =\n                    CSVParser.parse0(\n                            new File(BASE_DIR, split[0]), Charset.defaultCharset(), format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BufferedReader": {
+                                "identifier": "BufferedReader",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:45:05",
+                                "source_type": "BufferedReader",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport io\n```\n\nPYTHON TRANSLATION:\n```python\nio.BufferedReader\n```\n\nREASONING:\nThe Java `BufferedReader` class is used to read text from a character-input stream, buffering characters for efficient reading. In Python, the equivalent class is `io.BufferedReader`, which also provides a buffered interface to read data from a file or other input stream. This class is part of the `io` module, so it needs to be imported. The `io.BufferedReader` class in Python serves the same purpose as `BufferedReader` in Java, making it the most suitable translation.",
+                                "imports": "import io",
+                                "translated_target_type": "io.BufferedReader",
+                                "reasoning": "The Java `BufferedReader` class is used to read text from a character-input stream, buffering characters for efficient reading. In Python, the equivalent class is `io.BufferedReader`, which also provides a buffered interface to read data from a file or other input stream. This class is part of the `io` module, so it needs to be imported. The `io.BufferedReader` class in Python serves the same purpose as `BufferedReader` in Java, making it the most suitable translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBufferedReader\n```\n\nJAVA TYPE DESCRIPTION:\nReads text from a character-input stream, buffering characters so as to\n provide for the efficient reading of characters, arrays, and lines.\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVFile(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            try (final CSVParser parser =\n                    CSVParser.parse0(\n                            new File(BASE_DIR, split[0]), Charset.defaultCharset(), format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:46:27",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent and manipulate character strings, similar to the Java String class.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent and manipulate character strings, similar to the Java String class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVFile(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            try (final CSVParser parser =\n                    CSVParser.parse0(\n                            new File(BASE_DIR, split[0]), Charset.defaultCharset(), format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String[]": {
+                                "identifier": "String[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:46:30",
+                                "source_type": "String[]",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[str]\n```\n\nREASONING:\nThe given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality is `List[str]`. This is because Python's `list` data type is a dynamic array that can hold elements of any data type, including strings. The `List[str]` type hint indicates that the list contains only strings, making it equivalent to Java's `String[]` type.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[str]",
+                                "reasoning": "The given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality is `List[str]`. This is because Python's `list` data type is a dynamic array that can hold elements of any data type, including strings. The `List[str]` type hint indicates that the list contains only strings, making it equivalent to Java's `String[]` type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString[]\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVFile(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            try (final CSVParser parser =\n                    CSVParser.parse0(\n                            new File(BASE_DIR, split[0]), Charset.defaultCharset(), format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "CSVFormat": {
+                                "identifier": "CSVFormat",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:46:35",
+                                "source_type": "CSVFormat",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "CSVFormat",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:46:35",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the provided Java code to declare the variable \"checkComments\" and to parse boolean values from the \"option_parts\" array. In Python, the same functionality can be achieved using the \"bool\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the provided Java code to declare the variable \"checkComments\" and to parse boolean values from the \"option_parts\" array. In Python, the same functionality can be achieved using the \"bool\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVFile(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            try (final CSVParser parser =\n                    CSVParser.parse0(\n                            new File(BASE_DIR, split[0]), Charset.defaultCharset(), format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:46:39",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type is not exactly the same as Java's int type in terms of bit length, it serves the same purpose and can be used in similar contexts, making it the most equivalent type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type is not exactly the same as Java's int type in terms of bit length, it serves the same purpose and can be used in similar contexts, making it the most equivalent type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVFile(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            try (final CSVParser parser =\n                    CSVParser.parse0(\n                            new File(BASE_DIR, split[0]), Charset.defaultCharset(), format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "CSVParser": {
+                                "identifier": "CSVParser",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:46:43",
+                                "source_type": "CSVParser",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "CSVParser",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "File": {
+                                "identifier": "File",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:46:43",
+                                "source_type": "File",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport pathlib\n```\n\nPYTHON TRANSLATION:\n```python\npathlib.Path\n```\n\nREASONING:\nThe Java `File` class is an abstract representation of file and directory pathnames. In Python, the equivalent type is `pathlib.Path`, which represents a path in the file system. It provides similar functionality to the Java `File` class, including the ability to read and write files, check if a file exists, and get the file name. The `pathlib` module is part of the Python standard library, making it a suitable replacement for the Java `File` class.",
+                                "imports": "import pathlib",
+                                "translated_target_type": "pathlib.Path",
+                                "reasoning": "The Java `File` class is an abstract representation of file and directory pathnames. In Python, the equivalent type is `pathlib.Path`, which represents a path in the file system. It provides similar functionality to the Java `File` class, including the ability to read and write files, check if a file exists, and get the file name. The `pathlib` module is part of the Python standard library, making it a suitable replacement for the Java `File` class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nFile\n```\n\nJAVA TYPE DESCRIPTION:\nAn abstract representation of file and directory pathnames.\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVFile(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            try (final CSVParser parser =\n                    CSVParser.parse0(\n                            new File(BASE_DIR, split[0]), Charset.defaultCharset(), format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "CSVRecord": {
+                                "identifier": "CSVRecord",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:46:49",
+                                "source_type": "CSVRecord",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "CSVRecord",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "final|File|testFile": {
+                                "identifier": "final|File|testFile",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 02:44:50",
+                                "source_type": "File",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport pathlib\n```\n\nPYTHON TRANSLATION:\n```python\npathlib.Path\n```\n\nREASONING:\nThe Java `File` class is used to represent file and directory pathnames. In Python, the equivalent type is `pathlib.Path`, which provides a similar functionality for working with file system paths. The `pathlib` module was introduced in Python 3.4 and is now the recommended way to work with paths in Python, replacing the older `os.path` module. The `Path` class provides a more modern and Pythonic way of working with paths, including support for path manipulation, file existence checks, and more.",
+                                "imports": "import pathlib",
+                                "translated_target_type": "pathlib.Path",
+                                "reasoning": "The Java `File` class is used to represent file and directory pathnames. In Python, the equivalent type is `pathlib.Path`, which provides a similar functionality for working with file system paths. The `pathlib` module was introduced in Python 3.4 and is now the recommended way to work with paths in Python, replacing the older `os.path` module. The `Path` class provides a more modern and Pythonic way of working with paths, including support for path manipulation, file existence checks, and more.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nFile\n```\n\nJAVA TYPE DESCRIPTION:\nAn abstract representation of file and directory pathnames.\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVFile(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            try (final CSVParser parser =\n                    CSVParser.parse0(\n                            new File(BASE_DIR, split[0]), Charset.defaultCharset(), format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCSVFile(self, testFile: pathlib.Path) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "105-152:testCSVUrl": {
+                    "start": 105,
+                    "end": 152,
+                    "body": [
+                        "@ParameterizedTest",
+                        "    @MethodSource(\"generateData\")",
+                        "    public void testCSVUrl(final File testFile) throws Exception {",
+                        "        try (FileReader fr = new FileReader(testFile);",
+                        "                BufferedReader testData = new BufferedReader(fr)) {",
+                        "            String line = readTestData(testData);",
+                        "            assertNotNull(\"file must contain config line\", line);",
+                        "            final String[] split = line.split(\" \");",
+                        "            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");",
+                        "            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');",
+                        "            boolean checkComments = false;",
+                        "            for (int i = 1; i < split.length; i++) {",
+                        "                final String option = split[i];",
+                        "                final String[] option_parts = option.split(\"=\", 2);",
+                        "                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {",
+                        "                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));",
+                        "                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {",
+                        "                    format =",
+                        "                            format.withIgnoreSurroundingSpaces1(",
+                        "                                    Boolean.parseBoolean(option_parts[1]));",
+                        "                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {",
+                        "                    format = format.withCommentMarker0(option_parts[1].charAt(0));",
+                        "                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {",
+                        "                    checkComments = true;",
+                        "                } else {",
+                        "                    fail(testFile.getName() + \" unexpected option: \" + option);",
+                        "                }",
+                        "            }",
+                        "            line = readTestData(testData); // get string version of format",
+                        "            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");",
+                        "",
+                        "            final URL resource =",
+                        "                    ClassLoader.getSystemResource(",
+                        "                            \"org/apache/commons/csv/CSVFileParser/\" + split[0]);",
+                        "            try (final CSVParser parser =",
+                        "                    CSVParser.parse5(resource, StandardCharsets.UTF_8, format)) {",
+                        "                for (final CSVRecord record : parser) {",
+                        "                    String parsed = Arrays.toString(record.values());",
+                        "                    final String comment = record.getComment();",
+                        "                    if (checkComments && comment != null) {",
+                        "                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");",
+                        "                    }",
+                        "                    final int count = record.size();",
+                        "                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@ParameterizedTest",
+                        "@MethodSource(\"generateData\")"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "FileReader",
+                        "BufferedReader",
+                        "String",
+                        "String[]",
+                        "CSVFormat",
+                        "boolean",
+                        "int",
+                        "URL",
+                        "CSVParser",
+                        "CSVRecord"
+                    ],
+                    "signature": "testCSVUrl(final File testFile)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "File",
+                            "name": "testFile"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.io.FileReader",
+                            "<init>(java.io.File)"
+                        ],
+                        [
+                            "library",
+                            "java.io.BufferedReader",
+                            "<init>(java.io.Reader)"
+                        ],
+                        [
+                            "commons-csv.src.test.org.apache.commons.csv.CSVFileParserTest",
+                            "39-155:CSVFileParserTest",
+                            "50-56:readTestData"
+                        ],
+                        [
+                            "library",
+                            "org.junit.jupiter.api.Assertions",
+                            "assertNotNull(java.lang.Object,java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "split(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.io.File",
+                            "getName()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ],
+                        [
+                            "library",
+                            "org.junit.jupiter.api.Assertions",
+                            "assertTrue(boolean,java.lang.String)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "1217-1239:newFormat"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "2752-2755:withQuote0"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "split(java.lang.String,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "equalsIgnoreCase(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Boolean",
+                            "parseBoolean(java.lang.String)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "2659-2662:withIgnoreEmptyLines1"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "2717-2720:withIgnoreSurroundingSpaces1"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "charAt(int)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "2432-2435:withCommentMarker0"
+                        ],
+                        [
+                            "library",
+                            "org.junit.jupiter.api.Assertions",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+                            "157-2918:CSVFormat",
+                            "2217-2264:toString"
+                        ],
+                        [
+                            "library",
+                            "org.junit.jupiter.api.Assertions",
+                            "assertEquals(java.lang.Object,java.lang.Object,java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.ClassLoader",
+                            "getSystemResource(java.lang.String)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                            "137-767:CSVParser",
+                            "312-320:parse5"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                            "137-767:CSVParser",
+                            "688-691:iterator"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "hasNext()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Iterator",
+                            "next()"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVRecord",
+                            "39-340:CSVRecord",
+                            "337-339:values"
+                        ],
+                        [
+                            "library",
+                            "java.util.Arrays",
+                            "toString(java.lang.Object[])"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVRecord",
+                            "39-340:CSVRecord",
+                            "149-151:getComment"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "replace(java.lang.CharSequence,java.lang.CharSequence)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVRecord",
+                            "39-340:CSVRecord",
+                            "276-278:size"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(int)"
+                        ],
+                        [
+                            "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                            "137-767:CSVParser",
+                            "412-417:close"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Throwable",
+                            "addSuppressed(java.lang.Throwable)"
+                        ],
+                        [
+                            "library",
+                            "java.io.BufferedReader",
+                            "close()"
+                        ],
+                        [
+                            "library",
+                            "java.io.FileReader",
+                            "close()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 02:46:49",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit \"void\" type. Instead, Python uses the \"None\" type to represent the absence of a value. When a Python function does not explicitly return a value, it implicitly returns \"None\". Therefore, the equivalent type in Python for the Java \"void\" type is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit \"void\" type. Instead, Python uses the \"None\" type to represent the absence of a value. When a Python function does not explicitly return a value, it implicitly returns \"None\". Therefore, the equivalent type in Python for the Java \"void\" type is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVUrl(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            final URL resource =\n                    ClassLoader.getSystemResource(\n                            \"org/apache/commons/csv/CSVFileParser/\" + split[0]);\n            try (final CSVParser parser =\n                    CSVParser.parse5(resource, StandardCharsets.UTF_8, format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "FileReader": {
+                                "identifier": "FileReader",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:47:00",
+                                "source_type": "FileReader",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport io\n```\n\nPYTHON TRANSLATION:\n```python\nio.TextIOWrapper\n```\n\nREASONING:\nThe JAVA TYPE \"FileReader\" is used to read text from character files. In Python, the equivalent type that maintains the same functionality is \"io.TextIOWrapper\" which is a text stream that reads and writes strings. However, to achieve the same functionality as JAVA's \"FileReader\", you would typically use the \"open\" function in Python which returns a \"io.TextIOWrapper\" object. But since the question asks for the equivalent type, \"io.TextIOWrapper\" is the correct answer.",
+                                "imports": "import io",
+                                "translated_target_type": "io.TextIOWrapper",
+                                "reasoning": "The JAVA TYPE \"FileReader\" is used to read text from character files. In Python, the equivalent type that maintains the same functionality is \"io.TextIOWrapper\" which is a text stream that reads and writes strings. However, to achieve the same functionality as JAVA's \"FileReader\", you would typically use the \"open\" function in Python which returns a \"io.TextIOWrapper\" object. But since the question asks for the equivalent type, \"io.TextIOWrapper\" is the correct answer.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nFileReader\n```\n\nJAVA TYPE DESCRIPTION:\nReads text from character files using a default buffer size. Decoding from bytes\n to characters uses either a specified charset\n or the default charset.\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVUrl(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            final URL resource =\n                    ClassLoader.getSystemResource(\n                            \"org/apache/commons/csv/CSVFileParser/\" + split[0]);\n            try (final CSVParser parser =\n                    CSVParser.parse5(resource, StandardCharsets.UTF_8, format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "BufferedReader": {
+                                "identifier": "BufferedReader",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:47:06",
+                                "source_type": "BufferedReader",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport io\n```\n\nPYTHON TRANSLATION:\n```python\nio.BufferedReader\n```\n\nREASONING:\nThe Java `BufferedReader` class is used to read text from a character-input stream, buffering characters for efficient reading. In Python, the equivalent class is `io.BufferedReader`, which also provides a buffered interface to read data from a file or other input stream. This class is part of the `io` module, so it needs to be imported. The `io.BufferedReader` class in Python serves the same purpose as `BufferedReader` in Java, making it the most suitable equivalent type.",
+                                "imports": "import io",
+                                "translated_target_type": "io.BufferedReader",
+                                "reasoning": "The Java `BufferedReader` class is used to read text from a character-input stream, buffering characters for efficient reading. In Python, the equivalent class is `io.BufferedReader`, which also provides a buffered interface to read data from a file or other input stream. This class is part of the `io` module, so it needs to be imported. The `io.BufferedReader` class in Python serves the same purpose as `BufferedReader` in Java, making it the most suitable equivalent type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nBufferedReader\n```\n\nJAVA TYPE DESCRIPTION:\nReads text from a character-input stream, buffering characters so as to\n provide for the efficient reading of characters, arrays, and lines.\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVUrl(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            final URL resource =\n                    ClassLoader.getSystemResource(\n                            \"org/apache/commons/csv/CSVFileParser/\" + split[0]);\n            try (final CSVParser parser =\n                    CSVParser.parse5(resource, StandardCharsets.UTF_8, format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:47:10",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent and manipulate character strings, similar to the Java String class.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. It can be used to represent and manipulate character strings, similar to the Java String class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVUrl(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            final URL resource =\n                    ClassLoader.getSystemResource(\n                            \"org/apache/commons/csv/CSVFileParser/\" + split[0]);\n            try (final CSVParser parser =\n                    CSVParser.parse5(resource, StandardCharsets.UTF_8, format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String[]": {
+                                "identifier": "String[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:47:13",
+                                "source_type": "String[]",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[str]\n```\n\nREASONING:\nThe given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality is `List[str]`. This is because Python's `list` data type is a dynamic array that can hold elements of any data type, including strings. The `List[str]` type hint indicates that the list contains only strings, which is equivalent to the Java `String[]` type.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[str]",
+                                "reasoning": "The given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality is `List[str]`. This is because Python's `list` data type is a dynamic array that can hold elements of any data type, including strings. The `List[str]` type hint indicates that the list contains only strings, which is equivalent to the Java `String[]` type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString[]\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVUrl(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            final URL resource =\n                    ClassLoader.getSystemResource(\n                            \"org/apache/commons/csv/CSVFileParser/\" + split[0]);\n            try (final CSVParser parser =\n                    CSVParser.parse5(resource, StandardCharsets.UTF_8, format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "CSVFormat": {
+                                "identifier": "CSVFormat",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:47:18",
+                                "source_type": "CSVFormat",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "CSVFormat",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:47:18",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the provided Java code to declare the variable \"checkComments\" and to parse boolean values from strings using the \"Boolean.parseBoolean\" method. In Python, the same functionality can be achieved using the \"bool\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the provided Java code to declare the variable \"checkComments\" and to parse boolean values from strings using the \"Boolean.parseBoolean\" method. In Python, the same functionality can be achieved using the \"bool\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVUrl(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            final URL resource =\n                    ClassLoader.getSystemResource(\n                            \"org/apache/commons/csv/CSVFileParser/\" + split[0]);\n            try (final CSVParser parser =\n                    CSVParser.parse5(resource, StandardCharsets.UTF_8, format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:47:20",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most suitable equivalent type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which is an integer type that can handle arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most suitable equivalent type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVUrl(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            final URL resource =\n                    ClassLoader.getSystemResource(\n                            \"org/apache/commons/csv/CSVFileParser/\" + split[0]);\n            try (final CSVParser parser =\n                    CSVParser.parse5(resource, StandardCharsets.UTF_8, format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "URL": {
+                                "identifier": "URL",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 05:20:14",
+                                "source_type": "URL",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport urllib.request\n```\n\nPYTHON TRANSLATION:\n```python\nurllib.request.URL\n```\n\nREASONING:\nThe Java `URL` class represents a Uniform Resource Locator, which can be translated to Python's `urllib.request` module. The `URL` class in Java is used to parse and manipulate URLs, and the `urllib.request` module in Python provides similar functionality. The `urllib.request` module can be used to work with URLs in Python, and it is the closest equivalent to Java's `URL` class.",
+                                "imports": "from urllib.parse import urlparse\nfrom typing import Optional",
+                                "translated_target_type": "Optional[str]",
+                                "reasoning": "The JAVA TYPE \"URL\" represents a Uniform Resource Locator. In Python, we can use the \"urlparse\" function from the \"urllib.parse\" module to work with URLs. However, since the provided JAVA CODE is checking for a null URL, we can use the \"Optional[str]\" type to represent a URL that can be either a string or None. This maintains the same functionality as the JAVA TYPE in the context of the provided JAVA CODE.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nURL\n```\n\nJAVA TYPE DESCRIPTION:\nClass URL represents a Uniform Resource\n Locator, a pointer to a \"resource\" on the World\n Wide Web. A resource can be something as simple as a file or a\n directory, or it can be a reference to a more complicated object,\n such as a query to a database or to a search engine. More\n information on the types of URLs and their formats can be found at:\n \n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVUrl(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            final URL resource =\n                    ClassLoader.getSystemResource(\n                            \"org/apache/commons/csv/CSVFileParser/\" + split[0]);\n            try (final CSVParser parser =\n                    CSVParser.parse5(resource, StandardCharsets.UTF_8, format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'urllib' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "CSVParser": {
+                                "identifier": "CSVParser",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:47:48",
+                                "source_type": "CSVParser",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "CSVParser",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "CSVRecord": {
+                                "identifier": "CSVRecord",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 02:47:48",
+                                "source_type": "CSVRecord",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "CSVRecord",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "final|File|testFile": {
+                                "identifier": "final|File|testFile",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 02:46:55",
+                                "source_type": "File",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport pathlib\n```\n\nPYTHON TRANSLATION:\n```python\npathlib.Path\n```\n\nREASONING:\nThe Java `File` class is an abstract representation of file and directory pathnames. In Python, the equivalent type is `pathlib.Path`, which represents a path in the file system. It provides similar functionality to the Java `File` class, including the ability to read and write files, check if a file exists, and get the file name. The `pathlib` module is part of the Python standard library, making it a suitable replacement for the Java `File` class.",
+                                "imports": "import pathlib",
+                                "translated_target_type": "pathlib.Path",
+                                "reasoning": "The Java `File` class is an abstract representation of file and directory pathnames. In Python, the equivalent type is `pathlib.Path`, which represents a path in the file system. It provides similar functionality to the Java `File` class, including the ability to read and write files, check if a file exists, and get the file name. The `pathlib` module is part of the Python standard library, making it a suitable replacement for the Java `File` class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nFile\n```\n\nJAVA TYPE DESCRIPTION:\nAn abstract representation of file and directory pathnames.\n\n\nJAVA CODE:\n```\n    @ParameterizedTest\n    @MethodSource(\"generateData\")\n    public void testCSVUrl(final File testFile) throws Exception {\n        try (FileReader fr = new FileReader(testFile);\n                BufferedReader testData = new BufferedReader(fr)) {\n            String line = readTestData(testData);\n            assertNotNull(\"file must contain config line\", line);\n            final String[] split = line.split(\" \");\n            assertTrue(split.length >= 1, testFile.getName() + \" require 1 param\");\n            CSVFormat format = CSVFormat.newFormat(',').withQuote0('\"');\n            boolean checkComments = false;\n            for (int i = 1; i < split.length; i++) {\n                final String option = split[i];\n                final String[] option_parts = option.split(\"=\", 2);\n                if (\"IgnoreEmpty\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withIgnoreEmptyLines1(Boolean.parseBoolean(option_parts[1]));\n                } else if (\"IgnoreSpaces\".equalsIgnoreCase(option_parts[0])) {\n                    format =\n                            format.withIgnoreSurroundingSpaces1(\n                                    Boolean.parseBoolean(option_parts[1]));\n                } else if (\"CommentStart\".equalsIgnoreCase(option_parts[0])) {\n                    format = format.withCommentMarker0(option_parts[1].charAt(0));\n                } else if (\"CheckComments\".equalsIgnoreCase(option_parts[0])) {\n                    checkComments = true;\n                } else {\n                    fail(testFile.getName() + \" unexpected option: \" + option);\n                }\n            }\n            line = readTestData(testData); // get string version of format\n            assertEquals(line, format.toString(), testFile.getName() + \" Expected format \");\n\n            final URL resource =\n                    ClassLoader.getSystemResource(\n                            \"org/apache/commons/csv/CSVFileParser/\" + split[0]);\n            try (final CSVParser parser =\n                    CSVParser.parse5(resource, StandardCharsets.UTF_8, format)) {\n                for (final CSVRecord record : parser) {\n                    String parsed = Arrays.toString(record.values());\n                    final String comment = record.getComment();\n                    if (checkComments && comment != null) {\n                        parsed += \"#\" + comment.replace(\"\\n\", \"\\\\n\");\n                    }\n                    final int count = record.size();\n                    assertEquals(readTestData(testData), count + \":\" + parsed, testFile.getName());\n                }\n            }\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCSVUrl(self, testFile: pathlib.Path) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "41-42:BASE_DIR": {
+                    "start": 41,
+                    "end": 42,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final File BASE_DIR =",
+                        "            new File(\"src/test/resources/org/apache/commons/csv/CSVFileParser\");"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "File"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "File": {
+                                "identifier": "File",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 02:44:07",
+                                "source_type": "File",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport pathlib\n```\n\nPYTHON TRANSLATION:\n```python\npathlib.Path\n```\n\nREASONING:\nThe Java `File` class represents an abstract representation of file and directory pathnames. In Python, the equivalent type is `pathlib.Path`, which also represents a path in the file system. The `pathlib` module provides an object-oriented interface for working with paths, making it a suitable replacement for the Java `File` class.",
+                                "imports": "import pathlib",
+                                "translated_target_type": "pathlib.Path",
+                                "reasoning": "The Java `File` class represents an abstract representation of file and directory pathnames. In Python, the equivalent type is `pathlib.Path`, which also represents a path in the file system. The `pathlib` module provides an object-oriented interface for working with paths, making it a suitable replacement for the Java `File` class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nFile\n```\n\nJAVA TYPE DESCRIPTION:\nAn abstract representation of file and directory pathnames.\n\n\nJAVA CODE:\n```\n    private static final File BASE_DIR =\n            new File(\"src/test/resources/org/apache/commons/csv/CSVFileParser\");\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __BASE_DIR: pathlib.Path = ",
+                        ""
+                    ]
+                }
+            },
+            "python_class_declaration": "class CSVFileParserTest:\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from pathlib import Path",
+        "from pathlib import Path\nfrom typing import Iterator",
+        "from typing import List",
+        "from urllib.parse import urlparse\nfrom typing import Optional",
+        "import csv",
+        "import io",
+        "import pathlib",
+        "import pytest",
+        "import unittest"
+    ]
+}

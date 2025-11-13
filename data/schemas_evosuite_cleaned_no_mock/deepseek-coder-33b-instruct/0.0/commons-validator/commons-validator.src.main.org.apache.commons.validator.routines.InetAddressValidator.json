@@ -1,0 +1,1254 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-validator/src/main/java/org/apache/commons/validator/routines/InetAddressValidator.java",
+  "imports": {
+    "20-20:import java.io.Serializable;": {
+      "start": 20,
+      "end": 20,
+      "body": "import java.io.Serializable;"
+    },
+    "21-21:import java.util.ArrayList;": {
+      "start": 21,
+      "end": 21,
+      "body": "import java.util.ArrayList;"
+    },
+    "22-22:import java.util.Arrays;": {
+      "start": 22,
+      "end": 22,
+      "body": "import java.util.Arrays;"
+    },
+    "23-23:import java.util.List;": {
+      "start": 23,
+      "end": 23,
+      "body": "import java.util.List;"
+    }
+  },
+  "classes": {
+    "36-208:InetAddressValidator": {
+      "start": 36,
+      "end": 208,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "public"
+      ],
+      "nested_inside": "",
+      "nests": [],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "63-65:getInstance": {
+          "start": 63,
+          "end": 65,
+          "body": [
+            "public static InetAddressValidator getInstance() {",
+            "        return VALIDATOR;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "InetAddressValidator"
+          ],
+          "body_types": [],
+          "signature": "getInstance()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "InetAddressValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type InetAddressValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def getInstance() -> object:",
+            "        return InetAddressValidator.__VALIDATOR"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 28.579233407974243,
+          "generation_timestamp": "2025-11-08T10:55:01.216556",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def getInstance() -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "73-75:isValid": {
+          "start": 73,
+          "end": 75,
+          "body": [
+            "public boolean isValid(String inetAddress) {",
+            "        return isValidInet4Address(inetAddress) || isValidInet6Address(inetAddress);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isValid( String inetAddress)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "inetAddress"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.InetAddressValidator",
+              "36-208:InetAddressValidator",
+              "83-113:isValidInet4Address"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.InetAddressValidator",
+              "36-208:InetAddressValidator",
+              "122-207:isValidInet6Address"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|String|inetAddress": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isValid(self, inetAddress: object) -> bool:",
+            "        return self.isValidInet4Address(inetAddress) or self.isValidInet6Address(inetAddress)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 29.757315158843994,
+          "generation_timestamp": "2025-11-08T11:03:27.541644",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isValid(self, inetAddress: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "83-113:isValidInet4Address": {
+          "start": 83,
+          "end": 113,
+          "body": [
+            "public boolean isValidInet4Address(String inet4Address) {",
+            "        String[] groups = ipv4Validator.match(inet4Address);",
+            "",
+            "        if (groups == null) {",
+            "            return false;",
+            "        }",
+            "",
+            "        for (String ipSegment : groups) {",
+            "            if (ipSegment == null || ipSegment.length() == 0) {",
+            "                return false;",
+            "            }",
+            "",
+            "            int iIpSegment = 0;",
+            "",
+            "            try {",
+            "                iIpSegment = Integer.parseInt(ipSegment);",
+            "            } catch (NumberFormatException e) {",
+            "                return false;",
+            "            }",
+            "",
+            "            if (iIpSegment > IPV4_MAX_OCTET_VALUE) {",
+            "                return false;",
+            "            }",
+            "",
+            "            if (ipSegment.length() > 1 && ipSegment.startsWith(\"0\")) {",
+            "                return false;",
+            "            }",
+            "        }",
+            "",
+            "        return true;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "String[]",
+            "String",
+            "int",
+            "NumberFormatException"
+          ],
+          "signature": "isValidInet4Address( String inet4Address)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "inet4Address"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.RegexValidator",
+              "64-219:RegexValidator",
+              "151-167:match"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "length()"
+            ],
+            [
+              "library",
+              "java.lang.Integer",
+              "parseInt(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "startsWith(java.lang.String)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "String[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java String array is a list of strings. The 'typing' module in Python provides support for type hints as specified by PEP 484. Here, we use List from typing to denote that it is a list and str inside the square brackets denotes that each element in the list is a string.",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "NumberFormatException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type NumberFormatException has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String|inet4Address": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isValidInet4Address(self, inet4Address: object) -> bool:",
+            "        groups = self.__ipv4Validator.match(inet4Address)",
+            "        ",
+            "        if groups is None:",
+            "            return False",
+            "    ",
+            "        for ipSegment in groups:",
+            "            if ipSegment is None or len(ipSegment) == 0:",
+            "                return False",
+            "    ",
+            "            iIpSegment = 0",
+            "    ",
+            "            try:",
+            "                iIpSegment = int(ipSegment)",
+            "            except ValueError:",
+            "                return False",
+            "    ",
+            "            if iIpSegment > self.__IPV4_MAX_OCTET_VALUE:",
+            "                return False",
+            "    ",
+            "            if len(ipSegment) > 1 and ipSegment.startswith(\"0\"):",
+            "                return False",
+            "        ",
+            "        return True"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 50.19628143310547,
+          "generation_timestamp": "2025-11-08T10:55:51.529628",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isValidInet4Address(self, inet4Address: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "122-207:isValidInet6Address": {
+          "start": 122,
+          "end": 207,
+          "body": [
+            "public boolean isValidInet6Address(String inet6Address) {",
+            "        String[] parts;",
+            "        parts = inet6Address.split(\"/\", -1);",
+            "        if (parts.length > 2) {",
+            "            return false; // can only have one prefix specifier",
+            "        }",
+            "        if (parts.length == 2) {",
+            "            if (parts[1].matches(\"\\\\d{1,3}\")) { // Need to eliminate signs",
+            "                int bits = Integer.parseInt(parts[1]); // cannot fail because of RE check",
+            "                if (bits < 0 || bits > 128) {",
+            "                    return false; // out of range",
+            "                }",
+            "            } else {",
+            "                return false; // not a valid number",
+            "            }",
+            "        }",
+            "        parts = parts[0].split(\"%\", -1);",
+            "        if (parts.length > 2) {",
+            "            return false;",
+            "        } else if (parts.length == 2) {",
+            "            if (!parts[1].matches(\"[^\\\\s/%]+\")) {",
+            "                return false; // invalid id",
+            "            }",
+            "        }",
+            "        inet6Address = parts[0];",
+            "        boolean containsCompressedZeroes = inet6Address.contains(\"::\");",
+            "        if (containsCompressedZeroes",
+            "                && (inet6Address.indexOf(\"::\") != inet6Address.lastIndexOf(\"::\"))) {",
+            "            return false;",
+            "        }",
+            "        if ((inet6Address.startsWith(\":\") && !inet6Address.startsWith(\"::\"))",
+            "                || (inet6Address.endsWith(\":\") && !inet6Address.endsWith(\"::\"))) {",
+            "            return false;",
+            "        }",
+            "        String[] octets = inet6Address.split(\":\");",
+            "        if (containsCompressedZeroes) {",
+            "            List<String> octetList = new ArrayList<String>(Arrays.asList(octets));",
+            "            if (inet6Address.endsWith(\"::\")) {",
+            "                octetList.add(\"\");",
+            "            } else if (inet6Address.startsWith(\"::\") && !octetList.isEmpty()) {",
+            "                octetList.remove(0);",
+            "            }",
+            "            octets = octetList.toArray(new String[octetList.size()]);",
+            "        }",
+            "        if (octets.length > IPV6_MAX_HEX_GROUPS) {",
+            "            return false;",
+            "        }",
+            "        int validOctets = 0;",
+            "        int emptyOctets = 0; // consecutive empty chunks",
+            "        for (int index = 0; index < octets.length; index++) {",
+            "            String octet = octets[index];",
+            "            if (octet.length() == 0) {",
+            "                emptyOctets++;",
+            "                if (emptyOctets > 1) {",
+            "                    return false;",
+            "                }",
+            "            } else {",
+            "                emptyOctets = 0;",
+            "                if (index == octets.length - 1 && octet.contains(\".\")) {",
+            "                    if (!isValidInet4Address(octet)) {",
+            "                        return false;",
+            "                    }",
+            "                    validOctets += 2;",
+            "                    continue;",
+            "                }",
+            "                if (octet.length() > IPV6_MAX_HEX_DIGITS_PER_GROUP) {",
+            "                    return false;",
+            "                }",
+            "                int octetInt = 0;",
+            "                try {",
+            "                    octetInt = Integer.parseInt(octet, BASE_16);",
+            "                } catch (NumberFormatException e) {",
+            "                    return false;",
+            "                }",
+            "                if (octetInt < 0 || octetInt > MAX_UNSIGNED_SHORT) {",
+            "                    return false;",
+            "                }",
+            "            }",
+            "            validOctets++;",
+            "        }",
+            "        if (validOctets > IPV6_MAX_HEX_GROUPS",
+            "                || (validOctets < IPV6_MAX_HEX_GROUPS && !containsCompressedZeroes)) {",
+            "            return false;",
+            "        }",
+            "        return true;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "String[]",
+            "int",
+            "boolean",
+            "List<String>",
+            "ArrayList<String>",
+            "String",
+            "NumberFormatException"
+          ],
+          "signature": "isValidInet6Address( String inet6Address)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "inet6Address"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.String",
+              "split(java.lang.String,int)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "matches(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.Integer",
+              "parseInt(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "contains(java.lang.CharSequence)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "indexOf(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "lastIndexOf(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "startsWith(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "endsWith(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "split(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.util.Arrays",
+              "asList(java.lang.Object[])"
+            ],
+            [
+              "library",
+              "java.util.ArrayList",
+              "<init>(java.util.Collection)"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "add(java.lang.Object)"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "isEmpty()"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "remove(int)"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "size()"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "toArray(java.lang.Object[])"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "length()"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.InetAddressValidator",
+              "36-208:InetAddressValidator",
+              "83-113:isValidInet4Address"
+            ],
+            [
+              "library",
+              "java.lang.Integer",
+              "parseInt(java.lang.String,int)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "String[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java String array is a list of strings. The 'typing' module in Python provides support for type hints as specified by PEP 484. Here, we use List from typing to denote that it is a list and str inside the square brackets denotes that each element in the list is a string.",
+                "prompt": ""
+              },
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "List<String>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type to Java's `List<String>` is `List[str]`. The `typing` module in Python provides support for type hints as specified by PEP 484. Here, we import List from typing and use it to denote a list of strings.",
+                "prompt": ""
+              },
+              "ArrayList<String>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent of Java's `ArrayList<String>` is `List[str]`. The `typing` module in Python provides support for type hints as specified by PEP 484. Here, we import List from typing and use it to specify that our function returns a list of strings.",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "NumberFormatException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type NumberFormatException has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String|inet6Address": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isValidInet6Address(self, inet6Address: object) -> bool:",
+            "        parts = inet6Address.split(':')",
+            "        if len(parts) > 8 or '' in parts and parts[0] != '':",
+            "            return False",
+            "        if parts[-1].startswith('.'):",
+            "            return False",
+            "        for part in parts:",
+            "            try:",
+            "                value = int(part, 16)",
+            "                if value < 0 or value > 0xFFFF:",
+            "                    return False",
+            "            except ValueError:",
+            "                return False",
+            "        return True"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 46.282917499542236,
+          "generation_timestamp": "2025-11-08T10:56:53.448149",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isValidInet6Address(self, inet6Address: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "38-38:IPV4_MAX_OCTET_VALUE": {
+          "start": 38,
+          "end": 38,
+          "enum_constant": false,
+          "body": [
+            "private static final int IPV4_MAX_OCTET_VALUE = 255;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __IPV4_MAX_OCTET_VALUE: int = 255"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.502257585525513,
+          "generation_timestamp": "2025-11-07T12:43:27.633517",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __IPV4_MAX_OCTET_VALUE: int = ",
+            ""
+          ]
+        },
+        "40-40:MAX_UNSIGNED_SHORT": {
+          "start": 40,
+          "end": 40,
+          "enum_constant": false,
+          "body": [
+            "private static final int MAX_UNSIGNED_SHORT = 0xffff;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __MAX_UNSIGNED_SHORT: int = 0xffff"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 32.87221932411194,
+          "generation_timestamp": "2025-11-07T12:42:59.008849",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __MAX_UNSIGNED_SHORT: int = ",
+            ""
+          ]
+        },
+        "42-42:BASE_16": {
+          "start": 42,
+          "end": 42,
+          "enum_constant": false,
+          "body": [
+            "private static final int BASE_16 = 16;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __BASE_16: int = 16"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 41.23882269859314,
+          "generation_timestamp": "2025-11-07T12:42:26.003670",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __BASE_16: int = ",
+            ""
+          ]
+        },
+        "44-44:serialVersionUID": {
+          "start": 44,
+          "end": 44,
+          "enum_constant": false,
+          "body": [
+            "private static final long serialVersionUID = -919201640201914789L;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __serialVersionUID: int = -919201640201914789"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 45.745542764663696,
+          "generation_timestamp": "2025-11-07T12:41:44.631769",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __serialVersionUID: int = ",
+            ""
+          ]
+        },
+        "46-46:IPV4_REGEX": {
+          "start": 46,
+          "end": 46,
+          "enum_constant": false,
+          "body": [
+            "private static final String IPV4_REGEX = \"^(\\\\d{1,3})\\\\.(\\\\d{1,3})\\\\.(\\\\d{1,3})\\\\.(\\\\d{1,3})$\";"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __IPV4_REGEX: str = \"^(\\\\d{1,3})\\\\.(\\\\d{1,3})\\\\.(\\\\d{1,3})\\\\.(\\\\d{1,3})$\""
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 34.93822884559631,
+          "generation_timestamp": "2025-11-07T12:40:58.761622",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __IPV4_REGEX: str = ",
+            ""
+          ]
+        },
+        "48-48:IPV6_MAX_HEX_GROUPS": {
+          "start": 48,
+          "end": 48,
+          "enum_constant": false,
+          "body": [
+            "private static final int IPV6_MAX_HEX_GROUPS = 8;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __IPV6_MAX_HEX_GROUPS: int = 8"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 29.303710460662842,
+          "generation_timestamp": "2025-11-07T12:40:23.686821",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __IPV6_MAX_HEX_GROUPS: int = ",
+            ""
+          ]
+        },
+        "50-50:IPV6_MAX_HEX_DIGITS_PER_GROUP": {
+          "start": 50,
+          "end": 50,
+          "enum_constant": false,
+          "body": [
+            "private static final int IPV6_MAX_HEX_DIGITS_PER_GROUP = 4;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __IPV6_MAX_HEX_DIGITS_PER_GROUP: int = 4"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.63297390937805,
+          "generation_timestamp": "2025-11-07T12:39:54.252064",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __IPV6_MAX_HEX_DIGITS_PER_GROUP: int = ",
+            ""
+          ]
+        },
+        "53-53:VALIDATOR": {
+          "start": 53,
+          "end": 53,
+          "enum_constant": false,
+          "body": [
+            "private static final InetAddressValidator VALIDATOR = new InetAddressValidator();"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "InetAddressValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "InetAddressValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type InetAddressValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __VALIDATOR: object = InetAddressValidator()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 31.948854446411133,
+          "generation_timestamp": "2025-11-07T12:39:25.487199",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __VALIDATOR: object = ",
+            ""
+          ]
+        },
+        "56-56:ipv4Validator": {
+          "start": 56,
+          "end": 56,
+          "enum_constant": false,
+          "body": [
+            "private final RegexValidator ipv4Validator = RegexValidator.RegexValidator3(IPV4_REGEX);"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "RegexValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "RegexValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type RegexValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    from src.main.org.apache.commons.validator.routines.RegexValidator import RegexValidator",
+            "    __ipv4Validator: RegexValidator = RegexValidator(\"^(\\\\d{1,3})\\\\.(\\\\d{1,3})\\\\.(\\\\d{1,3})\\\\.(\\\\d{1,3})$\", False)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 76.34269666671753,
+          "generation_timestamp": "2025-11-07T12:38:53.419062",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __ipv4Validator: object = ",
+            ""
+          ]
+        }
+      },
+      "python_class_declaration": "class InetAddressValidator:\n\n"
+    }
+  },
+  "import_map": {
+    "Serializable": "java.io.Serializable",
+    "ArrayList": "java.util.ArrayList",
+    "Arrays": "java.util.Arrays",
+    "List": "java.util.List"
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from typing import List"
+  ]
+}

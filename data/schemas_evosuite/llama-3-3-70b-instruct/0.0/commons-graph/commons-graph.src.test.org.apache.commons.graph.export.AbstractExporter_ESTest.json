@@ -1,0 +1,2513 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-graph/src/test/java/org/apache/commons/graph/export/AbstractExporter_ESTest.java",
+    "imports": {
+        "8-8:import org.junit.Test;": {
+            "start": 8,
+            "end": 8,
+            "body": "import org.junit.Test;"
+        },
+        "9-9:import static org.junit.Assert.*;": {
+            "start": 9,
+            "end": 9,
+            "body": "import static org.junit.Assert.*;"
+        },
+        "10-10:import static org.evosuite.shaded.org.mockito.Mockito.*;": {
+            "start": 10,
+            "end": 10,
+            "body": "import static org.evosuite.shaded.org.mockito.Mockito.*;"
+        },
+        "11-11:import static org.evosuite.runtime.EvoAssertions.*;": {
+            "start": 11,
+            "end": 11,
+            "body": "import static org.evosuite.runtime.EvoAssertions.*;"
+        },
+        "12-12:import java.io.BufferedOutputStream;": {
+            "start": 12,
+            "end": 12,
+            "body": "import java.io.BufferedOutputStream;"
+        },
+        "13-13:import java.io.File;": {
+            "start": 13,
+            "end": 13,
+            "body": "import java.io.File;"
+        },
+        "14-14:import java.io.FilterOutputStream;": {
+            "start": 14,
+            "end": 14,
+            "body": "import java.io.FilterOutputStream;"
+        },
+        "15-15:import java.io.OutputStream;": {
+            "start": 15,
+            "end": 15,
+            "body": "import java.io.OutputStream;"
+        },
+        "16-16:import java.io.PipedOutputStream;": {
+            "start": 16,
+            "end": 16,
+            "body": "import java.io.PipedOutputStream;"
+        },
+        "17-17:import java.io.StringWriter;": {
+            "start": 17,
+            "end": 17,
+            "body": "import java.io.StringWriter;"
+        },
+        "18-18:import java.io.Writer;": {
+            "start": 18,
+            "end": 18,
+            "body": "import java.io.Writer;"
+        },
+        "19-19:import java.math.BigDecimal;": {
+            "start": 19,
+            "end": 19,
+            "body": "import java.math.BigDecimal;"
+        },
+        "20-20:import org.apache.commons.graph.Mapper;": {
+            "start": 20,
+            "end": 20,
+            "body": "import org.apache.commons.graph.Mapper;"
+        },
+        "21-21:import org.apache.commons.graph.export.DotExporter;": {
+            "start": 21,
+            "end": 21,
+            "body": "import org.apache.commons.graph.export.DotExporter;"
+        },
+        "22-22:import org.apache.commons.graph.model.DirectedMutableGraph;": {
+            "start": 22,
+            "end": 22,
+            "body": "import org.apache.commons.graph.model.DirectedMutableGraph;"
+        },
+        "23-23:import org.apache.commons.graph.model.InMemoryPath;": {
+            "start": 23,
+            "end": 23,
+            "body": "import org.apache.commons.graph.model.InMemoryPath;"
+        },
+        "24-24:import org.apache.commons.graph.model.InMemoryWeightedPath;": {
+            "start": 24,
+            "end": 24,
+            "body": "import org.apache.commons.graph.model.InMemoryWeightedPath;"
+        },
+        "25-25:import org.apache.commons.graph.model.MutableSpanningTree;": {
+            "start": 25,
+            "end": 25,
+            "body": "import org.apache.commons.graph.model.MutableSpanningTree;"
+        },
+        "26-26:import org.apache.commons.graph.model.RevertedGraph;": {
+            "start": 26,
+            "end": 26,
+            "body": "import org.apache.commons.graph.model.RevertedGraph;"
+        },
+        "27-27:import org.apache.commons.graph.model.UndirectedMutableGraph;": {
+            "start": 27,
+            "end": 27,
+            "body": "import org.apache.commons.graph.model.UndirectedMutableGraph;"
+        },
+        "28-28:import org.apache.commons.graph.weight.Monoid;": {
+            "start": 28,
+            "end": 28,
+            "body": "import org.apache.commons.graph.weight.Monoid;"
+        },
+        "29-29:import org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations;": {
+            "start": 29,
+            "end": 29,
+            "body": "import org.apache.commons.graph.weight.primitive.FloatWeightBaseOperations;"
+        },
+        "30-30:import org.evosuite.runtime.EvoRunner;": {
+            "start": 30,
+            "end": 30,
+            "body": "import org.evosuite.runtime.EvoRunner;"
+        },
+        "31-31:import org.evosuite.runtime.EvoRunnerParameters;": {
+            "start": 31,
+            "end": 31,
+            "body": "import org.evosuite.runtime.EvoRunnerParameters;"
+        },
+        "32-32:import org.evosuite.runtime.ViolatedAssumptionAnswer;": {
+            "start": 32,
+            "end": 32,
+            "body": "import org.evosuite.runtime.ViolatedAssumptionAnswer;"
+        },
+        "33-33:import org.evosuite.runtime.mock.java.io.MockFile;": {
+            "start": 33,
+            "end": 33,
+            "body": "import org.evosuite.runtime.mock.java.io.MockFile;"
+        },
+        "34-34:import org.evosuite.runtime.mock.java.io.MockPrintStream;": {
+            "start": 34,
+            "end": 34,
+            "body": "import org.evosuite.runtime.mock.java.io.MockPrintStream;"
+        },
+        "35-35:import org.junit.runner.RunWith;": {
+            "start": 35,
+            "end": 35,
+            "body": "import org.junit.runner.RunWith;"
+        }
+    },
+    "classes": {
+        "37-209:AbstractExporter_ESTest": {
+            "start": 37,
+            "end": 209,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@RunWith(EvoRunner.class)",
+                "@EvoRunnerParameters(mockJVMNonDeterminism = true, useVFS = true, useVNET = true, resetStaticState = true, separateClassLoader = true)",
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "40-45:test00": {
+                    "start": 40,
+                    "end": 45,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test00()  throws Throwable  {",
+                        "      UndirectedMutableGraph<BigDecimal, StringWriter> undirectedMutableGraph0 = new UndirectedMutableGraph<BigDecimal, StringWriter>();",
+                        "      DotExporter<BigDecimal, StringWriter> dotExporter0 = new DotExporter<BigDecimal, StringWriter>(undirectedMutableGraph0, \"Null head Vertex not admitted\");",
+                        "      dotExporter0.addEdgeProperty((String) null, (Mapper<StringWriter, ?>) null);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<BigDecimal, StringWriter>",
+                        "DotExporter<BigDecimal, StringWriter>",
+                        "String",
+                        "Mapper<StringWriter, ?>"
+                    ],
+                    "signature": "test00()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<BigDecimal, StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DotExporter<BigDecimal, StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "String": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Optional, Any",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the messagePattern parameter, indicating that it expects a string value. Python's str type serves the same purpose, making it the corresponding equivalent type.",
+                                "prompt": ""
+                            },
+                            "Mapper<StringWriter, ?>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test00(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "47-54:test01": {
+                    "start": 47,
+                    "end": 54,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test01()  throws Throwable  {",
+                        "      UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal> undirectedMutableGraph0 = new UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>();",
+                        "      DotExporter<Comparable<StringWriter>, BigDecimal> dotExporter0 = new DotExporter<Comparable<StringWriter>, BigDecimal>(undirectedMutableGraph0, \"org.apache.commons.graph.export.AbstractExporter\");",
+                        "      PipedOutputStream pipedOutputStream0 = new PipedOutputStream();",
+                        "      BufferedOutputStream bufferedOutputStream0 = new BufferedOutputStream(pipedOutputStream0);",
+                        "      dotExporter0.to1(bufferedOutputStream0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>",
+                        "Comparable<StringWriter>",
+                        "DotExporter<Comparable<StringWriter>, BigDecimal>",
+                        "PipedOutputStream",
+                        "BufferedOutputStream"
+                    ],
+                    "signature": "test01()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ],
+                        [
+                            "library",
+                            "java.io.PipedOutputStream",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.io.BufferedOutputStream",
+                            "<init>(java.io.OutputStream)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Comparable<StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Comparable<StringWriter> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DotExporter<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "PipedOutputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type PipedOutputStream has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "BufferedOutputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BufferedOutputStream has been translated to \"object\"",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test01(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "56-71:test02": {
+                    "start": 56,
+                    "end": 71,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test02()  throws Throwable  {",
+                        "      UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal> undirectedMutableGraph0 = new UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>();",
+                        "      DotExporter<Comparable<StringWriter>, BigDecimal> dotExporter0 = new DotExporter<Comparable<StringWriter>, BigDecimal>(undirectedMutableGraph0, \"-R!FB|\");",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        dotExporter0.to2((Writer) null);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // Impossibe to export the graph in a null stream",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>",
+                        "Comparable<StringWriter>",
+                        "DotExporter<Comparable<StringWriter>, BigDecimal>",
+                        "Writer",
+                        "NullPointerException"
+                    ],
+                    "signature": "test02()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Comparable<StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Comparable<StringWriter> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DotExporter<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Writer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from io import TextIOWrapper",
+                                "translated_target_type": "TextIOWrapper",
+                                "reasoning": "The Writer class in Java is an abstract class for writing to character streams. In Python, the equivalent type is TextIOWrapper, which is a class that provides a text interface to a buffered binary I/O object, allowing you to write to character streams. This class provides methods like write(), flush(), and close(), similar to the Writer class in Java.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test02(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "73-96:test03": {
+                    "start": 73,
+                    "end": 96,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test03()  throws Throwable  {",
+                        "      Float float0 = Float.valueOf(872.604F);",
+                        "      FloatWeightBaseOperations floatWeightBaseOperations0 = new FloatWeightBaseOperations();",
+                        "      Mapper<StringWriter, Float> mapper0 = (Mapper<StringWriter, Float>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(mapper0).map(any(java.io.StringWriter.class));",
+                        "      InMemoryWeightedPath<Float, StringWriter, Float> inMemoryWeightedPath0 = new InMemoryWeightedPath<Float, StringWriter, Float>(float0, float0, floatWeightBaseOperations0, mapper0);",
+                        "      StringWriter stringWriter0 = new StringWriter();",
+                        "      inMemoryWeightedPath0.addConnectionInTail(float0, stringWriter0, float0);",
+                        "      DotExporter<Float, StringWriter> dotExporter0 = new DotExporter<Float, StringWriter>(inMemoryWeightedPath0, \"=*{CZ[S5x> Eq\u007fUgBJ\");",
+                        "      MockFile mockFile0 = new MockFile(\":9m MLuV=/\", \"g!OyyQ(75W1$WKL\");",
+                        "      MockPrintStream mockPrintStream0 = new MockPrintStream(mockFile0);",
+                        "      dotExporter0.addVertexProperty(\"(BM\", (Mapper<Float, ?>) null);",
+                        "      try { ",
+                        "        dotExporter0.to1(mockPrintStream0);",
+                        "        fail(\"Expecting exception: Exception\");",
+                        "      ",
+                        "      } catch(Exception e) {",
+                        "         //",
+                        "         // an error occurred while exporting graph InMemoryPath [weigth=null, vertices=[872.604, 872.604], edges=[]] (named =*{CZ[S5x> Eq\u007fUgBJ) to writer java.io.OutputStreamWriter@382864de",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.export.AbstractExporter\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Float",
+                        "FloatWeightBaseOperations",
+                        "Mapper<StringWriter, Float>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "Object",
+                        "java.io.StringWriter",
+                        "java.io",
+                        "java",
+                        "io",
+                        "StringWriter",
+                        "InMemoryWeightedPath<Float, StringWriter, Float>",
+                        "DotExporter<Float, StringWriter>",
+                        "MockFile",
+                        "MockPrintStream",
+                        "Mapper<Float, ?>",
+                        "Exception"
+                    ],
+                    "signature": "test03()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Float",
+                            "valueOf(float)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any(java.lang.Class)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.Mapper",
+                            "30-39:Mapper",
+                            "38-38:map"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryWeightedPath",
+                            "38-131:InMemoryWeightedPath",
+                            "57-64:InMemoryWeightedPath"
+                        ],
+                        [
+                            "library",
+                            "java.io.StringWriter",
+                            "<init>()"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryWeightedPath",
+                            "38-131:InMemoryWeightedPath",
+                            "74-78:addConnectionInTail"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.mock.java.io.MockFile",
+                            "<init>(java.lang.String,java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.mock.java.io.MockPrintStream",
+                            "<init>(java.io.File)"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Float": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "float",
+                                "reasoning": "The Java Float class is equivalent to the Python float type. In Python, float is a built-in type and does not require a separate class like Java's Float. The provided Java code can be translated to Python using the float type, and the append function can be implemented using the same logic, taking advantage of Python's dynamic typing and built-in support for float operations.",
+                                "prompt": ""
+                            },
+                            "FloatWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type FloatWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Mapper<StringWriter, Float>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "java.io.StringWriter": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type java.io.StringWriter has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "java.io": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type java.io has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "java": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[List[int]]",
+                                "reasoning": "The given Java method returns an ArrayList of integer arrays. In Python, the equivalent type can be represented using the typing module's List type, which is a generic type that can be used to represent a list of any type. Since the method returns a list of integer lists, the equivalent Python type is List[List[int]].",
+                                "prompt": ""
+                            },
+                            "io": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type io has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "StringWriter": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from io import StringIO",
+                                "translated_target_type": "StringIO",
+                                "reasoning": "The StringWriter class in Java is used to collect output in a string buffer, which can then be used to construct a string. In Python, the equivalent class is StringIO, which is a file-like object that reads and writes a string buffer. This allows for similar functionality to StringWriter in Java, making it the corresponding type in Python.",
+                                "prompt": ""
+                            },
+                            "InMemoryWeightedPath<Float, StringWriter, Float>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryWeightedPath",
+                                "reasoning": "Custom type InMemoryWeightedPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DotExporter<Float, StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "MockFile": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type MockFile has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "MockPrintStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type MockPrintStream has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Mapper<Float, ?>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Exception": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "None",
+                                "translated_target_type": "Exception",
+                                "reasoning": "The Java type \"Exception\" is equivalent to Python's built-in \"Exception\" class. In Python, the Exception class is a part of the built-in types and does not require any imports. It is used to represent errors that a reasonable application might want to catch, similar to Java's Exception class. The previous error occurred because Python does not have a module named 'exceptions' that needs to be imported for the Exception class. The Exception class can be used directly in Python code.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test03(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "98-114:test04": {
+                    "start": 98,
+                    "end": 114,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test04()  throws Throwable  {",
+                        "      DirectedMutableGraph<BigDecimal, BigDecimal> directedMutableGraph0 = new DirectedMutableGraph<BigDecimal, BigDecimal>();",
+                        "      RevertedGraph<BigDecimal, BigDecimal> revertedGraph0 = new RevertedGraph<BigDecimal, BigDecimal>(directedMutableGraph0);",
+                        "      DotExporter<BigDecimal, BigDecimal> dotExporter0 = new DotExporter<BigDecimal, BigDecimal>(revertedGraph0, \"\");",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        dotExporter0.to1((OutputStream) null);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // Impossibe to export the graph in a null stream",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<BigDecimal, BigDecimal>",
+                        "RevertedGraph<BigDecimal, BigDecimal>",
+                        "DotExporter<BigDecimal, BigDecimal>",
+                        "OutputStream",
+                        "NullPointerException"
+                    ],
+                    "signature": "test04()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.RevertedGraph",
+                            "35-122:RevertedGraph",
+                            "47-50:RevertedGraph"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<BigDecimal, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "RevertedGraph<BigDecimal, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "RevertedGraph",
+                                "reasoning": "Custom type RevertedGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DotExporter<BigDecimal, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OutputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import BinaryIO",
+                                "translated_target_type": "BinaryIO",
+                                "reasoning": "The JAVA TYPE \"OutputStream\" is an abstract class representing an output stream of bytes. In Python, the equivalent type that maintains the same functionality is BinaryIO, which is a binary stream that can be used for reading or writing bytes. This is because BinaryIO, like OutputStream, can handle binary data (bytes) and is often used for input/output operations.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test04(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "116-132:test05": {
+                    "start": 116,
+                    "end": 132,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test05()  throws Throwable  {",
+                        "      UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal> undirectedMutableGraph0 = new UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>();",
+                        "      DotExporter<Comparable<StringWriter>, BigDecimal> dotExporter0 = new DotExporter<Comparable<StringWriter>, BigDecimal>(undirectedMutableGraph0, \"\");",
+                        "      MockFile mockFile0 = new MockFile(\"\");",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        dotExporter0.to0(mockFile0);",
+                        "        fail(\"Expecting exception: RuntimeException\");",
+                        "      ",
+                        "      } catch(RuntimeException e) {",
+                        "         //",
+                        "         // java.io.FileNotFoundException",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.export.AbstractExporter\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>",
+                        "Comparable<StringWriter>",
+                        "DotExporter<Comparable<StringWriter>, BigDecimal>",
+                        "MockFile",
+                        "RuntimeException"
+                    ],
+                    "signature": "test05()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.mock.java.io.MockFile",
+                            "<init>(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Comparable<StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Comparable<StringWriter> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DotExporter<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "MockFile": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type MockFile has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "RuntimeException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import os",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The RuntimeException in Java is used to throw exceptions that occur during the normal operation of the Java Virtual Machine. In Python, the equivalent type is RuntimeError, which is a built-in exception that is raised when an error occurs that doesn't fall into any other category. This is suitable for the given Java code where a RuntimeException is thrown when a FileNotFoundException occurs, indicating an unexpected error during the execution of the program. In Python, the FileNotFoundError is a subclass of OSError, and wrapping it in a RuntimeError achieves a similar effect as the Java code.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test05(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "134-149:test06": {
+                    "start": 134,
+                    "end": 149,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test06()  throws Throwable  {",
+                        "      UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal> undirectedMutableGraph0 = new UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>();",
+                        "      DotExporter<Comparable<StringWriter>, BigDecimal> dotExporter0 = new DotExporter<Comparable<StringWriter>, BigDecimal>(undirectedMutableGraph0, \"\");",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        dotExporter0.to0((File) null);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // Impossibe to export the graph in a null file",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>",
+                        "Comparable<StringWriter>",
+                        "DotExporter<Comparable<StringWriter>, BigDecimal>",
+                        "File",
+                        "NullPointerException"
+                    ],
+                    "signature": "test06()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Comparable<StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Comparable<StringWriter> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DotExporter<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "File": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import pathlib",
+                                "translated_target_type": "pathlib.Path",
+                                "reasoning": "The Java `File` class is used to represent file and directory pathnames. In Python, the equivalent type is `pathlib.Path`, which provides a way to work with file and directory paths in a more modern and Pythonic way. The `pathlib` module is imported to access the `Path` class.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test06(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "151-167:test07": {
+                    "start": 151,
+                    "end": 167,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test07()  throws Throwable  {",
+                        "      UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal> undirectedMutableGraph0 = new UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>();",
+                        "      DotExporter<Comparable<StringWriter>, BigDecimal> dotExporter0 = new DotExporter<Comparable<StringWriter>, BigDecimal>(undirectedMutableGraph0, \"Edge %s is already present in the Graph\");",
+                        "      FilterOutputStream filterOutputStream0 = new FilterOutputStream((OutputStream) null);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        dotExporter0.to1(filterOutputStream0);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"java.io.FilterOutputStream\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>",
+                        "Comparable<StringWriter>",
+                        "DotExporter<Comparable<StringWriter>, BigDecimal>",
+                        "FilterOutputStream",
+                        "OutputStream",
+                        "NullPointerException"
+                    ],
+                    "signature": "test07()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ],
+                        [
+                            "library",
+                            "java.io.FilterOutputStream",
+                            "<init>(java.io.OutputStream)"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Comparable<StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Comparable<StringWriter> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DotExporter<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "FilterOutputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type FilterOutputStream has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "OutputStream": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import BinaryIO",
+                                "translated_target_type": "BinaryIO",
+                                "reasoning": "The JAVA TYPE \"OutputStream\" is an abstract class representing an output stream of bytes. In Python, the equivalent type that maintains the same functionality is BinaryIO, which is a binary stream that can be used for reading or writing bytes. This is because BinaryIO, like OutputStream, can handle binary data (bytes) and is often used for input/output operations.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test07(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "169-181:test08": {
+                    "start": 169,
+                    "end": 181,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test08()  throws Throwable  {",
+                        "      StringWriter stringWriter0 = new StringWriter();",
+                        "      InMemoryPath<StringWriter, StringWriter> inMemoryPath0 = new InMemoryPath<StringWriter, StringWriter>(stringWriter0, stringWriter0);",
+                        "      DotExporter<StringWriter, StringWriter> dotExporter0 = new DotExporter<StringWriter, StringWriter>(inMemoryPath0, (String) null);",
+                        "      Float float0 = new Float((-1.0F));",
+                        "      Mapper<StringWriter, Float> mapper0 = (Mapper<StringWriter, Float>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(mapper0).map(any(java.io.StringWriter.class));",
+                        "      dotExporter0.withEdgeWeights(mapper0);",
+                        "      inMemoryPath0.addConnectionInHead(stringWriter0, stringWriter0, stringWriter0);",
+                        "      dotExporter0.to2(stringWriter0);",
+                        "      //  // Unstable assertion: assertEquals(\"Graph generated by Apache Commons Graph on Fri Feb 14 20:21:21 GMT 2014\\ngraph G {\\n  null  null  null -- null [weight=\\\"-1.0\\\"];\\n}\", stringWriter0.toString());",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "StringWriter",
+                        "InMemoryPath<StringWriter, StringWriter>",
+                        "DotExporter<StringWriter, StringWriter>",
+                        "String",
+                        "Float",
+                        "Mapper<StringWriter, Float>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "Object",
+                        "java.io.StringWriter",
+                        "java.io",
+                        "java",
+                        "io"
+                    ],
+                    "signature": "test08()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.io.StringWriter",
+                            "<init>()"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Float",
+                            "<init>(float)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any(java.lang.Class)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.Mapper",
+                            "30-39:Mapper",
+                            "38-38:map"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "148-151:withEdgeWeights"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "91-100:addConnectionInHead"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "StringWriter": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from io import StringIO",
+                                "translated_target_type": "StringIO",
+                                "reasoning": "The StringWriter class in Java is used to collect output in a string buffer, which can then be used to construct a string. In Python, the equivalent class is StringIO, which is a file-like object that reads and writes a string buffer. This allows for similar functionality to StringWriter in Java, making it the corresponding type in Python.",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<StringWriter, StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DotExporter<StringWriter, StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "String": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Optional, Any",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the messagePattern parameter, indicating that it expects a string value. Python's str type serves the same purpose, making it the corresponding equivalent type.",
+                                "prompt": ""
+                            },
+                            "Float": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "float",
+                                "reasoning": "The Java Float class is equivalent to the Python float type. In Python, float is a built-in type and does not require a separate class like Java's Float. The provided Java code can be translated to Python using the float type, and the append function can be implemented using the same logic, taking advantage of Python's dynamic typing and built-in support for float operations.",
+                                "prompt": ""
+                            },
+                            "Mapper<StringWriter, Float>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "java.io.StringWriter": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type java.io.StringWriter has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "java.io": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type java.io has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "java": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[List[int]]",
+                                "reasoning": "The given Java method returns an ArrayList of integer arrays. In Python, the equivalent type can be represented using the typing module's List type, which is a generic type that can be used to represent a list of any type. Since the method returns a list of integer lists, the equivalent Python type is List[List[int]].",
+                                "prompt": ""
+                            },
+                            "io": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type io has been translated to \"object\"",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test08(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "183-199:test09": {
+                    "start": 183,
+                    "end": 199,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test09()  throws Throwable  {",
+                        "      Monoid<StringWriter> monoid0 = (Monoid<StringWriter>) mock(Monoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(monoid0).identity();",
+                        "      Mapper<BigDecimal, StringWriter> mapper0 = (Mapper<BigDecimal, StringWriter>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      MutableSpanningTree<Comparable<StringWriter>, BigDecimal, StringWriter> mutableSpanningTree0 = new MutableSpanningTree<Comparable<StringWriter>, BigDecimal, StringWriter>(monoid0, mapper0);",
+                        "      Comparable<StringWriter> comparable0 = (Comparable<StringWriter>) mock(Comparable.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((String) null).when(comparable0).toString();",
+                        "      mutableSpanningTree0.addVertex(comparable0);",
+                        "      Writer writer0 = Writer.nullWriter();",
+                        "      DotExporter<Comparable<StringWriter>, BigDecimal> dotExporter0 = new DotExporter<Comparable<StringWriter>, BigDecimal>(mutableSpanningTree0, \"\");",
+                        "      Mapper<Comparable<StringWriter>, String> mapper1 = (Mapper<Comparable<StringWriter>, String>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(mapper1).map(any(java.lang.Comparable.class));",
+                        "      DotExporter<Comparable<StringWriter>, BigDecimal> dotExporter1 = dotExporter0.withVertexLabels(mapper1);",
+                        "      dotExporter0.to2(writer0);",
+                        "      assertSame(dotExporter0, dotExporter1);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Monoid<StringWriter>",
+                        "Monoid",
+                        "ViolatedAssumptionAnswer",
+                        "Object",
+                        "Mapper<BigDecimal, StringWriter>",
+                        "Mapper",
+                        "MutableSpanningTree<Comparable<StringWriter>, BigDecimal, StringWriter>",
+                        "Comparable<StringWriter>",
+                        "Comparable",
+                        "String",
+                        "Writer",
+                        "DotExporter<Comparable<StringWriter>, BigDecimal>",
+                        "Mapper<Comparable<StringWriter>, String>",
+                        "java.lang.Comparable",
+                        "java.lang",
+                        "java",
+                        "lang"
+                    ],
+                    "signature": "test09()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.weight.Monoid",
+                            "29-55:Monoid",
+                            "46-46:identity"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.MutableSpanningTree",
+                            "35-76:MutableSpanningTree",
+                            "52-57:MutableSpanningTree"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "toString()"
+                        ],
+                        [
+                            "library",
+                            "java.io.Writer",
+                            "nullWriter()"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any(java.lang.Class)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.Mapper",
+                            "30-39:Mapper",
+                            "38-38:map"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "153-156:withVertexLabels"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertSame(java.lang.Object,java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Monoid<StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Monoid",
+                                "reasoning": "Custom type Monoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Monoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Monoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "Mapper<BigDecimal, StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "MutableSpanningTree<Comparable<StringWriter>, BigDecimal, StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "MutableSpanningTree",
+                                "reasoning": "Custom type MutableSpanningTree is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Comparable<StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Comparable<StringWriter> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Comparable": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Comparable has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "String": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Optional, Any",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the messagePattern parameter, indicating that it expects a string value. Python's str type serves the same purpose, making it the corresponding equivalent type.",
+                                "prompt": ""
+                            },
+                            "Writer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from io import TextIOWrapper",
+                                "translated_target_type": "TextIOWrapper",
+                                "reasoning": "The Writer class in Java is an abstract class for writing to character streams. In Python, the equivalent type is TextIOWrapper, which is a class that provides a text interface to a buffered binary I/O object, allowing you to write to character streams. This class provides methods like write(), flush(), and close(), similar to the Writer class in Java.",
+                                "prompt": ""
+                            },
+                            "DotExporter<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Comparable<StringWriter>, String>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "java.lang.Comparable": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type java.lang.Comparable has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "java.lang": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type java.lang has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "java": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[List[int]]",
+                                "reasoning": "The given Java method returns an ArrayList of integer arrays. In Python, the equivalent type can be represented using the typing module's List type, which is a generic type that can be used to represent a list of any type. Since the method returns a list of integer lists, the equivalent Python type is List[List[int]].",
+                                "prompt": ""
+                            },
+                            "lang": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[List[int]]",
+                                "reasoning": "The given Java type is `lang` which is not explicitly defined in the provided context, but based on the Java code, it seems that the method `loadIntegers` returns an `ArrayList` of `int[]`. In Python, the equivalent type would be a list of lists of integers, which can be represented as `List[List[int]]`. This type maintains the same functionality as the Java `ArrayList` of `int[]`, where each inner list represents an array of integers.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test09(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "201-208:test10": {
+                    "start": 201,
+                    "end": 208,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test10()  throws Throwable  {",
+                        "      UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal> undirectedMutableGraph0 = new UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>();",
+                        "      DotExporter<Comparable<StringWriter>, BigDecimal> dotExporter0 = new DotExporter<Comparable<StringWriter>, BigDecimal>(undirectedMutableGraph0, \"N\");",
+                        "      MockFile mockFile0 = new MockFile(\"N\", \"N\");",
+                        "      dotExporter0.to0(mockFile0);",
+                        "      assertEquals(83L, mockFile0.length());",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>",
+                        "Comparable<StringWriter>",
+                        "DotExporter<Comparable<StringWriter>, BigDecimal>",
+                        "MockFile"
+                    ],
+                    "signature": "test10()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.export.DotExporter",
+                            "37-157:DotExporter",
+                            "57-60:DotExporter"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.mock.java.io.MockFile",
+                            "<init>(java.lang.String,java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.mock.java.io.MockFile",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertEquals(long,long)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Comparable<StringWriter>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Comparable<StringWriter> has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DotExporter<Comparable<StringWriter>, BigDecimal>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DotExporter",
+                                "reasoning": "Custom type DotExporter is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "MockFile": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type MockFile has been translated to \"object\"",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test10(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class AbstractExporter_ESTest(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "# No specific imports required for this translation",
+        "from io import StringIO",
+        "from io import TextIOWrapper",
+        "from typing import Any",
+        "from typing import BinaryIO",
+        "from typing import List",
+        "from typing import Optional, Any",
+        "import os",
+        "import pathlib",
+        "import pytest",
+        "import unittest"
+    ]
+}

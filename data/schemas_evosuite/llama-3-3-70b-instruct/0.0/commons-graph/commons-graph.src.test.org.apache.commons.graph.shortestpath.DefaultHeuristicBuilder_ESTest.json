@@ -1,0 +1,1837 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-graph/src/test/java/org/apache/commons/graph/shortestpath/DefaultHeuristicBuilder_ESTest.java",
+    "imports": {
+        "22-22:import org.junit.Test;": {
+            "start": 22,
+            "end": 22,
+            "body": "import org.junit.Test;"
+        },
+        "23-23:import static org.junit.Assert.*;": {
+            "start": 23,
+            "end": 23,
+            "body": "import static org.junit.Assert.*;"
+        },
+        "24-24:import static org.evosuite.shaded.org.mockito.Mockito.*;": {
+            "start": 24,
+            "end": 24,
+            "body": "import static org.evosuite.shaded.org.mockito.Mockito.*;"
+        },
+        "25-25:import static org.evosuite.runtime.EvoAssertions.*;": {
+            "start": 25,
+            "end": 25,
+            "body": "import static org.evosuite.runtime.EvoAssertions.*;"
+        },
+        "26-26:import org.apache.commons.graph.Mapper;": {
+            "start": 26,
+            "end": 26,
+            "body": "import org.apache.commons.graph.Mapper;"
+        },
+        "27-27:import org.apache.commons.graph.WeightedPath;": {
+            "start": 27,
+            "end": 27,
+            "body": "import org.apache.commons.graph.WeightedPath;"
+        },
+        "28-28:import org.apache.commons.graph.model.DirectedMutableGraph;": {
+            "start": 28,
+            "end": 28,
+            "body": "import org.apache.commons.graph.model.DirectedMutableGraph;"
+        },
+        "29-29:import org.apache.commons.graph.model.InMemoryPath;": {
+            "start": 29,
+            "end": 29,
+            "body": "import org.apache.commons.graph.model.InMemoryPath;"
+        },
+        "30-30:import org.apache.commons.graph.model.InMemoryWeightedPath;": {
+            "start": 30,
+            "end": 30,
+            "body": "import org.apache.commons.graph.model.InMemoryWeightedPath;"
+        },
+        "31-31:import org.apache.commons.graph.model.UndirectedMutableGraph;": {
+            "start": 31,
+            "end": 31,
+            "body": "import org.apache.commons.graph.model.UndirectedMutableGraph;"
+        },
+        "32-32:import org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder;": {
+            "start": 32,
+            "end": 32,
+            "body": "import org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder;"
+        },
+        "33-33:import org.apache.commons.graph.shortestpath.Heuristic;": {
+            "start": 33,
+            "end": 33,
+            "body": "import org.apache.commons.graph.shortestpath.Heuristic;"
+        },
+        "34-34:import org.apache.commons.graph.weight.OrderedMonoid;": {
+            "start": 34,
+            "end": 34,
+            "body": "import org.apache.commons.graph.weight.OrderedMonoid;"
+        },
+        "35-35:import org.apache.commons.graph.weight.primitive.IntegerWeightBaseOperations;": {
+            "start": 35,
+            "end": 35,
+            "body": "import org.apache.commons.graph.weight.primitive.IntegerWeightBaseOperations;"
+        },
+        "36-36:import org.evosuite.runtime.EvoRunner;": {
+            "start": 36,
+            "end": 36,
+            "body": "import org.evosuite.runtime.EvoRunner;"
+        },
+        "37-37:import org.evosuite.runtime.EvoRunnerParameters;": {
+            "start": 37,
+            "end": 37,
+            "body": "import org.evosuite.runtime.EvoRunnerParameters;"
+        },
+        "38-38:import org.evosuite.runtime.ViolatedAssumptionAnswer;": {
+            "start": 38,
+            "end": 38,
+            "body": "import org.evosuite.runtime.ViolatedAssumptionAnswer;"
+        },
+        "39-39:import org.junit.runner.RunWith;": {
+            "start": 39,
+            "end": 39,
+            "body": "import org.junit.runner.RunWith;"
+        }
+    },
+    "classes": {
+        "41-171:DefaultHeuristicBuilder_ESTest": {
+            "start": 41,
+            "end": 171,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@RunWith(EvoRunner.class)",
+                "@EvoRunnerParameters(mockJVMNonDeterminism = true, useVFS = true, useVNET = true, resetStaticState = true)",
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "44-65:test0": {
+                    "start": 44,
+                    "end": 65,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test0()  throws Throwable  {",
+                        "      UndirectedMutableGraph<Object, Integer> undirectedMutableGraph0 = new UndirectedMutableGraph<Object, Integer>();",
+                        "      Mapper<Integer, Object> mapper0 = (Mapper<Integer, Object>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((String) null).when(mapper0).toString();",
+                        "      OrderedMonoid<Object> orderedMonoid0 = (OrderedMonoid<Object>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(orderedMonoid0).identity();",
+                        "      DefaultHeuristicBuilder<Object, Integer, Object> defaultHeuristicBuilder0 = new DefaultHeuristicBuilder<Object, Integer, Object>(undirectedMutableGraph0, mapper0, mapper0, undirectedMutableGraph0, orderedMonoid0);",
+                        "      Heuristic<Object, Object> heuristic0 = (Heuristic<Object, Object>) mock(Heuristic.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(heuristic0).applyHeuristic(any() , any());",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultHeuristicBuilder0.withHeuristic(heuristic0);",
+                        "        fail(\"Expecting exception: RuntimeException\");",
+                        "      ",
+                        "      } catch(RuntimeException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.model.BaseGraph\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<Object, Integer>",
+                        "Mapper<Integer, Object>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "String",
+                        "OrderedMonoid<Object>",
+                        "OrderedMonoid",
+                        "Object",
+                        "DefaultHeuristicBuilder<Object, Integer, Object>",
+                        "Heuristic<Object, Object>",
+                        "Heuristic",
+                        "RuntimeException"
+                    ],
+                    "signature": "test0()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "toString()"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "47-58:DefaultHeuristicBuilder"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any()"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.Heuristic",
+                            "29-39:Heuristic",
+                            "38-38:applyHeuristic"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "61-114:withHeuristic"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<Object, Integer>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Integer, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "String": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Optional, Any",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the messagePattern parameter, indicating that it expects a string value. Python's str type serves the same purpose, making it the corresponding equivalent type.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "DefaultHeuristicBuilder<Object, Integer, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultHeuristicBuilder",
+                                "reasoning": "Custom type DefaultHeuristicBuilder is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Heuristic",
+                                "reasoning": "Custom type Heuristic is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Heuristic has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "RuntimeException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import os",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The RuntimeException in Java is used to throw exceptions that occur during the normal operation of the Java Virtual Machine. In Python, the equivalent type is RuntimeError, which is a built-in exception that is raised when an error occurs that doesn't fall into any other category. This is suitable for the given Java code where a RuntimeException is thrown when a FileNotFoundException occurs, indicating an unexpected error during the execution of the program. In Python, the FileNotFoundError is a subclass of OSError, and wrapping it in a RuntimeError achieves a similar effect as the Java code.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test0(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "67-84:test1": {
+                    "start": 67,
+                    "end": 84,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test1()  throws Throwable  {",
+                        "      UndirectedMutableGraph<Object, Integer> undirectedMutableGraph0 = new UndirectedMutableGraph<Object, Integer>();",
+                        "      Mapper<Integer, Integer> mapper0 = (Mapper<Integer, Integer>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      IntegerWeightBaseOperations integerWeightBaseOperations0 = new IntegerWeightBaseOperations();",
+                        "      DefaultHeuristicBuilder<Object, Integer, Integer> defaultHeuristicBuilder0 = new DefaultHeuristicBuilder<Object, Integer, Integer>(undirectedMutableGraph0, mapper0, undirectedMutableGraph0, mapper0, integerWeightBaseOperations0);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultHeuristicBuilder0.withHeuristic((Heuristic<Object, Integer>) null);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // A* algorithm can not be applied using a null heuristic",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<Object, Integer>",
+                        "Mapper<Integer, Integer>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "IntegerWeightBaseOperations",
+                        "DefaultHeuristicBuilder<Object, Integer, Integer>",
+                        "Heuristic<Object, Integer>",
+                        "NullPointerException"
+                    ],
+                    "signature": "test1()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "47-58:DefaultHeuristicBuilder"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "61-114:withHeuristic"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<Object, Integer>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Integer, Integer>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "IntegerWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerWeightBaseOperations",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "DefaultHeuristicBuilder<Object, Integer, Integer>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultHeuristicBuilder",
+                                "reasoning": "Custom type DefaultHeuristicBuilder is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic<Object, Integer>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Heuristic",
+                                "reasoning": "Custom type Heuristic is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test1(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "86-108:test2": {
+                    "start": 86,
+                    "end": 108,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test2()  throws Throwable  {",
+                        "      Object object0 = new Object();",
+                        "      InMemoryPath<Object, Heuristic<Integer, Object>> inMemoryPath0 = new InMemoryPath<Object, Heuristic<Integer, Object>>(object0, object0);",
+                        "      Mapper<Heuristic<Integer, Object>, Heuristic<Object, Integer>> mapper0 = (Mapper<Heuristic<Integer, Object>, Heuristic<Object, Integer>>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      Object object1 = new Object();",
+                        "      OrderedMonoid<Heuristic<Object, Integer>> orderedMonoid0 = (OrderedMonoid<Heuristic<Object, Integer>>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(orderedMonoid0).identity();",
+                        "      DefaultHeuristicBuilder<Object, Heuristic<Integer, Object>, Heuristic<Object, Integer>> defaultHeuristicBuilder0 = new DefaultHeuristicBuilder<Object, Heuristic<Integer, Object>, Heuristic<Object, Integer>>(inMemoryPath0, mapper0, object1, inMemoryPath0, orderedMonoid0);",
+                        "      Heuristic<Object, Heuristic<Object, Integer>> heuristic0 = (Heuristic<Object, Heuristic<Object, Integer>>) mock(Heuristic.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(heuristic0).applyHeuristic(any() , any());",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultHeuristicBuilder0.withHeuristic(heuristic0);",
+                        "        fail(\"Expecting exception: IllegalArgumentException\");",
+                        "      ",
+                        "      } catch(IllegalArgumentException e) {",
+                        "         //",
+                        "         // Impossible to get the degree of input vertex; java.lang.Object@67c32512 not contained in this path",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Object",
+                        "InMemoryPath<Object, Heuristic<Integer, Object>>",
+                        "Heuristic<Integer, Object>",
+                        "Mapper<Heuristic<Integer, Object>, Heuristic<Object, Integer>>",
+                        "Heuristic<Object, Integer>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "OrderedMonoid<Heuristic<Object, Integer>>",
+                        "OrderedMonoid",
+                        "DefaultHeuristicBuilder<Object, Heuristic<Integer, Object>, Heuristic<Object, Integer>>",
+                        "Heuristic<Object, Heuristic<Object, Integer>>",
+                        "Heuristic",
+                        "IllegalArgumentException"
+                    ],
+                    "signature": "test2()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "47-58:DefaultHeuristicBuilder"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any()"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.Heuristic",
+                            "29-39:Heuristic",
+                            "38-38:applyHeuristic"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "61-114:withHeuristic"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<Object, Heuristic<Integer, Object>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic<Integer, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Heuristic",
+                                "reasoning": "Custom type Heuristic is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Heuristic<Integer, Object>, Heuristic<Object, Integer>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic<Object, Integer>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Heuristic",
+                                "reasoning": "Custom type Heuristic is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<Heuristic<Object, Integer>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultHeuristicBuilder<Object, Heuristic<Integer, Object>, Heuristic<Object, Integer>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultHeuristicBuilder",
+                                "reasoning": "Custom type DefaultHeuristicBuilder is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic<Object, Heuristic<Object, Integer>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Heuristic",
+                                "reasoning": "Custom type Heuristic is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Heuristic has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "IllegalArgumentException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "ValueError",
+                                "reasoning": "The IllegalArgumentException in Java is used to indicate that a method has been passed an illegal or inappropriate argument. In Python, the equivalent exception is ValueError, which is raised when a function or operation receives an argument with an incorrect value, such as an invalid input. This aligns with the context of the provided Java code, where an IllegalArgumentException is thrown when the input GameResult is not accepted.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test2(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "110-133:test3": {
+                    "start": 110,
+                    "end": 133,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test3()  throws Throwable  {",
+                        "      DirectedMutableGraph<Object, Object> directedMutableGraph0 = new DirectedMutableGraph<Object, Object>();",
+                        "      Mapper<Object, Object> mapper0 = (Mapper<Object, Object>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      Object object0 = new Object();",
+                        "      directedMutableGraph0.addVertex(object0);",
+                        "      OrderedMonoid<Object> orderedMonoid0 = (OrderedMonoid<Object>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(object0).when(orderedMonoid0).identity();",
+                        "      directedMutableGraph0.addEdge(object0, object0, object0);",
+                        "      DefaultHeuristicBuilder<Object, Object, Object> defaultHeuristicBuilder0 = new DefaultHeuristicBuilder<Object, Object, Object>(directedMutableGraph0, mapper0, object0, directedMutableGraph0, orderedMonoid0);",
+                        "      Heuristic<Object, Object> heuristic0 = (Heuristic<Object, Object>) mock(Heuristic.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(heuristic0).applyHeuristic(any() , any());",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultHeuristicBuilder0.withHeuristic(heuristic0);",
+                        "        fail(\"Expecting exception: RuntimeException\");",
+                        "      ",
+                        "      } catch(RuntimeException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<Object, Object>",
+                        "Mapper<Object, Object>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "Object",
+                        "OrderedMonoid<Object>",
+                        "OrderedMonoid",
+                        "DefaultHeuristicBuilder<Object, Object, Object>",
+                        "Heuristic<Object, Object>",
+                        "Heuristic",
+                        "RuntimeException"
+                    ],
+                    "signature": "test3()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "47-58:DefaultHeuristicBuilder"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any()"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.Heuristic",
+                            "29-39:Heuristic",
+                            "38-38:applyHeuristic"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "61-114:withHeuristic"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultHeuristicBuilder<Object, Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultHeuristicBuilder",
+                                "reasoning": "Custom type DefaultHeuristicBuilder is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Heuristic",
+                                "reasoning": "Custom type Heuristic is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Heuristic has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "RuntimeException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import os",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The RuntimeException in Java is used to throw exceptions that occur during the normal operation of the Java Virtual Machine. In Python, the equivalent type is RuntimeError, which is a built-in exception that is raised when an error occurs that doesn't fall into any other category. This is suitable for the given Java code where a RuntimeException is thrown when a FileNotFoundException occurs, indicating an unexpected error during the execution of the program. In Python, the FileNotFoundError is a subclass of OSError, and wrapping it in a RuntimeError achieves a similar effect as the Java code.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test3(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "135-157:test4": {
+                    "start": 135,
+                    "end": 157,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test4()  throws Throwable  {",
+                        "      Integer integer0 = new Integer(3);",
+                        "      IntegerWeightBaseOperations integerWeightBaseOperations0 = new IntegerWeightBaseOperations();",
+                        "      Mapper<Heuristic<Integer, Integer>, Integer> mapper0 = (Mapper<Heuristic<Integer, Integer>, Integer>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      InMemoryWeightedPath<Integer, Heuristic<Integer, Integer>, Integer> inMemoryWeightedPath0 = new InMemoryWeightedPath<Integer, Heuristic<Integer, Integer>, Integer>(integer0, integer0, integerWeightBaseOperations0, mapper0);",
+                        "      Mapper<Heuristic<Integer, Integer>, Integer> mapper1 = (Mapper<Heuristic<Integer, Integer>, Integer>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      Integer integer1 = new Integer(0);",
+                        "      DefaultHeuristicBuilder<Integer, Heuristic<Integer, Integer>, Integer> defaultHeuristicBuilder0 = new DefaultHeuristicBuilder<Integer, Heuristic<Integer, Integer>, Integer>(inMemoryWeightedPath0, mapper1, integer0, integer1, integerWeightBaseOperations0);",
+                        "      Heuristic<Integer, Integer> heuristic0 = (Heuristic<Integer, Integer>) mock(Heuristic.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(heuristic0).applyHeuristic(anyInt() , anyInt());",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultHeuristicBuilder0.withHeuristic(heuristic0);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Integer",
+                        "IntegerWeightBaseOperations",
+                        "Mapper<Heuristic<Integer, Integer>, Integer>",
+                        "Heuristic<Integer, Integer>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "InMemoryWeightedPath<Integer, Heuristic<Integer, Integer>, Integer>",
+                        "DefaultHeuristicBuilder<Integer, Heuristic<Integer, Integer>, Integer>",
+                        "Heuristic",
+                        "Object",
+                        "NullPointerException"
+                    ],
+                    "signature": "test4()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Integer",
+                            "<init>(int)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryWeightedPath",
+                            "38-131:InMemoryWeightedPath",
+                            "57-64:InMemoryWeightedPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "47-58:DefaultHeuristicBuilder"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "anyInt()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Integer",
+                            "valueOf(int)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.Heuristic",
+                            "29-39:Heuristic",
+                            "38-38:applyHeuristic"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "61-114:withHeuristic"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Integer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import TypeAlias",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"Integer\" is a wrapper class for the primitive type \"int\". In Python, the equivalent type is the built-in \"int\" type, which can be used directly without the need for a wrapper class. This is because Python's \"int\" type is already an object and can be used in the same way as Java's \"Integer\" class. Therefore, the translation of Java's \"Integer\" type to Python is simply \"int\".",
+                                "prompt": ""
+                            },
+                            "IntegerWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerWeightBaseOperations",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Mapper<Heuristic<Integer, Integer>, Integer>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic<Integer, Integer>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Heuristic",
+                                "reasoning": "Custom type Heuristic is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryWeightedPath<Integer, Heuristic<Integer, Integer>, Integer>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryWeightedPath",
+                                "reasoning": "Custom type InMemoryWeightedPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultHeuristicBuilder<Integer, Heuristic<Integer, Integer>, Integer>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultHeuristicBuilder",
+                                "reasoning": "Custom type DefaultHeuristicBuilder is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Heuristic has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test4(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "159-170:test5": {
+                    "start": 159,
+                    "end": 170,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test5()  throws Throwable  {",
+                        "      DirectedMutableGraph<Object, Object> directedMutableGraph0 = new DirectedMutableGraph<Object, Object>();",
+                        "      Mapper<Object, Object> mapper0 = (Mapper<Object, Object>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      OrderedMonoid<Object> orderedMonoid0 = (OrderedMonoid<Object>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null, (Object) null).when(orderedMonoid0).identity();",
+                        "      DefaultHeuristicBuilder<Object, Object, Object> defaultHeuristicBuilder0 = new DefaultHeuristicBuilder<Object, Object, Object>(directedMutableGraph0, mapper0, directedMutableGraph0, directedMutableGraph0, orderedMonoid0);",
+                        "      Heuristic<Object, Object> heuristic0 = (Heuristic<Object, Object>) mock(Heuristic.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(heuristic0).applyHeuristic(any() , any());",
+                        "      WeightedPath<Object, Object, Object> weightedPath0 = defaultHeuristicBuilder0.withHeuristic(heuristic0);",
+                        "      assertNotNull(weightedPath0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<Object, Object>",
+                        "Mapper<Object, Object>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "OrderedMonoid<Object>",
+                        "OrderedMonoid",
+                        "Object",
+                        "DefaultHeuristicBuilder<Object, Object, Object>",
+                        "Heuristic<Object, Object>",
+                        "Heuristic",
+                        "WeightedPath<Object, Object, Object>"
+                    ],
+                    "signature": "test5()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object,java.lang.Object[])"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "47-58:DefaultHeuristicBuilder"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "any()"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.Heuristic",
+                            "29-39:Heuristic",
+                            "38-38:applyHeuristic"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultHeuristicBuilder",
+                            "35-115:DefaultHeuristicBuilder",
+                            "61-114:withHeuristic"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertNotNull(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "DefaultHeuristicBuilder<Object, Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultHeuristicBuilder",
+                                "reasoning": "Custom type DefaultHeuristicBuilder is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Heuristic",
+                                "reasoning": "Custom type Heuristic is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Heuristic": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Heuristic has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "WeightedPath<Object, Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "WeightedPath",
+                                "reasoning": "Custom type WeightedPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test5(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class DefaultHeuristicBuilder_ESTest(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "# No specific imports required for this translation",
+        "from typing import Any",
+        "from typing import Optional, Any",
+        "from typing import TypeAlias",
+        "import os",
+        "import pytest",
+        "import unittest"
+    ]
+}

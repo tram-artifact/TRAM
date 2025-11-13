@@ -1,0 +1,343 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/jansi/src/test/java/org/fusesource/jansi/AnsiMain_ESTest.java",
+    "imports": {
+        "18-18:import java.util.concurrent.Future;": {
+            "start": 18,
+            "end": 18,
+            "body": "import java.util.concurrent.Future;"
+        },
+        "19-19:import java.util.concurrent.TimeUnit;": {
+            "start": 19,
+            "end": 19,
+            "body": "import java.util.concurrent.TimeUnit;"
+        },
+        "21-21:import org.evosuite.runtime.EvoRunner;": {
+            "start": 21,
+            "end": 21,
+            "body": "import org.evosuite.runtime.EvoRunner;"
+        },
+        "22-22:import org.evosuite.runtime.EvoRunnerParameters;": {
+            "start": 22,
+            "end": 22,
+            "body": "import org.evosuite.runtime.EvoRunnerParameters;"
+        },
+        "23-23:import org.junit.Test;": {
+            "start": 23,
+            "end": 23,
+            "body": "import org.junit.Test;"
+        },
+        "24-24:import org.junit.runner.RunWith;": {
+            "start": 24,
+            "end": 24,
+            "body": "import org.junit.runner.RunWith;"
+        },
+        "26-26:import static org.evosuite.runtime.EvoAssertions.*;": {
+            "start": 26,
+            "end": 26,
+            "body": "import static org.evosuite.runtime.EvoAssertions.*;"
+        },
+        "27-27:import static org.junit.Assert.*;": {
+            "start": 27,
+            "end": 27,
+            "body": "import static org.junit.Assert.*;"
+        }
+    },
+    "classes": {
+        "29-68:AnsiMain_ESTest": {
+            "start": 29,
+            "end": 68,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@RunWith(EvoRunner.class)",
+                "@EvoRunnerParameters(\n        mockJVMNonDeterminism = true,\n        useVFS = true,\n        useVNET = true,\n        resetStaticState = true,\n        separateClassLoader = true)",
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "38-62:test0": {
+                    "start": 38,
+                    "end": 62,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "    public void test0() throws Throwable {",
+                        "        Future<?> future = executor.submit(new Runnable() {",
+                        "            @Override",
+                        "            public void run() {",
+                        "                try {",
+                        "                    String[] stringArray0 = new String[7];",
+                        "                    // Undeclared exception!",
+                        "                    try {",
+                        "                        AnsiMain.main(stringArray0);",
+                        "                        fail(\"Expecting exception: NoClassDefFoundError\");",
+                        "",
+                        "                    } catch (NoClassDefFoundError e) {",
+                        "                        //",
+                        "                        // Could not initialize class org.fusesource.jansi.internal.CLibrary$WinSize",
+                        "                        //",
+                        "                        verifyException(\"org.fusesource.jansi.AnsiMain\", e);",
+                        "                    }",
+                        "                } catch (Throwable t) {",
+                        "                    // Need to catch declared exceptions",
+                        "                }",
+                        "            }",
+                        "        });",
+                        "        future.get(4000, TimeUnit.MILLISECONDS);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Future<?>",
+                        "Runnable",
+                        "void",
+                        "String[]",
+                        "String",
+                        "NoClassDefFoundError",
+                        "Throwable"
+                    ],
+                    "signature": "test0()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.concurrent.ExecutorService",
+                            "submit(java.lang.Runnable)"
+                        ],
+                        [
+                            "library",
+                            "java.util.concurrent.Future",
+                            "get(long,java.util.concurrent.TimeUnit)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the absence of a return value. In Python, there is no explicit \"void\" type, but the equivalent is to use \"None\" as the return type, which indicates that a function does not return any value.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Future<?>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from concurrent.futures import Future",
+                                "translated_target_type": "Future",
+                                "reasoning": "The Java type `Future<?>` represents the result of an asynchronous computation. In Python, the `concurrent.futures` module provides a similar concept with the `Future` class. The `Future` class in Python represents the result of an asynchronous operation, and it can be used in a similar way to the Java `Future<?>` type. The `?` wildcard in Java is used to indicate that the `Future` can hold any type of result, which is equivalent to the Python `Future` class without any specific type annotation. Therefore, the equivalent Python type for `Future<?>` is simply `Future`.",
+                                "prompt": ""
+                            },
+                            "Runnable": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Callable",
+                                "translated_target_type": "Callable[[], None]",
+                                "reasoning": "The JAVA TYPE \"Runnable\" represents an operation that does not return a result, which can be translated to a Python callable that takes no arguments and returns None. This is equivalent to the type hint \"Callable[[], None]\" in Python, where \"[]\" denotes no arguments and \"None\" denotes the return type.",
+                                "prompt": ""
+                            },
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the absence of a return value. In Python, there is no explicit \"void\" type, but the equivalent is to use \"None\" as the return type, which indicates that a function does not return any value.",
+                                "prompt": ""
+                            },
+                            "String[]": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "list[str]",
+                                "reasoning": "The given Java type is `String[]`, which represents an array of strings. In Python, the equivalent type that maintains the same functionality is `list[str]`, which represents a list of strings. This is because Python's lists are more flexible and powerful than Java's arrays, and can be used to store collections of objects of any type, including strings. The `list[str]` type hint indicates that the list contains only strings, which is equivalent to the Java `String[]` type.",
+                                "prompt": ""
+                            },
+                            "String": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import ctypes",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the Python str type. In the given Java code, the ttyname function returns a String, so the equivalent Python type would be str. The ctypes import is not directly related to the type translation but could be used if implementing a similar native function in Python using ctypes.",
+                                "prompt": ""
+                            },
+                            "NoClassDefFoundError": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type NoClassDefFoundError has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Throwable": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import sys",
+                                "translated_target_type": "BaseException",
+                                "reasoning": "The Throwable class in Java is the superclass of all errors and exceptions. In Python, the equivalent class is the BaseException class, which is the base class for all exceptions, including system-exiting exceptions like SystemExit and KeyboardInterrupt, as well as the Exception class. This makes BaseException the most suitable equivalent type for Throwable in Java, as it encompasses all types of exceptions that can be thrown or caught.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test0(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "64-67:test1": {
+                    "start": 64,
+                    "end": 67,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "    public void test1() throws Throwable {",
+                        "        AnsiMain ansiMain0 = new AnsiMain();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "AnsiMain"
+                    ],
+                    "signature": "test1()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the absence of a return value. In Python, there is no explicit \"void\" type, but the equivalent is to use \"None\" as the return type, which indicates that a function does not return any value.",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "AnsiMain": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "AnsiMain",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test1(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class AnsiMain_ESTest(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from concurrent.futures import Future",
+        "from typing import Callable",
+        "import ctypes",
+        "import pytest",
+        "import sys",
+        "import unittest"
+    ]
+}

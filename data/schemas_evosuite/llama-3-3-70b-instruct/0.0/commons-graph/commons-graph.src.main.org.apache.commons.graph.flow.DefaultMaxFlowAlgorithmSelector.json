@@ -1,0 +1,1524 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-graph/src/main/java/org/apache/commons/graph/flow/DefaultMaxFlowAlgorithmSelector.java",
+    "imports": {
+        "22-22:import static org.apache.commons.graph.CommonsGraph.newDirectedMutableGraph;": {
+            "start": 22,
+            "end": 22,
+            "body": "import static org.apache.commons.graph.CommonsGraph.newDirectedMutableGraph;"
+        },
+        "23-23:import static org.apache.commons.graph.CommonsGraph.visit;": {
+            "start": 23,
+            "end": 23,
+            "body": "import static org.apache.commons.graph.CommonsGraph.visit;"
+        },
+        "24-24:import static org.apache.commons.graph.utils.Assertions.checkNotNull;": {
+            "start": 24,
+            "end": 24,
+            "body": "import static org.apache.commons.graph.utils.Assertions.checkNotNull;"
+        },
+        "26-26:import org.apache.commons.graph.DirectedGraph;": {
+            "start": 26,
+            "end": 26,
+            "body": "import org.apache.commons.graph.DirectedGraph;"
+        },
+        "27-27:import org.apache.commons.graph.Mapper;": {
+            "start": 27,
+            "end": 27,
+            "body": "import org.apache.commons.graph.Mapper;"
+        },
+        "28-28:import org.apache.commons.graph.VertexPair;": {
+            "start": 28,
+            "end": 28,
+            "body": "import org.apache.commons.graph.VertexPair;"
+        },
+        "29-29:import org.apache.commons.graph.builder.AbstractGraphConnection;": {
+            "start": 29,
+            "end": 29,
+            "body": "import org.apache.commons.graph.builder.AbstractGraphConnection;"
+        },
+        "30-30:import org.apache.commons.graph.weight.OrderedMonoid;": {
+            "start": 30,
+            "end": 30,
+            "body": "import org.apache.commons.graph.weight.OrderedMonoid;"
+        }
+    },
+    "classes": {
+        "39-176:DefaultMaxFlowAlgorithmSelector": {
+            "start": 39,
+            "end": 176,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "final"
+            ],
+            "nested_inside": "",
+            "nests": [
+                "42-57:EdgeWrapper",
+                "59-78:MapperWrapper"
+            ],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "88-94:DefaultMaxFlowAlgorithmSelector": {
+                    "start": 88,
+                    "end": 94,
+                    "body": [
+                        "public DefaultMaxFlowAlgorithmSelector(",
+                        "            DirectedGraph<V, WE> graph, Mapper<WE, W> weightedEdges, V source, V target) {",
+                        "        this.graph = graph;",
+                        "        this.weightedEdges = weightedEdges;",
+                        "        this.source = source;",
+                        "        this.target = target;",
+                        "    }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "DefaultMaxFlowAlgorithmSelector( DirectedGraph<V, WE> graph,  Mapper<WE, W> weightedEdges,  V source,  V target)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "DirectedGraph<V, WE>",
+                            "name": "graph"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "Mapper<WE, W>",
+                            "name": "weightedEdges"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "V",
+                            "name": "source"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "V",
+                            "name": "target"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {
+                            "|DirectedGraph<V, WE>|graph": {
+                                "identifier": "|DirectedGraph<V, WE>|graph",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:33:39",
+                                "source_type": "DirectedGraph<V, WE>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nDirectedGraph[V, WE]\n```\n\nREASONING:\nThe Java type `DirectedGraph<V, WE>` can be directly translated to Python using the same syntax, assuming `V` and `WE` are defined as type variables. In Python, we can use type variables to represent generic types, similar to Java. The `DirectedGraph` type in Python would have the same structure and type parameters as the Java version, maintaining the same functionality and type safety.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('V'), TypeVar('WE')]",
+                                "reasoning": "The DirectedGraph in Java is a generic class with two type parameters V and WE. In Python, we can represent this using the Generic type from the typing module and TypeVar to define the type variables V and WE. This translation maintains the same functionality as the Java type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nDirectedGraph<V, WE>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public DefaultMaxFlowAlgorithmSelector(\n            DirectedGraph<V, WE> graph, Mapper<WE, W> weightedEdges, V source, V target) {\n        this.graph = graph;\n        this.weightedEdges = weightedEdges;\n        this.source = source;\n        this.target = target;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|Mapper<WE, W>|weightedEdges": {
+                                "identifier": "|Mapper<WE, W>|weightedEdges",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:33:45",
+                                "source_type": "Mapper<WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Callable\n```\n\nPYTHON TRANSLATION:\n```\nCallable[[TypeVar('WE')], TypeVar('W')]\n```\n\nREASONING:\nThe Java type `Mapper<WE, W>` represents a function that maps an object of type `WE` to an object of type `W`. In Python, this can be achieved using the `Callable` type from the `typing` module, which represents a callable function. The `Callable[[TypeVar('WE')], TypeVar('W')]` type indicates a function that takes one argument of type `WE` and returns a value of type `W`, where `WE` and `W` are type variables. This is equivalent to the Java `Mapper` interface.",
+                                "imports": "from typing import TypeVar, Callable",
+                                "translated_target_type": "Callable[[TypeVar('WE')], TypeVar('W')]",
+                                "reasoning": "The Java type `Mapper<WE, W>` represents a function that maps an object of type `WE` to an object of type `W`. In Python, this can be achieved using the `Callable` type from the `typing` module, which represents a callable function. The `Callable[[TypeVar('WE')], TypeVar('W')]` type indicates a function that takes one argument of type `WE` and returns a value of type `W`, where `WE` and `W` are type variables. This is equivalent to the Java `Mapper` interface.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMapper<WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public DefaultMaxFlowAlgorithmSelector(\n            DirectedGraph<V, WE> graph, Mapper<WE, W> weightedEdges, V source, V target) {\n        this.graph = graph;\n        this.weightedEdges = weightedEdges;\n        this.source = source;\n        this.target = target;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'WE' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|V|source": {
+                                "identifier": "|V|source",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:33:53",
+                                "source_type": "V",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('V')\n```\n\nREASONING:\nThe Java type 'V' is a type variable, which can be translated to Python using the TypeVar function from the typing module. The TypeVar function creates a type variable that can be used as a generic type in Python. The 'V' passed to TypeVar is the name given to the type variable, indicating it can be any type. This translation maintains the same functionality as the Java type 'V'.",
+                                "imports": "from typing import TypeVar, Iterable",
+                                "translated_target_type": "Iterable[TypeVar('V')]",
+                                "reasoning": "The Java type 'V' is a type variable, which needs to be defined in Python using 'TypeVar'. To correctly translate the Java type 'V' to Python, we should define it as a 'TypeVar' and use it in the 'Iterable' type. This ensures that the Python translation maintains the same functionality as the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nV\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public DefaultMaxFlowAlgorithmSelector(\n            DirectedGraph<V, WE> graph, Mapper<WE, W> weightedEdges, V source, V target) {\n        this.graph = graph;\n        this.weightedEdges = weightedEdges;\n        this.source = source;\n        this.target = target;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('V') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|V|target": {
+                                "identifier": "|V|target",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:33:59",
+                                "source_type": "V",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('V')\n```\n\nREASONING:\nThe Java type 'V' is a type variable, which can be translated to Python using the TypeVar function from the typing module. The TypeVar function creates a type variable that can be used to represent a generic type in Python. The 'V' passed to TypeVar is the name given to the type variable, indicating that it can be any type. This translation maintains the same functionality as the Java type 'V'.",
+                                "imports": "from typing import TypeVar, Iterable",
+                                "translated_target_type": "Iterable[TypeVar('V')]",
+                                "reasoning": "The Java type 'V' is a type variable, which needs to be defined in Python using 'TypeVar'. To correctly translate the Java type 'V' to Python, we should define it as a 'TypeVar' and use it in the 'Iterable' type. This ensures that the Python translation maintains the same functionality as the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nV\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public DefaultMaxFlowAlgorithmSelector(\n            DirectedGraph<V, WE> graph, Mapper<WE, W> weightedEdges, V source, V target) {\n        this.graph = graph;\n        this.weightedEdges = weightedEdges;\n        this.source = source;\n        this.target = target;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('V') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self, graph: Generic[TypeVar('V'), TypeVar('WE')], weightedEdges: Callable[[TypeVar('WE')], TypeVar('W')], source: Iterable[TypeVar('V')], target: Iterable[TypeVar('V')]) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "97-122:applyingEdmondsKarp": {
+                    "start": 97,
+                    "end": 122,
+                    "body": [
+                        "public <WO extends OrderedMonoid<W>> W applyingEdmondsKarp(WO weightOperations) {",
+                        "        final WO checkedWeightOperations =",
+                        "                checkNotNull(",
+                        "                        weightOperations,",
+                        "                        \"Weight operations can not be null to find the max flow in the graph\");",
+                        "",
+                        "        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =",
+                        "                newFlowNetwok(graph, checkedWeightOperations);",
+                        "",
+                        "        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =",
+                        "                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(",
+                        "                        flowNetwork,",
+                        "                        source,",
+                        "                        target,",
+                        "                        checkedWeightOperations,",
+                        "                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));",
+                        "",
+                        "        visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);",
+                        "",
+                        "        while (flowNetworkHandler.hasAugmentingPath()) {",
+                        "            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();",
+                        "            visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);",
+                        "        }",
+                        "",
+                        "        return flowNetworkHandler.onCompleted();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "<WO extends OrderedMonoid<W>>",
+                        "W"
+                    ],
+                    "body_types": [
+                        "WO",
+                        "DirectedGraph<V, EdgeWrapper<WE>>",
+                        "EdgeWrapper<WE>",
+                        "FlowNetworkHandler<V, EdgeWrapper<WE>, W>",
+                        "MapperWrapper<WE, W, WO>"
+                    ],
+                    "signature": "applyingEdmondsKarp( WO weightOperations)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "WO",
+                            "name": "weightOperations"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "<WO extends OrderedMonoid<W>>": {
+                                "identifier": "<WO extends OrderedMonoid<W>>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 17:34:07",
+                                "source_type": "<WO extends OrderedMonoid<W>>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WO', bound='OrderedMonoid')\n```\n\nREASONING:\nThe Java type `<WO extends OrderedMonoid<W>>` is a bounded type parameter, where `WO` is a type that extends `OrderedMonoid<W>`. In Python, this can be translated to a `TypeVar` with a bound. The `TypeVar` function takes two arguments: the name of the type variable and the bound. The bound is specified using the `bound` parameter, which in this case is `'OrderedMonoid'`. This indicates that the type variable `WO` can be any type that is a subclass of `OrderedMonoid`.",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Generic type <WO extends OrderedMonoid<W>> is a pattern which is translated to an object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\n<WO extends OrderedMonoid<W>>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingEdmondsKarp(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "W": {
+                                "identifier": "W",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 17:34:15",
+                                "source_type": "W",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nW = TypeVar('W')\n```\n\nREASONING:\nThe Java type 'W' is a type parameter, and in Python, we can achieve similar functionality using the TypeVar function from the typing module. By assigning the result of TypeVar('W') to 'W', we create a type variable named 'W' that can be used to represent the same concept in Python, which should resolve the error caused by the previous translation.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "float",
+                                "reasoning": "The given Java type is 'W' and the Java code snippet shows a method 'getWeight()' that returns this type. Based on the method name 'getWeight()', it can be inferred that 'W' represents a weight, which is typically a numeric value. In Python, the equivalent type for representing a weight would be a floating-point number, which is denoted by 'float'. This is because weights can have decimal values, and 'float' can accurately represent such values.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nW\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingEdmondsKarp(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('W') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "WO": {
+                                "identifier": "WO",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:34:28",
+                                "source_type": "WO",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WO', bound='OrderedMonoid')\n```\n\nREASONING:\nThe Java type `WO` is a type parameter that extends `OrderedMonoid<W>`. In Python, this can be translated to a `TypeVar` with a bound of `OrderedMonoid`. The `TypeVar` function is used to create a type variable, and the `bound` parameter specifies the upper bound of the type variable.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given Java type \"WO\" is not a standard Java type and seems to be a custom class. Without more context about the \"WO\" class, the most equivalent type in Python would be \"object\", which is the base class for all objects in Python. This translation assumes that \"WO\" is a custom class and not a specific type like integer or string. In a real-world scenario, you would need to know the actual class or type that \"WO\" represents to provide a more accurate translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWO\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingEdmondsKarp(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "DirectedGraph<V, EdgeWrapper<WE>>": {
+                                "identifier": "DirectedGraph<V, EdgeWrapper<WE>>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:34:40",
+                                "source_type": "DirectedGraph<V, EdgeWrapper<WE>>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```python\nGeneric[TypeVar('V'), Generic[TypeVar('WE')]]\n```\n\nREASONING:\nThe Java type `DirectedGraph<V, EdgeWrapper<WE>>` can be translated into Python using the `Generic` and `TypeVar` classes from the `typing` module. `V` and `WE` are type variables in Java, which can be represented as `TypeVar('V')` and `TypeVar('WE')` in Python. The `EdgeWrapper<WE>` type can be translated as `Generic[TypeVar('WE')]`. Therefore, the equivalent Python type is `Generic[TypeVar('V'), Generic[TypeVar('WE')]]`.",
+                                "imports": "",
+                                "translated_target_type": "DirectedGraph",
+                                "reasoning": "Custom type DirectedGraph is an application-level type which does not require any translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nDirectedGraph<V, EdgeWrapper<WE>>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingEdmondsKarp(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "EdgeWrapper<WE>": {
+                                "identifier": "EdgeWrapper<WE>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:34:47",
+                                "source_type": "EdgeWrapper<WE>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```python\nGeneric[TypeVar('WE')]\n```\n\nREASONING:\nThe Java type `EdgeWrapper<WE>` is a generic class with a type parameter `WE`. In Python, we can represent this using the `Generic` class from the `typing` module and a `TypeVar` to represent the type parameter `WE`. This provides a way to define a generic type in Python that is equivalent to the Java type.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('WE')]",
+                                "reasoning": "The Java type `EdgeWrapper<WE>` is a generic class with a type parameter `WE`. In Python, we can represent this using the `Generic` class from the `typing` module and a `TypeVar` to represent the type parameter `WE`. This provides a way to define a generic type in Python that is equivalent to the Java type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nEdgeWrapper<WE>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingEdmondsKarp(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "FlowNetworkHandler<V, EdgeWrapper<WE>, W>": {
+                                "identifier": "FlowNetworkHandler<V, EdgeWrapper<WE>, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:34:55",
+                                "source_type": "FlowNetworkHandler<V, EdgeWrapper<WE>, W>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```python\nGeneric[TypeVar('V'), TypeVar('WE'), TypeVar('W')]\n```\n\nREASONING:\nThe Java type `FlowNetworkHandler<V, EdgeWrapper<WE>, W>` is a generic class with three type parameters. In Python, we can use the `TypeVar` function to create type variables and the `Generic` class to define a generic type. The `EdgeWrapper<WE>` is not directly translated as it's assumed to be a separate class, but for the purpose of type translation, we consider it as a type variable `TypeVar('WE')`.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('V'), TypeVar('WE'), TypeVar('W')]",
+                                "reasoning": "The Java type `FlowNetworkHandler<V, EdgeWrapper<WE>, W>` is a generic class with three type parameters. In Python, we can use the `TypeVar` function to create type variables and the `Generic` class to define a generic type. The `EdgeWrapper<WE>` is not directly translated as it's assumed to be a separate class, but for the purpose of type translation, we consider it as a type variable `TypeVar('WE')`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nFlowNetworkHandler<V, EdgeWrapper<WE>, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingEdmondsKarp(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "MapperWrapper<WE, W, WO>": {
+                                "identifier": "MapperWrapper<WE, W, WO>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:35:02",
+                                "source_type": "MapperWrapper<WE, W, WO>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric[TypeVar('WE'), TypeVar('W'), TypeVar('WO')]\n```\n\nREASONING:\nThe Java type `MapperWrapper<WE, W, WO>` is a generic class with three type parameters. In Python, we can represent this using the `Generic` class from the `typing` module, along with `TypeVar` to define the type variables `WE`, `W`, and `WO`. This translation maintains the same functionality as the original Java type.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('WE'), TypeVar('W'), TypeVar('WO')]",
+                                "reasoning": "The Java type `MapperWrapper<WE, W, WO>` is a generic class with three type parameters. In Python, we can represent this using the `Generic` class from the `typing` module, along with `TypeVar` to define the type variables `WE`, `W`, and `WO`. This translation maintains the same functionality as the original Java type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMapperWrapper<WE, W, WO>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingEdmondsKarp(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|WO|weightOperations": {
+                                "identifier": "|WO|weightOperations",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:34:21",
+                                "source_type": "WO",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WO', bound='OrderedMonoid')\n```\n\nREASONING:\nThe Java type `WO` is a type parameter that extends `OrderedMonoid<W>`. In Python, this can be translated to a `TypeVar` with a bound of `OrderedMonoid`. The `TypeVar` function is used to create a type variable, and the `bound` parameter specifies the upper bound of the type variable.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given Java type \"WO\" is not a standard Java type and seems to be a custom class. Without more context about the \"WO\" class, the most equivalent type in Python would be \"object\", which is the base class for all objects in Python. This translation assumes that \"WO\" is a custom class and not a specific type like integer or string. In a real-world scenario, you would need to know the actual class or type that \"WO\" represents to provide a more accurate translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWO\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingEdmondsKarp(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingBreadthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def applyingEdmondsKarp(self, weightOperations: object) -> float:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "125-150:applyingFordFulkerson": {
+                    "start": 125,
+                    "end": 150,
+                    "body": [
+                        "public <WO extends OrderedMonoid<W>> W applyingFordFulkerson(WO weightOperations) {",
+                        "        final WO checkedWeightOperations =",
+                        "                checkNotNull(",
+                        "                        weightOperations,",
+                        "                        \"Weight operations can not be null to find the max flow in the graph\");",
+                        "",
+                        "        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =",
+                        "                newFlowNetwok(graph, checkedWeightOperations);",
+                        "",
+                        "        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =",
+                        "                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(",
+                        "                        flowNetwork,",
+                        "                        source,",
+                        "                        target,",
+                        "                        checkedWeightOperations,",
+                        "                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));",
+                        "",
+                        "        visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);",
+                        "",
+                        "        while (flowNetworkHandler.hasAugmentingPath()) {",
+                        "            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();",
+                        "            visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);",
+                        "        }",
+                        "",
+                        "        return flowNetworkHandler.onCompleted();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "<WO extends OrderedMonoid<W>>",
+                        "W"
+                    ],
+                    "body_types": [
+                        "WO",
+                        "DirectedGraph<V, EdgeWrapper<WE>>",
+                        "EdgeWrapper<WE>",
+                        "FlowNetworkHandler<V, EdgeWrapper<WE>, W>",
+                        "MapperWrapper<WE, W, WO>"
+                    ],
+                    "signature": "applyingFordFulkerson( WO weightOperations)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "WO",
+                            "name": "weightOperations"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "<WO extends OrderedMonoid<W>>": {
+                                "identifier": "<WO extends OrderedMonoid<W>>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 17:38:09",
+                                "source_type": "<WO extends OrderedMonoid<W>>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WO', bound='OrderedMonoid')\n```\n\nREASONING:\nThe Java type `<WO extends OrderedMonoid<W>>` is a bounded type parameter, where `WO` is a type that extends `OrderedMonoid<W>`. In Python, this can be translated to a `TypeVar` with a bound. The `TypeVar` function takes two arguments: the name of the type variable and the bound. The bound is specified using the `bound` parameter, which in this case is `'OrderedMonoid'`. This indicates that the type variable `WO` can be any type that is a subclass of `OrderedMonoid`.",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Generic type <WO extends OrderedMonoid<W>> is a pattern which is translated to an object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\n<WO extends OrderedMonoid<W>>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingFordFulkerson(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "W": {
+                                "identifier": "W",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 17:38:15",
+                                "source_type": "W",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('W')\n```\n\nREASONING:\nThe Java type 'W' is a type parameter and in Python, it can be translated to 'TypeVar('W')'. This represents a generic type in Python. The previous error occurred because the translation included an assignment, which is not a valid type in Python. The correct translation should only include the type itself.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "float",
+                                "reasoning": "The given Java type is 'W' and the Java code snippet shows a method 'getWeight()' that returns this type. Based on the method name 'getWeight()', it can be inferred that 'W' represents a weight, which is typically a numeric value. In Python, the equivalent type for representing a weight would be a floating-point number, which is denoted by 'float'. This is because weights can have decimal values, and 'float' can accurately represent such values.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nW\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingFordFulkerson(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "WO": {
+                                "identifier": "WO",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:38:26",
+                                "source_type": "WO",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WO', bound='OrderedMonoid')\n```\n\nREASONING:\nThe Java type `WO` is a type parameter that extends `OrderedMonoid<W>`. In Python, this can be translated to a `TypeVar` with a bound of `OrderedMonoid`. The `TypeVar` function is used to create a type variable, and the `bound` parameter is used to specify the upper bound of the type variable.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given Java type \"WO\" is not a standard Java type and seems to be a custom class. Without more context about the \"WO\" class, the most equivalent type in Python would be \"object\", which is the base class for all objects in Python. This translation assumes that \"WO\" is a custom class and not a specific type like integer or string. In a real-world scenario, you would need to know the actual class or type that \"WO\" represents to provide a more accurate translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWO\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingFordFulkerson(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "DirectedGraph<V, EdgeWrapper<WE>>": {
+                                "identifier": "DirectedGraph<V, EdgeWrapper<WE>>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:39:22",
+                                "source_type": "DirectedGraph<V, EdgeWrapper<WE>>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```python\nDirectedGraph[V, EdgeWrapper[WE]]\n```\n\nREASONING:\nThe Java type `DirectedGraph<V, EdgeWrapper<WE>>` can be translated to Python using the same syntax, where `V` and `WE` are type variables representing the types of vertices and edge weights, respectively, and `EdgeWrapper` is a type that wraps the edge weights. This translation assumes that `V`, `WE`, and `EdgeWrapper` are defined elsewhere in the code.",
+                                "imports": "",
+                                "translated_target_type": "DirectedGraph",
+                                "reasoning": "Custom type DirectedGraph is an application-level type which does not require any translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nDirectedGraph<V, EdgeWrapper<WE>>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingFordFulkerson(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "EdgeWrapper<WE>": {
+                                "identifier": "EdgeWrapper<WE>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:39:29",
+                                "source_type": "EdgeWrapper<WE>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric[TypeVar('WE')]\n```\n\nREASONING:\nThe Java type `EdgeWrapper<WE>` is a generic class with a type parameter `WE`. In Python, we can use the `Generic` class from the `typing` module along with `TypeVar` to represent this type. The `TypeVar('WE')` creates a type variable named `WE`, and `Generic[TypeVar('WE')]` represents a generic type that takes this type variable as its parameter, equivalent to the Java type `EdgeWrapper<WE>`.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('WE')]",
+                                "reasoning": "The Java type `EdgeWrapper<WE>` is a generic class with a type parameter `WE`. In Python, we can use the `Generic` class from the `typing` module along with `TypeVar` to represent this type. The `TypeVar('WE')` creates a type variable named `WE`, and `Generic[TypeVar('WE')]` represents a generic type that takes this type variable as its parameter, equivalent to the Java type `EdgeWrapper<WE>`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nEdgeWrapper<WE>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingFordFulkerson(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "FlowNetworkHandler<V, EdgeWrapper<WE>, W>": {
+                                "identifier": "FlowNetworkHandler<V, EdgeWrapper<WE>, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:39:38",
+                                "source_type": "FlowNetworkHandler<V, EdgeWrapper<WE>, W>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric[TypeVar('V'), Generic[TypeVar('WE'), TypeVar('W')], TypeVar('W')]\n```\n\nREASONING:\nThe Java type `FlowNetworkHandler<V, EdgeWrapper<WE>, W>` is a generic class with three type parameters: `V`, `EdgeWrapper<WE>`, and `W`. In Python, we can represent this using the `Generic` class from the `typing` module and `TypeVar` to define the type parameters. The `EdgeWrapper<WE>` is itself a generic class, so we use another `Generic` to represent it. This results in a nested generic type.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('V'), TypeVar('WE'), TypeVar('W')]",
+                                "reasoning": "The Java type `FlowNetworkHandler<V, EdgeWrapper<WE>, W>` is a generic class with three type parameters. In Python, we can use the `TypeVar` function to create type variables and the `Generic` class to define a generic type. The `EdgeWrapper<WE>` is not directly translated as it's assumed to be a separate class, but for the purpose of type translation, we consider it as a type variable `TypeVar('WE')`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nFlowNetworkHandler<V, EdgeWrapper<WE>, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingFordFulkerson(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "MapperWrapper<WE, W, WO>": {
+                                "identifier": "MapperWrapper<WE, W, WO>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:40:22",
+                                "source_type": "MapperWrapper<WE, W, WO>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric[TypeVar('WE'), TypeVar('W'), TypeVar('WO')]\n```\n\nREASONING:\nThe Java type `MapperWrapper<WE, W, WO>` is a generic class with three type parameters. In Python, we can represent this using the `Generic` class from the `typing` module, along with `TypeVar` to define the type variables `WE`, `W`, and `WO`. This translation maintains the same functionality as the original Java type.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('WE'), TypeVar('W'), TypeVar('WO')]",
+                                "reasoning": "The Java type `MapperWrapper<WE, W, WO>` is a generic class with three type parameters. In Python, we can represent this using the `Generic` class from the `typing` module, along with `TypeVar` to define the type variables `WE`, `W`, and `WO`. This translation maintains the same functionality as the original Java type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMapperWrapper<WE, W, WO>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingFordFulkerson(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|WO|weightOperations": {
+                                "identifier": "|WO|weightOperations",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:38:20",
+                                "source_type": "WO",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WO', bound='OrderedMonoid')\n```\n\nREASONING:\nThe Java type `WO` is a type parameter that extends `OrderedMonoid<W>`. In Python, this can be translated to a `TypeVar` with a bound of `OrderedMonoid`. The `TypeVar` function is used to create a type variable, and the `bound` parameter is used to specify the upper bound of the type variable.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given Java type \"WO\" is not a standard Java type and seems to be a custom class. Without more context about the \"WO\" class, the most equivalent type in Python would be \"object\", which is the base class for all objects in Python. This translation assumes that \"WO\" is a custom class and not a specific type like integer or string. In a real-world scenario, you would need to know the actual class or type that \"WO\" represents to provide a more accurate translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWO\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> W applyingFordFulkerson(WO weightOperations) {\n        final WO checkedWeightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Weight operations can not be null to find the max flow in the graph\");\n\n        final DirectedGraph<V, EdgeWrapper<WE>> flowNetwork =\n                newFlowNetwok(graph, checkedWeightOperations);\n\n        final FlowNetworkHandler<V, EdgeWrapper<WE>, W> flowNetworkHandler =\n                new FlowNetworkHandler<V, EdgeWrapper<WE>, W>(\n                        flowNetwork,\n                        source,\n                        target,\n                        checkedWeightOperations,\n                        new MapperWrapper<WE, W, WO>(checkedWeightOperations, weightedEdges));\n\n        visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n\n        while (flowNetworkHandler.hasAugmentingPath()) {\n            flowNetworkHandler.updateResidualNetworkWithCurrentAugmentingPath();\n            visit(flowNetwork).from(source).applyingDepthFirstSearch1(flowNetworkHandler);\n        }\n\n        return flowNetworkHandler.onCompleted();\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def applyingFordFulkerson(self, weightOperations: object) -> float:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "152-175:newFlowNetwok": {
+                    "start": 152,
+                    "end": 175,
+                    "body": [
+                        "private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(",
+                        "            final DirectedGraph<V, WE> graph, final WO weightOperations) {",
+                        "        return newDirectedMutableGraph(",
+                        "                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {",
+                        "",
+                        "                    @Override",
+                        "                    public void connect0() {",
+                        "                        for (V vertex : graph.getVertices0()) {",
+                        "                            addVertex(vertex);",
+                        "                        }",
+                        "                        for (WE edge : graph.getEdges()) {",
+                        "                            VertexPair<V> edgeVertices = graph.getVertices1(edge);",
+                        "                            V head = edgeVertices.getHead();",
+                        "                            V tail = edgeVertices.getTail();",
+                        "",
+                        "                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);",
+                        "",
+                        "                            if (graph.getEdge(tail, head) == null) {",
+                        "                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);",
+                        "                            }",
+                        "                        }",
+                        "                    }",
+                        "                });",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [
+                        "<WO extends OrderedMonoid<W>>",
+                        "DirectedGraph<V, EdgeWrapper<WE>>"
+                    ],
+                    "body_types": [
+                        "AbstractGraphConnection<V, EdgeWrapper<WE>>",
+                        "EdgeWrapper<WE>",
+                        "void",
+                        "V",
+                        "WE",
+                        "VertexPair<V>"
+                    ],
+                    "signature": "newFlowNetwok(final DirectedGraph<V, WE> graph, final WO weightOperations)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "DirectedGraph<V, WE>",
+                            "name": "graph"
+                        },
+                        {
+                            "modifier": "final",
+                            "type": "WO",
+                            "name": "weightOperations"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "<WO extends OrderedMonoid<W>>": {
+                                "identifier": "<WO extends OrderedMonoid<W>>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 17:42:53",
+                                "source_type": "<WO extends OrderedMonoid<W>>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic, Type\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WO', bound='OrderedMonoid')\n```\n\nREASONING:\nThe Java type `<WO extends OrderedMonoid<W>>` is a type parameter `WO` that extends `OrderedMonoid<W>`. In Python, this can be translated to a `TypeVar` with a bound of `OrderedMonoid`. The `TypeVar` function creates a type variable, and the `bound` parameter specifies the upper bound for the type variable. This translation maintains the same functionality as the Java type.",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Generic type <WO extends OrderedMonoid<W>> is a pattern which is translated to an object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\n<WO extends OrderedMonoid<W>>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(\n            final DirectedGraph<V, WE> graph, final WO weightOperations) {\n        return newDirectedMutableGraph(\n                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {\n\n                    @Override\n                    public void connect0() {\n                        for (V vertex : graph.getVertices0()) {\n                            addVertex(vertex);\n                        }\n                        for (WE edge : graph.getEdges()) {\n                            VertexPair<V> edgeVertices = graph.getVertices1(edge);\n                            V head = edgeVertices.getHead();\n                            V tail = edgeVertices.getTail();\n\n                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);\n\n                            if (graph.getEdge(tail, head) == null) {\n                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);\n                            }\n                        }\n                    }\n                });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "DirectedGraph<V, EdgeWrapper<WE>>": {
+                                "identifier": "DirectedGraph<V, EdgeWrapper<WE>>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 17:43:03",
+                                "source_type": "DirectedGraph<V, EdgeWrapper<WE>>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nDirectedGraph[TypeVar('V'), EdgeWrapper[TypeVar('WE')]]\n```\n\nREASONING:\nThe error message indicates that the type variables 'V' and 'WE' are not defined. To fix this, we need to define these type variables using the TypeVar function from the typing module. This will allow us to use 'V' and 'WE' as type parameters in the DirectedGraph and EdgeWrapper types.",
+                                "imports": "",
+                                "translated_target_type": "DirectedGraph",
+                                "reasoning": "Custom type DirectedGraph is an application-level type which does not require any translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nDirectedGraph<V, EdgeWrapper<WE>>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(\n            final DirectedGraph<V, WE> graph, final WO weightOperations) {\n        return newDirectedMutableGraph(\n                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {\n\n                    @Override\n                    public void connect0() {\n                        for (V vertex : graph.getVertices0()) {\n                            addVertex(vertex);\n                        }\n                        for (WE edge : graph.getEdges()) {\n                            VertexPair<V> edgeVertices = graph.getVertices1(edge);\n                            V head = edgeVertices.getHead();\n                            V tail = edgeVertices.getTail();\n\n                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);\n\n                            if (graph.getEdge(tail, head) == null) {\n                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);\n                            }\n                        }\n                    }\n                });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'V' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "AbstractGraphConnection<V, EdgeWrapper<WE>>": {
+                                "identifier": "AbstractGraphConnection<V, EdgeWrapper<WE>>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:46:44",
+                                "source_type": "AbstractGraphConnection<V, EdgeWrapper<WE>>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric[AbstractGraphConnection, TypeVar('V'), 'EdgeWrapper[WE]']\n```\n\nREASONING:\nThe error message indicates that the type variable 'V' is not defined. In Python, type variables need to be defined using the TypeVar function from the typing module. The correct translation should define 'V' and 'WE' as type variables and use them in the AbstractGraphConnection type. However, since 'WE' is also a type variable, it should be defined as well. The correct translation uses the Generic type from the typing module to define the AbstractGraphConnection type with the type variables 'V' and 'EdgeWrapper[WE]'.",
+                                "imports": "",
+                                "translated_target_type": "AbstractGraphConnection",
+                                "reasoning": "Custom type AbstractGraphConnection is an application-level type which does not require any translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nAbstractGraphConnection<V, EdgeWrapper<WE>>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(\n            final DirectedGraph<V, WE> graph, final WO weightOperations) {\n        return newDirectedMutableGraph(\n                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {\n\n                    @Override\n                    public void connect0() {\n                        for (V vertex : graph.getVertices0()) {\n                            addVertex(vertex);\n                        }\n                        for (WE edge : graph.getEdges()) {\n                            VertexPair<V> edgeVertices = graph.getVertices1(edge);\n                            V head = edgeVertices.getHead();\n                            V tail = edgeVertices.getTail();\n\n                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);\n\n                            if (graph.getEdge(tail, head) == null) {\n                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);\n                            }\n                        }\n                    }\n                });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'V' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "EdgeWrapper<WE>": {
+                                "identifier": "EdgeWrapper<WE>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:46:53",
+                                "source_type": "EdgeWrapper<WE>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nEdgeWrapper[WE]\n```\n\nREASONING:\nThe Java type `EdgeWrapper<WE>` is a generic class with a type parameter `WE`. In Python, we can represent this using the syntax `EdgeWrapper[WE]`, where `WE` is a type variable. This maintains the same functionality as the Java type, allowing `EdgeWrapper` to be used with different type parameters.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('WE')]",
+                                "reasoning": "The Java type `EdgeWrapper<WE>` is a generic class with a type parameter `WE`. In Python, we can represent this using the `Generic` class from the `typing` module and a `TypeVar` to represent the type parameter `WE`. This provides a way to define a generic type in Python that is equivalent to the Java type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nEdgeWrapper<WE>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(\n            final DirectedGraph<V, WE> graph, final WO weightOperations) {\n        return newDirectedMutableGraph(\n                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {\n\n                    @Override\n                    public void connect0() {\n                        for (V vertex : graph.getVertices0()) {\n                            addVertex(vertex);\n                        }\n                        for (WE edge : graph.getEdges()) {\n                            VertexPair<V> edgeVertices = graph.getVertices1(edge);\n                            V head = edgeVertices.getHead();\n                            V tail = edgeVertices.getTail();\n\n                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);\n\n                            if (graph.getEdge(tail, head) == null) {\n                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);\n                            }\n                        }\n                    }\n                });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:46:55",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit equivalent to \"void\" as Python functions can return None by default if no return statement is encountered. Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit equivalent to \"void\" as Python functions can return None by default if no return statement is encountered. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(\n            final DirectedGraph<V, WE> graph, final WO weightOperations) {\n        return newDirectedMutableGraph(\n                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {\n\n                    @Override\n                    public void connect0() {\n                        for (V vertex : graph.getVertices0()) {\n                            addVertex(vertex);\n                        }\n                        for (WE edge : graph.getEdges()) {\n                            VertexPair<V> edgeVertices = graph.getVertices1(edge);\n                            V head = edgeVertices.getHead();\n                            V tail = edgeVertices.getTail();\n\n                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);\n\n                            if (graph.getEdge(tail, head) == null) {\n                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);\n                            }\n                        }\n                    }\n                });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "V": {
+                                "identifier": "V",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:47:00",
+                                "source_type": "V",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('V')\n```\n\nREASONING:\nThe Java type 'V' is a type parameter, which means it's a generic type that can be replaced with any type. In Python, this can be represented using the TypeVar function from the typing module. The TypeVar function creates a type variable, which is a symbol that can be used to represent a type in a type hint. The error message indicates that TypeVar('V') is not being used as a type, but rather as a standalone expression, which is not valid. To fix this, the TypeVar('V') should be used as a type annotation for a variable, function parameter, or return type. However, based on the provided instructions, the correct translation of the Java type 'V' to Python is indeed TypeVar('V').",
+                                "imports": "from typing import TypeVar, Iterable",
+                                "translated_target_type": "Iterable[TypeVar('V')]",
+                                "reasoning": "The Java type 'V' is a type variable, which needs to be defined in Python using 'TypeVar'. To correctly translate the Java type 'V' to Python, we should define it as a 'TypeVar' and use it in the 'Iterable' type. This ensures that the Python translation maintains the same functionality as the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nV\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(\n            final DirectedGraph<V, WE> graph, final WO weightOperations) {\n        return newDirectedMutableGraph(\n                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {\n\n                    @Override\n                    public void connect0() {\n                        for (V vertex : graph.getVertices0()) {\n                            addVertex(vertex);\n                        }\n                        for (WE edge : graph.getEdges()) {\n                            VertexPair<V> edgeVertices = graph.getVertices1(edge);\n                            V head = edgeVertices.getHead();\n                            V tail = edgeVertices.getTail();\n\n                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);\n\n                            if (graph.getEdge(tail, head) == null) {\n                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);\n                            }\n                        }\n                    }\n                });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('V') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "WE": {
+                                "identifier": "WE",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:47:08",
+                                "source_type": "WE",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nWE\n```\n\nREASONING:\nThe error message indicates that TypeVar('WE') is not a valid type. This is because TypeVar is used to create a type variable, but in this case, 'WE' is already a type variable in the Java code. In Python, type variables are typically represented as a simple name, such as 'WE'. Therefore, the equivalent type in Python is simply 'WE'.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given JAVA TYPE is \"WE\" which seems to be a custom or user-defined type. However, without any additional context or information about what \"WE\" represents, the most equivalent type in Python would be a generic \"object\" type, as it is the base class for all objects in Python and can represent any type of object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWE\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(\n            final DirectedGraph<V, WE> graph, final WO weightOperations) {\n        return newDirectedMutableGraph(\n                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {\n\n                    @Override\n                    public void connect0() {\n                        for (V vertex : graph.getVertices0()) {\n                            addVertex(vertex);\n                        }\n                        for (WE edge : graph.getEdges()) {\n                            VertexPair<V> edgeVertices = graph.getVertices1(edge);\n                            V head = edgeVertices.getHead();\n                            V tail = edgeVertices.getTail();\n\n                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);\n\n                            if (graph.getEdge(tail, head) == null) {\n                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);\n                            }\n                        }\n                    }\n                });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('WE') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "VertexPair<V>": {
+                                "identifier": "VertexPair<V>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:47:15",
+                                "source_type": "VertexPair<V>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, NamedTuple\n```\n\nPYTHON TRANSLATION:\n```\nVertexPair = NamedTuple('VertexPair', [('head', 'V'), ('tail', 'V')])\n```\n\nREASONING:\nThe VertexPair class in Java seems to be a simple data structure to hold two vertices. In Python, we can use the NamedTuple to achieve similar functionality. The NamedTuple is a tuple-like object that has named fields, which makes the code more readable. We define a NamedTuple called VertexPair with two fields: head and tail, both of type 'V'. This provides a simple and efficient way to represent a pair of vertices in Python.",
+                                "imports": "from typing import TypeVar, Generic\nV = TypeVar('V')",
+                                "translated_target_type": "tuple[V, V]",
+                                "reasoning": "The VertexPair<V> type in Java is equivalent to a tuple of two elements of type V in Python. The TypeVar 'V' is defined to represent a generic type, similar to the Java type parameter 'V'. The tuple[V, V] type represents a pair of vertices, where each vertex is of type V.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nVertexPair<V>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(\n            final DirectedGraph<V, WE> graph, final WO weightOperations) {\n        return newDirectedMutableGraph(\n                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {\n\n                    @Override\n                    public void connect0() {\n                        for (V vertex : graph.getVertices0()) {\n                            addVertex(vertex);\n                        }\n                        for (WE edge : graph.getEdges()) {\n                            VertexPair<V> edgeVertices = graph.getVertices1(edge);\n                            V head = edgeVertices.getHead();\n                            V tail = edgeVertices.getTail();\n\n                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);\n\n                            if (graph.getEdge(tail, head) == null) {\n                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);\n                            }\n                        }\n                    }\n                });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "final|DirectedGraph<V, WE>|graph": {
+                                "identifier": "final|DirectedGraph<V, WE>|graph",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:46:29",
+                                "source_type": "DirectedGraph<V, WE>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nDirectedGraph[V, WE]\n```\n\nREASONING:\nThe Java type `DirectedGraph<V, WE>` can be directly translated to Python using the same syntax, assuming `V` and `WE` are defined as type variables. In Python, we can use type variables to represent generic types. The `DirectedGraph` type in Python would have the same structure as in Java, with `V` representing the vertex type and `WE` representing the edge type.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('V'), TypeVar('WE')]",
+                                "reasoning": "The DirectedGraph in Java is a generic class with two type parameters V and WE. In Python, we can represent this using the Generic type from the typing module and TypeVar to define the type variables V and WE. This translation maintains the same functionality as the Java type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nDirectedGraph<V, WE>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(\n            final DirectedGraph<V, WE> graph, final WO weightOperations) {\n        return newDirectedMutableGraph(\n                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {\n\n                    @Override\n                    public void connect0() {\n                        for (V vertex : graph.getVertices0()) {\n                            addVertex(vertex);\n                        }\n                        for (WE edge : graph.getEdges()) {\n                            VertexPair<V> edgeVertices = graph.getVertices1(edge);\n                            V head = edgeVertices.getHead();\n                            V tail = edgeVertices.getTail();\n\n                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);\n\n                            if (graph.getEdge(tail, head) == null) {\n                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);\n                            }\n                        }\n                    }\n                });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "final|WO|weightOperations": {
+                                "identifier": "final|WO|weightOperations",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:46:35",
+                                "source_type": "WO",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WO', bound='OrderedMonoid')\n```\n\nREASONING:\nThe Java type \"WO\" is a type parameter that extends \"OrderedMonoid<W>\". In Python, we can achieve similar functionality using the TypeVar function from the typing module, which allows us to define a type variable with a bound. The 'OrderedMonoid' class is assumed to be defined elsewhere in the codebase. The previous error was due to the incorrect syntax, which has been corrected by removing the unnecessary assignment.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given Java type \"WO\" is not a standard Java type and seems to be a custom class. Without more context about the \"WO\" class, the most equivalent type in Python would be \"object\", which is the base class for all objects in Python. This translation assumes that \"WO\" is a custom class and not a specific type like integer or string. In a real-world scenario, you would need to know the actual class or type that \"WO\" represents to provide a more accurate translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWO\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private <WO extends OrderedMonoid<W>> DirectedGraph<V, EdgeWrapper<WE>> newFlowNetwok(\n            final DirectedGraph<V, WE> graph, final WO weightOperations) {\n        return newDirectedMutableGraph(\n                new AbstractGraphConnection<V, EdgeWrapper<WE>>() {\n\n                    @Override\n                    public void connect0() {\n                        for (V vertex : graph.getVertices0()) {\n                            addVertex(vertex);\n                        }\n                        for (WE edge : graph.getEdges()) {\n                            VertexPair<V> edgeVertices = graph.getVertices1(edge);\n                            V head = edgeVertices.getHead();\n                            V tail = edgeVertices.getTail();\n\n                            addEdge(new EdgeWrapper<WE>(edge)).from(head).to(tail);\n\n                            if (graph.getEdge(tail, head) == null) {\n                                addEdge(EdgeWrapper.EdgeWrapper1()).from(tail).to(head);\n                            }\n                        }\n                    }\n                });\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __newFlowNetwok(self, graph: Generic[TypeVar('V'), TypeVar('WE')], weightOperations: object) -> \"DirectedGraph\":\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "80-80:graph": {
+                    "start": 80,
+                    "end": 80,
+                    "enum_constant": false,
+                    "body": [
+                        "private final DirectedGraph<V, WE> graph;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "DirectedGraph<V, WE>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "DirectedGraph<V, WE>": {
+                                "identifier": "DirectedGraph<V, WE>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 17:33:11",
+                                "source_type": "DirectedGraph<V, WE>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```python\nGeneric[TypeVar('V'), TypeVar('WE')]\n```\n\nREASONING:\nThe DirectedGraph in Java is a generic class with two type parameters V and WE. In Python, we can represent this using the Generic type from the typing module and TypeVar to define the type variables V and WE. This translation maintains the same functionality as the Java type.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('V'), TypeVar('WE')]",
+                                "reasoning": "The DirectedGraph in Java is a generic class with two type parameters V and WE. In Python, we can represent this using the Generic type from the typing module and TypeVar to define the type variables V and WE. This translation maintains the same functionality as the Java type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nDirectedGraph<V, WE>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private final DirectedGraph<V, WE> graph;\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __graph: Generic[TypeVar('V'), TypeVar('WE')] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __graph: Generic[TypeVar('V'), TypeVar('WE')] = None"
+                    ]
+                },
+                "82-82:weightedEdges": {
+                    "start": 82,
+                    "end": 82,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Mapper<WE, W> weightedEdges;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Mapper<WE, W>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Mapper<WE, W>": {
+                                "identifier": "Mapper<WE, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 17:33:18",
+                                "source_type": "Mapper<WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\nWE = TypeVar('WE')\nW = TypeVar('W')\n```\n\nPYTHON TRANSLATION:\n```python\nGeneric[WE, W]\n```\n\nREASONING:\nThe error occurred because the type variables `WE` and `W` were not defined. To fix this, we define `WE` and `W` as type variables using `TypeVar` from the `typing` module. Then, we use the `Generic` class to represent the generic type `Mapper<WE, W>`. However, since `Mapper` is not a built-in Python type, we use `Generic` directly to represent the generic type.",
+                                "imports": "from typing import TypeVar, Generic\nWE = TypeVar('WE')\nW = TypeVar('W')",
+                                "translated_target_type": "Generic[WE, W]",
+                                "reasoning": "The error occurred because the type variables `WE` and `W` were not defined. To fix this, we define `WE` and `W` as type variables using `TypeVar` from the `typing` module. Then, we use the `Generic` class to represent the generic type `Mapper<WE, W>`. However, since `Mapper` is not a built-in Python type, we use `Generic` directly to represent the generic type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMapper<WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private final Mapper<WE, W> weightedEdges;\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'WE' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __weightedEdges: Generic[WE, W] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __weightedEdges: Generic[WE, W] = None"
+                    ]
+                },
+                "84-84:source": {
+                    "start": 84,
+                    "end": 84,
+                    "enum_constant": false,
+                    "body": [
+                        "private final V source;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "V"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "V": {
+                                "identifier": "V",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 17:33:25",
+                                "source_type": "V",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nV\n```\n\nREASONING:\nIn Python, type variables are declared using the TypeVar function, but they are referenced by their name, not by calling the function. So, if 'V' is a type variable declared as V = TypeVar('V'), then the correct translation of the Java type 'V' would be 'V'. This assumes that 'V' has been previously declared as a type variable.",
+                                "imports": "from typing import TypeVar, Iterable",
+                                "translated_target_type": "Iterable[TypeVar('V')]",
+                                "reasoning": "The Java type 'V' is a type variable, which needs to be defined in Python using 'TypeVar'. To correctly translate the Java type 'V' to Python, we should define it as a 'TypeVar' and use it in the 'Iterable' type. This ensures that the Python translation maintains the same functionality as the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nV\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private final V source;\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('V') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __source: Iterable[TypeVar('V')] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __source: Iterable[TypeVar('V')] = None"
+                    ]
+                },
+                "86-86:target": {
+                    "start": 86,
+                    "end": 86,
+                    "enum_constant": false,
+                    "body": [
+                        "private final V target;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "V"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "V": {
+                                "identifier": "V",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 17:33:32",
+                                "source_type": "V",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nV\n```\n\nREASONING:\nIn Python, type variables are declared using the TypeVar function, but they are referenced by their name, not by calling the function. So, if 'V' is a type variable declared as V = TypeVar('V'), then the correct translation of the Java type 'V' would be 'V'. This assumes that 'V' has been previously declared as a type variable.",
+                                "imports": "from typing import TypeVar, Iterable",
+                                "translated_target_type": "Iterable[TypeVar('V')]",
+                                "reasoning": "The Java type 'V' is a type variable, which needs to be defined in Python using 'TypeVar'. To correctly translate the Java type 'V' to Python, we should define it as a 'TypeVar' and use it in the 'Iterable' type. This ensures that the Python translation maintains the same functionality as the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nV\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private final V target;\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('V') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __target: Iterable[TypeVar('V')] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __target: Iterable[TypeVar('V')] = None"
+                    ]
+                }
+            },
+            "python_class_declaration": "class DefaultMaxFlowAlgorithmSelector:\n\n"
+        },
+        "42-57:EdgeWrapper": {
+            "start": 42,
+            "end": 57,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "private",
+                "static",
+                "final"
+            ],
+            "nested_inside": "39-176:DefaultMaxFlowAlgorithmSelector",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "46-48:EdgeWrapper": {
+                    "start": 46,
+                    "end": 48,
+                    "body": [
+                        "public EdgeWrapper(WE wrapped) {",
+                        "            this.wrapped = wrapped;",
+                        "        }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "EdgeWrapper( WE wrapped)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "WE",
+                            "name": "wrapped"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {
+                            "|WE|wrapped": {
+                                "identifier": "|WE|wrapped",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:49:18",
+                                "source_type": "WE",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WE')\n```\n\nREASONING:\nThe given JAVA TYPE is \"WE\" which seems to be a type parameter. In Python, we can achieve similar functionality using the TypeVar from the typing module. The TypeVar function creates a type variable, which is a symbol that can be used to represent a type in a generic function or class. In this case, 'WE' is used as the name of the type variable.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given JAVA TYPE is \"WE\" which seems to be a custom or user-defined type. However, without any additional context or information about what \"WE\" represents, the most equivalent type in Python would be a generic \"object\" type, as it is the base class for all objects in Python and can represent any type of object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWE\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public EdgeWrapper(WE wrapped) {\n            this.wrapped = wrapped;\n        }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self, wrapped: object) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "50-52:EdgeWrapper1": {
+                    "start": 50,
+                    "end": 52,
+                    "body": [
+                        "public static EdgeWrapper EdgeWrapper1() {",
+                        "            return new EdgeWrapper(null);",
+                        "        }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "EdgeWrapper"
+                    ],
+                    "body_types": [
+                        "EdgeWrapper"
+                    ],
+                    "signature": "EdgeWrapper1()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "EdgeWrapper": {
+                                "identifier": "EdgeWrapper",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 17:49:20",
+                                "source_type": "EdgeWrapper",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "EdgeWrapper",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "EdgeWrapper": {
+                                "identifier": "EdgeWrapper",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 17:49:20",
+                                "source_type": "EdgeWrapper",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "EdgeWrapper",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def EdgeWrapper1() -> \"EdgeWrapper\":\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "54-56:getWrapped": {
+                    "start": 54,
+                    "end": 56,
+                    "body": [
+                        "public WE getWrapped() {",
+                        "            return wrapped;",
+                        "        }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "WE"
+                    ],
+                    "body_types": [],
+                    "signature": "getWrapped()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "WE": {
+                                "identifier": "WE",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 17:49:24",
+                                "source_type": "WE",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import Any\n```\n\nPYTHON TRANSLATION:\n```\nAny\n```",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": null,
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWE\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public WE getWrapped() {\n            return wrapped;\n        }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'Any' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def getWrapped(self) -> Any:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "44-44:wrapped": {
+                    "start": 44,
+                    "end": 44,
+                    "enum_constant": false,
+                    "body": [
+                        "private final WE wrapped;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "WE"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "WE": {
+                                "identifier": "WE",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 17:47:19",
+                                "source_type": "WE",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nobject\n```\n\nREASONING:\nThe given JAVA TYPE is \"WE\" which seems to be a custom or user-defined type. However, without any additional context or information about what \"WE\" represents, the most equivalent type in Python would be a generic \"object\" type, as it is the base class for all objects in Python and can represent any type of object.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given JAVA TYPE is \"WE\" which seems to be a custom or user-defined type. However, without any additional context or information about what \"WE\" represents, the most equivalent type in Python would be a generic \"object\" type, as it is the base class for all objects in Python and can represent any type of object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWE\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private final WE wrapped;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __wrapped: object = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __wrapped: object = None"
+                    ]
+                }
+            },
+            "python_class_declaration": "class EdgeWrapper:\n\n"
+        },
+        "59-78:MapperWrapper": {
+            "start": 59,
+            "end": 78,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@SuppressWarnings(\"serial\")",
+                "// the algorithm isn't serializable.",
+                "private",
+                "static",
+                "final"
+            ],
+            "nested_inside": "39-176:DefaultMaxFlowAlgorithmSelector",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "67-70:MapperWrapper": {
+                    "start": 67,
+                    "end": 70,
+                    "body": [
+                        "public MapperWrapper(WO weightOperations, Mapper<WE, W> weightedEdges) {",
+                        "            this.weightOperations = weightOperations;",
+                        "            this.weightedEdges = weightedEdges;",
+                        "        }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "MapperWrapper( WO weightOperations,  Mapper<WE, W> weightedEdges)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "WO",
+                            "name": "weightOperations"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "Mapper<WE, W>",
+                            "name": "weightedEdges"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {
+                            "|WO|weightOperations": {
+                                "identifier": "|WO|weightOperations",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:50:36",
+                                "source_type": "WO",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nobject\n```\n\nREASONING:\nThe given JAVA TYPE is \"WO\" which seems to be a class or interface type. In Python, since we don't have explicit type definitions for \"WO\", we can use the built-in \"object\" type as a generic type to represent any object, which is equivalent to the Java \"Object\" class. This allows for any type of object to be passed, similar to how \"WO\" is used in the Java code.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "object",
+                                "reasoning": "The given JAVA TYPE is \"WO\" which seems to be a class or interface type. In Python, since we don't have explicit type definitions for \"WO\", we can use the built-in \"object\" type as a generic type to represent any object, which is equivalent to the Java \"Object\" class. This allows for any type of object to be passed, similar to how \"WO\" is used in the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWO\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public MapperWrapper(WO weightOperations, Mapper<WE, W> weightedEdges) {\n            this.weightOperations = weightOperations;\n            this.weightedEdges = weightedEdges;\n        }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('WO') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|Mapper<WE, W>|weightedEdges": {
+                                "identifier": "|Mapper<WE, W>|weightedEdges",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:50:42",
+                                "source_type": "Mapper<WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric[TypeVar('WE'), TypeVar('W')]\n```\n\nREASONING:\nThe error message indicates that the type variables 'WE' and 'W' are not defined. To fix this, we need to define these type variables using the TypeVar function from the typing module. The correct translation is to use Generic with TypeVar('WE') and TypeVar('W') to represent the generic type Mapper<WE, W>.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('WE'), TypeVar('W')]",
+                                "reasoning": "The error message indicates that the type variables 'WE' and 'W' are not defined. To fix this, we need to define these type variables using the TypeVar function from the typing module. The correct translation is to use Generic with TypeVar('WE') and TypeVar('W') to represent the generic type Mapper<WE, W>.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMapper<WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public MapperWrapper(WO weightOperations, Mapper<WE, W> weightedEdges) {\n            this.weightOperations = weightOperations;\n            this.weightedEdges = weightedEdges;\n        }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'WE' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self, weightOperations: object, weightedEdges: Generic[TypeVar('WE'), TypeVar('W')]) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "72-77:map": {
+                    "start": 72,
+                    "end": 77,
+                    "body": [
+                        "public W map(EdgeWrapper<WE> input) {",
+                        "            if (input.getWrapped() == null) {",
+                        "                return weightOperations.identity();",
+                        "            }",
+                        "            return weightedEdges.map(input.getWrapped());",
+                        "        }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "W"
+                    ],
+                    "body_types": [],
+                    "signature": "map( EdgeWrapper<WE> input)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "EdgeWrapper<WE>",
+                            "name": "input"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "W": {
+                                "identifier": "W",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 17:51:23",
+                                "source_type": "W",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nW\n```\n\nREASONING:\nThe Java type 'W' is a type parameter, which means it's a placeholder for a specific type that will be specified when the class or method is instantiated. In Python, type parameters are typically represented using the same syntax, so 'W' remains 'W'. The TypeVar import is not necessary in this case, but it's often used to define type variables. However, since 'W' is already defined as a type variable in the context, we can directly use it.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "float",
+                                "reasoning": "The given Java type is 'W' and the Java code snippet shows a method 'getWeight()' that returns this type. Based on the method name 'getWeight()', it can be inferred that 'W' represents a weight, which is typically a numeric value. In Python, the equivalent type for representing a weight would be a floating-point number, which is denoted by 'float'. This is because weights can have decimal values, and 'float' can accurately represent such values.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nW\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public W map(EdgeWrapper<WE> input) {\n            if (input.getWrapped() == null) {\n                return weightOperations.identity();\n            }\n            return weightedEdges.map(input.getWrapped());\n        }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('W') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "|EdgeWrapper<WE>|input": {
+                                "identifier": "|EdgeWrapper<WE>|input",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 17:52:24",
+                                "source_type": "EdgeWrapper<WE>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```python\nGeneric[TypeVar('WE')]\n```\n\nREASONING:\nThe error message indicates that 'WE' is not defined. To fix this, we need to define 'WE' as a type variable. In Python, we can use the `TypeVar` function from the `typing` module to define a type variable. The `Generic` class is used to define a generic type. By using `Generic[TypeVar('WE')]`, we are defining a generic type that takes one type parameter, which is equivalent to the Java type `EdgeWrapper<WE>`.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('WE')]",
+                                "reasoning": "The error message indicates that 'WE' is not defined. To fix this, we need to define 'WE' as a type variable. In Python, we can use the `TypeVar` function from the `typing` module to define a type variable. The `Generic` class is used to define a generic type. By using `Generic[TypeVar('WE')]`, we are defining a generic type that takes one type parameter, which is equivalent to the Java type `EdgeWrapper<WE>`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nEdgeWrapper<WE>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public W map(EdgeWrapper<WE> input) {\n            if (input.getWrapped() == null) {\n                return weightOperations.identity();\n            }\n            return weightedEdges.map(input.getWrapped());\n        }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'WE' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def map_(self, input_: Generic[TypeVar('WE')]) -> float:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "63-63:weightOperations": {
+                    "start": 63,
+                    "end": 63,
+                    "enum_constant": false,
+                    "body": [
+                        "private final WO weightOperations;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "WO"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "WO": {
+                                "identifier": "WO",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 17:50:20",
+                                "source_type": "WO",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nobject\n```\n\nREASONING:\nThe given Java type \"WO\" is not a standard Java type and seems to be a custom class. Without more context about the \"WO\" class, the most equivalent type in Python would be \"object\", which is the base class for all objects in Python. This translation assumes that \"WO\" is a custom class and not a specific type like integer or string. In a real-world scenario, you would need to know the actual class or type that \"WO\" represents to provide a more accurate translation.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given Java type \"WO\" is not a standard Java type and seems to be a custom class. Without more context about the \"WO\" class, the most equivalent type in Python would be \"object\", which is the base class for all objects in Python. This translation assumes that \"WO\" is a custom class and not a specific type like integer or string. In a real-world scenario, you would need to know the actual class or type that \"WO\" represents to provide a more accurate translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWO\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private final WO weightOperations;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __weightOperations: object = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __weightOperations: object = None"
+                    ]
+                },
+                "65-65:weightedEdges": {
+                    "start": 65,
+                    "end": 65,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Mapper<WE, W> weightedEdges;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Mapper<WE, W>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Mapper<WE, W>": {
+                                "identifier": "Mapper<WE, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 17:50:28",
+                                "source_type": "Mapper<WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\nWE = TypeVar('WE')\nW = TypeVar('W')\n```\n\nPYTHON TRANSLATION:\n```python\nGeneric[WE, W]\n```\n\nREASONING:\nThe error occurred because the type variables `WE` and `W` were not defined. To fix this, we define `WE` and `W` as type variables using `TypeVar` from the `typing` module. Then, we use the `Generic` class to represent the generic type `Mapper<WE, W>`. However, since `Mapper` is not a built-in Python type, we use `Generic` directly to represent the generic type.",
+                                "imports": "from typing import TypeVar, Generic\nWE = TypeVar('WE')\nW = TypeVar('W')",
+                                "translated_target_type": "Generic[WE, W]",
+                                "reasoning": "The error occurred because the type variables `WE` and `W` were not defined. To fix this, we define `WE` and `W` as type variables using `TypeVar` from the `typing` module. Then, we use the `Generic` class to represent the generic type `Mapper<WE, W>`. However, since `Mapper` is not a built-in Python type, we use `Generic` directly to represent the generic type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMapper<WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private final Mapper<WE, W> weightedEdges;\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'WE' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __weightedEdges: Generic[WE, W] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __weightedEdges: Generic[WE, W] = None"
+                    ]
+                }
+            },
+            "python_class_declaration": "class MapperWrapper:\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from typing import Any",
+        "from typing import TypeVar, Callable",
+        "from typing import TypeVar, Generic",
+        "from typing import TypeVar, Generic\nV = TypeVar('V')",
+        "from typing import TypeVar, Generic\nWE = TypeVar('WE')\nW = TypeVar('W')",
+        "from typing import TypeVar, Iterable"
+    ]
+}

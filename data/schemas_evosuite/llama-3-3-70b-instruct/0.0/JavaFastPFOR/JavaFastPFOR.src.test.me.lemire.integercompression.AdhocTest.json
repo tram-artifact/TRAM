@@ -1,0 +1,1845 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/JavaFastPFOR/src/test/java/me/lemire/integercompression/AdhocTest.java",
+    "imports": {
+        "10-10:import org.junit.Assert;": {
+            "start": 10,
+            "end": 10,
+            "body": "import org.junit.Assert;"
+        },
+        "11-11:import org.junit.Test;": {
+            "start": 11,
+            "end": 11,
+            "body": "import org.junit.Test;"
+        },
+        "13-13:import me.lemire.integercompression.differential.*;": {
+            "start": 13,
+            "end": 13,
+            "body": "import me.lemire.integercompression.differential.*;"
+        },
+        "15-15:import static me.lemire.integercompression.TestUtils.*;": {
+            "start": 15,
+            "end": 15,
+            "body": "import static me.lemire.integercompression.TestUtils.*;"
+        },
+        "17-17:import java.util.Arrays;": {
+            "start": 17,
+            "end": 17,
+            "body": "import java.util.Arrays;"
+        }
+    },
+    "classes": {
+        "22-177:AdhocTest": {
+            "start": 22,
+            "end": 177,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@SuppressWarnings({  \"static-method\" })",
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "56-73:testIssue29_test0_decomposed": {
+                    "start": 56,
+                    "end": 73,
+                    "body": [
+                        "@Test",
+                        "    public void testIssue29_test0_decomposed()  {",
+                        "        for(int x = 0; x < 64; x++) {",
+                        "          int[] a = {2, 3, 4, 5};",
+                        "          int[] b = new int[90];",
+                        "          int[] c = new int[a.length];",
+                        "          IntegerCODEC codec = new Composition(new BinaryPacking(), new VariableByte());",
+                        "",
+                        "          IntWrapper aOffset = new IntWrapper(0);",
+                        "          IntWrapper bOffset = new IntWrapper(x);",
+                        "          codec.compress0(a, aOffset, a.length, b, bOffset);",
+                        "          int len = bOffset.get() - x;",
+                        "          bOffset.set(x);",
+                        "          IntWrapper cOffset = new IntWrapper(0);",
+                        "          codec.uncompress0(b, bOffset, len, c, cOffset);",
+                        "          Assert.assertArrayEquals(a,c);",
+                        "    \t    }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "int",
+                        "int[]",
+                        "IntegerCODEC",
+                        "Composition",
+                        "BinaryPacking",
+                        "VariableByte",
+                        "IntWrapper"
+                    ],
+                    "signature": "testIssue29_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.Composition",
+                            "14-69:Composition",
+                            "31-34:Composition"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntWrapper",
+                            "14-97:IntWrapper",
+                            "21-23:IntWrapper"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntegerCODEC",
+                            "16-60:IntegerCODEC",
+                            "36-37:compress0"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntWrapper",
+                            "14-97:IntWrapper",
+                            "62-64:get"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntWrapper",
+                            "14-97:IntWrapper",
+                            "89-91:set"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntegerCODEC",
+                            "16-60:IntegerCODEC",
+                            "57-58:uncompress0"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertArrayEquals(int[],int[])"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:39:24",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit equivalent to \"void\" as Python functions can return None by default if no return statement is encountered. Therefore, the equivalent type in Python is \"None\", which represents the absence of a value.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit equivalent to \"void\" as Python functions can return None by default if no return statement is encountered. Therefore, the equivalent type in Python is \"None\", which represents the absence of a value.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testIssue29_test0_decomposed()  {\n        for(int x = 0; x < 64; x++) {\n          int[] a = {2, 3, 4, 5};\n          int[] b = new int[90];\n          int[] c = new int[a.length];\n          IntegerCODEC codec = new Composition(new BinaryPacking(), new VariableByte());\n\n          IntWrapper aOffset = new IntWrapper(0);\n          IntWrapper bOffset = new IntWrapper(x);\n          codec.compress0(a, aOffset, a.length, b, bOffset);\n          int len = bOffset.get() - x;\n          bOffset.set(x);\n          IntWrapper cOffset = new IntWrapper(0);\n          codec.uncompress0(b, bOffset, len, c, cOffset);\n          Assert.assertArrayEquals(a,c);\n    \t    }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:39:27",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can represent arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most suitable equivalent type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can represent arbitrary-precision integers. Although Python's int type has a different implementation than Java's int type, it serves the same purpose and can be used in similar contexts, making it the most suitable equivalent type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testIssue29_test0_decomposed()  {\n        for(int x = 0; x < 64; x++) {\n          int[] a = {2, 3, 4, 5};\n          int[] b = new int[90];\n          int[] c = new int[a.length];\n          IntegerCODEC codec = new Composition(new BinaryPacking(), new VariableByte());\n\n          IntWrapper aOffset = new IntWrapper(0);\n          IntWrapper bOffset = new IntWrapper(x);\n          codec.compress0(a, aOffset, a.length, b, bOffset);\n          int len = bOffset.get() - x;\n          bOffset.set(x);\n          IntWrapper cOffset = new IntWrapper(0);\n          codec.uncompress0(b, bOffset, len, c, cOffset);\n          Assert.assertArrayEquals(a,c);\n    \t    }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int[]": {
+                                "identifier": "int[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:39:30",
+                                "source_type": "int[]",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nnp.ndarray\n```\n\nREASONING:\nThe given Java type is an array of integers, represented as `int[]`. In Python, the equivalent type that maintains the same functionality is `np.ndarray`, which is a multi-dimensional array of fixed-size, homogeneous elements. However, a more straightforward equivalent would be the built-in Python type `list` or `tuple` if the size is fixed, but since the Java code is using arrays with methods like `length`, a more direct translation would be to use a library like NumPy which provides support for large, multi-dimensional arrays and matrices, and is the foundation of most scientific computing in Python.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "np.ndarray",
+                                "reasoning": "The given Java type is an array of integers, represented as `int[]`. In Python, the equivalent type that maintains the same functionality is `np.ndarray`, which is a multi-dimensional array of fixed-size, homogeneous elements. However, a more straightforward equivalent would be the built-in Python type `list` or `tuple` if the size is fixed, but since the Java code is using arrays with methods like `length`, a more direct translation would be to use a library like NumPy which provides support for large, multi-dimensional arrays and matrices, and is the foundation of most scientific computing in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testIssue29_test0_decomposed()  {\n        for(int x = 0; x < 64; x++) {\n          int[] a = {2, 3, 4, 5};\n          int[] b = new int[90];\n          int[] c = new int[a.length];\n          IntegerCODEC codec = new Composition(new BinaryPacking(), new VariableByte());\n\n          IntWrapper aOffset = new IntWrapper(0);\n          IntWrapper bOffset = new IntWrapper(x);\n          codec.compress0(a, aOffset, a.length, b, bOffset);\n          int len = bOffset.get() - x;\n          bOffset.set(x);\n          IntWrapper cOffset = new IntWrapper(0);\n          codec.uncompress0(b, bOffset, len, c, cOffset);\n          Assert.assertArrayEquals(a,c);\n    \t    }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:39:56",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Composition": {
+                                "identifier": "Composition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:39:56",
+                                "source_type": "Composition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Composition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "BinaryPacking": {
+                                "identifier": "BinaryPacking",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:39:56",
+                                "source_type": "BinaryPacking",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BinaryPacking",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:39:56",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "IntWrapper": {
+                                "identifier": "IntWrapper",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:39:56",
+                                "source_type": "IntWrapper",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntWrapper",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testIssue29_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "75-91:testIssue29b_test0_decomposed": {
+                    "start": 75,
+                    "end": 91,
+                    "body": [
+                        "@Test",
+                        "    public void testIssue29b_test0_decomposed()  {",
+                        "        for(int x = 0; x < 64; x++) {",
+                        "          int[] a = {2, 3, 4, 5};",
+                        "          int[] b = new int[90];",
+                        "          int[] c = new int[a.length];",
+                        "          SkippableIntegerCODEC codec = new SkippableComposition(new BinaryPacking(), new VariableByte());",
+                        "          IntWrapper aOffset = new IntWrapper(0);",
+                        "          IntWrapper bOffset = new IntWrapper(x);",
+                        "          codec.headlessCompress(a, aOffset, a.length, b, bOffset);",
+                        "          int len = bOffset.get() - x;",
+                        "          bOffset.set(x);",
+                        "          IntWrapper cOffset = new IntWrapper(0);",
+                        "          codec.headlessUncompress(b, bOffset, len, c, cOffset, a.length);",
+                        "          Assert.assertArrayEquals(a,c);",
+                        "    \t    }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "int",
+                        "int[]",
+                        "SkippableIntegerCODEC",
+                        "SkippableComposition",
+                        "BinaryPacking",
+                        "VariableByte",
+                        "IntWrapper"
+                    ],
+                    "signature": "testIssue29b_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.SkippableComposition",
+                            "15-69:SkippableComposition",
+                            "31-35:SkippableComposition"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntWrapper",
+                            "14-97:IntWrapper",
+                            "21-23:IntWrapper"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.SkippableIntegerCODEC",
+                            "24-69:SkippableIntegerCODEC",
+                            "44-45:headlessCompress"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntWrapper",
+                            "14-97:IntWrapper",
+                            "62-64:get"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntWrapper",
+                            "14-97:IntWrapper",
+                            "89-91:set"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.SkippableIntegerCODEC",
+                            "24-69:SkippableIntegerCODEC",
+                            "66-67:headlessUncompress"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertArrayEquals(int[],int[])"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:39:56",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit equivalent to \"void\" as Python functions that do not return a value implicitly return \"None\". Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit equivalent to \"void\" as Python functions that do not return a value implicitly return \"None\". Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testIssue29b_test0_decomposed()  {\n        for(int x = 0; x < 64; x++) {\n          int[] a = {2, 3, 4, 5};\n          int[] b = new int[90];\n          int[] c = new int[a.length];\n          SkippableIntegerCODEC codec = new SkippableComposition(new BinaryPacking(), new VariableByte());\n          IntWrapper aOffset = new IntWrapper(0);\n          IntWrapper bOffset = new IntWrapper(x);\n          codec.headlessCompress(a, aOffset, a.length, b, bOffset);\n          int len = bOffset.get() - x;\n          bOffset.set(x);\n          IntWrapper cOffset = new IntWrapper(0);\n          codec.headlessUncompress(b, bOffset, len, c, cOffset, a.length);\n          Assert.assertArrayEquals(a,c);\n    \t    }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:41:01",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can represent arbitrary-precision integers. Although Python's int type has a different implementation than Java's, it serves the same purpose and can be used in similar contexts, making it the corresponding type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can represent arbitrary-precision integers. Although Python's int type has a different implementation than Java's, it serves the same purpose and can be used in similar contexts, making it the corresponding type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testIssue29b_test0_decomposed()  {\n        for(int x = 0; x < 64; x++) {\n          int[] a = {2, 3, 4, 5};\n          int[] b = new int[90];\n          int[] c = new int[a.length];\n          SkippableIntegerCODEC codec = new SkippableComposition(new BinaryPacking(), new VariableByte());\n          IntWrapper aOffset = new IntWrapper(0);\n          IntWrapper bOffset = new IntWrapper(x);\n          codec.headlessCompress(a, aOffset, a.length, b, bOffset);\n          int len = bOffset.get() - x;\n          bOffset.set(x);\n          IntWrapper cOffset = new IntWrapper(0);\n          codec.headlessUncompress(b, bOffset, len, c, cOffset, a.length);\n          Assert.assertArrayEquals(a,c);\n    \t    }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int[]": {
+                                "identifier": "int[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:42:47",
+                                "source_type": "int[]",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nnp.ndarray\n```\n\nREASONING:\nThe given Java type is an array of integers, represented as `int[]`. In Python, the equivalent type that maintains the same functionality is `np.ndarray` (numpy array) or a built-in Python list. However, considering the context of the provided Java code, which involves numerical computations and array operations, `np.ndarray` is a more suitable equivalent. It provides support for large, multi-dimensional arrays and matrices, and is the foundation of most scientific computing in Python.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "np.ndarray",
+                                "reasoning": "The given Java type is an array of integers, represented as `int[]`. In Python, the equivalent type that maintains the same functionality is `np.ndarray` (numpy array) or a built-in Python list. However, considering the context of the provided Java code, which involves numerical computations and array operations, `np.ndarray` is a more suitable equivalent. It provides support for large, multi-dimensional arrays and matrices, and is the foundation of most scientific computing in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testIssue29b_test0_decomposed()  {\n        for(int x = 0; x < 64; x++) {\n          int[] a = {2, 3, 4, 5};\n          int[] b = new int[90];\n          int[] c = new int[a.length];\n          SkippableIntegerCODEC codec = new SkippableComposition(new BinaryPacking(), new VariableByte());\n          IntWrapper aOffset = new IntWrapper(0);\n          IntWrapper bOffset = new IntWrapper(x);\n          codec.headlessCompress(a, aOffset, a.length, b, bOffset);\n          int len = bOffset.get() - x;\n          bOffset.set(x);\n          IntWrapper cOffset = new IntWrapper(0);\n          codec.headlessUncompress(b, bOffset, len, c, cOffset, a.length);\n          Assert.assertArrayEquals(a,c);\n    \t    }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "SkippableIntegerCODEC": {
+                                "identifier": "SkippableIntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:42:50",
+                                "source_type": "SkippableIntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "SkippableIntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "SkippableComposition": {
+                                "identifier": "SkippableComposition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:42:50",
+                                "source_type": "SkippableComposition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "SkippableComposition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "BinaryPacking": {
+                                "identifier": "BinaryPacking",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:42:50",
+                                "source_type": "BinaryPacking",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "BinaryPacking",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:42:50",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "IntWrapper": {
+                                "identifier": "IntWrapper",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:42:50",
+                                "source_type": "IntWrapper",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntWrapper",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testIssue29b_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "93-113:testIssue41_test0_decomposed": {
+                    "start": 93,
+                    "end": 113,
+                    "body": [
+                        "@Test",
+                        "    public void testIssue41_test0_decomposed()  {",
+                        "        for (int x = 0; x < 64; x++) {",
+                        "\t\t\tint[] a = { 2, 3, 4, 5 };",
+                        "\t\t\tint[] b = new int[90];",
+                        "\t\t\tint[] c = new int[a.length];",
+                        "\t\t\tSkippableIntegratedIntegerCODEC codec = new SkippableIntegratedComposition(new IntegratedBinaryPacking(),",
+                        "\t\t\t\t\tnew IntegratedVariableByte());",
+                        "\t\t\tIntWrapper aOffset = new IntWrapper(0);",
+                        "\t\t\tIntWrapper bOffset = new IntWrapper(x);",
+                        "\t\t\tIntWrapper initValue = new IntWrapper(0);",
+                        "",
+                        "\t\t\tcodec.headlessCompress(a, aOffset, a.length, b, bOffset, initValue);",
+                        "\t\t\tint len = bOffset.get() - x;",
+                        "\t\t\tbOffset.set(x);",
+                        "\t\t\tIntWrapper cOffset = new IntWrapper(0);",
+                        "\t\t\tinitValue = new IntWrapper(0);",
+                        "\t\t\tcodec.headlessUncompress(b, bOffset, len, c, cOffset, a.length, initValue);",
+                        "\t\t\tAssert.assertArrayEquals(a, c);",
+                        "\t\t}",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "int",
+                        "int[]",
+                        "SkippableIntegratedIntegerCODEC",
+                        "SkippableIntegratedComposition",
+                        "IntegratedBinaryPacking",
+                        "IntegratedVariableByte",
+                        "IntWrapper"
+                    ],
+                    "signature": "testIssue41_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.differential.SkippableIntegratedComposition",
+                            "16-79:SkippableIntegratedComposition",
+                            "33-37:SkippableIntegratedComposition"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntWrapper",
+                            "14-97:IntWrapper",
+                            "21-23:IntWrapper"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.differential.SkippableIntegratedIntegerCODEC",
+                            "27-74:SkippableIntegratedIntegerCODEC",
+                            "48-49:headlessCompress"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntWrapper",
+                            "14-97:IntWrapper",
+                            "62-64:get"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.IntWrapper",
+                            "14-97:IntWrapper",
+                            "89-91:set"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.differential.SkippableIntegratedIntegerCODEC",
+                            "27-74:SkippableIntegratedIntegerCODEC",
+                            "71-72:headlessUncompress"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertArrayEquals(int[],int[])"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:42:50",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit \"void\" type. Instead, Python uses the \"None\" type to represent the absence of a value. When a Python function does not explicitly return a value, it implicitly returns \"None\". Therefore, the equivalent type in Python for the Java \"void\" type is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit \"void\" type. Instead, Python uses the \"None\" type to represent the absence of a value. When a Python function does not explicitly return a value, it implicitly returns \"None\". Therefore, the equivalent type in Python for the Java \"void\" type is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testIssue41_test0_decomposed()  {\n        for (int x = 0; x < 64; x++) {\n\t\t\tint[] a = { 2, 3, 4, 5 };\n\t\t\tint[] b = new int[90];\n\t\t\tint[] c = new int[a.length];\n\t\t\tSkippableIntegratedIntegerCODEC codec = new SkippableIntegratedComposition(new IntegratedBinaryPacking(),\n\t\t\t\t\tnew IntegratedVariableByte());\n\t\t\tIntWrapper aOffset = new IntWrapper(0);\n\t\t\tIntWrapper bOffset = new IntWrapper(x);\n\t\t\tIntWrapper initValue = new IntWrapper(0);\n\n\t\t\tcodec.headlessCompress(a, aOffset, a.length, b, bOffset, initValue);\n\t\t\tint len = bOffset.get() - x;\n\t\t\tbOffset.set(x);\n\t\t\tIntWrapper cOffset = new IntWrapper(0);\n\t\t\tinitValue = new IntWrapper(0);\n\t\t\tcodec.headlessUncompress(b, bOffset, len, c, cOffset, a.length, initValue);\n\t\t\tAssert.assertArrayEquals(a, c);\n\t\t}\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:15",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which represents a 32-bit signed integer in Java. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type is not exactly the same as Java's int type in terms of bit length, it serves the same purpose and can be used in similar contexts, making it the most suitable equivalent type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which represents a 32-bit signed integer in Java. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type is not exactly the same as Java's int type in terms of bit length, it serves the same purpose and can be used in similar contexts, making it the most suitable equivalent type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testIssue41_test0_decomposed()  {\n        for (int x = 0; x < 64; x++) {\n\t\t\tint[] a = { 2, 3, 4, 5 };\n\t\t\tint[] b = new int[90];\n\t\t\tint[] c = new int[a.length];\n\t\t\tSkippableIntegratedIntegerCODEC codec = new SkippableIntegratedComposition(new IntegratedBinaryPacking(),\n\t\t\t\t\tnew IntegratedVariableByte());\n\t\t\tIntWrapper aOffset = new IntWrapper(0);\n\t\t\tIntWrapper bOffset = new IntWrapper(x);\n\t\t\tIntWrapper initValue = new IntWrapper(0);\n\n\t\t\tcodec.headlessCompress(a, aOffset, a.length, b, bOffset, initValue);\n\t\t\tint len = bOffset.get() - x;\n\t\t\tbOffset.set(x);\n\t\t\tIntWrapper cOffset = new IntWrapper(0);\n\t\t\tinitValue = new IntWrapper(0);\n\t\t\tcodec.headlessUncompress(b, bOffset, len, c, cOffset, a.length, initValue);\n\t\t\tAssert.assertArrayEquals(a, c);\n\t\t}\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int[]": {
+                                "identifier": "int[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:18",
+                                "source_type": "int[]",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nnp.ndarray\n```\n\nREASONING:\nThe given Java type is an array of integers, represented as `int[]`. In Python, the equivalent type that maintains the same functionality is `np.ndarray` (numpy array) when imported from the numpy library, or a built-in Python type `list` when not considering numpy. However, considering the context of the provided Java code which involves operations that are typically performed on arrays (like indexing, length, etc.), `np.ndarray` or `list` would be suitable translations. For simplicity and to match the array-like behavior in Java, we choose `np.ndarray`.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "np.ndarray",
+                                "reasoning": "The given Java type is an array of integers, represented as `int[]`. In Python, the equivalent type that maintains the same functionality is `np.ndarray` (numpy array) when imported from the numpy library, or a built-in Python type `list` when not considering numpy. However, considering the context of the provided Java code which involves operations that are typically performed on arrays (like indexing, length, etc.), `np.ndarray` or `list` would be suitable translations. For simplicity and to match the array-like behavior in Java, we choose `np.ndarray`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testIssue41_test0_decomposed()  {\n        for (int x = 0; x < 64; x++) {\n\t\t\tint[] a = { 2, 3, 4, 5 };\n\t\t\tint[] b = new int[90];\n\t\t\tint[] c = new int[a.length];\n\t\t\tSkippableIntegratedIntegerCODEC codec = new SkippableIntegratedComposition(new IntegratedBinaryPacking(),\n\t\t\t\t\tnew IntegratedVariableByte());\n\t\t\tIntWrapper aOffset = new IntWrapper(0);\n\t\t\tIntWrapper bOffset = new IntWrapper(x);\n\t\t\tIntWrapper initValue = new IntWrapper(0);\n\n\t\t\tcodec.headlessCompress(a, aOffset, a.length, b, bOffset, initValue);\n\t\t\tint len = bOffset.get() - x;\n\t\t\tbOffset.set(x);\n\t\t\tIntWrapper cOffset = new IntWrapper(0);\n\t\t\tinitValue = new IntWrapper(0);\n\t\t\tcodec.headlessUncompress(b, bOffset, len, c, cOffset, a.length, initValue);\n\t\t\tAssert.assertArrayEquals(a, c);\n\t\t}\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "SkippableIntegratedIntegerCODEC": {
+                                "identifier": "SkippableIntegratedIntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:22",
+                                "source_type": "SkippableIntegratedIntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "SkippableIntegratedIntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "SkippableIntegratedComposition": {
+                                "identifier": "SkippableIntegratedComposition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:22",
+                                "source_type": "SkippableIntegratedComposition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "SkippableIntegratedComposition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "IntegratedBinaryPacking": {
+                                "identifier": "IntegratedBinaryPacking",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:22",
+                                "source_type": "IntegratedBinaryPacking",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegratedBinaryPacking",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "IntegratedVariableByte": {
+                                "identifier": "IntegratedVariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:22",
+                                "source_type": "IntegratedVariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegratedVariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "IntWrapper": {
+                                "identifier": "IntWrapper",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:22",
+                                "source_type": "IntWrapper",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntWrapper",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testIssue41_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "115-118:biggerCompressedArray0_test0_decomposed": {
+                    "start": 115,
+                    "end": 118,
+                    "body": [
+                        "@Test",
+                        "    public void biggerCompressedArray0_test0_decomposed()  {",
+                        "        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "IntegerCODEC",
+                        "Composition",
+                        "VariableByte"
+                    ],
+                    "signature": "biggerCompressedArray0_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR128",
+                            "24-336:FastPFOR128",
+                            "71-73:FastPFOR1281"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.Composition",
+                            "14-69:Composition",
+                            "31-34:Composition"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:43:22",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value. In the context of the given Java code, the method \"biggerCompressedArray0_test0_decomposed\" is a test method annotated with \"@Test\" and does not return any value, so the equivalent Python type is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value. In the context of the given Java code, the method \"biggerCompressedArray0_test0_decomposed\" is a test method annotated with \"@Test\" and does not return any value, so the equivalent Python type is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void biggerCompressedArray0_test0_decomposed()  {\n        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:26",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Composition": {
+                                "identifier": "Composition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:26",
+                                "source_type": "Composition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Composition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:26",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def biggerCompressedArray0_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "120-124:biggerCompressedArray0_test1_decomposed": {
+                    "start": 120,
+                    "end": 124,
+                    "body": [
+                        "@Test",
+                        "    public void biggerCompressedArray0_test1_decomposed()  {",
+                        "        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());",
+                        "        assertSymmetry(c, 0, 16384);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "IntegerCODEC",
+                        "Composition",
+                        "VariableByte"
+                    ],
+                    "signature": "biggerCompressedArray0_test1_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR128",
+                            "24-336:FastPFOR128",
+                            "71-73:FastPFOR1281"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.Composition",
+                            "14-69:Composition",
+                            "31-34:Composition"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.integercompression.TestUtils",
+                            "19-187:TestUtils",
+                            "58-85:assertSymmetry"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:43:26",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type. Instead, if a function does not return a value, it will return \"None\" by default. Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type. Instead, if a function does not return a value, it will return \"None\" by default. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void biggerCompressedArray0_test1_decomposed()  {\n        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());\n        assertSymmetry(c, 0, 16384);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:28",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Composition": {
+                                "identifier": "Composition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:28",
+                                "source_type": "Composition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Composition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:43:28",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def biggerCompressedArray0_test1_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "126-131:biggerCompressedArray0_test2_decomposed": {
+                    "start": 126,
+                    "end": 131,
+                    "body": [
+                        "@Test",
+                        "    public void biggerCompressedArray0_test2_decomposed()  {",
+                        "        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());",
+                        "        assertSymmetry(c, 0, 16384);",
+                        "        c = new Composition(FastPFOR.FastPFOR1(), new VariableByte());",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "IntegerCODEC",
+                        "Composition",
+                        "VariableByte"
+                    ],
+                    "signature": "biggerCompressedArray0_test2_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR128",
+                            "24-336:FastPFOR128",
+                            "71-73:FastPFOR1281"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.Composition",
+                            "14-69:Composition",
+                            "31-34:Composition"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.integercompression.TestUtils",
+                            "19-187:TestUtils",
+                            "58-85:assertSymmetry"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR",
+                            "41-355:FastPFOR",
+                            "90-92:FastPFOR1"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:43:28",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void biggerCompressedArray0_test2_decomposed()  {\n        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());\n        assertSymmetry(c, 0, 16384);\n        c = new Composition(FastPFOR.FastPFOR1(), new VariableByte());\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:44:01",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Composition": {
+                                "identifier": "Composition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:44:01",
+                                "source_type": "Composition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Composition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:44:01",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def biggerCompressedArray0_test2_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "133-139:biggerCompressedArray0_test3_decomposed": {
+                    "start": 133,
+                    "end": 139,
+                    "body": [
+                        "@Test",
+                        "    public void biggerCompressedArray0_test3_decomposed()  {",
+                        "        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());",
+                        "        assertSymmetry(c, 0, 16384);",
+                        "        c = new Composition(FastPFOR.FastPFOR1(), new VariableByte());",
+                        "        assertSymmetry(c, 0, 16384);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "IntegerCODEC",
+                        "Composition",
+                        "VariableByte"
+                    ],
+                    "signature": "biggerCompressedArray0_test3_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR128",
+                            "24-336:FastPFOR128",
+                            "71-73:FastPFOR1281"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.Composition",
+                            "14-69:Composition",
+                            "31-34:Composition"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.integercompression.TestUtils",
+                            "19-187:TestUtils",
+                            "58-85:assertSymmetry"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR",
+                            "41-355:FastPFOR",
+                            "90-92:FastPFOR1"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:44:01",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void biggerCompressedArray0_test3_decomposed()  {\n        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());\n        assertSymmetry(c, 0, 16384);\n        c = new Composition(FastPFOR.FastPFOR1(), new VariableByte());\n        assertSymmetry(c, 0, 16384);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:44:50",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Composition": {
+                                "identifier": "Composition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:44:50",
+                                "source_type": "Composition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Composition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:44:50",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def biggerCompressedArray0_test3_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "141-144:biggerCompressedArray1_test0_decomposed": {
+                    "start": 141,
+                    "end": 144,
+                    "body": [
+                        "@Test",
+                        "    public void biggerCompressedArray1_test0_decomposed()  {",
+                        "        IntegerCODEC c = new VariableByte();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "IntegerCODEC",
+                        "VariableByte"
+                    ],
+                    "signature": "biggerCompressedArray1_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:44:50",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method does not return any value, the equivalent Python type would be \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method does not return any value, the equivalent Python type would be \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void biggerCompressedArray1_test0_decomposed()  {\n        IntegerCODEC c = new VariableByte();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:28",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:28",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def biggerCompressedArray1_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "146-150:biggerCompressedArray1_test1_decomposed": {
+                    "start": 146,
+                    "end": 150,
+                    "body": [
+                        "@Test",
+                        "    public void biggerCompressedArray1_test1_decomposed()  {",
+                        "        IntegerCODEC c = new VariableByte();",
+                        "        assertSymmetry(c, -1);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "IntegerCODEC",
+                        "VariableByte"
+                    ],
+                    "signature": "biggerCompressedArray1_test1_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.integercompression.TestUtils",
+                            "19-187:TestUtils",
+                            "58-85:assertSymmetry"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:46:28",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method does not return any value, the equivalent Python type would be \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method does not return any value, the equivalent Python type would be \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void biggerCompressedArray1_test1_decomposed()  {\n        IntegerCODEC c = new VariableByte();\n        assertSymmetry(c, -1);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:31",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:31",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def biggerCompressedArray1_test1_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "152-155:biggerCompressedArray2_test0_decomposed": {
+                    "start": 152,
+                    "end": 155,
+                    "body": [
+                        "@Test",
+                        "    public void biggerCompressedArray2_test0_decomposed()  {",
+                        "        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "IntegerCODEC",
+                        "Composition",
+                        "VariableByte"
+                    ],
+                    "signature": "biggerCompressedArray2_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR128",
+                            "24-336:FastPFOR128",
+                            "71-73:FastPFOR1281"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.Composition",
+                            "14-69:Composition",
+                            "31-34:Composition"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:46:31",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value. In the context of the given Java code, the method \"biggerCompressedArray2_test0_decomposed\" is a test method annotated with \"@Test\" and does not return any value, so the equivalent Python type is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value. In the context of the given Java code, the method \"biggerCompressedArray2_test0_decomposed\" is a test method annotated with \"@Test\" and does not return any value, so the equivalent Python type is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void biggerCompressedArray2_test0_decomposed()  {\n        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:39",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Composition": {
+                                "identifier": "Composition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:39",
+                                "source_type": "Composition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Composition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:39",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def biggerCompressedArray2_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "157-161:biggerCompressedArray2_test1_decomposed": {
+                    "start": 157,
+                    "end": 161,
+                    "body": [
+                        "@Test",
+                        "    public void biggerCompressedArray2_test1_decomposed()  {",
+                        "        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());",
+                        "        assertSymmetry(c, 65535, 65535);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "IntegerCODEC",
+                        "Composition",
+                        "VariableByte"
+                    ],
+                    "signature": "biggerCompressedArray2_test1_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR128",
+                            "24-336:FastPFOR128",
+                            "71-73:FastPFOR1281"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.Composition",
+                            "14-69:Composition",
+                            "31-34:Composition"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.integercompression.TestUtils",
+                            "19-187:TestUtils",
+                            "58-85:assertSymmetry"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:46:39",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void biggerCompressedArray2_test1_decomposed()  {\n        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());\n        assertSymmetry(c, 65535, 65535);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:43",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Composition": {
+                                "identifier": "Composition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:43",
+                                "source_type": "Composition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Composition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:43",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def biggerCompressedArray2_test1_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "163-168:biggerCompressedArray2_test2_decomposed": {
+                    "start": 163,
+                    "end": 168,
+                    "body": [
+                        "@Test",
+                        "    public void biggerCompressedArray2_test2_decomposed()  {",
+                        "        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());",
+                        "        assertSymmetry(c, 65535, 65535);",
+                        "        c = new Composition(FastPFOR.FastPFOR1(), new VariableByte());",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "IntegerCODEC",
+                        "Composition",
+                        "VariableByte"
+                    ],
+                    "signature": "biggerCompressedArray2_test2_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR128",
+                            "24-336:FastPFOR128",
+                            "71-73:FastPFOR1281"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.Composition",
+                            "14-69:Composition",
+                            "31-34:Composition"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.integercompression.TestUtils",
+                            "19-187:TestUtils",
+                            "58-85:assertSymmetry"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR",
+                            "41-355:FastPFOR",
+                            "90-92:FastPFOR1"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:46:43",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void biggerCompressedArray2_test2_decomposed()  {\n        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());\n        assertSymmetry(c, 65535, 65535);\n        c = new Composition(FastPFOR.FastPFOR1(), new VariableByte());\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:49",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Composition": {
+                                "identifier": "Composition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:49",
+                                "source_type": "Composition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Composition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:49",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def biggerCompressedArray2_test2_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "170-176:biggerCompressedArray2_test3_decomposed": {
+                    "start": 170,
+                    "end": 176,
+                    "body": [
+                        "@Test",
+                        "    public void biggerCompressedArray2_test3_decomposed()  {",
+                        "        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());",
+                        "        assertSymmetry(c, 65535, 65535);",
+                        "        c = new Composition(FastPFOR.FastPFOR1(), new VariableByte());",
+                        "        assertSymmetry(c, 65535, 65535);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "IntegerCODEC",
+                        "Composition",
+                        "VariableByte"
+                    ],
+                    "signature": "biggerCompressedArray2_test3_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR128",
+                            "24-336:FastPFOR128",
+                            "71-73:FastPFOR1281"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.Composition",
+                            "14-69:Composition",
+                            "31-34:Composition"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.integercompression.TestUtils",
+                            "19-187:TestUtils",
+                            "58-85:assertSymmetry"
+                        ],
+                        [
+                            "JavaFastPFOR.src.main.me.lemire.integercompression.FastPFOR",
+                            "41-355:FastPFOR",
+                            "90-92:FastPFOR1"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 10:46:49",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, indicating that the function does not return any value.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void biggerCompressedArray2_test3_decomposed()  {\n        IntegerCODEC c = new Composition(FastPFOR128.FastPFOR1281(), new VariableByte());\n        assertSymmetry(c, 65535, 65535);\n        c = new Composition(FastPFOR.FastPFOR1(), new VariableByte());\n        assertSymmetry(c, 65535, 65535);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "IntegerCODEC": {
+                                "identifier": "IntegerCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:53",
+                                "source_type": "IntegerCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IntegerCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "Composition": {
+                                "identifier": "Composition",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:53",
+                                "source_type": "Composition",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Composition",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "VariableByte": {
+                                "identifier": "VariableByte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 10:46:53",
+                                "source_type": "VariableByte",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "VariableByte",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def biggerCompressedArray2_test3_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class AdhocTest(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "import pytest",
+        "import unittest"
+    ]
+}

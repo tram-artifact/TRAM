@@ -1,0 +1,1059 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-cli/src/main/java/org/apache/commons/cli/MissingOptionException.java",
+  "imports": {
+    "20-20:import java.util.Iterator;": {
+      "start": 20,
+      "end": 20,
+      "body": "import java.util.Iterator;"
+    },
+    "21-21:import java.util.List;": {
+      "start": 21,
+      "end": 21,
+      "body": "import java.util.List;"
+    }
+  },
+  "classes": {
+    "24-93:MissingOptionException": {
+      "start": 24,
+      "end": 93,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "public"
+      ],
+      "nested_inside": "",
+      "nests": [],
+      "implements": [],
+      "extends": [
+        "ParseException"
+      ],
+      "methods": {
+        "34-48:createMessage": {
+          "start": 34,
+          "end": 48,
+          "body": [
+            "private static String createMessage(final List<?> missingOptions) {",
+            "        final StringBuilder buf = new StringBuilder(\"Missing required option\");",
+            "        buf.append(missingOptions.size() == 1 ? \"\" : \"s\");",
+            "        buf.append(\": \");",
+            "",
+            "        final Iterator<?> it = missingOptions.iterator();",
+            "        while (it.hasNext()) {",
+            "            buf.append(it.next());",
+            "            if (it.hasNext()) {",
+            "                buf.append(\", \");",
+            "            }",
+            "        }",
+            "",
+            "        return buf.toString();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private",
+            "static"
+          ],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [
+            "StringBuilder",
+            "Iterator<?>"
+          ],
+          "signature": "createMessage(final List<?> missingOptions)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "List<?>",
+              "name": "missingOptions"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "size()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "iterator()"
+            ],
+            [
+              "library",
+              "java.util.Iterator",
+              "next()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.Object)"
+            ],
+            [
+              "library",
+              "java.util.Iterator",
+              "hasNext()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "toString()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "StringBuilder": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import StringIO",
+                "translated_target_type": "StringIO",
+                "reasoning": "In Python, the equivalent of Java's `StringBuilder` is the `StringIO` class from the `io` module. This class provides a mutable string buffer that can be used as an alternative to `str` in places where string concatenation or modification operations are performed frequently. It also supports various methods similar to those available for StringBuffer in Java, such as appending and inserting characters at specific positions.",
+                "prompt": ""
+              },
+              "Iterator<?>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Iterator, List",
+                "translated_target_type": "Iterator[List]",
+                "reasoning": "The Java type `Iterator<?>` is a generic iterator over any type. In Python, we can use the `typing` module to create a similar type. The `Iterator` class in Python takes an argument that specifies the type of elements it will iterate over. Since we don't know what type the Java code is expecting (it could be anything), we use `List` as a placeholder, which can hold any type of object.",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|List<?>|missingOptions": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def __createMessage(missingOptions: object) -> str:",
+            "        buf = StringIO(\"Missing required option\")",
+            "        buf.write(\"s\" if len(missingOptions) > 1 else \"\")",
+            "        buf.write(\": \")",
+            "        ",
+            "        it = iter(missingOptions)",
+            "        while True:",
+            "            try:",
+            "                buf.write(str(next(it)))",
+            "            except StopIteration:",
+            "                break",
+            "            else:",
+            "                buf.write(\", \")",
+            "                ",
+            "        return buf.getvalue()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test4": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "34-48:createMessage"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "68-75:MissingOptionException1"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "61-67:test4"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test5": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "34-48:createMessage"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "68-75:MissingOptionException1"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "90-92:getMissingOptions"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "69-75:test5"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 35.454848766326904,
+          "generation_timestamp": "2025-11-09T16:28:43.393645",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def __createMessage(missingOptions: object) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "59-66:MissingOptionException": {
+          "start": 59,
+          "end": 66,
+          "body": [
+            "public MissingOptionException(",
+            "            int constructorId, final List missingOptions, final String message) {",
+            "",
+            "        super(message);",
+            "        if (constructorId == 1) {",
+            "            this.missingOptions = missingOptions;",
+            "        }",
+            "    }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [],
+          "body_types": [],
+          "signature": "MissingOptionException( int constructorId, final List missingOptions, final String message)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "constructorId"
+            },
+            {
+              "modifier": "final",
+              "type": "List",
+              "name": "missingOptions"
+            },
+            {
+              "modifier": "final",
+              "type": "String",
+              "name": "message"
+            }
+          ],
+          "calls": [
+            [
+              "commons-cli.src.main.org.apache.commons.cli.ParseException",
+              "21-33:ParseException",
+              "30-32:ParseException"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {
+              "|int|constructorId": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|List|missingOptions": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|String|message": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self, constructorId: object, missingOptions: object, message: object) -> None:",
+            "        super().__init__(message)",
+            "        if constructorId == 1:",
+            "            self.__missingOptions = missingOptions"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test2": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "54-58:test2"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test4": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "34-48:createMessage"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "68-75:MissingOptionException1"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "61-67:test4"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test0": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "90-92:getMissingOptions"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "30-38:test0"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test5": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "34-48:createMessage"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "68-75:MissingOptionException1"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "90-92:getMissingOptions"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "69-75:test5"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test6": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "68-75:MissingOptionException1"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "90-92:getMissingOptions"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "77-83:test6"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 17.431947708129883,
+          "generation_timestamp": "2025-11-09T16:29:00.951455",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self, constructorId: object, missingOptions: object, message: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "68-75:MissingOptionException1": {
+          "start": 68,
+          "end": 75,
+          "body": [
+            "public static MissingOptionException MissingOptionException1(",
+            "            int constructorId, final List missingOptions, final String message) {",
+            "        if (constructorId == 1) {",
+            "            return new MissingOptionException(",
+            "                    constructorId, missingOptions, createMessage(missingOptions));",
+            "        }",
+            "        return new MissingOptionException(constructorId, missingOptions, message);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "MissingOptionException"
+          ],
+          "body_types": [
+            "MissingOptionException"
+          ],
+          "signature": "MissingOptionException1( int constructorId, final List missingOptions, final String message)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "constructorId"
+            },
+            {
+              "modifier": "final",
+              "type": "List",
+              "name": "missingOptions"
+            },
+            {
+              "modifier": "final",
+              "type": "String",
+              "name": "message"
+            }
+          ],
+          "calls": [
+            [
+              "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+              "24-93:MissingOptionException",
+              "34-48:createMessage"
+            ],
+            [
+              "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+              "24-93:MissingOptionException",
+              "59-66:MissingOptionException"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "MissingOptionException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type MissingOptionException has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "MissingOptionException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type MissingOptionException has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|int|constructorId": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|List|missingOptions": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|String|message": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def MissingOptionException1(constructorId: object, missingOptions: object, message: object) -> object:",
+            "        if constructorId == 1:",
+            "            return MissingOptionException(constructorId, missingOptions, MissingOptionException.__createMessage(missingOptions))",
+            "        else:",
+            "            return MissingOptionException(constructorId, missingOptions, message)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test4": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "34-48:createMessage"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "68-75:MissingOptionException1"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "61-67:test4"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test5": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "34-48:createMessage"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "68-75:MissingOptionException1"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "90-92:getMissingOptions"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "69-75:test5"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test6": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "68-75:MissingOptionException1"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "90-92:getMissingOptions"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "77-83:test6"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 13.867533445358276,
+          "generation_timestamp": "2025-11-09T16:29:30.858314",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def MissingOptionException1(constructorId: object, missingOptions: object, message: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "90-92:getMissingOptions": {
+          "start": 90,
+          "end": 92,
+          "body": [
+            "public List getMissingOptions() {",
+            "        return missingOptions;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "List"
+          ],
+          "body_types": [],
+          "signature": "getMissingOptions()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "List": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for Java's `List` is a list. In this case, it seems like the list contains strings (as indicated by the use of `expectedOpts`), so we can translate it to `List[str]` in Python. If the list contained different types of objects, we would need to specify that type instead of `str`.",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getMissingOptions(self) -> List[str]:",
+            "        return self.__missingOptions"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test0": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "90-92:getMissingOptions"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "30-38:test0"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test5": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "34-48:createMessage"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "68-75:MissingOptionException1"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "90-92:getMissingOptions"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "69-75:test5"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/cli/MissingOptionException_ESTest.py::MissingOptionException_ESTest::test6": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "59-66:MissingOptionException"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "68-75:MissingOptionException1"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.MissingOptionException",
+                  "class_name": "24-93:MissingOptionException",
+                  "fragment_name": "90-92:getMissingOptions"
+                },
+                {
+                  "schema_name": "commons-cli.src.main.org.apache.commons.cli.ParseException",
+                  "class_name": "21-33:ParseException",
+                  "fragment_name": "30-32:ParseException"
+                },
+                {
+                  "schema_name": "commons-cli.src.test.org.apache.commons.cli.MissingOptionException_ESTest",
+                  "class_name": "28-84:MissingOptionException_ESTest",
+                  "fragment_name": "77-83:test6"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 14.116957426071167,
+          "generation_timestamp": "2025-11-09T16:31:07.425084",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getMissingOptions(self) -> List[str]:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "26-26:serialVersionUID": {
+          "start": 26,
+          "end": 26,
+          "enum_constant": false,
+          "body": [
+            "private static final long serialVersionUID = 8161889051578563249L;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __serialVersionUID: int = 8161889051578563249"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 12.83225154876709,
+          "generation_timestamp": "2025-11-09T15:20:27.589033",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __serialVersionUID: int = ",
+            ""
+          ]
+        },
+        "51-51:missingOptions": {
+          "start": 51,
+          "end": 51,
+          "enum_constant": false,
+          "body": [
+            "private List missingOptions;"
+          ],
+          "modifiers": [
+            "private"
+          ],
+          "types": [
+            "List"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "List": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for Java's `List` is a list. In this case, it seems like the list contains strings (as indicated by the use of `expectedOpts`), so we can translate it to `List[str]` in Python. If the list contained different types of objects, we would need to specify that type instead of `str`.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __missingOptions: List[str] = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __missingOptions: List[str] = None"
+          ]
+        }
+      },
+      "python_class_declaration": "class MissingOptionException(ParseException):\n\n"
+    }
+  },
+  "import_map": {
+    "Iterator": "java.util.Iterator",
+    "List": "java.util.List"
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from io import StringIO",
+    "from src.main.org.apache.commons.cli.ParseException import ParseException",
+    "from typing import Iterator, List",
+    "from typing import List"
+  ]
+}

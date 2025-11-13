@@ -1,0 +1,717 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-validator/src/main/java/org/apache/commons/validator/routines/checkdigit/ISINCheckDigit.java",
+  "imports": {},
+  "classes": {
+    "35-101:ISINCheckDigit": {
+      "start": 35,
+      "end": 101,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "public",
+        "final"
+      ],
+      "nested_inside": "",
+      "nests": [],
+      "implements": [],
+      "extends": [
+        "ModulusCheckDigit"
+      ],
+      "methods": {
+        "48-50:ISINCheckDigit": {
+          "start": 48,
+          "end": 50,
+          "body": [
+            "public ISINCheckDigit() {",
+            "        super(10); // CHECKSTYLE IGNORE MagicNumber",
+            "    }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [],
+          "body_types": [],
+          "signature": "ISINCheckDigit()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit",
+              "35-190:ModulusCheckDigit",
+              "46-48:ModulusCheckDigit"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self) -> None:",
+            "        super().__init__(10)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/validator/routines/checkdigit/ModulusCheckDigit_ESTest.py::ModulusCheckDigit_ESTest::test04": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ISINCheckDigit",
+                  "class_name": "35-101:ISINCheckDigit",
+                  "fragment_name": "48-50:ISINCheckDigit"
+                },
+                {
+                  "schema_name": "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit",
+                  "class_name": "35-190:ModulusCheckDigit",
+                  "fragment_name": "46-48:ModulusCheckDigit"
+                },
+                {
+                  "schema_name": "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit",
+                  "class_name": "35-190:ModulusCheckDigit",
+                  "fragment_name": "55-57:getModulus"
+                },
+                {
+                  "schema_name": "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit",
+                  "class_name": "35-190:ModulusCheckDigit",
+                  "fragment_name": "150-156:toInt"
+                },
+                {
+                  "schema_name": "commons-validator.src.test.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit_ESTest",
+                  "class_name": "22-329:ModulusCheckDigit_ESTest",
+                  "fragment_name": "56-62:test04"
+                }
+              ]
+            },
+            "src/test/org/apache/commons/validator/routines/checkdigit/ModulusCheckDigit_ESTest.py::ModulusCheckDigit_ESTest::test26": {
+              "test_outcome": "exercised-success",
+              "feedback": "",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ISINCheckDigit",
+                  "class_name": "35-101:ISINCheckDigit",
+                  "fragment_name": "48-50:ISINCheckDigit"
+                },
+                {
+                  "schema_name": "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit",
+                  "class_name": "35-190:ModulusCheckDigit",
+                  "fragment_name": "46-48:ModulusCheckDigit"
+                },
+                {
+                  "schema_name": "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit",
+                  "class_name": "35-190:ModulusCheckDigit",
+                  "fragment_name": "55-57:getModulus"
+                },
+                {
+                  "schema_name": "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit",
+                  "class_name": "35-190:ModulusCheckDigit",
+                  "fragment_name": "65-76:isValid"
+                },
+                {
+                  "schema_name": "commons-validator.src.test.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit_ESTest",
+                  "class_name": "22-329:ModulusCheckDigit_ESTest",
+                  "fragment_name": "307-313:test26"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 28.743141889572144,
+          "generation_timestamp": "2025-11-08T04:04:49.277785",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "60-81:calculateModulus": {
+          "start": 60,
+          "end": 81,
+          "body": [
+            "@Override",
+            "    protected int calculateModulus(String code, boolean includesCheckDigit)",
+            "            throws CheckDigitException {",
+            "        StringBuilder transformed =",
+            "                new StringBuilder(code.length() * 2); // CHECKSTYLE IGNORE MagicNumber",
+            "        if (includesCheckDigit) {",
+            "            char checkDigit = code.charAt(code.length() - 1); // fetch the last character",
+            "            if (!Character.isDigit(checkDigit)) {",
+            "                throw CheckDigitException.CheckDigitException1(",
+            "                        \"Invalid checkdigit[\" + checkDigit + \"] in \" + code);",
+            "            }",
+            "        }",
+            "        for (int i = 0; i < code.length(); i++) {",
+            "            int charValue = Character.getNumericValue(code.charAt(i));",
+            "            if (charValue < 0 || charValue > MAX_ALPHANUMERIC_VALUE) {",
+            "                throw CheckDigitException.CheckDigitException1(",
+            "                        \"Invalid Character[\" + (i + 1) + \"] = '\" + charValue + \"'\");",
+            "            }",
+            "            transformed.append(charValue);",
+            "        }",
+            "        return super.calculateModulus(transformed.toString(), includesCheckDigit);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "int"
+          ],
+          "body_types": [
+            "StringBuilder",
+            "char",
+            "int"
+          ],
+          "signature": "calculateModulus( String code,  boolean includesCheckDigit)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "code"
+            },
+            {
+              "modifier": "",
+              "type": "boolean",
+              "name": "includesCheckDigit"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.String",
+              "length()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "<init>(int)"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "charAt(int)"
+            ],
+            [
+              "library",
+              "java.lang.Character",
+              "isDigit(char)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(char)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "toString()"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.CheckDigitException",
+              "25-54:CheckDigitException",
+              "34-36:CheckDigitException1"
+            ],
+            [
+              "library",
+              "java.lang.Character",
+              "getNumericValue(char)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(int)"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit",
+              "35-190:ModulusCheckDigit",
+              "104-118:calculateModulus"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "StringBuilder": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import StringIO",
+                "translated_target_type": "StringIO",
+                "reasoning": "In Python, the equivalent of Java's `StringBuilder` is the `StringIO` class from the `io` module. This class provides a mutable string buffer that can be used as an alternative to `str` in places where string concatenation or modification operations are performed frequently. It also supports various methods similar to those available for StringBuffer in Java, such as appending and inserting characters at specific positions.",
+                "prompt": ""
+              },
+              "char": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String|code": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|boolean|includesCheckDigit": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 53.38471293449402,
+          "generation_timestamp": "2025-11-08T04:08:10.617774",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _calculateModulus(self, code: object, includesCheckDigit: object) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "95-100:weightedValue": {
+          "start": 95,
+          "end": 100,
+          "body": [
+            "@Override",
+            "    protected int weightedValue(int charValue, int leftPos, int rightPos) {",
+            "        int weight = POSITION_WEIGHT[rightPos % 2]; // CHECKSTYLE IGNORE MagicNumber",
+            "        int weightedValue = charValue * weight;",
+            "        return ModulusCheckDigit.sumDigits(weightedValue);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "protected"
+          ],
+          "return_types": [
+            "int"
+          ],
+          "body_types": [
+            "int"
+          ],
+          "signature": "weightedValue( int charValue,  int leftPos,  int rightPos)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "charValue"
+            },
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "leftPos"
+            },
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "rightPos"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit",
+              "35-190:ModulusCheckDigit",
+              "181-189:sumDigits"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|int|charValue": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int|leftPos": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int|rightPos": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def _weightedValue(self, charValue: object, leftPos: object, rightPos: object) -> int:",
+            "        from src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit import ModulusCheckDigit",
+            "        weight = self.__POSITION_WEIGHT[rightPos % 2]",
+            "        weightedValue = charValue * weight",
+            "        return ModulusCheckDigit.sumDigits(weightedValue)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 34.23566961288452,
+          "generation_timestamp": "2025-11-08T04:08:44.987440",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def _weightedValue(self, charValue: object, leftPos: object, rightPos: object) -> int:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "37-37:serialVersionUID": {
+          "start": 37,
+          "end": 37,
+          "enum_constant": false,
+          "body": [
+            "private static final long serialVersionUID = -1239211208101323599L;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __serialVersionUID: int = -1239211208101323599"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 31.713801860809326,
+          "generation_timestamp": "2025-11-07T15:07:16.064979",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __serialVersionUID: int = ",
+            ""
+          ]
+        },
+        "39-39:MAX_ALPHANUMERIC_VALUE": {
+          "start": 39,
+          "end": 39,
+          "enum_constant": false,
+          "body": [
+            "private static final int MAX_ALPHANUMERIC_VALUE = 35;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __MAX_ALPHANUMERIC_VALUE: int = 35"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 76.50825953483582,
+          "generation_timestamp": "2025-11-07T15:06:44.230785",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __MAX_ALPHANUMERIC_VALUE: int = ",
+            ""
+          ]
+        },
+        "42-42:ISIN_CHECK_DIGIT": {
+          "start": 42,
+          "end": 42,
+          "enum_constant": false,
+          "body": [
+            "public static final CheckDigit ISIN_CHECK_DIGIT = new ISINCheckDigit();"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "CheckDigit"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CheckDigit": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CheckDigit has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 86.85381126403809,
+          "generation_timestamp": "2025-11-07T15:05:27.597832",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    ISIN_CHECK_DIGIT: object = ",
+            ""
+          ]
+        },
+        "45-45:POSITION_WEIGHT": {
+          "start": 45,
+          "end": 45,
+          "enum_constant": false,
+          "body": [
+            "private static final int[] POSITION_WEIGHT = new int[] {2, 1};"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int[]"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List, Tuple",
+                "translated_target_type": "Tuple[int, int]",
+                "reasoning": "The Java method `roundColor1` takes an integer and a list of integers as input. The first integer is the color to be rounded, while the list contains multiple colors. In Python, we can represent this using a tuple where the first element is the color (an integer) and the second element is another tuple containing all the possible colors (a list of integers). This way, we maintain the same functionality as in the Java code.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __POSITION_WEIGHT: Tuple[int, int] = (2, 1)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 66.2824501991272,
+          "generation_timestamp": "2025-11-07T15:04:00.597503",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __POSITION_WEIGHT: Tuple[int, int] = ",
+            ""
+          ]
+        }
+      },
+      "python_class_declaration": "class ISINCheckDigit(ModulusCheckDigit):\n\n"
+    }
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from io import StringIO",
+    "from src.main.org.apache.commons.validator.routines.checkdigit.ModulusCheckDigit import ModulusCheckDigit",
+    "from typing import List, Tuple"
+  ]
+}

@@ -1,0 +1,3046 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-graph/src/test/java/org/apache/commons/graph/shortestpath/DefaultShortestPathAlgorithmSelector_ESTest.java",
+    "imports": {
+        "22-22:import org.junit.Test;": {
+            "start": 22,
+            "end": 22,
+            "body": "import org.junit.Test;"
+        },
+        "23-23:import static org.junit.Assert.*;": {
+            "start": 23,
+            "end": 23,
+            "body": "import static org.junit.Assert.*;"
+        },
+        "24-24:import static org.evosuite.shaded.org.mockito.Mockito.*;": {
+            "start": 24,
+            "end": 24,
+            "body": "import static org.evosuite.shaded.org.mockito.Mockito.*;"
+        },
+        "25-25:import static org.evosuite.runtime.EvoAssertions.*;": {
+            "start": 25,
+            "end": 25,
+            "body": "import static org.evosuite.runtime.EvoAssertions.*;"
+        },
+        "26-26:import java.math.BigInteger;": {
+            "start": 26,
+            "end": 26,
+            "body": "import java.math.BigInteger;"
+        },
+        "27-27:import java.math.RoundingMode;": {
+            "start": 27,
+            "end": 27,
+            "body": "import java.math.RoundingMode;"
+        },
+        "28-28:import org.apache.commons.graph.Graph;": {
+            "start": 28,
+            "end": 28,
+            "body": "import org.apache.commons.graph.Graph;"
+        },
+        "29-29:import org.apache.commons.graph.Mapper;": {
+            "start": 29,
+            "end": 29,
+            "body": "import org.apache.commons.graph.Mapper;"
+        },
+        "30-30:import org.apache.commons.graph.WeightedPath;": {
+            "start": 30,
+            "end": 30,
+            "body": "import org.apache.commons.graph.WeightedPath;"
+        },
+        "31-31:import org.apache.commons.graph.model.DirectedMutableGraph;": {
+            "start": 31,
+            "end": 31,
+            "body": "import org.apache.commons.graph.model.DirectedMutableGraph;"
+        },
+        "32-32:import org.apache.commons.graph.model.InMemoryPath;": {
+            "start": 32,
+            "end": 32,
+            "body": "import org.apache.commons.graph.model.InMemoryPath;"
+        },
+        "33-33:import org.apache.commons.graph.model.RevertedGraph;": {
+            "start": 33,
+            "end": 33,
+            "body": "import org.apache.commons.graph.model.RevertedGraph;"
+        },
+        "34-34:import org.apache.commons.graph.model.UndirectedMutableGraph;": {
+            "start": 34,
+            "end": 34,
+            "body": "import org.apache.commons.graph.model.UndirectedMutableGraph;"
+        },
+        "35-35:import org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector;": {
+            "start": 35,
+            "end": 35,
+            "body": "import org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector;"
+        },
+        "36-36:import org.apache.commons.graph.shortestpath.HeuristicBuilder;": {
+            "start": 36,
+            "end": 36,
+            "body": "import org.apache.commons.graph.shortestpath.HeuristicBuilder;"
+        },
+        "37-37:import org.apache.commons.graph.weight.OrderedMonoid;": {
+            "start": 37,
+            "end": 37,
+            "body": "import org.apache.commons.graph.weight.OrderedMonoid;"
+        },
+        "38-38:import org.apache.commons.graph.weight.primitive.BigIntegerWeightBaseOperations;": {
+            "start": 38,
+            "end": 38,
+            "body": "import org.apache.commons.graph.weight.primitive.BigIntegerWeightBaseOperations;"
+        },
+        "39-39:import org.apache.commons.graph.weight.primitive.LongWeightBaseOperations;": {
+            "start": 39,
+            "end": 39,
+            "body": "import org.apache.commons.graph.weight.primitive.LongWeightBaseOperations;"
+        },
+        "40-40:import org.evosuite.runtime.EvoRunner;": {
+            "start": 40,
+            "end": 40,
+            "body": "import org.evosuite.runtime.EvoRunner;"
+        },
+        "41-41:import org.evosuite.runtime.EvoRunnerParameters;": {
+            "start": 41,
+            "end": 41,
+            "body": "import org.evosuite.runtime.EvoRunnerParameters;"
+        },
+        "42-42:import org.evosuite.runtime.ViolatedAssumptionAnswer;": {
+            "start": 42,
+            "end": 42,
+            "body": "import org.evosuite.runtime.ViolatedAssumptionAnswer;"
+        },
+        "43-43:import org.junit.runner.RunWith;": {
+            "start": 43,
+            "end": 43,
+            "body": "import org.junit.runner.RunWith;"
+        }
+    },
+    "classes": {
+        "45-302:DefaultShortestPathAlgorithmSelector_ESTest": {
+            "start": 45,
+            "end": 302,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "@RunWith(EvoRunner.class)",
+                "@EvoRunnerParameters(mockJVMNonDeterminism = true, useVFS = true, useVNET = true, resetStaticState = true)",
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "48-67:test00": {
+                    "start": 48,
+                    "end": 67,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test00()  throws Throwable  {",
+                        "      DirectedMutableGraph<Object, RoundingMode> directedMutableGraph0 = new DirectedMutableGraph<Object, RoundingMode>();",
+                        "      Mapper<RoundingMode, RoundingMode> mapper0 = (Mapper<RoundingMode, RoundingMode>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      RoundingMode roundingMode0 = RoundingMode.CEILING;",
+                        "      DefaultShortestPathAlgorithmSelector<Object, RoundingMode, RoundingMode> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<Object, RoundingMode, RoundingMode>(directedMutableGraph0, mapper0, roundingMode0, directedMutableGraph0);",
+                        "      OrderedMonoid<RoundingMode> orderedMonoid0 = (OrderedMonoid<RoundingMode>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(orderedMonoid0).identity();",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingDijkstra(orderedMonoid0);",
+                        "        fail(\"Expecting exception: RuntimeException\");",
+                        "      ",
+                        "      } catch(RuntimeException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.model.BaseGraph\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<Object, RoundingMode>",
+                        "Mapper<RoundingMode, RoundingMode>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "RoundingMode",
+                        "DefaultShortestPathAlgorithmSelector<Object, RoundingMode, RoundingMode>",
+                        "OrderedMonoid<RoundingMode>",
+                        "OrderedMonoid",
+                        "Object",
+                        "RuntimeException"
+                    ],
+                    "signature": "test00()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "201-254:applyingDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<Object, RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<RoundingMode, RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "RoundingMode": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type RoundingMode has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<Object, RoundingMode, RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "RuntimeException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import os",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The RuntimeException in Java is used to throw exceptions that occur during the normal operation of the Java Virtual Machine. In Python, the equivalent type is RuntimeError, which is a built-in exception that is raised when an error occurs that doesn't fall into any other category. This is suitable for the given Java code where a RuntimeException is thrown when a FileNotFoundException occurs, indicating an unexpected error during the execution of the program. In Python, the FileNotFoundError is a subclass of OSError, and wrapping it in a RuntimeError achieves a similar effect as the Java code.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test00(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "69-85:test01": {
+                    "start": 69,
+                    "end": 85,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test01()  throws Throwable  {",
+                        "      DirectedMutableGraph<OrderedMonoid<BigInteger>, BigInteger> directedMutableGraph0 = new DirectedMutableGraph<OrderedMonoid<BigInteger>, BigInteger>();",
+                        "      BigIntegerWeightBaseOperations bigIntegerWeightBaseOperations0 = new BigIntegerWeightBaseOperations();",
+                        "      DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, BigInteger, BigInteger> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, BigInteger, BigInteger>(directedMutableGraph0, (Mapper<BigInteger, BigInteger>) null, bigIntegerWeightBaseOperations0, (OrderedMonoid<BigInteger>) null);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingDijkstra((OrderedMonoid<BigInteger>) bigIntegerWeightBaseOperations0);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<OrderedMonoid<BigInteger>, BigInteger>",
+                        "OrderedMonoid<BigInteger>",
+                        "BigIntegerWeightBaseOperations",
+                        "DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, BigInteger, BigInteger>",
+                        "Mapper<BigInteger, BigInteger>",
+                        "NullPointerException"
+                    ],
+                    "signature": "test01()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "201-254:applyingDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<OrderedMonoid<BigInteger>, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "BigIntegerWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BigIntegerWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, BigInteger, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<BigInteger, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test01(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "87-103:test02": {
+                    "start": 87,
+                    "end": 103,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test02()  throws Throwable  {",
+                        "      UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>> undirectedMutableGraph0 = new UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>>();",
+                        "      RoundingMode roundingMode0 = RoundingMode.UNNECESSARY;",
+                        "      DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>(undirectedMutableGraph0, (Mapper<OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>) null, roundingMode0, roundingMode0);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingDijkstra((OrderedMonoid<OrderedMonoid<RoundingMode>>) null);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // Dijkstra algorithm can not be applied using null weight operations",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>>",
+                        "OrderedMonoid<RoundingMode>",
+                        "RoundingMode",
+                        "DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>",
+                        "Mapper<OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>",
+                        "OrderedMonoid<OrderedMonoid<RoundingMode>>",
+                        "NullPointerException"
+                    ],
+                    "signature": "test02()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "201-254:applyingDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "RoundingMode": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type RoundingMode has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test02(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "105-122:test03": {
+                    "start": 105,
+                    "end": 122,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test03()  throws Throwable  {",
+                        "      BigIntegerWeightBaseOperations bigIntegerWeightBaseOperations0 = new BigIntegerWeightBaseOperations();",
+                        "      InMemoryPath<OrderedMonoid<BigInteger>, BigInteger> inMemoryPath0 = new InMemoryPath<OrderedMonoid<BigInteger>, BigInteger>(bigIntegerWeightBaseOperations0, bigIntegerWeightBaseOperations0);",
+                        "      BigIntegerWeightBaseOperations bigIntegerWeightBaseOperations1 = new BigIntegerWeightBaseOperations();",
+                        "      DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, BigInteger, BigInteger> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, BigInteger, BigInteger>(inMemoryPath0, (Mapper<BigInteger, BigInteger>) null, bigIntegerWeightBaseOperations1, bigIntegerWeightBaseOperations0);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingDijkstra((OrderedMonoid<BigInteger>) bigIntegerWeightBaseOperations0);",
+                        "        fail(\"Expecting exception: IllegalArgumentException\");",
+                        "      ",
+                        "      } catch(IllegalArgumentException e) {",
+                        "         //",
+                        "         // Impossible to get the degree of input vertex; org.apache.commons.graph.weight.primitive.BigIntegerWeightBaseOperations@3 not contained in this path",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BigIntegerWeightBaseOperations",
+                        "InMemoryPath<OrderedMonoid<BigInteger>, BigInteger>",
+                        "OrderedMonoid<BigInteger>",
+                        "DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, BigInteger, BigInteger>",
+                        "Mapper<BigInteger, BigInteger>",
+                        "IllegalArgumentException"
+                    ],
+                    "signature": "test03()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "201-254:applyingDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "BigIntegerWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BigIntegerWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<OrderedMonoid<BigInteger>, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, BigInteger, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<BigInteger, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "IllegalArgumentException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "ValueError",
+                                "reasoning": "The IllegalArgumentException in Java is used to indicate that a method has been passed an illegal or inappropriate argument. In Python, the equivalent exception is ValueError, which is raised when a function or operation receives an argument with an incorrect value, such as an invalid input. This aligns with the context of the provided Java code, where an IllegalArgumentException is thrown when the input GameResult is not accepted.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test03(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "124-140:test04": {
+                    "start": 124,
+                    "end": 140,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test04()  throws Throwable  {",
+                        "      BigIntegerWeightBaseOperations bigIntegerWeightBaseOperations0 = new BigIntegerWeightBaseOperations();",
+                        "      InMemoryPath<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>> inMemoryPath0 = new InMemoryPath<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>>(bigIntegerWeightBaseOperations0, bigIntegerWeightBaseOperations0);",
+                        "      DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>, BigInteger> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>, BigInteger>(inMemoryPath0, (Mapper<OrderedMonoid<BigInteger>, BigInteger>) null, bigIntegerWeightBaseOperations0, bigIntegerWeightBaseOperations0);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingBidirectionalDijkstra((OrderedMonoid<BigInteger>) bigIntegerWeightBaseOperations0);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BigIntegerWeightBaseOperations",
+                        "InMemoryPath<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>>",
+                        "OrderedMonoid<BigInteger>",
+                        "DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>, BigInteger>",
+                        "Mapper<OrderedMonoid<BigInteger>, BigInteger>",
+                        "NullPointerException"
+                    ],
+                    "signature": "test04()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "66-198:applyingBidirectionalDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "BigIntegerWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BigIntegerWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<OrderedMonoid<BigInteger>, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test04(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "142-157:test05": {
+                    "start": 142,
+                    "end": 157,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test05()  throws Throwable  {",
+                        "      Object object0 = new Object();",
+                        "      DefaultShortestPathAlgorithmSelector<Object, Object, Object> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<Object, Object, Object>((Graph<Object, Object>) null, (Mapper<Object, Object>) null, object0, object0);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingBidirectionalDijkstra((OrderedMonoid<Object>) null);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // Bidirectional Dijkstra algorithm can not be applied using null weight operations",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Object",
+                        "DefaultShortestPathAlgorithmSelector<Object, Object, Object>",
+                        "Graph<Object, Object>",
+                        "Mapper<Object, Object>",
+                        "OrderedMonoid<Object>",
+                        "NullPointerException"
+                    ],
+                    "signature": "test05()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "66-198:applyingBidirectionalDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<Object, Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Graph<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Graph",
+                                "reasoning": "Custom type Graph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test05(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "159-176:test06": {
+                    "start": 159,
+                    "end": 176,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test06()  throws Throwable  {",
+                        "      BigIntegerWeightBaseOperations bigIntegerWeightBaseOperations0 = new BigIntegerWeightBaseOperations();",
+                        "      InMemoryPath<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>> inMemoryPath0 = new InMemoryPath<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>>(bigIntegerWeightBaseOperations0, bigIntegerWeightBaseOperations0);",
+                        "      BigIntegerWeightBaseOperations bigIntegerWeightBaseOperations1 = new BigIntegerWeightBaseOperations();",
+                        "      DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>, BigInteger> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>, BigInteger>(inMemoryPath0, (Mapper<OrderedMonoid<BigInteger>, BigInteger>) null, bigIntegerWeightBaseOperations1, bigIntegerWeightBaseOperations1);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingBidirectionalDijkstra((OrderedMonoid<BigInteger>) bigIntegerWeightBaseOperations0);",
+                        "        fail(\"Expecting exception: IllegalArgumentException\");",
+                        "      ",
+                        "      } catch(IllegalArgumentException e) {",
+                        "         //",
+                        "         // Impossible to get the degree of input vertex; org.apache.commons.graph.weight.primitive.BigIntegerWeightBaseOperations@3 not contained in this path",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "BigIntegerWeightBaseOperations",
+                        "InMemoryPath<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>>",
+                        "OrderedMonoid<BigInteger>",
+                        "DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>, BigInteger>",
+                        "Mapper<OrderedMonoid<BigInteger>, BigInteger>",
+                        "IllegalArgumentException"
+                    ],
+                    "signature": "test06()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.InMemoryPath",
+                            "46-234:InMemoryPath",
+                            "71-74:InMemoryPath"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "66-198:applyingBidirectionalDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "BigIntegerWeightBaseOperations": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type BigIntegerWeightBaseOperations has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "InMemoryPath<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "InMemoryPath",
+                                "reasoning": "Custom type InMemoryPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<OrderedMonoid<BigInteger>, OrderedMonoid<BigInteger>, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<OrderedMonoid<BigInteger>, BigInteger>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "IllegalArgumentException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "ValueError",
+                                "reasoning": "The IllegalArgumentException in Java is used to indicate that a method has been passed an illegal or inappropriate argument. In Python, the equivalent exception is ValueError, which is raised when a function or operation receives an argument with an incorrect value, such as an invalid input. This aligns with the context of the provided Java code, where an IllegalArgumentException is thrown when the input GameResult is not accepted.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test06(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "178-194:test07": {
+                    "start": 178,
+                    "end": 194,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test07()  throws Throwable  {",
+                        "      DirectedMutableGraph<OrderedMonoid<LongWeightBaseOperations>, RevertedGraph<RoundingMode, RoundingMode>> directedMutableGraph0 = new DirectedMutableGraph<OrderedMonoid<LongWeightBaseOperations>, RevertedGraph<RoundingMode, RoundingMode>>();",
+                        "      Mapper<RevertedGraph<RoundingMode, RoundingMode>, LongWeightBaseOperations> mapper0 = (Mapper<RevertedGraph<RoundingMode, RoundingMode>, LongWeightBaseOperations>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultShortestPathAlgorithmSelector<OrderedMonoid<LongWeightBaseOperations>, RevertedGraph<RoundingMode, RoundingMode>, LongWeightBaseOperations> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<OrderedMonoid<LongWeightBaseOperations>, RevertedGraph<RoundingMode, RoundingMode>, LongWeightBaseOperations>(directedMutableGraph0, mapper0, (OrderedMonoid<LongWeightBaseOperations>) null, (OrderedMonoid<LongWeightBaseOperations>) null);",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingAStar((OrderedMonoid<LongWeightBaseOperations>) null);",
+                        "        fail(\"Expecting exception: NullPointerException\");",
+                        "      ",
+                        "      } catch(NullPointerException e) {",
+                        "         //",
+                        "         // A* algorithm can not be applied using null weight operations",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.utils.Assertions\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<OrderedMonoid<LongWeightBaseOperations>, RevertedGraph<RoundingMode, RoundingMode>>",
+                        "OrderedMonoid<LongWeightBaseOperations>",
+                        "RevertedGraph<RoundingMode, RoundingMode>",
+                        "Mapper<RevertedGraph<RoundingMode, RoundingMode>, LongWeightBaseOperations>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultShortestPathAlgorithmSelector<OrderedMonoid<LongWeightBaseOperations>, RevertedGraph<RoundingMode, RoundingMode>, LongWeightBaseOperations>",
+                        "NullPointerException"
+                    ],
+                    "signature": "test07()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "55-63:applyingAStar"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<OrderedMonoid<LongWeightBaseOperations>, RevertedGraph<RoundingMode, RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<LongWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "RevertedGraph<RoundingMode, RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "RevertedGraph",
+                                "reasoning": "Custom type RevertedGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<RevertedGraph<RoundingMode, RoundingMode>, LongWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<OrderedMonoid<LongWeightBaseOperations>, RevertedGraph<RoundingMode, RoundingMode>, LongWeightBaseOperations>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "NullPointerException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No specific imports required for this translation",
+                                "translated_target_type": "AttributeError",
+                                "reasoning": "The NullPointerException in Java is thrown when an application attempts to use null in a case where an object is required. In Python, a similar exception is raised when an attribute reference or assignment fails, which is the AttributeError. Although Python has a specific exception for null object references, it does not have a direct equivalent to Java's NullPointerException. However, the AttributeError serves a similar purpose in indicating that an operation has failed due to a null or non-existent object.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test07(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "196-218:test08": {
+                    "start": 196,
+                    "end": 218,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test08()  throws Throwable  {",
+                        "      UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>> undirectedMutableGraph0 = new UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>>();",
+                        "      RoundingMode roundingMode0 = RoundingMode.HALF_EVEN;",
+                        "      undirectedMutableGraph0.addVertex(roundingMode0);",
+                        "      OrderedMonoid<RoundingMode> orderedMonoid0 = (OrderedMonoid<RoundingMode>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      undirectedMutableGraph0.addEdge(roundingMode0, orderedMonoid0, roundingMode0);",
+                        "      RoundingMode roundingMode1 = RoundingMode.DOWN;",
+                        "      DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>(undirectedMutableGraph0, (Mapper<OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>) null, roundingMode0, roundingMode1);",
+                        "      OrderedMonoid<OrderedMonoid<RoundingMode>> orderedMonoid1 = (OrderedMonoid<OrderedMonoid<RoundingMode>>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null).when(orderedMonoid1).identity();",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingDijkstra(orderedMonoid1);",
+                        "        fail(\"Expecting exception: RuntimeException\");",
+                        "      ",
+                        "      } catch(RuntimeException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>>",
+                        "OrderedMonoid<RoundingMode>",
+                        "RoundingMode",
+                        "OrderedMonoid",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>",
+                        "Mapper<OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>",
+                        "OrderedMonoid<OrderedMonoid<RoundingMode>>",
+                        "Object",
+                        "RuntimeException"
+                    ],
+                    "signature": "test08()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "201-254:applyingDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "RoundingMode": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type RoundingMode has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "RuntimeException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import os",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The RuntimeException in Java is used to throw exceptions that occur during the normal operation of the Java Virtual Machine. In Python, the equivalent type is RuntimeError, which is a built-in exception that is raised when an error occurs that doesn't fall into any other category. This is suitable for the given Java code where a RuntimeException is thrown when a FileNotFoundException occurs, indicating an unexpected error during the execution of the program. In Python, the FileNotFoundError is a subclass of OSError, and wrapping it in a RuntimeError achieves a similar effect as the Java code.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test08(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "220-241:test09": {
+                    "start": 220,
+                    "end": 241,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test09()  throws Throwable  {",
+                        "      UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>> undirectedMutableGraph0 = new UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>>();",
+                        "      RoundingMode roundingMode0 = RoundingMode.HALF_EVEN;",
+                        "      undirectedMutableGraph0.addVertex(roundingMode0);",
+                        "      OrderedMonoid<RoundingMode> orderedMonoid0 = (OrderedMonoid<RoundingMode>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      undirectedMutableGraph0.addEdge(roundingMode0, orderedMonoid0, roundingMode0);",
+                        "      DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>(undirectedMutableGraph0, (Mapper<OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>) null, roundingMode0, roundingMode0);",
+                        "      OrderedMonoid<OrderedMonoid<RoundingMode>> orderedMonoid1 = (OrderedMonoid<OrderedMonoid<RoundingMode>>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null, (Object) null).when(orderedMonoid1).identity();",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingBidirectionalDijkstra(orderedMonoid1);",
+                        "        fail(\"Expecting exception: RuntimeException\");",
+                        "      ",
+                        "      } catch(RuntimeException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>>",
+                        "OrderedMonoid<RoundingMode>",
+                        "RoundingMode",
+                        "OrderedMonoid",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>",
+                        "Mapper<OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>",
+                        "OrderedMonoid<OrderedMonoid<RoundingMode>>",
+                        "Object",
+                        "RuntimeException"
+                    ],
+                    "signature": "test09()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object,java.lang.Object[])"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "66-198:applyingBidirectionalDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<RoundingMode, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "RoundingMode": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type RoundingMode has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<RoundingMode, OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<OrderedMonoid<RoundingMode>, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "RuntimeException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import os",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The RuntimeException in Java is used to throw exceptions that occur during the normal operation of the Java Virtual Machine. In Python, the equivalent type is RuntimeError, which is a built-in exception that is raised when an error occurs that doesn't fall into any other category. This is suitable for the given Java code where a RuntimeException is thrown when a FileNotFoundException occurs, indicating an unexpected error during the execution of the program. In Python, the FileNotFoundError is a subclass of OSError, and wrapping it in a RuntimeError achieves a similar effect as the Java code.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test09(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "243-263:test10": {
+                    "start": 243,
+                    "end": 263,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test10()  throws Throwable  {",
+                        "      DirectedMutableGraph<Object, Object> directedMutableGraph0 = new DirectedMutableGraph<Object, Object>();",
+                        "      RevertedGraph<Object, Object> revertedGraph0 = new RevertedGraph<Object, Object>(directedMutableGraph0);",
+                        "      directedMutableGraph0.addVertex(revertedGraph0);",
+                        "      Mapper<Object, Object> mapper0 = (Mapper<Object, Object>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultShortestPathAlgorithmSelector<Object, Object, Object> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<Object, Object, Object>(revertedGraph0, mapper0, revertedGraph0, revertedGraph0);",
+                        "      OrderedMonoid<Object> orderedMonoid0 = (OrderedMonoid<Object>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(revertedGraph0, revertedGraph0).when(orderedMonoid0).identity();",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingBidirectionalDijkstra(orderedMonoid0);",
+                        "        fail(\"Expecting exception: RuntimeException\");",
+                        "      ",
+                        "      } catch(RuntimeException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<Object, Object>",
+                        "RevertedGraph<Object, Object>",
+                        "Mapper<Object, Object>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultShortestPathAlgorithmSelector<Object, Object, Object>",
+                        "OrderedMonoid<Object>",
+                        "OrderedMonoid",
+                        "RuntimeException"
+                    ],
+                    "signature": "test10()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.RevertedGraph",
+                            "35-122:RevertedGraph",
+                            "47-50:RevertedGraph"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object,java.lang.Object[])"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "66-198:applyingBidirectionalDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "RevertedGraph<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "RevertedGraph",
+                                "reasoning": "Custom type RevertedGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<Object, Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "RuntimeException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import os",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The RuntimeException in Java is used to throw exceptions that occur during the normal operation of the Java Virtual Machine. In Python, the equivalent type is RuntimeError, which is a built-in exception that is raised when an error occurs that doesn't fall into any other category. This is suitable for the given Java code where a RuntimeException is thrown when a FileNotFoundException occurs, indicating an unexpected error during the execution of the program. In Python, the FileNotFoundError is a subclass of OSError, and wrapping it in a RuntimeError achieves a similar effect as the Java code.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test10(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "265-284:test11": {
+                    "start": 265,
+                    "end": 284,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test11()  throws Throwable  {",
+                        "      DirectedMutableGraph<Object, Object> directedMutableGraph0 = new DirectedMutableGraph<Object, Object>();",
+                        "      RevertedGraph<Object, Object> revertedGraph0 = new RevertedGraph<Object, Object>(directedMutableGraph0);",
+                        "      Mapper<Object, Object> mapper0 = (Mapper<Object, Object>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultShortestPathAlgorithmSelector<Object, Object, Object> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<Object, Object, Object>(revertedGraph0, mapper0, revertedGraph0, revertedGraph0);",
+                        "      OrderedMonoid<Object> orderedMonoid0 = (OrderedMonoid<Object>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn(revertedGraph0, revertedGraph0).when(orderedMonoid0).identity();",
+                        "      // Undeclared exception!",
+                        "      try { ",
+                        "        defaultShortestPathAlgorithmSelector0.applyingBidirectionalDijkstra(orderedMonoid0);",
+                        "        fail(\"Expecting exception: RuntimeException\");",
+                        "      ",
+                        "      } catch(RuntimeException e) {",
+                        "         //",
+                        "         // no message in exception (getMessage() returned null)",
+                        "         //",
+                        "         verifyException(\"org.apache.commons.graph.model.BaseGraph\", e);",
+                        "      }",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "DirectedMutableGraph<Object, Object>",
+                        "RevertedGraph<Object, Object>",
+                        "Mapper<Object, Object>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "DefaultShortestPathAlgorithmSelector<Object, Object, Object>",
+                        "OrderedMonoid<Object>",
+                        "OrderedMonoid",
+                        "RuntimeException"
+                    ],
+                    "signature": "test11()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.model.RevertedGraph",
+                            "35-122:RevertedGraph",
+                            "47-50:RevertedGraph"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object,java.lang.Object[])"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "66-198:applyingBidirectionalDijkstra"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "fail(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.runtime.EvoAssertions",
+                            "verifyException(java.lang.String,java.lang.Throwable)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "DirectedMutableGraph<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DirectedMutableGraph",
+                                "reasoning": "Custom type DirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "RevertedGraph<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "RevertedGraph",
+                                "reasoning": "Custom type RevertedGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<Object, Object, Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<Object>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "RuntimeException": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "import os",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The RuntimeException in Java is used to throw exceptions that occur during the normal operation of the Java Virtual Machine. In Python, the equivalent type is RuntimeError, which is a built-in exception that is raised when an error occurs that doesn't fall into any other category. This is suitable for the given Java code where a RuntimeException is thrown when a FileNotFoundException occurs, indicating an unexpected error during the execution of the program. In Python, the FileNotFoundError is a subclass of OSError, and wrapping it in a RuntimeError achieves a similar effect as the Java code.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test11(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "286-301:test12": {
+                    "start": 286,
+                    "end": 301,
+                    "body": [
+                        "@Test(timeout = 4000)",
+                        "  public void test12()  throws Throwable  {",
+                        "      UndirectedMutableGraph<OrderedMonoid<RoundingMode>, RoundingMode> undirectedMutableGraph0 = new UndirectedMutableGraph<OrderedMonoid<RoundingMode>, RoundingMode>();",
+                        "      Mapper<RoundingMode, RoundingMode> mapper0 = (Mapper<RoundingMode, RoundingMode>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      OrderedMonoid<RoundingMode> orderedMonoid0 = (OrderedMonoid<RoundingMode>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultShortestPathAlgorithmSelector<OrderedMonoid<RoundingMode>, RoundingMode, RoundingMode> defaultShortestPathAlgorithmSelector0 = new DefaultShortestPathAlgorithmSelector<OrderedMonoid<RoundingMode>, RoundingMode, RoundingMode>(undirectedMutableGraph0, mapper0, orderedMonoid0, orderedMonoid0);",
+                        "      OrderedMonoid<RoundingMode> orderedMonoid1 = (OrderedMonoid<RoundingMode>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      doReturn((Object) null, (Object) null).when(orderedMonoid1).identity();",
+                        "      WeightedPath<OrderedMonoid<RoundingMode>, RoundingMode, RoundingMode> weightedPath0 = defaultShortestPathAlgorithmSelector0.applyingDijkstra(orderedMonoid1);",
+                        "      Mapper<RoundingMode, OrderedMonoid<RoundingMode>> mapper1 = (Mapper<RoundingMode, OrderedMonoid<RoundingMode>>) mock(Mapper.class, new ViolatedAssumptionAnswer());",
+                        "      OrderedMonoid<RoundingMode> orderedMonoid2 = (OrderedMonoid<RoundingMode>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      DefaultShortestPathAlgorithmSelector<OrderedMonoid<RoundingMode>, RoundingMode, OrderedMonoid<RoundingMode>> defaultShortestPathAlgorithmSelector1 = new DefaultShortestPathAlgorithmSelector<OrderedMonoid<RoundingMode>, RoundingMode, OrderedMonoid<RoundingMode>>(weightedPath0, mapper1, orderedMonoid2, orderedMonoid2);",
+                        "      OrderedMonoid<OrderedMonoid<RoundingMode>> orderedMonoid3 = (OrderedMonoid<OrderedMonoid<RoundingMode>>) mock(OrderedMonoid.class, new ViolatedAssumptionAnswer());",
+                        "      HeuristicBuilder<OrderedMonoid<RoundingMode>, RoundingMode, OrderedMonoid<RoundingMode>> heuristicBuilder0 = defaultShortestPathAlgorithmSelector1.applyingAStar(orderedMonoid3);",
+                        "      assertNotNull(heuristicBuilder0);",
+                        "  }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test(timeout = 4000)"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "UndirectedMutableGraph<OrderedMonoid<RoundingMode>, RoundingMode>",
+                        "OrderedMonoid<RoundingMode>",
+                        "Mapper<RoundingMode, RoundingMode>",
+                        "Mapper",
+                        "ViolatedAssumptionAnswer",
+                        "OrderedMonoid",
+                        "DefaultShortestPathAlgorithmSelector<OrderedMonoid<RoundingMode>, RoundingMode, RoundingMode>",
+                        "Object",
+                        "WeightedPath<OrderedMonoid<RoundingMode>, RoundingMode, RoundingMode>",
+                        "Mapper<RoundingMode, OrderedMonoid<RoundingMode>>",
+                        "DefaultShortestPathAlgorithmSelector<OrderedMonoid<RoundingMode>, RoundingMode, OrderedMonoid<RoundingMode>>",
+                        "OrderedMonoid<OrderedMonoid<RoundingMode>>",
+                        "HeuristicBuilder<OrderedMonoid<RoundingMode>, RoundingMode, OrderedMonoid<RoundingMode>>"
+                    ],
+                    "signature": "test12()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "org.evosuite.runtime.ViolatedAssumptionAnswer",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "mock(java.lang.Class,org.evosuite.shaded.org.mockito.stubbing.Answer)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "46-52:DefaultShortestPathAlgorithmSelector"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.Mockito",
+                            "doReturn(java.lang.Object,java.lang.Object[])"
+                        ],
+                        [
+                            "library",
+                            "org.evosuite.shaded.org.mockito.stubbing.Stubber",
+                            "when(java.lang.Object)"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "201-254:applyingDijkstra"
+                        ],
+                        [
+                            "commons-graph.src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector",
+                            "35-255:DefaultShortestPathAlgorithmSelector",
+                            "55-63:applyingAStar"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertNotNull(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "UndirectedMutableGraph<OrderedMonoid<RoundingMode>, RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedMutableGraph",
+                                "reasoning": "Custom type UndirectedMutableGraph is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<RoundingMode, RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type Mapper has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "ViolatedAssumptionAnswer": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type ViolatedAssumptionAnswer has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type OrderedMonoid has been translated to \"object\"",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<OrderedMonoid<RoundingMode>, RoundingMode, RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Object": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "from typing import Any",
+                                "translated_target_type": "Any",
+                                "reasoning": "The Java type \"Object\" is the root of the class hierarchy and can represent any object. In Python, the equivalent type is \"Any\" from the typing module, which can represent any type, including built-in types, classes, and other types. This allows for similar flexibility and genericity as the Java \"Object\" type.",
+                                "prompt": ""
+                            },
+                            "WeightedPath<OrderedMonoid<RoundingMode>, RoundingMode, RoundingMode>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "WeightedPath",
+                                "reasoning": "Custom type WeightedPath is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "Mapper<RoundingMode, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Mapper",
+                                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "DefaultShortestPathAlgorithmSelector<OrderedMonoid<RoundingMode>, RoundingMode, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "OrderedMonoid<OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "OrderedMonoid",
+                                "reasoning": "Custom type OrderedMonoid is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            },
+                            "HeuristicBuilder<OrderedMonoid<RoundingMode>, RoundingMode, OrderedMonoid<RoundingMode>>": {
+                                "identifier": "",
+                                "translated": true,
+                                "attempted": false,
+                                "type_variation": "",
+                                "timestamp": "",
+                                "source_type": "",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "HeuristicBuilder",
+                                "reasoning": "Custom type HeuristicBuilder is an application-level type which does not require any translation.",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def test12(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {},
+            "python_class_declaration": "class DefaultShortestPathAlgorithmSelector_ESTest(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "# No specific imports required for this translation",
+        "from typing import Any",
+        "import os",
+        "import pytest",
+        "import unittest"
+    ]
+}

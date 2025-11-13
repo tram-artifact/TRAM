@@ -1,0 +1,846 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-graph/src/main/java/org/apache/commons/graph/shortestpath/DefaultPathSourceSelector.java",
+    "imports": {
+        "22-22:import static org.apache.commons.graph.utils.Assertions.checkNotNull;": {
+            "start": 22,
+            "end": 22,
+            "body": "import static org.apache.commons.graph.utils.Assertions.checkNotNull;"
+        },
+        "24-24:import org.apache.commons.graph.Graph;": {
+            "start": 24,
+            "end": 24,
+            "body": "import org.apache.commons.graph.Graph;"
+        },
+        "25-25:import org.apache.commons.graph.Mapper;": {
+            "start": 25,
+            "end": 25,
+            "body": "import org.apache.commons.graph.Mapper;"
+        },
+        "26-26:import org.apache.commons.graph.UndirectedGraph;": {
+            "start": 26,
+            "end": 26,
+            "body": "import org.apache.commons.graph.UndirectedGraph;"
+        },
+        "27-27:import org.apache.commons.graph.VertexPair;": {
+            "start": 27,
+            "end": 27,
+            "body": "import org.apache.commons.graph.VertexPair;"
+        },
+        "28-28:import org.apache.commons.graph.WeightedPath;": {
+            "start": 28,
+            "end": 28,
+            "body": "import org.apache.commons.graph.WeightedPath;"
+        },
+        "29-29:import org.apache.commons.graph.weight.OrderedMonoid;": {
+            "start": 29,
+            "end": 29,
+            "body": "import org.apache.commons.graph.weight.OrderedMonoid;"
+        },
+        "31-31:import java.util.HashMap;": {
+            "start": 31,
+            "end": 31,
+            "body": "import java.util.HashMap;"
+        },
+        "32-32:import java.util.Map;": {
+            "start": 32,
+            "end": 32,
+            "body": "import java.util.Map;"
+        }
+    },
+    "classes": {
+        "34-131:DefaultPathSourceSelector": {
+            "start": 34,
+            "end": 131,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "final"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "40-43:DefaultPathSourceSelector": {
+                    "start": 40,
+                    "end": 43,
+                    "body": [
+                        "public DefaultPathSourceSelector(Graph<V, WE> graph, Mapper<WE, W> weightedEdges) {",
+                        "        this.graph = graph;",
+                        "        this.weightedEdges = weightedEdges;",
+                        "    }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "DefaultPathSourceSelector( Graph<V, WE> graph,  Mapper<WE, W> weightedEdges)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "Graph<V, WE>",
+                            "name": "graph"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "Mapper<WE, W>",
+                            "name": "weightedEdges"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {
+                            "|Graph<V, WE>|graph": {
+                                "identifier": "|Graph<V, WE>|graph",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 23:25:23",
+                                "source_type": "Graph<V, WE>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric[TypeVar('V'), TypeVar('WE')]\n```\n\nREASONING:\nThe error message indicates that the type variables 'V' and 'WE' are not defined. To fix this, we need to define these type variables using the `TypeVar` function from the `typing` module. The `TypeVar` function creates a type variable with a given name, and we can use these type variables to define the generic type. The `Generic` type is used to define a generic type with multiple type parameters. By using `TypeVar('V')` and `TypeVar('WE')` as the type parameters, we can create a generic type that is equivalent to the Java type `Graph<V, WE>`.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('V'), TypeVar('WE')]",
+                                "reasoning": "The error message indicates that the type variables 'V' and 'WE' are not defined. To fix this, we need to define these type variables using the `TypeVar` function from the `typing` module. The `TypeVar` function creates a type variable with a given name, and we can use these type variables to define the generic type. The `Generic` type is used to define a generic type with multiple type parameters. By using `TypeVar('V')` and `TypeVar('WE')` as the type parameters, we can create a generic type that is equivalent to the Java type `Graph<V, WE>`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nGraph<V, WE>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public DefaultPathSourceSelector(Graph<V, WE> graph, Mapper<WE, W> weightedEdges) {\n        this.graph = graph;\n        this.weightedEdges = weightedEdges;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'V' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|Mapper<WE, W>|weightedEdges": {
+                                "identifier": "|Mapper<WE, W>|weightedEdges",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 23:25:31",
+                                "source_type": "Mapper<WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Callable, Generic\n```\n\nPYTHON TRANSLATION:\n```\nCallable[[TypeVar('WE')], TypeVar('W')]\n```\n\nREASONING:\nThe Java type `Mapper<WE, W>` represents a function that maps an object of type `WE` to an object of type `W`. In Python, this can be achieved using the `Callable` type from the `typing` module, which represents a callable function. The `Callable[[TypeVar('WE')], TypeVar('W')]` type indicates a function that takes one argument of type `WE` and returns a value of type `W`. The `TypeVar` function is used to define generic type variables `WE` and `W`, which allows the type checker to understand that these are placeholders for actual types.",
+                                "imports": "from typing import TypeVar, Callable, Generic",
+                                "translated_target_type": "Callable[[TypeVar('WE')], TypeVar('W')]",
+                                "reasoning": "The Java type `Mapper<WE, W>` represents a function that maps an object of type `WE` to an object of type `W`. In Python, this can be achieved using the `Callable` type from the `typing` module, which represents a callable function. The `Callable[[TypeVar('WE')], TypeVar('W')]` type indicates a function that takes one argument of type `WE` and returns a value of type `W`. The `TypeVar` function is used to define generic type variables `WE` and `W`, which allows the type checker to understand that these are placeholders for actual types.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMapper<WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public DefaultPathSourceSelector(Graph<V, WE> graph, Mapper<WE, W> weightedEdges) {\n        this.graph = graph;\n        this.weightedEdges = weightedEdges;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'WE' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self, graph: Generic[TypeVar('V'), TypeVar('WE')], weightedEdges: Callable[[TypeVar('WE')], TypeVar('W')]) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "46-110:applyingFloydWarshall": {
+                    "start": 46,
+                    "end": 110,
+                    "body": [
+                        "public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(",
+                        "            WO weightOperations) {",
+                        "        weightOperations =",
+                        "                checkNotNull(",
+                        "                        weightOperations,",
+                        "                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");",
+                        "",
+                        "        AllVertexPairsShortestPath<V, WE, W> shortestPaths =",
+                        "                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);",
+                        "        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();",
+                        "",
+                        "        for (WE we : graph.getEdges()) {",
+                        "            VertexPair<V> vertexPair = graph.getVertices1(we);",
+                        "            shortestPaths.addShortestDistance(",
+                        "                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));",
+                        "",
+                        "            if (graph instanceof UndirectedGraph) {",
+                        "                shortestPaths.addShortestDistance(",
+                        "                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));",
+                        "            }",
+                        "        }",
+                        "",
+                        "        for (V k : graph.getVertices0()) {",
+                        "            for (V i : graph.getVertices0()) {",
+                        "                for (V j : graph.getVertices0()) {",
+                        "                    if (shortestPaths.hasShortestDistance(i, k)",
+                        "                            && shortestPaths.hasShortestDistance(k, j)) {",
+                        "                        W newDistance =",
+                        "                                weightOperations.append(",
+                        "                                        shortestPaths.getShortestDistance(i, k),",
+                        "                                        shortestPaths.getShortestDistance(k, j));",
+                        "                        if (!shortestPaths.hasShortestDistance(i, j)",
+                        "                                || weightOperations.compare(",
+                        "                                                newDistance,",
+                        "                                                shortestPaths.getShortestDistance(i, j))",
+                        "                                        < 0) {",
+                        "                            shortestPaths.addShortestDistance(i, j, newDistance);",
+                        "",
+                        "                            next.put(new VertexPair<V>(i, j), k);",
+                        "                        }",
+                        "                    }",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "",
+                        "        for (V source : graph.getVertices0()) {",
+                        "            for (V target : graph.getVertices0()) {",
+                        "                if (!source.equals(target)) {",
+                        "                    PredecessorsList<V, WE, W> predecessorsList =",
+                        "                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);",
+                        "",
+                        "                    pathReconstruction(predecessorsList, source, target, next);",
+                        "                    if (!predecessorsList.isEmpty()) {",
+                        "                        WeightedPath<V, WE, W> weightedPath =",
+                        "                                predecessorsList.buildPath0(source, target);",
+                        "                        if (weightedPath.getOrder() > 0) {",
+                        "                            shortestPaths.addShortestPath(source, target, weightedPath);",
+                        "                        }",
+                        "                    }",
+                        "                }",
+                        "            }",
+                        "        }",
+                        "",
+                        "        return shortestPaths;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "<WO extends OrderedMonoid<W>>",
+                        "AllVertexPairsShortestPath<V, WE, W>"
+                    ],
+                    "body_types": [
+                        "AllVertexPairsShortestPath<V, WE, W>",
+                        "Map<VertexPair<V>, V>",
+                        "VertexPair<V>",
+                        "HashMap<VertexPair<V>, V>",
+                        "WE",
+                        "UndirectedGraph",
+                        "V",
+                        "W",
+                        "PredecessorsList<V, WE, W>",
+                        "WeightedPath<V, WE, W>"
+                    ],
+                    "signature": "applyingFloydWarshall( WO weightOperations)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "WO",
+                            "name": "weightOperations"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "<WO extends OrderedMonoid<W>>": {
+                                "identifier": "<WO extends OrderedMonoid<W>>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 23:25:38",
+                                "source_type": "<WO extends OrderedMonoid<W>>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Protocol\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WO', bound='OrderedMonoid')\n```\n\nREASONING:\nThe Java type `<WO extends OrderedMonoid<W>>` is a type parameter `WO` that extends `OrderedMonoid<W>`. In Python, we can achieve similar functionality using the `TypeVar` function from the `typing` module. The `TypeVar` function creates a type variable, and the `bound` parameter is used to specify the upper bound of the type variable, which in this case is `OrderedMonoid`. This translation provides the correct type hint for the `WO` type variable in Python.",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Generic type <WO extends OrderedMonoid<W>> is a pattern which is translated to an object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\n<WO extends OrderedMonoid<W>>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "AllVertexPairsShortestPath<V, WE, W>": {
+                                "identifier": "AllVertexPairsShortestPath<V, WE, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 23:25:45",
+                                "source_type": "AllVertexPairsShortestPath<V, WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nAllVertexPairsShortestPath[V, WE, W]\n```\n\nREASONING:\nThe Java type `AllVertexPairsShortestPath<V, WE, W>` is a generic class with three type parameters. In Python, we can represent this using the same syntax, where `V`, `WE`, and `W` are type variables. This translation assumes that `V`, `WE`, and `W` are defined as type variables elsewhere in the code. If not, they would need to be defined using `TypeVar` from the `typing` module.",
+                                "imports": "",
+                                "translated_target_type": "AllVertexPairsShortestPath",
+                                "reasoning": "Custom type AllVertexPairsShortestPath is an application-level type which does not require any translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nAllVertexPairsShortestPath<V, WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "AllVertexPairsShortestPath<V, WE, W>": {
+                                "identifier": "AllVertexPairsShortestPath<V, WE, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:25:57",
+                                "source_type": "AllVertexPairsShortestPath<V, WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nAllVertexPairsShortestPath[V, WE, W]\n```\n\nREASONING:\nThe Java type `AllVertexPairsShortestPath<V, WE, W>` is a generic class with three type parameters. In Python, we can represent this using the same syntax, where `V`, `WE`, and `W` are type variables. This translation assumes that `V`, `WE`, and `W` are defined as type variables elsewhere in the code, for example using `TypeVar` from the `typing` module.",
+                                "imports": "",
+                                "translated_target_type": "AllVertexPairsShortestPath",
+                                "reasoning": "Custom type AllVertexPairsShortestPath is an application-level type which does not require any translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nAllVertexPairsShortestPath<V, WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "Map<VertexPair<V>, V>": {
+                                "identifier": "Map<VertexPair<V>, V>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:26:02",
+                                "source_type": "Map<VertexPair<V>, V>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict, TypeVar\n```\n\nPYTHON TRANSLATION:\n```python\nDict['VertexPair', 'V']\n```\n\nREASONING:\nThe error message indicates that the type 'V' is not defined. To fix this, we can use string literals for the type variables, which is a common way to represent generic types in Python when the type variables are not defined. This way, we can represent the type without having to define 'V' and 'VertexPair' as actual types.",
+                                "imports": "from typing import Dict, TypeVar",
+                                "translated_target_type": "Dict['VertexPair', 'V']",
+                                "reasoning": "The error message indicates that the type 'V' is not defined. To fix this, we can use string literals for the type variables, which is a common way to represent generic types in Python when the type variables are not defined. This way, we can represent the type without having to define 'V' and 'VertexPair' as actual types.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMap<VertexPair<V>, V>\n```\n\nJAVA TYPE DESCRIPTION:\nAn object that maps keys to values.  A map cannot contain duplicate keys;\n each key can map to at most one value.\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'V' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "VertexPair<V>": {
+                                "identifier": "VertexPair<V>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:26:08",
+                                "source_type": "VertexPair<V>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\ntuple['V', 'V']\n```\n\nREASONING:\nThe VertexPair class in Java seems to represent a pair of vertices. In Python, a similar data structure can be represented using a tuple. The type hint `tuple['V', 'V']` indicates that the tuple contains two elements, both of type 'V'. This provides a simple and equivalent way to represent a pair of vertices in Python.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "tuple['V', 'V']",
+                                "reasoning": "The VertexPair class in Java seems to represent a pair of vertices. In Python, a similar data structure can be represented using a tuple. The type hint `tuple['V', 'V']` indicates that the tuple contains two elements, both of type 'V'. This provides a simple and equivalent way to represent a pair of vertices in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nVertexPair<V>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "HashMap<VertexPair<V>, V>": {
+                                "identifier": "HashMap<VertexPair<V>, V>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:26:23",
+                                "source_type": "HashMap<VertexPair<V>, V>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict, TypeVar\n```\n\nPYTHON TRANSLATION:\n```python\nDict['VertexPair', 'V']\n```\n\nREASONING:\nThe error message indicates that the type 'V' is not defined. To fix this, we need to use string literals for the type variables in the Dict type, as Python does not support using undefined type variables directly. This way, we are indicating that 'V' and 'VertexPair' are types that will be defined elsewhere in the code.",
+                                "imports": "from typing import Dict, TypeVar",
+                                "translated_target_type": "Dict['VertexPair', 'V']",
+                                "reasoning": "The error message indicates that the type 'V' is not defined. To fix this, we need to use string literals for the type variables in the Dict type, as Python does not support using undefined type variables directly. This way, we are indicating that 'V' and 'VertexPair' are types that will be defined elsewhere in the code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nHashMap<VertexPair<V>, V>\n```\n\nJAVA TYPE DESCRIPTION:\nHash table based implementation of the Map interface.  This\n implementation provides all of the optional map operations, and permits\n null values and the null key.  (The HashMap\n class is roughly equivalent to Hashtable, except that it is\n unsynchronized and permits nulls.)  This class makes no guarantees as to\n the order of the map; in particular, it does not guarantee that the order\n will remain constant over time.\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'V' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "WE": {
+                                "identifier": "WE",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:26:28",
+                                "source_type": "WE",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WE')\n```\n\nREASONING:\nThe given JAVA TYPE is \"WE\" which seems to be a type variable. In Java, type variables are used to define generic types. The equivalent in Python can be achieved using the `TypeVar` function from the `typing` module. The `TypeVar` function creates a type variable that can be used to define generic types. In this case, `WE` is a type variable that can be used to represent any type. The correct translation should directly use `TypeVar('WE')` to represent the type variable.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given JAVA TYPE is \"WE\" which seems to be a custom or user-defined type. However, without any additional context or information about what \"WE\" represents, the most equivalent type in Python would be a generic \"object\" type, as it is the base class for all objects in Python and can represent any type of object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWE\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "UndirectedGraph": {
+                                "identifier": "UndirectedGraph",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:26:31",
+                                "source_type": "UndirectedGraph",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "UndirectedGraph",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "V": {
+                                "identifier": "V",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:26:33",
+                                "source_type": "V",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('V')\n```\n\nREASONING:\nThe Java type 'V' is a type parameter, which in Python can be represented using the TypeVar function from the typing module. This function returns a type variable that can be used to represent the type 'V' in Python. The previous translation was incorrect because it assigned the TypeVar to a variable 'V', but the task only requires the type translation itself.",
+                                "imports": "from typing import TypeVar, Iterable",
+                                "translated_target_type": "Iterable[TypeVar('V')]",
+                                "reasoning": "The Java type 'V' is a type variable, which needs to be defined in Python using 'TypeVar'. To correctly translate the Java type 'V' to Python, we should define it as a 'TypeVar' and use it in the 'Iterable' type. This ensures that the Python translation maintains the same functionality as the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nV\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "W": {
+                                "identifier": "W",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:26:37",
+                                "source_type": "W",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('W')\n```\n\nREASONING:\nThe Java type 'W' is a type parameter, which in Python can be represented using the TypeVar function from the typing module. This allows 'W' to be a generic type that can be substituted with any type, similar to its usage in the provided Java code. The previous error was due to the incorrect syntax, which has been corrected to only include the type translation.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "float",
+                                "reasoning": "The given Java type is 'W' and the Java code snippet shows a method 'getWeight()' that returns this type. Based on the method name 'getWeight()', it can be inferred that 'W' represents a weight, which is typically a numeric value. In Python, the equivalent type for representing a weight would be a floating-point number, which is denoted by 'float'. This is because weights can have decimal values, and 'float' can accurately represent such values.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nW\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "PredecessorsList<V, WE, W>": {
+                                "identifier": "PredecessorsList<V, WE, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:26:43",
+                                "source_type": "PredecessorsList<V, WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nclass PredecessorsList(Generic[V, WE, W]): pass\n```\n\nREASONING:\nThe Java type `PredecessorsList<V, WE, W>` is a generic class with three type parameters. In Python, we can define a generic class using the `Generic` class from the `typing` module. The `TypeVar` function is not needed in this case because the type variables `V`, `WE`, and `W` are already defined in the context. We define a class `PredecessorsList` that inherits from `Generic[V, WE, W]`. This provides a direct equivalent to the Java type.",
+                                "imports": "from typing import TypeVar, Generic, Dict\nV = TypeVar('V')\nWE = TypeVar('WE')\nW = TypeVar('W')",
+                                "translated_target_type": "Dict[V, V]",
+                                "reasoning": null,
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nPredecessorsList<V, WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "WeightedPath<V, WE, W>": {
+                                "identifier": "WeightedPath<V, WE, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:26:49",
+                                "source_type": "WeightedPath<V, WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nWeightedPath[V, WE, W]\n```\n\nREASONING:\nThe Java type `WeightedPath<V, WE, W>` is a generic type with three type parameters. In Python, we can represent this using the same syntax, where `V`, `WE`, and `W` are type variables. This assumes that `V`, `WE`, and `W` are defined as type variables elsewhere in the code, for example using `V = TypeVar('V')`, `WE = TypeVar('WE')`, and `W = TypeVar('W')`.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('V'), TypeVar('WE'), TypeVar('W')]",
+                                "reasoning": "The Java type `WeightedPath<V, WE, W>` is a generic class with three type parameters. In Python, we can represent this using the `Generic` type from the `typing` module, along with `TypeVar` to define the type variables `V`, `WE`, and `W`. This translation maintains the same functionality as the Java type, allowing for the use of type variables in a generic class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWeightedPath<V, WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|WO|weightOperations": {
+                                "identifier": "|WO|weightOperations",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 23:25:51",
+                                "source_type": "WO",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('WO', bound='OrderedMonoid')\n```\n\nREASONING:\nThe Java type `WO` is a type parameter that extends `OrderedMonoid<W>`. In Python, this can be translated to a `TypeVar` with a bound of `OrderedMonoid`. The `TypeVar` function creates a type variable that can be used to represent a type, and the `bound` parameter specifies the upper bound of the type variable. This translation assumes that `OrderedMonoid` is a class or protocol defined elsewhere in the Python code.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given Java type \"WO\" is not a standard Java type and seems to be a custom class. Without more context about the \"WO\" class, the most equivalent type in Python would be \"object\", which is the base class for all objects in Python. This translation assumes that \"WO\" is a custom class and not a specific type like integer or string. In a real-world scenario, you would need to know the actual class or type that \"WO\" represents to provide a more accurate translation.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWO\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingFloydWarshall(\n            WO weightOperations) {\n        weightOperations =\n                checkNotNull(\n                        weightOperations,\n                        \"Floyd-Warshall algorithm can not be applied using null weight operations\");\n\n        AllVertexPairsShortestPath<V, WE, W> shortestPaths =\n                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);\n        Map<VertexPair<V>, V> next = new HashMap<VertexPair<V>, V>();\n\n        for (WE we : graph.getEdges()) {\n            VertexPair<V> vertexPair = graph.getVertices1(we);\n            shortestPaths.addShortestDistance(\n                    vertexPair.getHead(), vertexPair.getTail(), weightedEdges.map(we));\n\n            if (graph instanceof UndirectedGraph) {\n                shortestPaths.addShortestDistance(\n                        vertexPair.getTail(), vertexPair.getHead(), weightedEdges.map(we));\n            }\n        }\n\n        for (V k : graph.getVertices0()) {\n            for (V i : graph.getVertices0()) {\n                for (V j : graph.getVertices0()) {\n                    if (shortestPaths.hasShortestDistance(i, k)\n                            && shortestPaths.hasShortestDistance(k, j)) {\n                        W newDistance =\n                                weightOperations.append(\n                                        shortestPaths.getShortestDistance(i, k),\n                                        shortestPaths.getShortestDistance(k, j));\n                        if (!shortestPaths.hasShortestDistance(i, j)\n                                || weightOperations.compare(\n                                                newDistance,\n                                                shortestPaths.getShortestDistance(i, j))\n                                        < 0) {\n                            shortestPaths.addShortestDistance(i, j, newDistance);\n\n                            next.put(new VertexPair<V>(i, j), k);\n                        }\n                    }\n                }\n            }\n        }\n\n        for (V source : graph.getVertices0()) {\n            for (V target : graph.getVertices0()) {\n                if (!source.equals(target)) {\n                    PredecessorsList<V, WE, W> predecessorsList =\n                            new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);\n\n                    pathReconstruction(predecessorsList, source, target, next);\n                    if (!predecessorsList.isEmpty()) {\n                        WeightedPath<V, WE, W> weightedPath =\n                                predecessorsList.buildPath0(source, target);\n                        if (weightedPath.getOrder() > 0) {\n                            shortestPaths.addShortestPath(source, target, weightedPath);\n                        }\n                    }\n                }\n            }\n        }\n\n        return shortestPaths;\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def applyingFloydWarshall(self, weightOperations: object) -> \"AllVertexPairsShortestPath\":\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "113-116:from": {
+                    "start": 113,
+                    "end": 116,
+                    "body": [
+                        "public <H extends V> TargetSourceSelector<V, WE, W> from(H source) {",
+                        "        source = checkNotNull(source, \"Shortest path can not be calculated from a null source\");",
+                        "        return new DefaultTargetSourceSelector<V, WE, W>(graph, weightedEdges, source);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "<H extends V>",
+                        "TargetSourceSelector<V, WE, W>"
+                    ],
+                    "body_types": [
+                        "DefaultTargetSourceSelector<V, WE, W>"
+                    ],
+                    "signature": "from( H source)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "H",
+                            "name": "source"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "<H extends V>": {
+                                "identifier": "<H extends V>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 23:26:54",
+                                "source_type": "<H extends V>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic, Type\n```\n\nPYTHON TRANSLATION:\n```python\nTypeVar('H', bound=V)\n```\n\nREASONING:\nThe Java type `<H extends V>` is equivalent to Python's `TypeVar` with a bound. The `TypeVar` function creates a type variable, and the `bound` parameter specifies the upper bound for the type variable, ensuring that `H` is a subclass of `V`. This translation maintains the same functionality as the original Java type.",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Generic type <H extends V> is a pattern which is translated to an object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\n<H extends V>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <H extends V> TargetSourceSelector<V, WE, W> from(H source) {\n        source = checkNotNull(source, \"Shortest path can not be calculated from a null source\");\n        return new DefaultTargetSourceSelector<V, WE, W>(graph, weightedEdges, source);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "TargetSourceSelector<V, WE, W>": {
+                                "identifier": "TargetSourceSelector<V, WE, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 23:27:00",
+                                "source_type": "TargetSourceSelector<V, WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```python\nGeneric[TypeVar('V'), TypeVar('WE'), TypeVar('W')]\n```\n\nREASONING:\nThe Java type `TargetSourceSelector<V, WE, W>` is a generic type with three type parameters. In Python, we can achieve similar functionality using the `Generic` class from the `typing` module and `TypeVar` for type variables. The `TypeVar` function is used to create type variables, and these type variables are then passed to the `Generic` class to define a generic type. This translation maintains the same functionality as the Java type.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('V'), TypeVar('WE'), TypeVar('W')]",
+                                "reasoning": "The Java type `TargetSourceSelector<V, WE, W>` is a generic type with three type parameters. In Python, we can achieve similar functionality using the `Generic` class from the `typing` module and `TypeVar` for type variables. The `TypeVar` function is used to create type variables, and these type variables are then passed to the `Generic` class to define a generic type. This translation maintains the same functionality as the Java type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nTargetSourceSelector<V, WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <H extends V> TargetSourceSelector<V, WE, W> from(H source) {\n        source = checkNotNull(source, \"Shortest path can not be calculated from a null source\");\n        return new DefaultTargetSourceSelector<V, WE, W>(graph, weightedEdges, source);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "DefaultTargetSourceSelector<V, WE, W>": {
+                                "identifier": "DefaultTargetSourceSelector<V, WE, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:27:11",
+                                "source_type": "DefaultTargetSourceSelector<V, WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nGeneric[TypeVar('V'), TypeVar('WE'), TypeVar('W')]\n```\n\nREASONING:\nThe Java type `DefaultTargetSourceSelector<V, WE, W>` is a generic class with three type parameters. In Python, we can represent this using the `Generic` type from the `typing` module, along with `TypeVar` to define the type variables `V`, `WE`, and `W`. This translation maintains the same functionality as the Java type, allowing for the definition of a generic class with three type parameters.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('V'), TypeVar('WE'), TypeVar('W')]",
+                                "reasoning": "The Java type `DefaultTargetSourceSelector<V, WE, W>` is a generic class with three type parameters. In Python, we can represent this using the `Generic` type from the `typing` module, along with `TypeVar` to define the type variables `V`, `WE`, and `W`. This translation maintains the same functionality as the Java type, allowing for the definition of a generic class with three type parameters.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nDefaultTargetSourceSelector<V, WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <H extends V> TargetSourceSelector<V, WE, W> from(H source) {\n        source = checkNotNull(source, \"Shortest path can not be calculated from a null source\");\n        return new DefaultTargetSourceSelector<V, WE, W>(graph, weightedEdges, source);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|H|source": {
+                                "identifier": "|H|source",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 23:27:06",
+                                "source_type": "H",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('H', bound=V)\n```\n\nREASONING:\nThe issue with the previous translation was the quotes around 'V' in the bound parameter. In Python, when using TypeVar with a bound, the bound should be a type, not a string. Therefore, the correct translation is TypeVar('H', bound=V), assuming V is a defined type.",
+                                "imports": "",
+                                "translated_target_type": "object",
+                                "reasoning": "Type H has been translated to \"object\"",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nH\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public <H extends V> TargetSourceSelector<V, WE, W> from(H source) {\n        source = checkNotNull(source, \"Shortest path can not be calculated from a null source\");\n        return new DefaultTargetSourceSelector<V, WE, W>(graph, weightedEdges, source);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('H', bound='V') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def from_(self, source: object) -> Generic[TypeVar('V'), TypeVar('WE'), TypeVar('W')]:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "118-130:pathReconstruction": {
+                    "start": 118,
+                    "end": 130,
+                    "body": [
+                        "private void pathReconstruction(",
+                        "            PredecessorsList<V, WE, W> path, V source, V target, Map<VertexPair<V>, V> next) {",
+                        "        V k = next.get(new VertexPair<V>(source, target));",
+                        "        if (k == null) {",
+                        "            WE edge = graph.getEdge(source, target);",
+                        "            if (edge != null) {",
+                        "                path.addPredecessor(target, source);",
+                        "            }",
+                        "        } else {",
+                        "            pathReconstruction(path, source, k, next);",
+                        "            pathReconstruction(path, k, target, next);",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "V",
+                        "VertexPair<V>",
+                        "WE"
+                    ],
+                    "signature": "pathReconstruction( PredecessorsList<V, WE, W> path,  V source,  V target,  Map<VertexPair<V>, V> next)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "PredecessorsList<V, WE, W>",
+                            "name": "path"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "V",
+                            "name": "source"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "V",
+                            "name": "target"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "Map<VertexPair<V>, V>",
+                            "name": "next"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 23:27:14",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a function that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a function that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void pathReconstruction(\n            PredecessorsList<V, WE, W> path, V source, V target, Map<VertexPair<V>, V> next) {\n        V k = next.get(new VertexPair<V>(source, target));\n        if (k == null) {\n            WE edge = graph.getEdge(source, target);\n            if (edge != null) {\n                path.addPredecessor(target, source);\n            }\n        } else {\n            pathReconstruction(path, source, k, next);\n            pathReconstruction(path, k, target, next);\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "V": {
+                                "identifier": "V",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:27:45",
+                                "source_type": "V",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('V')\n```\n\nREASONING:\nThe Java type 'V' is a type parameter, which means it can be any type. In Python, TypeVar from the typing module is used to create type variables. The 'V' in TypeVar('V') represents the same type variable as in Java, allowing the function to work with any type. This translation maintains the same functionality as the Java type 'V'.",
+                                "imports": "from typing import TypeVar, Iterable",
+                                "translated_target_type": "Iterable[TypeVar('V')]",
+                                "reasoning": "The Java type 'V' is a type variable, which needs to be defined in Python using 'TypeVar'. To correctly translate the Java type 'V' to Python, we should define it as a 'TypeVar' and use it in the 'Iterable' type. This ensures that the Python translation maintains the same functionality as the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nV\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void pathReconstruction(\n            PredecessorsList<V, WE, W> path, V source, V target, Map<VertexPair<V>, V> next) {\n        V k = next.get(new VertexPair<V>(source, target));\n        if (k == null) {\n            WE edge = graph.getEdge(source, target);\n            if (edge != null) {\n                path.addPredecessor(target, source);\n            }\n        } else {\n            pathReconstruction(path, source, k, next);\n            pathReconstruction(path, k, target, next);\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('V') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "VertexPair<V>": {
+                                "identifier": "VertexPair<V>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:27:50",
+                                "source_type": "VertexPair<V>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Tuple\nV = TypeVar('V')\n```\n\nPYTHON TRANSLATION:\n```\nTuple[V, V]\n```",
+                                "imports": "from typing import TypeVar, Tuple\nV = TypeVar('V')",
+                                "translated_target_type": "Tuple[V, V]",
+                                "reasoning": null,
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nVertexPair<V>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void pathReconstruction(\n            PredecessorsList<V, WE, W> path, V source, V target, Map<VertexPair<V>, V> next) {\n        V k = next.get(new VertexPair<V>(source, target));\n        if (k == null) {\n            WE edge = graph.getEdge(source, target);\n            if (edge != null) {\n                path.addPredecessor(target, source);\n            }\n        } else {\n            pathReconstruction(path, source, k, next);\n            pathReconstruction(path, k, target, next);\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'V' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "WE": {
+                                "identifier": "WE",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 23:27:53",
+                                "source_type": "WE",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nWE\n```\n\nREASONING:\nThe issue with the previous translation is that it tried to create a new type variable, but in this context, 'WE' is already a type variable. In Python, type variables are typically defined using the 'TypeVar' function from the 'typing' module, but once defined, they can be used directly. Since 'WE' is already a type variable in the given Java code, we can use it directly in the Python translation without trying to redefine it.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "object",
+                                "reasoning": "The given JAVA TYPE is \"WE\" which seems to be a custom or user-defined type. However, without any additional context or information about what \"WE\" represents, the most equivalent type in Python would be a generic \"object\" type, as it is the base class for all objects in Python and can represent any type of object.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nWE\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void pathReconstruction(\n            PredecessorsList<V, WE, W> path, V source, V target, Map<VertexPair<V>, V> next) {\n        V k = next.get(new VertexPair<V>(source, target));\n        if (k == null) {\n            WE edge = graph.getEdge(source, target);\n            if (edge != null) {\n                path.addPredecessor(target, source);\n            }\n        } else {\n            pathReconstruction(path, source, k, next);\n            pathReconstruction(path, k, target, next);\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('WE') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|PredecessorsList<V, WE, W>|path": {
+                                "identifier": "|PredecessorsList<V, WE, W>|path",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 23:27:19",
+                                "source_type": "PredecessorsList<V, WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```\nlist\n```\n\nREASONING:\nThe Java type `PredecessorsList<V, WE, W>` seems to be a list that stores predecessors in a graph. Based on the provided Java code, the `PredecessorsList` is used to store and add predecessors, which is similar to the functionality of a list in Python. The type parameters `V`, `WE`, and `W` are not explicitly used in the provided Java code, so we can't determine their exact purpose. However, since `PredecessorsList` is used to add predecessors, we can assume it's a list of vertices or edges. In Python, we can use a built-in `list` to achieve similar functionality.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "list",
+                                "reasoning": "The Java type `PredecessorsList<V, WE, W>` seems to be a list that stores predecessors in a graph. Based on the provided Java code, the `PredecessorsList` is used to store and add predecessors, which is similar to the functionality of a list in Python. The type parameters `V`, `WE`, and `W` are not explicitly used in the provided Java code, so we can't determine their exact purpose. However, since `PredecessorsList` is used to add predecessors, we can assume it's a list of vertices or edges. In Python, we can use a built-in `list` to achieve similar functionality.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nPredecessorsList<V, WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void pathReconstruction(\n            PredecessorsList<V, WE, W> path, V source, V target, Map<VertexPair<V>, V> next) {\n        V k = next.get(new VertexPair<V>(source, target));\n        if (k == null) {\n            WE edge = graph.getEdge(source, target);\n            if (edge != null) {\n                path.addPredecessor(target, source);\n            }\n        } else {\n            pathReconstruction(path, source, k, next);\n            pathReconstruction(path, k, target, next);\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|V|source": {
+                                "identifier": "|V|source",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 23:27:25",
+                                "source_type": "V",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('V')\n```\n\nREASONING:\nThe Java type 'V' is a type parameter, which means it can be any type. In Python, TypeVar from the typing module is used to create type variables. The 'V' in TypeVar('V') represents the same type variable as in Java, allowing the function to work with any type. This translation maintains the same functionality as the Java type 'V'.",
+                                "imports": "from typing import TypeVar, Iterable",
+                                "translated_target_type": "Iterable[TypeVar('V')]",
+                                "reasoning": "The Java type 'V' is a type variable, which needs to be defined in Python using 'TypeVar'. To correctly translate the Java type 'V' to Python, we should define it as a 'TypeVar' and use it in the 'Iterable' type. This ensures that the Python translation maintains the same functionality as the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nV\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void pathReconstruction(\n            PredecessorsList<V, WE, W> path, V source, V target, Map<VertexPair<V>, V> next) {\n        V k = next.get(new VertexPair<V>(source, target));\n        if (k == null) {\n            WE edge = graph.getEdge(source, target);\n            if (edge != null) {\n                path.addPredecessor(target, source);\n            }\n        } else {\n            pathReconstruction(path, source, k, next);\n            pathReconstruction(path, k, target, next);\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('V') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|V|target": {
+                                "identifier": "|V|target",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 23:27:30",
+                                "source_type": "V",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import TypeVar\n```\n\nPYTHON TRANSLATION:\n```\nTypeVar('V')\n```\n\nREASONING:\nThe Java type 'V' is a type parameter, which means it can be any type. In Python, TypeVar from the typing module is used to create type variables. The 'V' in TypeVar('V') represents the same type variable as in Java, allowing the function to work with any type. This translation maintains the same functionality as the Java type 'V'.",
+                                "imports": "from typing import TypeVar, Iterable",
+                                "translated_target_type": "Iterable[TypeVar('V')]",
+                                "reasoning": "The Java type 'V' is a type variable, which needs to be defined in Python using 'TypeVar'. To correctly translate the Java type 'V' to Python, we should define it as a 'TypeVar' and use it in the 'Iterable' type. This ensures that the Python translation maintains the same functionality as the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nV\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void pathReconstruction(\n            PredecessorsList<V, WE, W> path, V source, V target, Map<VertexPair<V>, V> next) {\n        V k = next.get(new VertexPair<V>(source, target));\n        if (k == null) {\n            WE edge = graph.getEdge(source, target);\n            if (edge != null) {\n                path.addPredecessor(target, source);\n            }\n        } else {\n            pathReconstruction(path, source, k, next);\n            pathReconstruction(path, k, target, next);\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nTypeVar('V') is not a valid type\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|Map<VertexPair<V>, V>|next": {
+                                "identifier": "|Map<VertexPair<V>, V>|next",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 23:27:38",
+                                "source_type": "Map<VertexPair<V>, V>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict, TypeVar\n```\n\nPYTHON TRANSLATION:\n```python\nDict['VertexPair[V]', 'V']\n```\n\nREASONING:\nThe given Java type is a Map that takes a VertexPair of type V as the key and V as the value. In Python, we can use the Dict type from the typing module to represent this. The TypeVar 'V' is used to represent a generic type, similar to how it's used in Java. However, Python's type hinting system does not support direct translation of Java's generics. We assume 'VertexPair[V]' and 'V' are defined elsewhere in the code. For a more accurate translation, 'VertexPair[V]' and 'V' should be replaced with their actual Python equivalents. \n\nNote: In Python 3.9 and later, you can use the built-in dict type with type hints instead of importing Dict from the typing module. The translation would be: \n```python\ndict['VertexPair[V]', 'V']\n```",
+                                "imports": "from typing import Dict, TypeVar",
+                                "translated_target_type": "Dict['VertexPair[V]', 'V']",
+                                "reasoning": "The given Java type is a Map that takes a VertexPair of type V as the key and V as the value. In Python, we can use the Dict type from the typing module to represent this. The TypeVar 'V' is used to represent a generic type, similar to how it's used in Java. However, Python's type hinting system does not support direct translation of Java's generics. We assume 'VertexPair[V]' and 'V' are defined elsewhere in the code. For a more accurate translation, 'VertexPair[V]' and 'V' should be replaced with their actual Python equivalents.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMap<VertexPair<V>, V>\n```\n\nJAVA TYPE DESCRIPTION:\nAn object that maps keys to values.  A map cannot contain duplicate keys;\n each key can map to at most one value.\n\n\nJAVA CODE:\n```\n    private void pathReconstruction(\n            PredecessorsList<V, WE, W> path, V source, V target, Map<VertexPair<V>, V> next) {\n        V k = next.get(new VertexPair<V>(source, target));\n        if (k == null) {\n            WE edge = graph.getEdge(source, target);\n            if (edge != null) {\n                path.addPredecessor(target, source);\n            }\n        } else {\n            pathReconstruction(path, source, k, next);\n            pathReconstruction(path, k, target, next);\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __pathReconstruction(self, path: list, source: Iterable[TypeVar('V')], target: Iterable[TypeVar('V')], next_: Dict['VertexPair[V]', 'V']) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "36-36:graph": {
+                    "start": 36,
+                    "end": 36,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Graph<V, WE> graph;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Graph<V, WE>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Graph<V, WE>": {
+                                "identifier": "Graph<V, WE>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 23:24:55",
+                                "source_type": "Graph<V, WE>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\n```\n\nPYTHON TRANSLATION:\n```python\nGeneric[TypeVar('V'), TypeVar('WE')]\n```\n\nREASONING:\nThe Java type `Graph<V, WE>` is a generic type with two type parameters, `V` and `WE`. In Python, we can represent this using the `Generic` type from the `typing` module, along with `TypeVar` to define the type variables `V` and `WE`. This translation maintains the same functionality as the original Java type.",
+                                "imports": "from typing import TypeVar, Generic",
+                                "translated_target_type": "Generic[TypeVar('V'), TypeVar('WE')]",
+                                "reasoning": "The Java type `Graph<V, WE>` is a generic type with two type parameters, `V` and `WE`. In Python, we can represent this using the `Generic` type from the `typing` module, along with `TypeVar` to define the type variables `V` and `WE`. This translation maintains the same functionality as the original Java type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nGraph<V, WE>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private final Graph<V, WE> graph;\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: invalid syntax (<string>, line 1)\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __graph: Generic[TypeVar('V'), TypeVar('WE')] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __graph: Generic[TypeVar('V'), TypeVar('WE')] = None"
+                    ]
+                },
+                "38-38:weightedEdges": {
+                    "start": 38,
+                    "end": 38,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Mapper<WE, W> weightedEdges;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Mapper<WE, W>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Mapper<WE, W>": {
+                                "identifier": "Mapper<WE, W>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 23:25:16",
+                                "source_type": "Mapper<WE, W>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import TypeVar, Generic\nWE = TypeVar('WE')\nW = TypeVar('W')\n```\n\nPYTHON TRANSLATION:\n```python\nGeneric[WE, W]\n```\n\nREASONING:\nThe error message indicates that the type variables 'WE' and 'W' are not defined. To fix this, we need to define these type variables using the `TypeVar` function from the `typing` module. Then, we can use these type variables to define the generic type. In this case, we assume that `Mapper` is a generic class with two type parameters, so we use the `Generic` class to represent it.",
+                                "imports": "from typing import TypeVar, Generic\nWE = TypeVar('WE')\nW = TypeVar('W')",
+                                "translated_target_type": "Generic[WE, W]",
+                                "reasoning": "The error message indicates that the type variables 'WE' and 'W' are not defined. To fix this, we need to define these type variables using the `TypeVar` function from the `typing` module. Then, we can use these type variables to define the generic type. In this case, we assume that `Mapper` is a generic class with two type parameters, so we use the `Generic` class to represent it.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMapper<WE, W>\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private final Mapper<WE, W> weightedEdges;\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: name 'WE' is not defined\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __weightedEdges: Generic[WE, W] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __weightedEdges: Generic[WE, W] = None"
+                    ]
+                }
+            },
+            "python_class_declaration": "class DefaultPathSourceSelector:\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from typing import Dict, TypeVar",
+        "from typing import TypeVar, Callable, Generic",
+        "from typing import TypeVar, Generic",
+        "from typing import TypeVar, Generic\nV = TypeVar('V')",
+        "from typing import TypeVar, Generic\nWE = TypeVar('WE')\nW = TypeVar('W')",
+        "from typing import TypeVar, Generic, Dict\nV = TypeVar('V')\nWE = TypeVar('WE')\nW = TypeVar('W')",
+        "from typing import TypeVar, Iterable"
+    ]
+}

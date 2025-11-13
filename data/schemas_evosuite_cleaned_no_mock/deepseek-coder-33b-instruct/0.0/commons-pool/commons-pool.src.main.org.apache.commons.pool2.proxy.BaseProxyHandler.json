@@ -1,0 +1,713 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-pool/src/main/java/org/apache/commons/pool2/proxy/BaseProxyHandler.java",
+  "imports": {
+    "19-19:import org.apache.commons.pool2.UsageTracking;": {
+      "start": 19,
+      "end": 19,
+      "body": "import org.apache.commons.pool2.UsageTracking;"
+    },
+    "21-21:import java.lang.reflect.Method;": {
+      "start": 21,
+      "end": 21,
+      "body": "import java.lang.reflect.Method;"
+    }
+  },
+  "classes": {
+    "29-111:BaseProxyHandler": {
+      "start": 29,
+      "end": 111,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [],
+      "nested_inside": "",
+      "nests": [],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "41-44:BaseProxyHandler": {
+          "start": 41,
+          "end": 44,
+          "body": [
+            "BaseProxyHandler(final T pooledObject, final UsageTracking<T> usageTracking) {",
+            "        this.pooledObject = pooledObject;",
+            "        this.usageTracking = usageTracking;",
+            "    }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [],
+          "body_types": [],
+          "signature": "BaseProxyHandler(final T pooledObject, final UsageTracking<T> usageTracking)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "T",
+              "name": "pooledObject"
+            },
+            {
+              "modifier": "final",
+              "type": "UsageTracking<T>",
+              "name": "usageTracking"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "<init>()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {
+              "final|T|pooledObject": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|UsageTracking<T>|usageTracking": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self, pooledObject: object, usageTracking: object) -> None:",
+            "        self.__pooledObject = pooledObject",
+            "        self.__usageTracking = usageTracking"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 22.381299018859863,
+          "generation_timestamp": "2025-11-07T21:30:15.429231",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self, pooledObject: object, usageTracking: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "52-56:disableProxy": {
+          "start": 52,
+          "end": 56,
+          "body": [
+            "T disableProxy() {",
+            "        final T result = pooledObject;",
+            "        pooledObject = null;",
+            "        return result;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "T"
+          ],
+          "body_types": [
+            "T"
+          ],
+          "signature": "disableProxy()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "T": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type T has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "T": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type T has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def disableProxy(self) -> object:",
+            "        result = self.__pooledObject",
+            "        self.__pooledObject = None",
+            "        return result"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 24.729509592056274,
+          "generation_timestamp": "2025-11-07T21:31:30.821498",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def disableProxy(self) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "66-73:doInvoke": {
+          "start": 66,
+          "end": 73,
+          "body": [
+            "Object doInvoke(final Method method, final Object[] args) throws Throwable {",
+            "        validateProxiedObject();",
+            "        final T object = getPooledObject();",
+            "        if (usageTracking != null) {",
+            "            usageTracking.use(object);",
+            "        }",
+            "        return method.invoke(object, args);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "Object"
+          ],
+          "body_types": [
+            "T"
+          ],
+          "signature": "doInvoke(final Method method, final Object[] args)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Method",
+              "name": "method"
+            },
+            {
+              "modifier": "final",
+              "type": "Object[]",
+              "name": "args"
+            }
+          ],
+          "calls": [
+            [
+              "commons-pool.src.main.org.apache.commons.pool2.proxy.BaseProxyHandler",
+              "29-111:BaseProxyHandler",
+              "104-110:validateProxiedObject"
+            ],
+            [
+              "commons-pool.src.main.org.apache.commons.pool2.proxy.BaseProxyHandler",
+              "29-111:BaseProxyHandler",
+              "80-82:getPooledObject"
+            ],
+            [
+              "commons-pool.src.main.org.apache.commons.pool2.UsageTracking",
+              "28-37:UsageTracking",
+              "36-36:use"
+            ],
+            [
+              "library",
+              "java.lang.reflect.Method",
+              "invoke(java.lang.Object,java.lang.Object[])"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Object": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Any, List",
+                "translated_target_type": "List[Any]",
+                "reasoning": "In the Java code provided, an ArrayList of type Object is used. In Python, we can use a list with elements of any type (`Any`). Therefore, `ArrayList<Object>` in Java translates to `List[Any]` in Python.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "T": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type T has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Method|method": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|Object[]|args": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def doInvoke(self, method: object, args: object) -> List[Any]:",
+            "        self.validateProxiedObject()",
+            "        pooledObject = self.getPooledObject()",
+            "        if self.__usageTracking is not None:",
+            "            self.__usageTracking.use(pooledObject)",
+            "        return method(pooledObject, *args)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 20.2144513130188,
+          "generation_timestamp": "2025-11-07T21:34:13.754048",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def doInvoke(self, method: object, args: object) -> List[Any]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "80-82:getPooledObject": {
+          "start": 80,
+          "end": 82,
+          "body": [
+            "T getPooledObject() {",
+            "        return pooledObject;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "T"
+          ],
+          "body_types": [],
+          "signature": "getPooledObject()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "T": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type T has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getPooledObject(self) -> object:",
+            "        return self.__pooledObject"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 18.516504526138306,
+          "generation_timestamp": "2025-11-07T21:32:29.621493",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getPooledObject(self) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "87-97:toString": {
+          "start": 87,
+          "end": 97,
+          "body": [
+            "@Override",
+            "    public String toString() {",
+            "        final StringBuilder builder = new StringBuilder();",
+            "        builder.append(getClass().getName());",
+            "        builder.append(\" [pooledObject=\");",
+            "        builder.append(pooledObject);",
+            "        builder.append(\", usageTracking=\");",
+            "        builder.append(usageTracking);",
+            "        builder.append(\"]\");",
+            "        return builder.toString();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [
+            "StringBuilder"
+          ],
+          "signature": "toString()",
+          "parameters": [],
+          "calls": [
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "<init>()"
+            ],
+            [
+              "library",
+              "java.lang.Object",
+              "getClass()"
+            ],
+            [
+              "library",
+              "java.lang.Class",
+              "getName()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.Object)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "toString()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "StringBuilder": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from io import StringIO",
+                "translated_target_type": "StringIO",
+                "reasoning": "In Python, the equivalent of Java's `StringBuilder` is the `StringIO` class from the `io` module. This class provides a mutable string buffer that can be used as an alternative to `str` in places where string concatenation or modification operations are performed frequently. It also supports various methods similar to those available for StringBuffer in Java, such as appending and inserting characters at specific positions.",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def toString(self) -> str:",
+            "        builder = StringIO()",
+            "        builder.write(type(self).__name__)",
+            "        builder.write(\" [pooledObject=\")",
+            "        builder.write(str(self.__pooledObject))",
+            "        builder.write(\", usageTracking=\")",
+            "        builder.write(str(self.__usageTracking))",
+            "        builder.write(\"]\")",
+            "        return builder.getvalue()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 21.671349048614502,
+          "generation_timestamp": "2025-11-07T21:33:03.608132",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def toString(self) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "104-110:validateProxiedObject": {
+          "start": 104,
+          "end": 110,
+          "body": [
+            "void validateProxiedObject() {",
+            "        if (pooledObject == null) {",
+            "            throw new IllegalStateException(",
+            "                    \"This object may no longer be \"",
+            "                            + \"used as it has been returned to the Object Pool.\");",
+            "        }",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "void"
+          ],
+          "body_types": [
+            "IllegalStateException"
+          ],
+          "signature": "validateProxiedObject()",
+          "parameters": [],
+          "calls": [
+            [
+              "library",
+              "java.lang.IllegalStateException",
+              "<init>(java.lang.String)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "void": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "None",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "IllegalStateException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Optional",
+                "translated_target_type": "Optional[ExecuteException]",
+                "reasoning": "In Python, the equivalent of Java's `IllegalStateException` is not a direct translation. However, in this specific case, we can use Python's built-in `Optional` type to indicate that the method may return an `ExecuteException` or `None` if no exception occurred. This is similar to how `IllegalStateException` is used in Java - it indicates that something has gone wrong and the program should not proceed as it is in an illegal state.",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def validateProxiedObject(self) -> None:",
+            "        if self.__pooledObject is None:",
+            "            raise IllegalStateException(\"This object may no longer be used as it has been returned to the Object Pool.\")"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 19.28412175178528,
+          "generation_timestamp": "2025-11-07T21:33:47.345930",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def validateProxiedObject(self) -> None:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "31-31:pooledObject": {
+          "start": 31,
+          "end": 31,
+          "enum_constant": false,
+          "body": [
+            "private volatile T pooledObject;"
+          ],
+          "modifiers": [
+            "private",
+            "volatile"
+          ],
+          "types": [
+            "T"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "T": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type T has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __pooledObject: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __pooledObject: object = None"
+          ]
+        },
+        "32-32:usageTracking": {
+          "start": 32,
+          "end": 32,
+          "enum_constant": false,
+          "body": [
+            "private final UsageTracking<T> usageTracking;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "UsageTracking<T>"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "UsageTracking<T>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "UsageTracking",
+                "reasoning": "Custom type UsageTracking is an application-level type which does not require any translation.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __usageTracking: \"UsageTracking\" = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __usageTracking: \"UsageTracking\" = None"
+          ]
+        }
+      },
+      "python_class_declaration": "class BaseProxyHandler:\n\n"
+    }
+  },
+  "import_map": {
+    "UsageTracking": "org.apache.commons.pool2.UsageTracking",
+    "Method": "java.lang.reflect.Method"
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from io import StringIO",
+    "from typing import Any, List",
+    "from typing import Optional"
+  ]
+}

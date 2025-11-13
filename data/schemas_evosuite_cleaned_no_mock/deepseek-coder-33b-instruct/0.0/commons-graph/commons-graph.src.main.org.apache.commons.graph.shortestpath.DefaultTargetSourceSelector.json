@@ -1,0 +1,799 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-graph/src/main/java/org/apache/commons/graph/shortestpath/DefaultTargetSourceSelector.java",
+  "imports": {
+    "22-22:import static org.apache.commons.graph.utils.Assertions.checkNotNull;": {
+      "start": 22,
+      "end": 22,
+      "body": "import static org.apache.commons.graph.utils.Assertions.checkNotNull;"
+    },
+    "24-24:import org.apache.commons.graph.Graph;": {
+      "start": 24,
+      "end": 24,
+      "body": "import org.apache.commons.graph.Graph;"
+    },
+    "25-25:import org.apache.commons.graph.Mapper;": {
+      "start": 25,
+      "end": 25,
+      "body": "import org.apache.commons.graph.Mapper;"
+    },
+    "26-26:import org.apache.commons.graph.VertexPair;": {
+      "start": 26,
+      "end": 26,
+      "body": "import org.apache.commons.graph.VertexPair;"
+    },
+    "27-27:import org.apache.commons.graph.WeightedPath;": {
+      "start": 27,
+      "end": 27,
+      "body": "import org.apache.commons.graph.WeightedPath;"
+    },
+    "28-28:import org.apache.commons.graph.weight.OrderedMonoid;": {
+      "start": 28,
+      "end": 28,
+      "body": "import org.apache.commons.graph.weight.OrderedMonoid;"
+    }
+  },
+  "classes": {
+    "30-123:DefaultTargetSourceSelector": {
+      "start": 30,
+      "end": 123,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "final"
+      ],
+      "nested_inside": "",
+      "nests": [],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "38-42:DefaultTargetSourceSelector": {
+          "start": 38,
+          "end": 42,
+          "body": [
+            "public DefaultTargetSourceSelector(Graph<V, WE> graph, Mapper<WE, W> weightedEdges, V source) {",
+            "        this.graph = graph;",
+            "        this.weightedEdges = weightedEdges;",
+            "        this.source = source;",
+            "    }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [],
+          "body_types": [],
+          "signature": "DefaultTargetSourceSelector( Graph<V, WE> graph,  Mapper<WE, W> weightedEdges,  V source)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "Graph<V, WE>",
+              "name": "graph"
+            },
+            {
+              "modifier": "",
+              "type": "Mapper<WE, W>",
+              "name": "weightedEdges"
+            },
+            {
+              "modifier": "",
+              "type": "V",
+              "name": "source"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {
+              "|Graph<V, WE>|graph": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|Mapper<WE, W>|weightedEdges": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|V|source": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self, graph: object, weightedEdges: object, source: object) -> None:",
+            "        self.__graph = graph",
+            "        self.__weightedEdges = weightedEdges",
+            "        self.__source = source"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 42.4301655292511,
+          "generation_timestamp": "2025-11-09T18:54:12.062868",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self, graph: object, weightedEdges: object, source: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "45-115:applyingBelmannFord": {
+          "start": 45,
+          "end": 115,
+          "body": [
+            "public <WO extends OrderedMonoid<W>> AllVertexPairsShortestPath<V, WE, W> applyingBelmannFord(",
+            "            WO weightOperations) {",
+            "        weightOperations =",
+            "                checkNotNull(",
+            "                        weightOperations,",
+            "                        \"Belmann-Ford algorithm can not be applied using null weight operations\");",
+            "",
+            "        final ShortestDistances<V, W> shortestDistances =",
+            "                new ShortestDistances<V, W>(weightOperations);",
+            "        shortestDistances.setWeight(source, weightOperations.identity());",
+            "",
+            "        final PredecessorsList<V, WE, W> predecessors =",
+            "                new PredecessorsList<V, WE, W>(graph, weightOperations, weightedEdges);",
+            "",
+            "        for (int i = 0; i < graph.getOrder(); i++) {",
+            "            for (WE edge : graph.getEdges()) {",
+            "                VertexPair<V> vertexPair = graph.getVertices1(edge);",
+            "                V u = vertexPair.getHead();",
+            "                V v = vertexPair.getTail();",
+            "",
+            "                if (shortestDistances.alreadyVisited(u)) {",
+            "                    W shortDist =",
+            "                            weightOperations.append(",
+            "                                    shortestDistances.getWeight(u), weightedEdges.map(edge));",
+            "",
+            "                    if (!shortestDistances.alreadyVisited(v)",
+            "                            || weightOperations.compare(shortDist, shortestDistances.getWeight(v))",
+            "                                    < 0) {",
+            "                        shortestDistances.setWeight(v, shortDist);",
+            "",
+            "                        predecessors.addPredecessor(v, u);",
+            "                    }",
+            "                }",
+            "            }",
+            "        }",
+            "",
+            "        for (WE edge : graph.getEdges()) {",
+            "            VertexPair<V> vertexPair = graph.getVertices1(edge);",
+            "            V u = vertexPair.getHead();",
+            "            V v = vertexPair.getTail();",
+            "",
+            "            if (shortestDistances.alreadyVisited(u)) {",
+            "                W shortDist =",
+            "                        weightOperations.append(",
+            "                                shortestDistances.getWeight(u), weightedEdges.map(edge));",
+            "",
+            "                if (!shortestDistances.alreadyVisited(v)",
+            "                        || weightOperations.compare(shortDist, shortestDistances.getWeight(v))",
+            "                                < 0) {",
+            "                    throw new NegativeWeightedCycleException(",
+            "                            \"Graph contains a negative-weight cycle in vertex %s\", null, v, graph);",
+            "                }",
+            "            }",
+            "        }",
+            "",
+            "        AllVertexPairsShortestPath<V, WE, W> allVertexPairsShortestPath =",
+            "                new AllVertexPairsShortestPath<V, WE, W>(weightOperations);",
+            "",
+            "        for (V target : graph.getVertices0()) {",
+            "            if (!source.equals(target)) {",
+            "                try {",
+            "                    WeightedPath<V, WE, W> weightedPath = predecessors.buildPath0(source, target);",
+            "                    allVertexPairsShortestPath.addShortestPath(source, target, weightedPath);",
+            "                } catch (PathNotFoundException e) {",
+            "                    continue;",
+            "                }",
+            "            }",
+            "        }",
+            "",
+            "        return allVertexPairsShortestPath;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "<WO extends OrderedMonoid<W>>",
+            "AllVertexPairsShortestPath<V, WE, W>"
+          ],
+          "body_types": [
+            "ShortestDistances<V, W>",
+            "PredecessorsList<V, WE, W>",
+            "int",
+            "WE",
+            "VertexPair<V>",
+            "V",
+            "W",
+            "NegativeWeightedCycleException",
+            "AllVertexPairsShortestPath<V, WE, W>",
+            "WeightedPath<V, WE, W>",
+            "PathNotFoundException"
+          ],
+          "signature": "applyingBelmannFord( WO weightOperations)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "WO",
+              "name": "weightOperations"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "<WO extends OrderedMonoid<W>>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Generic type <WO extends OrderedMonoid<W>> is a pattern which is translated to an object.",
+                "prompt": ""
+              },
+              "AllVertexPairsShortestPath<V, WE, W>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "AllVertexPairsShortestPath",
+                "reasoning": "Custom type AllVertexPairsShortestPath is an application-level type which does not require any translation.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "ShortestDistances<V, W>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "ShortestDistances",
+                "reasoning": "Custom type ShortestDistances is an application-level type which does not require any translation.",
+                "prompt": ""
+              },
+              "PredecessorsList<V, WE, W>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "PredecessorsList",
+                "reasoning": "Custom type PredecessorsList is an application-level type which does not require any translation.",
+                "prompt": ""
+              },
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "WE": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type WE has been translated to \"object\"",
+                "prompt": ""
+              },
+              "VertexPair<V>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "VertexPair",
+                "reasoning": "Custom type VertexPair is an application-level type which does not require any translation.",
+                "prompt": ""
+              },
+              "V": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Set, TypeVar\nV = TypeVar('V')",
+                "translated_target_type": "Set[V]",
+                "reasoning": "In Python, the equivalent type for `java.util.Set<V>` is `typing.Set` from the typing module in Python 3.5 and later versions. The TypeVar function is used to create a generic type variable 'V' that can be substituted with any other type during runtime.",
+                "prompt": ""
+              },
+              "W": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type W has been translated to \"object\"",
+                "prompt": ""
+              },
+              "NegativeWeightedCycleException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type NegativeWeightedCycleException has been translated to \"object\"",
+                "prompt": ""
+              },
+              "AllVertexPairsShortestPath<V, WE, W>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "AllVertexPairsShortestPath",
+                "reasoning": "Custom type AllVertexPairsShortestPath is an application-level type which does not require any translation.",
+                "prompt": ""
+              },
+              "WeightedPath<V, WE, W>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "WeightedPath",
+                "reasoning": "Custom type WeightedPath is an application-level type which does not require any translation.",
+                "prompt": ""
+              },
+              "PathNotFoundException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type PathNotFoundException has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|WO|weightOperations": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def applyingBelmannFord(self, weightOperations: object) -> \"AllVertexPairsShortestPath\":",
+            "        from src.main.org.apache.commons.graph.shortestpath.ShortestDistances import ShortestDistances",
+            "        from src.main.org.apache.commons.graph.shortestpath.PathNotFoundException import PathNotFoundException",
+            "        from src.main.org.apache.commons.graph.shortestpath.AllVertexPairsShortestPath import AllVertexPairsShortestPath",
+            "        from src.main.org.apache.commons.graph.shortestpath.PredecessorsList import PredecessorsList",
+            "        from src.main.org.apache.commons.graph.shortestpath.NegativeWeightedCycleException import NegativeWeightedCycleException",
+            "        if weightOperations is None:",
+            "            raise ValueError(\"Belmann-Ford algorithm can not be applied using null weight operations\")",
+            "",
+            "        shortestDistances = ShortestDistances(weightOperations)",
+            "        shortestDistances.setWeight(self.__source, weightOperations.identity())",
+            "",
+            "        predecessors = PredecessorsList(self.__graph, weightOperations, self.__weightedEdges)",
+            "",
+            "        for _ in range(self.__graph.getOrder()):",
+            "            for edge in self.__graph.getEdges():",
+            "                vertexPair = self.__graph.getVertices1(edge)",
+            "                u = vertexPair.getHead()",
+            "                v = vertexPair.getTail()",
+            "",
+            "                if shortestDistances.alreadyVisited(u):",
+            "                    shortDist = weightOperations.append(shortestDistances.getWeight(u), self.__weightedEdges.map(edge))",
+            "",
+            "                    if not shortestDistances.alreadyVisited(v) or weightOperations.compare(shortDist, shortestDistances.getWeight(v)) < 0:",
+            "                        shortestDistances.setWeight(v, shortDist)",
+            "                        predecessors.addPredecessor(v, u)",
+            "",
+            "        for edge in self.__graph.getEdges():",
+            "            vertexPair = self.__graph.getVertices1(edge)",
+            "            u = vertexPair.getHead()",
+            "            v = vertexPair.getTail()",
+            "",
+            "            if shortestDistances.alreadyVisited(u):",
+            "                shortDist = weightOperations.append(shortestDistances.getWeight(u), self.__weightedEdges.map(edge))",
+            "",
+            "                if not shortestDistances.alreadyVisited(v) or weightOperations.compare(shortDist, shortestDistances.getWeight(v)) < 0:",
+            "                    raise NegativeWeightedCycleException(\"Graph contains a negative-weight cycle in vertex %s\", None, v, self.__graph)",
+            "",
+            "        allVertexPairsShortestPath = AllVertexPairsShortestPath(weightOperations)",
+            "",
+            "        for target in self.__graph.getVertices0():",
+            "            if self.__source != target:",
+            "                try:",
+            "                    weightedPath = predecessors.buildPath0(self.__source, target)",
+            "                    allVertexPairsShortestPath.addShortestPath(self.__source, target, weightedPath)",
+            "                except PathNotFoundException:",
+            "                    continue",
+            "",
+            "        return allVertexPairsShortestPath"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 52.15514373779297,
+          "generation_timestamp": "2025-11-09T18:55:04.333431",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def applyingBelmannFord(self, weightOperations: object) -> \"AllVertexPairsShortestPath\":\n",
+            "        pass\n\n"
+          ]
+        },
+        "118-122:to": {
+          "start": 118,
+          "end": 122,
+          "body": [
+            "public <T extends V> ShortestPathAlgorithmSelector<V, WE, W> to(T target) {",
+            "        target = checkNotNull(target, \"Shortest path can not be calculated to a null target\");",
+            "        return new DefaultShortestPathAlgorithmSelector<V, WE, W>(",
+            "                graph, weightedEdges, source, target);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "<T extends V>",
+            "ShortestPathAlgorithmSelector<V, WE, W>"
+          ],
+          "body_types": [
+            "DefaultShortestPathAlgorithmSelector<V, WE, W>"
+          ],
+          "signature": "to( T target)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "T",
+              "name": "target"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "<T extends V>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Generic type <T extends V> is a pattern which is translated to an object.",
+                "prompt": ""
+              },
+              "ShortestPathAlgorithmSelector<V, WE, W>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "ShortestPathAlgorithmSelector",
+                "reasoning": "Custom type ShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "DefaultShortestPathAlgorithmSelector<V, WE, W>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "DefaultShortestPathAlgorithmSelector",
+                "reasoning": "Custom type DefaultShortestPathAlgorithmSelector is an application-level type which does not require any translation.",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|T|target": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def to(self, target: object) -> \"ShortestPathAlgorithmSelector\":",
+            "        from src.main.org.apache.commons.graph.shortestpath.DefaultShortestPathAlgorithmSelector import DefaultShortestPathAlgorithmSelector",
+            "        target = checkNotNull(target, \"Shortest path can not be calculated to a null target\")",
+            "        return DefaultShortestPathAlgorithmSelector(",
+            "            self.__graph, self.__weightedEdges, self.__source, target)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 36.25933051109314,
+          "generation_timestamp": "2025-11-09T18:57:17.615661",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def to(self, target: object) -> \"ShortestPathAlgorithmSelector\":\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "32-32:graph": {
+          "start": 32,
+          "end": 32,
+          "enum_constant": false,
+          "body": [
+            "private final Graph<V, WE> graph;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "Graph<V, WE>"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Graph<V, WE>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "Graph",
+                "reasoning": "Custom type Graph is an application-level type which does not require any translation.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __graph: \"Graph\" = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __graph: \"Graph\" = None"
+          ]
+        },
+        "34-34:weightedEdges": {
+          "start": 34,
+          "end": 34,
+          "enum_constant": false,
+          "body": [
+            "private final Mapper<WE, W> weightedEdges;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "Mapper<WE, W>"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "Mapper<WE, W>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "Mapper",
+                "reasoning": "Custom type Mapper is an application-level type which does not require any translation.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __weightedEdges: \"Mapper\" = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __weightedEdges: \"Mapper\" = None"
+          ]
+        },
+        "36-36:source": {
+          "start": 36,
+          "end": 36,
+          "enum_constant": false,
+          "body": [
+            "private final V source;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "V"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "V": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Set, TypeVar\nV = TypeVar('V')",
+                "translated_target_type": "Set[V]",
+                "reasoning": "In Python, the equivalent type for `java.util.Set<V>` is `typing.Set` from the typing module in Python 3.5 and later versions. The TypeVar function is used to create a generic type variable 'V' that can be substituted with any other type during runtime.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __source: Set[V] = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __source: Set[V] = None"
+          ]
+        }
+      },
+      "python_class_declaration": "class DefaultTargetSourceSelector:\n\n"
+    }
+  },
+  "import_map": {
+    "checkNotNull": "static org.apache.commons.graph.utils.Assertions.checkNotNull",
+    "Graph": "org.apache.commons.graph.Graph",
+    "Mapper": "org.apache.commons.graph.Mapper",
+    "VertexPair": "org.apache.commons.graph.VertexPair",
+    "WeightedPath": "org.apache.commons.graph.WeightedPath",
+    "OrderedMonoid": "org.apache.commons.graph.weight.OrderedMonoid"
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from typing import Set, TypeVar\nV = TypeVar('V')"
+  ]
+}

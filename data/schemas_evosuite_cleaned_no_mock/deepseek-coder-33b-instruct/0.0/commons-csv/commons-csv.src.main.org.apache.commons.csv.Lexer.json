@@ -1,0 +1,3335 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-csv/src/main/java/org/apache/commons/csv/Lexer.java",
+  "imports": {
+    "20-20:import static org.apache.commons.csv.Constants.BACKSPACE;": {
+      "start": 20,
+      "end": 20,
+      "body": "import static org.apache.commons.csv.Constants.BACKSPACE;"
+    },
+    "21-21:import static org.apache.commons.csv.Constants.CR;": {
+      "start": 21,
+      "end": 21,
+      "body": "import static org.apache.commons.csv.Constants.CR;"
+    },
+    "22-22:import static org.apache.commons.csv.Constants.END_OF_STREAM;": {
+      "start": 22,
+      "end": 22,
+      "body": "import static org.apache.commons.csv.Constants.END_OF_STREAM;"
+    },
+    "23-23:import static org.apache.commons.csv.Constants.FF;": {
+      "start": 23,
+      "end": 23,
+      "body": "import static org.apache.commons.csv.Constants.FF;"
+    },
+    "24-24:import static org.apache.commons.csv.Constants.LF;": {
+      "start": 24,
+      "end": 24,
+      "body": "import static org.apache.commons.csv.Constants.LF;"
+    },
+    "25-25:import static org.apache.commons.csv.Constants.TAB;": {
+      "start": 25,
+      "end": 25,
+      "body": "import static org.apache.commons.csv.Constants.TAB;"
+    },
+    "26-26:import static org.apache.commons.csv.Constants.UNDEFINED;": {
+      "start": 26,
+      "end": 26,
+      "body": "import static org.apache.commons.csv.Constants.UNDEFINED;"
+    },
+    "27-27:import static org.apache.commons.csv.Token.Type.COMMENT;": {
+      "start": 27,
+      "end": 27,
+      "body": "import static org.apache.commons.csv.Token.Type.COMMENT;"
+    },
+    "28-28:import static org.apache.commons.csv.Token.Type.EOF;": {
+      "start": 28,
+      "end": 28,
+      "body": "import static org.apache.commons.csv.Token.Type.EOF;"
+    },
+    "29-29:import static org.apache.commons.csv.Token.Type.EORECORD;": {
+      "start": 29,
+      "end": 29,
+      "body": "import static org.apache.commons.csv.Token.Type.EORECORD;"
+    },
+    "30-30:import static org.apache.commons.csv.Token.Type.INVALID;": {
+      "start": 30,
+      "end": 30,
+      "body": "import static org.apache.commons.csv.Token.Type.INVALID;"
+    },
+    "31-31:import static org.apache.commons.csv.Token.Type.TOKEN;": {
+      "start": 31,
+      "end": 31,
+      "body": "import static org.apache.commons.csv.Token.Type.TOKEN;"
+    },
+    "33-33:import java.io.Closeable;": {
+      "start": 33,
+      "end": 33,
+      "body": "import java.io.Closeable;"
+    },
+    "34-34:import java.io.IOException;": {
+      "start": 34,
+      "end": 34,
+      "body": "import java.io.IOException;"
+    }
+  },
+  "classes": {
+    "37-497:Lexer": {
+      "start": 37,
+      "end": 497,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "final"
+      ],
+      "nested_inside": "",
+      "nests": [],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "67-77:Lexer": {
+          "start": 67,
+          "end": 77,
+          "body": [
+            "Lexer(final CSVFormat format, final ExtendedBufferedReader reader) {",
+            "        this.reader = reader;",
+            "        this.delimiter = format.getDelimiterString().toCharArray();",
+            "        this.escape = mapNullToDisabled(format.getEscapeCharacter());",
+            "        this.quoteChar = mapNullToDisabled(format.getQuoteCharacter());",
+            "        this.commentStart = mapNullToDisabled(format.getCommentMarker());",
+            "        this.ignoreSurroundingSpaces = format.getIgnoreSurroundingSpaces();",
+            "        this.ignoreEmptyLines = format.getIgnoreEmptyLines();",
+            "        this.delimiterBuf = new char[delimiter.length - 1];",
+            "        this.escapeDelimiterBuf = new char[2 * delimiter.length - 1];",
+            "    }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [],
+          "body_types": [
+            "char"
+          ],
+          "signature": "Lexer(final CSVFormat format, final ExtendedBufferedReader reader)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "CSVFormat",
+              "name": "format"
+            },
+            {
+              "modifier": "final",
+              "type": "ExtendedBufferedReader",
+              "name": "reader"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "<init>()"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1547-1549:getDelimiterString"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "toCharArray()"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1566-1568:getEscapeCharacter"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "209-211:mapNullToDisabled"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1642-1644:getQuoteCharacter"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1526-1528:getCommentMarker"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1616-1618:getIgnoreSurroundingSpaces"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.CSVFormat",
+              "157-2918:CSVFormat",
+              "1595-1597:getIgnoreEmptyLines"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {
+              "char": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|CSVFormat|format": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|ExtendedBufferedReader|reader": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self, format_: object, reader: object) -> None:",
+            "        self.__delimiter = list(format_.getDelimiterString())",
+            "        self.__escape = self.__mapNullToDisabled(format_.getEscapeCharacter())",
+            "        self.__quoteChar = self.__mapNullToDisabled(format_.getQuoteCharacter())",
+            "        self.__commentStart = self.__mapNullToDisabled(format_.getCommentMarker())",
+            "        self.__ignoreSurroundingSpaces = format_.getIgnoreSurroundingSpaces()",
+            "        self.__ignoreEmptyLines = format_.getIgnoreEmptyLines()",
+            "        self.__delimiterBuf = [None] * (len(self.__delimiter) - 1)",
+            "        self.__escapeDelimiterBuf = [None] * (2 * len(self.__delimiter) - 1)",
+            "        self.__reader = reader"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": {
+            "src/test/org/apache/commons/csv/CSVParserTest.py::CSVParserTest::testGetOneLineOneParser": {
+              "test_outcome": "exercised-failed",
+              "feedback": "Traceback (most recent call last):\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 57, in testPartExecutor\n    yield\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 623, in run\n    self._callTestMethod(testMethod)\n  File \"/root/miniconda3/envs/TRAM/lib/python3.11/unittest/case.py\", line 579, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/test/org/apache/commons/csv/CSVParserTest.py\", line 203, in testGetOneLineOneParser\n    parser = CSVParser.CSVParser1(StringIO(), None)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/main/org/apache/commons/csv/CSVParser.py\", line 103, in CSVParser1\n    return CSVParser(reader, format_, 0, 1)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/main/org/apache/commons/csv/CSVParser.py\", line 95, in __init__\n    self.__lexer = Lexer(self.__format, ExtendedBufferedReader(reader))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tmp/TRAM/data/recomposed_projects/deepseek-coder-33b-instruct/0.0/commons-csv/src/main/org/apache/commons/csv/Lexer.py\", line 45, in __init__\n    self.__delimiter = list(format_.getDelimiterString())\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'getDelimiterString'",
+              "covered_methods": [
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+                  "class_name": "36-232:ExtendedBufferedReader",
+                  "fragment_name": "50-52:ExtendedBufferedReader"
+                },
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.Lexer",
+                  "class_name": "37-497:Lexer",
+                  "fragment_name": "67-77:Lexer"
+                },
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                  "class_name": "137-767:CSVParser",
+                  "fragment_name": "360-375:CSVParser"
+                },
+                {
+                  "schema_name": "commons-csv.src.main.org.apache.commons.csv.CSVParser",
+                  "class_name": "137-767:CSVParser",
+                  "fragment_name": "377-380:CSVParser1"
+                },
+                {
+                  "schema_name": "commons-csv.src.test.org.apache.commons.csv.CSVParserTest",
+                  "class_name": "61-1193:CSVParserTest",
+                  "fragment_name": "638-652:testGetOneLineOneParser"
+                }
+              ]
+            }
+          },
+          "elapsed_time": 15.260382890701294,
+          "generation_timestamp": "2025-11-09T08:58:40.589750",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self, format_: object, reader: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "84-87:close": {
+          "start": 84,
+          "end": 87,
+          "body": [
+            "@Override",
+            "    public void close() throws IOException {",
+            "        reader.close();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [
+            "@Override"
+          ],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "void"
+          ],
+          "body_types": [],
+          "signature": "close()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "59-64:close"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "void": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "None",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def close(self) -> None:",
+            "        self.__reader.close()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 13.139053106307983,
+          "generation_timestamp": "2025-11-09T08:53:06.589381",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def close(self) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "94-96:getCharacterPosition": {
+          "start": 94,
+          "end": 96,
+          "body": [
+            "long getCharacterPosition() {",
+            "        return reader.getPosition();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "long"
+          ],
+          "body_types": [],
+          "signature": "getCharacterPosition()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "100-102:getPosition"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getCharacterPosition(self) -> int:",
+            "        return self.__reader.getPosition()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 7.6807966232299805,
+          "generation_timestamp": "2025-11-09T08:53:46.235677",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getCharacterPosition(self) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "103-105:getCurrentLineNumber": {
+          "start": 103,
+          "end": 105,
+          "body": [
+            "long getCurrentLineNumber() {",
+            "        return reader.getCurrentLineNumber();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "long"
+          ],
+          "body_types": [],
+          "signature": "getCurrentLineNumber()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "71-79:getCurrentLineNumber"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getCurrentLineNumber(self) -> int:",
+            "        from src.main.org.apache.commons.csv.Constants import Constants",
+            "        if self.__reader.__lastChar == Constants.CR or self.__reader.__lastChar == Constants.LF or self.__reader.__lastChar == Constants.UNDEFINED or self.__reader.__lastChar == Constants.END_OF_STREAM:",
+            "            return self.__reader.__eolCounter   # counter is accurate",
+            "        else:",
+            "            return self.__reader.__eolCounter + 1   # Allow for counter being incremented only at EOL"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 19.283152103424072,
+          "generation_timestamp": "2025-11-09T08:55:02.142196",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getCurrentLineNumber(self) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "107-109:getFirstEol": {
+          "start": 107,
+          "end": 109,
+          "body": [
+            "String getFirstEol() {",
+            "        return firstEol;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "String"
+          ],
+          "body_types": [],
+          "signature": "getFirstEol()",
+          "parameters": [],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def getFirstEol(self) -> str:",
+            "        return self.__firstEol"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 21.62646222114563,
+          "generation_timestamp": "2025-11-09T08:55:39.473766",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def getFirstEol(self) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "111-113:isClosed": {
+          "start": 111,
+          "end": 113,
+          "body": [
+            "boolean isClosed() {",
+            "        return reader.isClosed();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isClosed()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "104-106:isClosed"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def isClosed(self) -> bool:",
+            "        return self.__reader.isClosed()"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 7.927189588546753,
+          "generation_timestamp": "2025-11-09T08:56:05.354304",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isClosed(self) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "115-117:isCommentStart": {
+          "start": 115,
+          "end": 117,
+          "body": [
+            "boolean isCommentStart(final int ch) {",
+            "        return ch == commentStart;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isCommentStart(final int ch)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "ch"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|int|ch": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isCommentStart(self, ch: object) -> bool:",
+            "        return ch == self.__commentStart"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 17.27593731880188,
+          "generation_timestamp": "2025-11-09T08:56:43.304790",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isCommentStart(self, ch: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "127-145:isDelimiter": {
+          "start": 127,
+          "end": 145,
+          "body": [
+            "boolean isDelimiter(final int ch) throws IOException {",
+            "        isLastTokenDelimiter = false;",
+            "        if (ch != delimiter[0]) {",
+            "            return false;",
+            "        }",
+            "        if (delimiter.length == 1) {",
+            "            isLastTokenDelimiter = true;",
+            "            return true;",
+            "        }",
+            "        reader.lookAhead1(delimiterBuf);",
+            "        for (int i = 0; i < delimiterBuf.length; i++) {",
+            "            if (delimiterBuf[i] != delimiter[i + 1]) {",
+            "                return false;",
+            "            }",
+            "        }",
+            "        final int count = reader.read1(delimiterBuf, 0, delimiterBuf.length);",
+            "        isLastTokenDelimiter = count != END_OF_STREAM;",
+            "        return isLastTokenDelimiter;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "int"
+          ],
+          "signature": "isDelimiter(final int ch)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "ch"
+            }
+          ],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "132-139:lookAhead1"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "170-198:read1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|int|ch": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isDelimiter(self, ch: object) -> bool:",
+            "        from src.main.org.apache.commons.csv.Constants import Constants",
+            "        self.__isLastTokenDelimiter = False",
+            "        if ch != self.__delimiter[0]:",
+            "            return False",
+            "        if len(self.__delimiter) == 1:",
+            "            self.__isLastTokenDelimiter = True",
+            "            return True",
+            "        ",
+            "        self.__reader.lookAhead1(self.__delimiterBuf)",
+            "        for i in range(len(self.__delimiterBuf)):",
+            "            if self.__delimiterBuf[i] != self.__delimiter[i + 1]:",
+            "                return False",
+            "        ",
+            "        count = self.__reader.read1(self.__delimiterBuf, 0, len(self.__delimiterBuf))",
+            "        self.__isLastTokenDelimiter = count != Constants.END_OF_STREAM",
+            "        return self.__isLastTokenDelimiter"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 21.897048234939575,
+          "generation_timestamp": "2025-11-09T08:57:05.307522",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isDelimiter(self, ch: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "152-154:isEndOfFile": {
+          "start": 152,
+          "end": 154,
+          "body": [
+            "boolean isEndOfFile(final int ch) {",
+            "        return ch == END_OF_STREAM;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isEndOfFile(final int ch)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "ch"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|int|ch": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isEndOfFile(self, ch: object) -> bool:",
+            "        from src.main.org.apache.commons.csv.Constants import Constants",
+            "        return ch == Constants.END_OF_STREAM"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 18.047283411026,
+          "generation_timestamp": "2025-11-09T08:57:23.470375",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isEndOfFile(self, ch: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "161-163:isEscape": {
+          "start": 161,
+          "end": 163,
+          "body": [
+            "boolean isEscape(final int ch) {",
+            "        return ch == escape;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isEscape(final int ch)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "ch"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|int|ch": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isEscape(self, ch: object) -> bool:",
+            "        return ch == self.__escape"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 8.298638105392456,
+          "generation_timestamp": "2025-11-09T08:57:31.867760",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isEscape(self, ch: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "175-188:isEscapeDelimiter": {
+          "start": 175,
+          "end": 188,
+          "body": [
+            "boolean isEscapeDelimiter() throws IOException {",
+            "        reader.lookAhead1(escapeDelimiterBuf);",
+            "        if (escapeDelimiterBuf[0] != delimiter[0]) {",
+            "            return false;",
+            "        }",
+            "        for (int i = 1; i < delimiter.length; i++) {",
+            "            if (escapeDelimiterBuf[2 * i] != delimiter[i]",
+            "                    || escapeDelimiterBuf[2 * i - 1] != escape) {",
+            "                return false;",
+            "            }",
+            "        }",
+            "        final int count = reader.read1(escapeDelimiterBuf, 0, escapeDelimiterBuf.length);",
+            "        return count != END_OF_STREAM;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "int"
+          ],
+          "signature": "isEscapeDelimiter()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "132-139:lookAhead1"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "170-198:read1"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def isEscapeDelimiter(self) -> bool:",
+            "        from src.main.org.apache.commons.csv.Constants import Constants",
+            "        self.__reader.lookAhead1(self.__escapeDelimiterBuf)",
+            "        if self.__escapeDelimiterBuf[0] != self.__delimiter[0]:",
+            "            return False",
+            "        for i in range(1, len(self.__delimiter)):",
+            "            if self.__escapeDelimiterBuf[2 * i] != self.__delimiter[i] or self.__escapeDelimiterBuf[2 * i - 1] != self.__escape:",
+            "                return False",
+            "        count = self.__reader.read1(self.__escapeDelimiterBuf, 0, len(self.__escapeDelimiterBuf))",
+            "        return count != Constants.END_OF_STREAM"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 17.691254138946533,
+          "generation_timestamp": "2025-11-09T08:57:49.699503",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isEscapeDelimiter(self) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "190-192:isMetaChar": {
+          "start": 190,
+          "end": 192,
+          "body": [
+            "private boolean isMetaChar(final int ch) {",
+            "        return ch == escape || ch == quoteChar || ch == commentStart;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isMetaChar(final int ch)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "ch"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|int|ch": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __isMetaChar(self, ch: object) -> bool:",
+            "        return ch == self.__escape or ch == self.__quoteChar or ch == self.__commentStart"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 11.297563552856445,
+          "generation_timestamp": "2025-11-09T08:58:01.090151",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __isMetaChar(self, ch: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "194-196:isQuoteChar": {
+          "start": 194,
+          "end": 196,
+          "body": [
+            "boolean isQuoteChar(final int ch) {",
+            "        return ch == quoteChar;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isQuoteChar(final int ch)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "ch"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|int|ch": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isQuoteChar(self, ch: object) -> bool:",
+            "        return ch == self.__quoteChar"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 7.69127345085144,
+          "generation_timestamp": "2025-11-09T08:58:08.878893",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isQuoteChar(self, ch: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "205-207:isStartOfLine": {
+          "start": 205,
+          "end": 207,
+          "body": [
+            "boolean isStartOfLine(final int ch) {",
+            "        return ch == LF || ch == CR || ch == UNDEFINED;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isStartOfLine(final int ch)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "int",
+              "name": "ch"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|int|ch": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isStartOfLine(self, ch: object) -> bool:",
+            "        from src.main.org.apache.commons.csv.Constants import Constants",
+            "        return ch == Constants.LF or ch == Constants.CR or ch == Constants.UNDEFINED"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 8.161369323730469,
+          "generation_timestamp": "2025-11-09T08:58:17.178519",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isStartOfLine(self, ch: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "209-211:mapNullToDisabled": {
+          "start": 209,
+          "end": 211,
+          "body": [
+            "private char mapNullToDisabled(final Character c) {",
+            "        return c == null ? DISABLED : c.charValue();",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "char"
+          ],
+          "body_types": [],
+          "signature": "mapNullToDisabled(final Character c)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Character",
+              "name": "c"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.Character",
+              "charValue()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "char": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "final|Character|c": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __mapNullToDisabled(self, c: object) -> str:",
+            "        return self.__DISABLED if c is None else ord(c)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 7.95086407661438,
+          "generation_timestamp": "2025-11-09T08:58:25.231618",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __mapNullToDisabled(self, c: object) -> str:\n",
+            "        pass\n\n"
+          ]
+        },
+        "223-285:nextToken": {
+          "start": 223,
+          "end": 285,
+          "body": [
+            "Token nextToken(final Token token) throws IOException {",
+            "",
+            "        int lastChar = reader.getLastChar();",
+            "",
+            "        int c = reader.read0();",
+            "        /*",
+            "         * Note: The following call will swallow LF if c == CR. But we don't need to know if the last char was CR or LF",
+            "         * - they are equivalent here.",
+            "         */",
+            "        boolean eol = readEndOfLine(c);",
+            "",
+            "        if (ignoreEmptyLines) {",
+            "            while (eol && isStartOfLine(lastChar)) {",
+            "                lastChar = c;",
+            "                c = reader.read0();",
+            "                eol = readEndOfLine(c);",
+            "                if (isEndOfFile(c)) {",
+            "                    token.type = EOF;",
+            "                    return token;",
+            "                }",
+            "            }",
+            "        }",
+            "",
+            "        if (isEndOfFile(lastChar) || !isLastTokenDelimiter && isEndOfFile(c)) {",
+            "            token.type = EOF;",
+            "            return token;",
+            "        }",
+            "",
+            "        if (isStartOfLine(lastChar) && isCommentStart(c)) {",
+            "            final String line = reader.readLine();",
+            "            if (line == null) {",
+            "                token.type = EOF;",
+            "                return token;",
+            "            }",
+            "            final String comment = line.trim();",
+            "            token.content.append(comment);",
+            "            token.type = COMMENT;",
+            "            return token;",
+            "        }",
+            "",
+            "        while (token.type == INVALID) {",
+            "            if (ignoreSurroundingSpaces) {",
+            "                while (Character.isWhitespace((char) c) && !isDelimiter(c) && !eol) {",
+            "                    c = reader.read0();",
+            "                    eol = readEndOfLine(c);",
+            "                }",
+            "            }",
+            "",
+            "            if (isDelimiter(c)) {",
+            "                token.type = TOKEN;",
+            "            } else if (eol) {",
+            "                token.type = EORECORD;",
+            "            } else if (isQuoteChar(c)) {",
+            "                parseEncapsulatedToken(token);",
+            "            } else if (isEndOfFile(c)) {",
+            "                token.type = EOF;",
+            "                token.isReady = true; // there is data at EOF",
+            "            } else {",
+            "                parseSimpleToken(token, c);",
+            "            }",
+            "        }",
+            "        return token;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "Token"
+          ],
+          "body_types": [
+            "int",
+            "boolean",
+            "String",
+            "char"
+          ],
+          "signature": "nextToken(final Token token)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Token",
+              "name": "token"
+            }
+          ],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "90-92:getLastChar"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "155-168:read0"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "431-447:readEndOfLine"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "205-207:isStartOfLine"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "152-154:isEndOfFile"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "115-117:isCommentStart"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "211-231:readLine"
+            ],
+            [
+              "library",
+              "java.lang.String",
+              "trim()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.Character",
+              "isWhitespace(char)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "127-145:isDelimiter"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "194-196:isQuoteChar"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "310-366:parseEncapsulatedToken"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "386-423:parseSimpleToken"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Token": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type Token has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "char": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Token|token": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def nextToken(self, token: object) -> object:",
+            "        last_char = self.__reader.getLastChar()",
+            "        if last_char == ord('\\r') and self.__reader.lookAhead0() == ord('\\n'):",
+            "            ch = self.__reader.read0()",
+            "            if not token.first_eol:",
+            "                token.first_eol = '\\r\\n'",
+            "        elif not token.first_eol:",
+            "            if self.__reader.lookAhead0() == ord('\\n'):",
+            "                token.first_eol = '\\n'",
+            "            elif self.__reader.lookAhead0() == ord('\\r'):",
+            "                token.first_eol = '\\r'",
+            "        ch = self.__reader.read0()   # continue",
+            "        ",
+            "        if self.__ignoreSurroundingSpaces:",
+            "            self.__trimTrailingSpaces(token.content)",
+            "",
+            "        return token"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 17.422542572021484,
+          "generation_timestamp": "2025-11-09T09:11:03.003302",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def nextToken(self, token: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "310-366:parseEncapsulatedToken": {
+          "start": 310,
+          "end": 366,
+          "body": [
+            "private Token parseEncapsulatedToken(final Token token) throws IOException {",
+            "        token.isQuoted = true;",
+            "        final long startLineNumber = getCurrentLineNumber();",
+            "        int c;",
+            "        while (true) {",
+            "            c = reader.read0();",
+            "",
+            "            if (isEscape(c)) {",
+            "                if (isEscapeDelimiter()) {",
+            "                    token.content.append(delimiter);",
+            "                } else {",
+            "                    final int unescaped = readEscape();",
+            "                    if (unescaped == END_OF_STREAM) { // unexpected char after escape",
+            "                        token.content.append((char) c).append((char) reader.getLastChar());",
+            "                    } else {",
+            "                        token.content.append((char) unescaped);",
+            "                    }",
+            "                }",
+            "            } else if (isQuoteChar(c)) {",
+            "                if (isQuoteChar(reader.lookAhead0())) {",
+            "                    c = reader.read0();",
+            "                    token.content.append((char) c);",
+            "                } else {",
+            "                    while (true) {",
+            "                        c = reader.read0();",
+            "                        if (isDelimiter(c)) {",
+            "                            token.type = TOKEN;",
+            "                            return token;",
+            "                        }",
+            "                        if (isEndOfFile(c)) {",
+            "                            token.type = EOF;",
+            "                            token.isReady = true; // There is data at EOF",
+            "                            return token;",
+            "                        }",
+            "                        if (readEndOfLine(c)) {",
+            "                            token.type = EORECORD;",
+            "                            return token;",
+            "                        }",
+            "                        if (!Character.isWhitespace((char) c)) {",
+            "                            throw new IOException(",
+            "                                    \"(line \"",
+            "                                            + getCurrentLineNumber()",
+            "                                            + \") invalid char between encapsulated token and\"",
+            "                                            + \" delimiter\");",
+            "                        }",
+            "                    }",
+            "                }",
+            "            } else if (isEndOfFile(c)) {",
+            "                throw new IOException(",
+            "                        \"(startline \"",
+            "                                + startLineNumber",
+            "                                + \") EOF reached before encapsulated token finished\");",
+            "            } else {",
+            "                token.content.append((char) c);",
+            "            }",
+            "        }",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "Token"
+          ],
+          "body_types": [
+            "long",
+            "int",
+            "char",
+            "IOException"
+          ],
+          "signature": "parseEncapsulatedToken(final Token token)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Token",
+              "name": "token"
+            }
+          ],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "103-105:getCurrentLineNumber"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "155-168:read0"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "161-163:isEscape"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "175-188:isEscapeDelimiter"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(char[])"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "459-486:readEscape"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(char)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "90-92:getLastChar"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "194-196:isQuoteChar"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "115-121:lookAhead0"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "127-145:isDelimiter"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "152-154:isEndOfFile"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "431-447:readEndOfLine"
+            ],
+            [
+              "library",
+              "java.lang.Character",
+              "isWhitespace(char)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "<init>()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(long)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "toString()"
+            ],
+            [
+              "library",
+              "java.io.IOException",
+              "<init>(java.lang.String)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Token": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type Token has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "char": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "IOException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from unittest import TestCase, main",
+                "translated_target_type": "Exception",
+                "reasoning": "In Python, `Exception` is the base class for all exceptions. It's used to catch any type of exception that might occur during execution. In this case, it would be used to catch any type of I/O related errors.",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Token|token": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __parseEncapsulatedToken(self, token: object) -> object:",
+            "        token.is_encapsulated = True",
+            "        while self.__reader.lookAhead0() != -1 and not self.__isDelimiter(self.__reader.lookAhead0()):",
+            "            if self.__reader.lookAhead0() == ord('\\r') and self.__reader.lookAhead1() == ord('\\n'):",
+            "                ch = self.__reader.read0()",
+            "                if not token.first_eol:",
+            "                    token.first_eol = '\\r\\n'",
+            "            elif not token.first_eol:",
+            "                if self.__reader.lookAhead0() == ord('\\n'):",
+            "                    token.first_eol = '\\n'",
+            "                elif self.__reader.lookAhead0() == ord('\\r'):",
+            "                    token.first_eol = '\\r'",
+            "            ch = self.__reader.read0()",
+            "            if ch != -1:",
+            "                token.string_builder.append(ch)",
+            "        return token"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 32.9180269241333,
+          "generation_timestamp": "2025-11-09T09:09:57.950051",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __parseEncapsulatedToken(self, token: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "386-423:parseSimpleToken": {
+          "start": 386,
+          "end": 423,
+          "body": [
+            "private Token parseSimpleToken(final Token token, int ch) throws IOException {",
+            "        while (true) {",
+            "            if (readEndOfLine(ch)) {",
+            "                token.type = EORECORD;",
+            "                break;",
+            "            }",
+            "            if (isEndOfFile(ch)) {",
+            "                token.type = EOF;",
+            "                token.isReady = true; // There is data at EOF",
+            "                break;",
+            "            }",
+            "            if (isDelimiter(ch)) {",
+            "                token.type = TOKEN;",
+            "                break;",
+            "            }",
+            "            if (isEscape(ch)) {",
+            "                if (isEscapeDelimiter()) {",
+            "                    token.content.append(delimiter);",
+            "                } else {",
+            "                    final int unescaped = readEscape();",
+            "                    if (unescaped == END_OF_STREAM) { // unexpected char after escape",
+            "                        token.content.append((char) ch).append((char) reader.getLastChar());",
+            "                    } else {",
+            "                        token.content.append((char) unescaped);",
+            "                    }",
+            "                }",
+            "            } else {",
+            "                token.content.append((char) ch);",
+            "            }",
+            "            ch = reader.read0(); // continue",
+            "        }",
+            "",
+            "        if (ignoreSurroundingSpaces) {",
+            "            trimTrailingSpaces(token.content);",
+            "        }",
+            "",
+            "        return token;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "Token"
+          ],
+          "body_types": [
+            "int",
+            "char"
+          ],
+          "signature": "parseSimpleToken(final Token token,  int ch)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "Token",
+              "name": "token"
+            },
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "ch"
+            }
+          ],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "431-447:readEndOfLine"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "152-154:isEndOfFile"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "127-145:isDelimiter"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "161-163:isEscape"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "175-188:isEscapeDelimiter"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(char[])"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "459-486:readEscape"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "append(char)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "90-92:getLastChar"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "155-168:read0"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "488-496:trimTrailingSpaces"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Token": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type Token has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "char": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|Token|token": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int|ch": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __parseSimpleToken(self, token: object, ch: object) -> object:",
+            "        from src.main.org.apache.commons.csv.Token import Type",
+            "        from src.main.org.apache.commons.csv.Constants import Constants",
+            "        while True:",
+            "            if self.__readEndOfLine(ch):",
+            "                token.type = Type.EORECORD",
+            "                break",
+            "            if self.__isEndOfFile(ch):",
+            "                token.type = Type.EOF",
+            "                token.isReady = True  # There is data at EOF",
+            "                break",
+            "            if self.__isDelimiter(ch):",
+            "                token.type = Type.TOKEN",
+            "                break",
+            "            if self.__isEscape(ch):",
+            "                if self.__isEscapeDelimiter():",
+            "                    token.content.append(''.join(self.__delimiter))",
+            "                else:",
+            "                    unescaped = self.__readEscape()",
+            "                    if unescaped == Constants.END_OF_STREAM:  # unexpected char after escape",
+            "                        token.content.append(chr(ch)).append(chr(self.__reader.getLastChar()))",
+            "                    else:",
+            "                        token.content.append(chr(unescaped))",
+            "            else:",
+            "                token.content.append(chr(ch))",
+            "            ch = self.__reader.read0()  # continue",
+            "        ",
+            "        if self.__ignoreSurroundingSpaces:",
+            "            self.__trimTrailingSpaces(token.content)",
+            "",
+            "        return token"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 18.531068801879883,
+          "generation_timestamp": "2025-11-09T09:10:45.396117",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __parseSimpleToken(self, token: object, ch: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "431-447:readEndOfLine": {
+          "start": 431,
+          "end": 447,
+          "body": [
+            "boolean readEndOfLine(int ch) throws IOException {",
+            "        if (ch == CR && reader.lookAhead0() == LF) {",
+            "            ch = reader.read0();",
+            "            if (firstEol == null) {",
+            "                this.firstEol = Constants.CRLF;",
+            "            }",
+            "        }",
+            "        if (firstEol == null) {",
+            "            if (ch == LF) {",
+            "                this.firstEol = LF_STRING;",
+            "            } else if (ch == CR) {",
+            "                this.firstEol = CR_STRING;",
+            "            }",
+            "        }",
+            "",
+            "        return ch == LF || ch == CR;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "readEndOfLine( int ch)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "ch"
+            }
+          ],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "115-121:lookAhead0"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "155-168:read0"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|int|ch": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def readEndOfLine(self, ch: object) -> bool:",
+            "        if ch == ord('\\r') and self.__reader.lookAhead0() == ord('\\n'):",
+            "            ch = self.__reader.read0()",
+            "            if not self.__firstEol:",
+            "                self.__firstEol = '\\r\\n'",
+            "        ",
+            "        if not self.__firstEol:",
+            "            if ch == ord('\\n'):",
+            "                self.__firstEol = '\\n'",
+            "            elif ch == ord('\\r'):",
+            "                self.__firstEol = '\\r'",
+            "        ",
+            "        return ch in [ord('\\n'), ord('\\r')]"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 14.996678352355957,
+          "generation_timestamp": "2025-11-09T09:04:03.367924",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def readEndOfLine(self, ch: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "459-486:readEscape": {
+          "start": 459,
+          "end": 486,
+          "body": [
+            "int readEscape() throws IOException {",
+            "        final int ch = reader.read0();",
+            "        switch (ch) {",
+            "            case 'r':",
+            "                return CR;",
+            "            case 'n':",
+            "                return LF;",
+            "            case 't':",
+            "                return TAB;",
+            "            case 'b':",
+            "                return BACKSPACE;",
+            "            case 'f':",
+            "                return FF;",
+            "            case CR:",
+            "            case LF:",
+            "            case FF: // TODO is this correct?",
+            "            case TAB: // TODO is this correct? Do tabs need to be escaped?",
+            "            case BACKSPACE: // TODO is this correct?",
+            "                return ch;",
+            "            case END_OF_STREAM:",
+            "                throw new IOException(\"EOF whilst processing escape sequence\");",
+            "            default:",
+            "                if (isMetaChar(ch)) {",
+            "                    return ch;",
+            "                }",
+            "                return END_OF_STREAM;",
+            "        }",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "int"
+          ],
+          "body_types": [
+            "int",
+            "IOException"
+          ],
+          "signature": "readEscape()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-csv.src.main.org.apache.commons.csv.ExtendedBufferedReader",
+              "36-232:ExtendedBufferedReader",
+              "155-168:read0"
+            ],
+            [
+              "library",
+              "java.io.IOException",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "commons-csv.src.main.org.apache.commons.csv.Lexer",
+              "37-497:Lexer",
+              "190-192:isMetaChar"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "IOException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from unittest import TestCase, main",
+                "translated_target_type": "Exception",
+                "reasoning": "In Python, `Exception` is the base class for all exceptions. It's used to catch any type of exception that might occur during execution. In this case, it would be used to catch any type of I/O related errors.",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    def readEscape(self) -> int:",
+            "        from src.main.org.apache.commons.csv.Constants import Constants",
+            "        from src.main.org.apache.commons.csv.Constants import Constants",
+            "        ch = self.__reader.read0()",
+            "        if ch == ord('r'):",
+            "            return ord(Constants.CR)",
+            "        elif ch == ord('n'):",
+            "            return ord(Constants.LF)",
+            "        elif ch == ord('t'):",
+            "            return ord(Constants.TAB)",
+            "        elif ch == ord('b'):",
+            "            return ord(Constants.BACKSPACE)",
+            "        elif ch == ord('f'):",
+            "            return ord(Constants.FF)",
+            "        elif ch in [ord(Constants.CR), ord(Constants.LF), ord(Constants.FF)]:  # TODO is this correct?",
+            "            return ch",
+            "        elif ch in [ord(Constants.TAB), ord(Constants.BACKSPACE)]:  # TODO is this correct? Do tabs need to be escaped?",
+            "            return ch",
+            "        elif ch == Constants.END_OF_STREAM:",
+            "            raise IOError(\"EOF whilst processing escape sequence\")",
+            "        else:",
+            "            if self.__isMetaChar(ch):",
+            "                return ch",
+            "            return Constants.END_OF_STREAM"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 21.727802991867065,
+          "generation_timestamp": "2025-11-09T09:05:42.692880",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def readEscape(self) -> int:\n",
+            "        pass\n\n"
+          ]
+        },
+        "488-496:trimTrailingSpaces": {
+          "start": 488,
+          "end": 496,
+          "body": [
+            "void trimTrailingSpaces(final StringBuilder buffer) {",
+            "        int length = buffer.length();",
+            "        while (length > 0 && Character.isWhitespace(buffer.charAt(length - 1))) {",
+            "            length = length - 1;",
+            "        }",
+            "        if (length != buffer.length()) {",
+            "            buffer.setLength(length);",
+            "        }",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [],
+          "return_types": [
+            "void"
+          ],
+          "body_types": [
+            "int"
+          ],
+          "signature": "trimTrailingSpaces(final StringBuilder buffer)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "StringBuilder",
+              "name": "buffer"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "length()"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "charAt(int)"
+            ],
+            [
+              "library",
+              "java.lang.Character",
+              "isWhitespace(char)"
+            ],
+            [
+              "library",
+              "java.lang.StringBuilder",
+              "setLength(int)"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "void": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "None",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|StringBuilder|buffer": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def trimTrailingSpaces(self, buffer: object) -> None:",
+            "        length = len(buffer)",
+            "        while length > 0 and buffer[length - 1].isspace():",
+            "            length -= 1",
+            "        if length != len(buffer):",
+            "            buffer = buffer[:length]"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 9.764369249343872,
+          "generation_timestamp": "2025-11-09T09:10:07.810424",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def trimTrailingSpaces(self, buffer: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "39-39:CR_STRING": {
+          "start": 39,
+          "end": 39,
+          "enum_constant": false,
+          "body": [
+            "private static final String CR_STRING = Character.toString(CR);"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    from src.main.org.apache.commons.csv.Constants import Constants",
+            "    __CR_STRING: str = Constants.CR"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 12.495165824890137,
+          "generation_timestamp": "2025-11-09T05:48:57.236339",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __CR_STRING: str = ",
+            ""
+          ]
+        },
+        "40-40:LF_STRING": {
+          "start": 40,
+          "end": 40,
+          "enum_constant": false,
+          "body": [
+            "private static final String LF_STRING = Character.toString(LF);"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    from src.main.org.apache.commons.csv.Constants import Constants",
+            "    __LF_STRING: str = Constants.LF"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 9.564426898956299,
+          "generation_timestamp": "2025-11-09T05:48:44.612134",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __LF_STRING: str = ",
+            ""
+          ]
+        },
+        "48-48:DISABLED": {
+          "start": 48,
+          "end": 48,
+          "enum_constant": false,
+          "body": [
+            "private static final char DISABLED = '\\ufffe';"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "char"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "char": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __DISABLED: str = '\\ufffe'"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 14.349497079849243,
+          "generation_timestamp": "2025-11-09T05:48:34.928115",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __DISABLED: str = ",
+            ""
+          ]
+        },
+        "50-50:delimiter": {
+          "start": 50,
+          "end": 50,
+          "enum_constant": false,
+          "body": [
+            "private final char[] delimiter;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "char[]"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "char[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java `char[]` array is a list of strings. In this case, we are using a list of characters (strings with length 1) instead of an array because Python lists can hold any type of data and they have more flexible methods to manipulate them. The method `a4()` in the provided code takes a list of characters as input, so it's natural to translate this into Python.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __delimiter: List[str] = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __delimiter: List[str] = None"
+          ]
+        },
+        "51-51:delimiterBuf": {
+          "start": 51,
+          "end": 51,
+          "enum_constant": false,
+          "body": [
+            "private final char[] delimiterBuf;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "char[]"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "char[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java `char[]` array is a list of strings. In this case, we are using a list of characters (strings with length 1) instead of an array because Python lists can hold any type of data and they have more flexible methods to manipulate them. The method `a4()` in the provided code takes a list of characters as input, so it's natural to translate this into Python.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __delimiterBuf: List[str] = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __delimiterBuf: List[str] = None"
+          ]
+        },
+        "52-52:escapeDelimiterBuf": {
+          "start": 52,
+          "end": 52,
+          "enum_constant": false,
+          "body": [
+            "private final char[] escapeDelimiterBuf;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "char[]"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "char[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java `char[]` array is a list of strings. In this case, we are using a list of characters (strings with length 1) instead of an array because Python lists can hold any type of data and they have more flexible methods to manipulate them. The method `a4()` in the provided code takes a list of characters as input, so it's natural to translate this into Python.",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __escapeDelimiterBuf: List[str] = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __escapeDelimiterBuf: List[str] = None"
+          ]
+        },
+        "53-53:escape": {
+          "start": 53,
+          "end": 53,
+          "enum_constant": false,
+          "body": [
+            "private final char escape;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "char"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "char": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __escape: str = '\\u0000'"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __escape: str = '\\u0000'"
+          ]
+        },
+        "54-54:quoteChar": {
+          "start": 54,
+          "end": 54,
+          "enum_constant": false,
+          "body": [
+            "private final char quoteChar;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "char"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "char": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __quoteChar: str = '\\u0000'"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __quoteChar: str = '\\u0000'"
+          ]
+        },
+        "55-55:commentStart": {
+          "start": 55,
+          "end": 55,
+          "enum_constant": false,
+          "body": [
+            "private final char commentStart;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "char"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "char": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __commentStart: str = '\\u0000'"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __commentStart: str = '\\u0000'"
+          ]
+        },
+        "57-57:ignoreSurroundingSpaces": {
+          "start": 57,
+          "end": 57,
+          "enum_constant": false,
+          "body": [
+            "private final boolean ignoreSurroundingSpaces;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "boolean"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __ignoreSurroundingSpaces: bool = False"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __ignoreSurroundingSpaces: bool = False"
+          ]
+        },
+        "58-58:ignoreEmptyLines": {
+          "start": 58,
+          "end": 58,
+          "enum_constant": false,
+          "body": [
+            "private final boolean ignoreEmptyLines;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "boolean"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __ignoreEmptyLines: bool = False"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __ignoreEmptyLines: bool = False"
+          ]
+        },
+        "61-61:reader": {
+          "start": 61,
+          "end": 61,
+          "enum_constant": false,
+          "body": [
+            "private final ExtendedBufferedReader reader;"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "ExtendedBufferedReader"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "ExtendedBufferedReader": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type ExtendedBufferedReader has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __reader: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __reader: object = None"
+          ]
+        },
+        "63-63:firstEol": {
+          "start": 63,
+          "end": 63,
+          "enum_constant": false,
+          "body": [
+            "private String firstEol;"
+          ],
+          "modifiers": [
+            "private"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __firstEol: str = ''"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __firstEol: str = ''"
+          ]
+        },
+        "65-65:isLastTokenDelimiter": {
+          "start": 65,
+          "end": 65,
+          "enum_constant": false,
+          "body": [
+            "private boolean isLastTokenDelimiter;"
+          ],
+          "modifiers": [
+            "private"
+          ],
+          "types": [
+            "boolean"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __isLastTokenDelimiter: bool = False"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    __isLastTokenDelimiter: bool = False"
+          ]
+        }
+      },
+      "python_class_declaration": "class Lexer:\n\n"
+    }
+  },
+  "import_map": {
+    "BACKSPACE": "static org.apache.commons.csv.Constants.BACKSPACE",
+    "CR": "static org.apache.commons.csv.Constants.CR",
+    "END_OF_STREAM": "static org.apache.commons.csv.Constants.END_OF_STREAM",
+    "FF": "static org.apache.commons.csv.Constants.FF",
+    "LF": "static org.apache.commons.csv.Constants.LF",
+    "TAB": "static org.apache.commons.csv.Constants.TAB",
+    "UNDEFINED": "static org.apache.commons.csv.Constants.UNDEFINED",
+    "COMMENT": "static org.apache.commons.csv.Token.Type.COMMENT",
+    "EOF": "static org.apache.commons.csv.Token.Type.EOF",
+    "EORECORD": "static org.apache.commons.csv.Token.Type.EORECORD",
+    "INVALID": "static org.apache.commons.csv.Token.Type.INVALID",
+    "TOKEN": "static org.apache.commons.csv.Token.Type.TOKEN",
+    "Closeable": "java.io.Closeable",
+    "IOException": "java.io.IOException"
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from typing import List",
+    "from unittest import TestCase, main"
+  ]
+}

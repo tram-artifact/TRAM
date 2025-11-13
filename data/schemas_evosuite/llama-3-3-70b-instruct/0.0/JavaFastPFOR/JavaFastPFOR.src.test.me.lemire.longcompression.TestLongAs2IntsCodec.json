@@ -1,0 +1,1285 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/JavaFastPFOR/src/test/java/me/lemire/longcompression/TestLongAs2IntsCodec.java",
+    "imports": {
+        "10-10:import java.util.stream.LongStream;": {
+            "start": 10,
+            "end": 10,
+            "body": "import java.util.stream.LongStream;"
+        },
+        "12-12:import org.junit.Assert;": {
+            "start": 12,
+            "end": 12,
+            "body": "import org.junit.Assert;"
+        },
+        "13-13:import org.junit.Test;": {
+            "start": 13,
+            "end": 13,
+            "body": "import org.junit.Test;"
+        }
+    },
+    "classes": {
+        "20-103:TestLongAs2IntsCodec": {
+            "start": 20,
+            "end": 103,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "23-45:checkConsistency": {
+                    "start": 23,
+                    "end": 45,
+                    "body": [
+                        "private void checkConsistency(LongCODEC codec, long[] array) {",
+                        "\t\t{",
+                        "\t\t\tlong[] compressed = LongTestUtils.compress1(codec, array);",
+                        "\t\t\tlong[] uncompressed = LongTestUtils.uncompress0(codec, compressed, array.length);",
+                        "",
+                        "\t\t\tAssert.assertArrayEquals(array, uncompressed);",
+                        "\t\t}",
+                        "",
+                        "\t\tif (codec instanceof ByteLongCODEC) {",
+                        "\t\t\tbyte[] compressed = LongTestUtils.compress0((ByteLongCODEC) codec, array);",
+                        "\t\t\tlong[] uncompressed = LongTestUtils.uncompress1((ByteLongCODEC) codec, compressed, array.length);",
+                        "",
+                        "\t\t\tAssert.assertArrayEquals(array, uncompressed);",
+                        "\t\t}",
+                        "",
+                        "\t\tif (codec instanceof SkippableLongCODEC) {",
+                        "\t\t\tlong[] compressed = LongTestUtils.compressHeadless((SkippableLongCODEC) codec, array);",
+                        "\t\t\tlong[] uncompressed =",
+                        "\t\t\t\t\tLongTestUtils.uncompressHeadless((SkippableLongCODEC) codec, compressed, array.length);",
+                        "",
+                        "\t\t\tAssert.assertArrayEquals(array, uncompressed);",
+                        "\t\t}",
+                        "\t}"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "long[]",
+                        "long",
+                        "ByteLongCODEC",
+                        "byte[]",
+                        "byte",
+                        "SkippableLongCODEC"
+                    ],
+                    "signature": "checkConsistency( LongCODEC codec,  long[] array)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "LongCODEC",
+                            "name": "codec"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "long[]",
+                            "name": "array"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.LongTestUtils",
+                            "20-135:LongTestUtils",
+                            "79-85:compress1"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.LongTestUtils",
+                            "20-135:LongTestUtils",
+                            "87-93:uncompress0"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertArrayEquals(long[],long[])"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.LongTestUtils",
+                            "20-135:LongTestUtils",
+                            "97-103:compress0"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.LongTestUtils",
+                            "20-135:LongTestUtils",
+                            "105-111:uncompress1"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.LongTestUtils",
+                            "20-135:LongTestUtils",
+                            "113-119:compressHeadless"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.LongTestUtils",
+                            "20-135:LongTestUtils",
+                            "121-128:uncompressHeadless"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:02:21",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type. Instead, if a function does not return any value, it will return \"None\" by default. Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type. Instead, if a function does not return any value, it will return \"None\" by default. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void checkConsistency(LongCODEC codec, long[] array) {\n\t\t{\n\t\t\tlong[] compressed = LongTestUtils.compress1(codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress0(codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof ByteLongCODEC) {\n\t\t\tbyte[] compressed = LongTestUtils.compress0((ByteLongCODEC) codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress1((ByteLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof SkippableLongCODEC) {\n\t\t\tlong[] compressed = LongTestUtils.compressHeadless((SkippableLongCODEC) codec, array);\n\t\t\tlong[] uncompressed =\n\t\t\t\t\tLongTestUtils.uncompressHeadless((SkippableLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\t}\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "long[]": {
+                                "identifier": "long[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:02:42",
+                                "source_type": "long[]",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nnp.ndarray\n```\n\nREASONING:\nThe given Java type is a long array (long[]). In Python, the equivalent type that maintains the same functionality can be represented using the numpy library, which provides support for large, multi-dimensional arrays and matrices. The np.ndarray type is the most similar to Java's long array, as it can store homogeneous data of a single type, such as integers or floats. However, it's worth noting that Python's built-in list type can also be used to represent arrays, but it is not as efficient as numpy arrays for large datasets. In the context of the provided Java code, which involves compression and decompression of long arrays, using numpy arrays would be the most suitable choice for maintaining the same functionality in Python.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "np.ndarray",
+                                "reasoning": "The given Java type is a long array (long[]). In Python, the equivalent type that maintains the same functionality can be represented using the numpy library, which provides support for large, multi-dimensional arrays and matrices. The np.ndarray type is the most similar to Java's long array, as it can store homogeneous data of a single type, such as integers or floats. However, it's worth noting that Python's built-in list type can also be used to represent arrays, but it is not as efficient as numpy arrays for large datasets. In the context of the provided Java code, which involves compression and decompression of long arrays, using numpy arrays would be the most suitable choice for maintaining the same functionality in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void checkConsistency(LongCODEC codec, long[] array) {\n\t\t{\n\t\t\tlong[] compressed = LongTestUtils.compress1(codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress0(codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof ByteLongCODEC) {\n\t\t\tbyte[] compressed = LongTestUtils.compress0((ByteLongCODEC) codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress1((ByteLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof SkippableLongCODEC) {\n\t\t\tlong[] compressed = LongTestUtils.compressHeadless((SkippableLongCODEC) codec, array);\n\t\t\tlong[] uncompressed =\n\t\t\t\t\tLongTestUtils.uncompressHeadless((SkippableLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\t}\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:02:51",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to the Python type \"int\" because Python's int type can handle arbitrary-precision integers, which includes the range of Java's long type. Although Python has no explicit \"long\" type, its \"int\" type serves the same purpose. Note that if you're working with NumPy, you might use \"np.int64\" to exactly match Java's long type, but for standard Python, \"int\" is sufficient.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to the Python type \"int\" because Python's int type can handle arbitrary-precision integers, which includes the range of Java's long type. Although Python has no explicit \"long\" type, its \"int\" type serves the same purpose. Note that if you're working with NumPy, you might use \"np.int64\" to exactly match Java's long type, but for standard Python, \"int\" is sufficient.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void checkConsistency(LongCODEC codec, long[] array) {\n\t\t{\n\t\t\tlong[] compressed = LongTestUtils.compress1(codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress0(codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof ByteLongCODEC) {\n\t\t\tbyte[] compressed = LongTestUtils.compress0((ByteLongCODEC) codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress1((ByteLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof SkippableLongCODEC) {\n\t\t\tlong[] compressed = LongTestUtils.compressHeadless((SkippableLongCODEC) codec, array);\n\t\t\tlong[] uncompressed =\n\t\t\t\t\tLongTestUtils.uncompressHeadless((SkippableLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\t}\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "ByteLongCODEC": {
+                                "identifier": "ByteLongCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:02:56",
+                                "source_type": "ByteLongCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "ByteLongCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "byte[]": {
+                                "identifier": "byte[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 04:58:39",
+                                "source_type": "byte[]",
+                                "generation": "PYTHON IMPORTS:\n```\nimport bytearray\n```\n\nPYTHON TRANSLATION:\n```\nbytes\n```\n\nREASONING:\nThe Java type \"byte[]\" represents an array of bytes. In Python, the equivalent type is bytes, which is an immutable sequence of integers in the range 0 <= x < 256. It can be used to represent a sequence of bytes, similar to Java's byte array. The bytearray module is not necessary for this translation, but bytes is a built-in type in Python. However, to match the exact functionality of Java's byte array, bytearray could be used instead, but bytes is more commonly used for this purpose.",
+                                "imports": "",
+                                "translated_target_type": "bytes",
+                                "reasoning": "The Java type \"byte[]\" represents an array of bytes. In Python, the equivalent type is bytes, which is an immutable sequence of integers in the range 0 <= x < 256. It can be used to represent a sequence of bytes, similar to Java's byte array.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nbyte[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void checkConsistency(LongCODEC codec, long[] array) {\n\t\t{\n\t\t\tlong[] compressed = LongTestUtils.compress1(codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress0(codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof ByteLongCODEC) {\n\t\t\tbyte[] compressed = LongTestUtils.compress0((ByteLongCODEC) codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress1((ByteLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof SkippableLongCODEC) {\n\t\t\tlong[] compressed = LongTestUtils.compressHeadless((SkippableLongCODEC) codec, array);\n\t\t\tlong[] uncompressed =\n\t\t\t\t\tLongTestUtils.uncompressHeadless((SkippableLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\t}\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'bytearray'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "byte": {
+                                "identifier": "byte",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:03:11",
+                                "source_type": "byte",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"byte\" is an 8-bit signed integer. In Python, the equivalent type is \"int\" for general purposes, but if you need to specifically restrict it to 8-bit signed integer, you might use numpy's int8 type. However, based on the provided context, a simple \"int\" should suffice for most use cases.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"byte\" is an 8-bit signed integer. In Python, the equivalent type is \"int\" for general purposes, but if you need to specifically restrict it to 8-bit signed integer, you might use numpy's int8 type. However, based on the provided context, a simple \"int\" should suffice for most use cases.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nbyte\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void checkConsistency(LongCODEC codec, long[] array) {\n\t\t{\n\t\t\tlong[] compressed = LongTestUtils.compress1(codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress0(codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof ByteLongCODEC) {\n\t\t\tbyte[] compressed = LongTestUtils.compress0((ByteLongCODEC) codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress1((ByteLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof SkippableLongCODEC) {\n\t\t\tlong[] compressed = LongTestUtils.compressHeadless((SkippableLongCODEC) codec, array);\n\t\t\tlong[] uncompressed =\n\t\t\t\t\tLongTestUtils.uncompressHeadless((SkippableLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\t}\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "SkippableLongCODEC": {
+                                "identifier": "SkippableLongCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:03:27",
+                                "source_type": "SkippableLongCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "SkippableLongCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "|LongCODEC|codec": {
+                                "identifier": "|LongCODEC|codec",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 00:02:25",
+                                "source_type": "LongCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "LongCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "|long[]|array": {
+                                "identifier": "|long[]|array",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 00:02:25",
+                                "source_type": "long[]",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nnp.ndarray\n```\n\nREASONING:\nThe given Java type is a long array (long[]). In Python, the equivalent type that maintains the same functionality can be represented using the numpy library, which provides support for large, multi-dimensional arrays and matrices. The np.ndarray type is the most similar to Java's long array, as it can store homogeneous data of a single type, such as integers or floats. However, it's worth noting that Python's built-in list type can also be used to represent arrays, but it is not as efficient as numpy arrays for large datasets. In the context of the provided Java code, which involves compression and decompression of long arrays, using numpy arrays would be the most suitable choice for maintaining the same functionality in Python.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "np.ndarray",
+                                "reasoning": "The given Java type is a long array (long[]). In Python, the equivalent type that maintains the same functionality can be represented using the numpy library, which provides support for large, multi-dimensional arrays and matrices. The np.ndarray type is the most similar to Java's long array, as it can store homogeneous data of a single type, such as integers or floats. However, it's worth noting that Python's built-in list type can also be used to represent arrays, but it is not as efficient as numpy arrays for large datasets. In the context of the provided Java code, which involves compression and decompression of long arrays, using numpy arrays would be the most suitable choice for maintaining the same functionality in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void checkConsistency(LongCODEC codec, long[] array) {\n\t\t{\n\t\t\tlong[] compressed = LongTestUtils.compress1(codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress0(codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof ByteLongCODEC) {\n\t\t\tbyte[] compressed = LongTestUtils.compress0((ByteLongCODEC) codec, array);\n\t\t\tlong[] uncompressed = LongTestUtils.uncompress1((ByteLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\n\t\tif (codec instanceof SkippableLongCODEC) {\n\t\t\tlong[] compressed = LongTestUtils.compressHeadless((SkippableLongCODEC) codec, array);\n\t\t\tlong[] uncompressed =\n\t\t\t\t\tLongTestUtils.uncompressHeadless((SkippableLongCODEC) codec, compressed, array.length);\n\n\t\t\tAssert.assertArrayEquals(array, uncompressed);\n\t\t}\n\t}\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __checkConsistency(self, codec: \"LongCODEC\", array: np.ndarray) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "47-50:testCodec_Zero_test0_decomposed": {
+                    "start": 47,
+                    "end": 50,
+                    "body": [
+                        "@Test",
+                        "    public void testCodec_Zero_test0_decomposed()  {",
+                        "        checkConsistency(codec, new long[] { 0 });",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "long"
+                    ],
+                    "signature": "testCodec_Zero_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.TestLongAs2IntsCodec",
+                            "20-103:TestLongAs2IntsCodec",
+                            "23-45:checkConsistency"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:03:27",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"testCodec_Zero_test0_decomposed\" does not return any value, the equivalent Python type would be \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"testCodec_Zero_test0_decomposed\" does not return any value, the equivalent Python type would be \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_Zero_test0_decomposed()  {\n        checkConsistency(codec, new long[] { 0 });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:03:32",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrary-precision integers, making it capable of representing the full range of Java's long type. Although Python has a specific \"long\" type in Python 2, it is not needed in Python 3, and \"int\" serves the same purpose.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrary-precision integers, making it capable of representing the full range of Java's long type. Although Python has a specific \"long\" type in Python 2, it is not needed in Python 3, and \"int\" serves the same purpose.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_Zero_test0_decomposed()  {\n        checkConsistency(codec, new long[] { 0 });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCodec_Zero_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "52-55:testCodec_Minus1_test0_decomposed": {
+                    "start": 52,
+                    "end": 55,
+                    "body": [
+                        "@Test",
+                        "    public void testCodec_Minus1_test0_decomposed()  {",
+                        "        checkConsistency(codec, new long[] { -1 });",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "long"
+                    ],
+                    "signature": "testCodec_Minus1_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.TestLongAs2IntsCodec",
+                            "20-103:TestLongAs2IntsCodec",
+                            "23-45:checkConsistency"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:03:34",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"testCodec_Minus1_test0_decomposed\" does not return any value, the equivalent Python type would be \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"testCodec_Minus1_test0_decomposed\" does not return any value, the equivalent Python type would be \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_Minus1_test0_decomposed()  {\n        checkConsistency(codec, new long[] { -1 });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:03:36",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrary-precision integers, making it capable of representing the full range of Java's long type. Although Python has a specific \"long\" type in Python 2, it is not needed in Python 3, and \"int\" serves the same purpose.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrary-precision integers, making it capable of representing the full range of Java's long type. Although Python has a specific \"long\" type in Python 2, it is not needed in Python 3, and \"int\" serves the same purpose.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_Minus1_test0_decomposed()  {\n        checkConsistency(codec, new long[] { -1 });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCodec_Minus1_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "57-60:testCodec_ZeroTimes8Minus1_test0_decomposed": {
+                    "start": 57,
+                    "end": 60,
+                    "body": [
+                        "@Test",
+                        "    public void testCodec_ZeroTimes8Minus1_test0_decomposed()  {",
+                        "        checkConsistency(codec, new long[] { 0, 0, 0, 0, 0, 0, 0, 0, -1 });",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "long"
+                    ],
+                    "signature": "testCodec_ZeroTimes8Minus1_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.TestLongAs2IntsCodec",
+                            "20-103:TestLongAs2IntsCodec",
+                            "23-45:checkConsistency"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:03:50",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent. Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroTimes8Minus1_test0_decomposed()  {\n        checkConsistency(codec, new long[] { 0, 0, 0, 0, 0, 0, 0, 0, -1 });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:03:53",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrary-precision integers, which includes the range of Java's long type. Although Python has a specific \"long\" type in Python 2, it is not needed in Python 3, and \"int\" can be used instead.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrary-precision integers, which includes the range of Java's long type. Although Python has a specific \"long\" type in Python 2, it is not needed in Python 3, and \"int\" can be used instead.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroTimes8Minus1_test0_decomposed()  {\n        checkConsistency(codec, new long[] { 0, 0, 0, 0, 0, 0, 0, 0, -1 });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCodec_ZeroTimes8Minus1_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "62-66:testCodec_ZeroTimes127Minus1_test0_decomposed": {
+                    "start": 62,
+                    "end": 66,
+                    "body": [
+                        "@Test",
+                        "    public void testCodec_ZeroTimes127Minus1_test0_decomposed()  {",
+                        "        long[] array = LongStream.concat(LongStream.range(0, 127).map(l -> 0), LongStream.of(-1)).toArray();",
+                        "        checkConsistency(codec, array);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "long[]",
+                        "long"
+                    ],
+                    "signature": "testCodec_ZeroTimes127Minus1_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.stream.LongStream",
+                            "range(long,long)"
+                        ],
+                        [
+                            "library",
+                            "java.util.function.LongUnaryOperator",
+                            "applyAsLong()"
+                        ],
+                        [
+                            "library",
+                            "java.util.stream.LongStream",
+                            "map(java.util.function.LongUnaryOperator)"
+                        ],
+                        [
+                            "library",
+                            "java.util.stream.LongStream",
+                            "of(long)"
+                        ],
+                        [
+                            "library",
+                            "java.util.stream.LongStream",
+                            "concat(java.util.stream.LongStream,java.util.stream.LongStream)"
+                        ],
+                        [
+                            "library",
+                            "java.util.stream.LongStream",
+                            "toArray()"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.TestLongAs2IntsCodec",
+                            "20-103:TestLongAs2IntsCodec",
+                            "23-45:checkConsistency"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:03:57",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent. Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroTimes127Minus1_test0_decomposed()  {\n        long[] array = LongStream.concat(LongStream.range(0, 127).map(l -> 0), LongStream.of(-1)).toArray();\n        checkConsistency(codec, array);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "long[]": {
+                                "identifier": "long[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:04:01",
+                                "source_type": "long[]",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nnp.ndarray\n```\n\nREASONING:\nThe given Java type is a long array (long[]). In Python, the equivalent type that maintains the same functionality can be represented using numpy's ndarray with a dtype of int64. However, since the problem only asks for the type, we can simply use np.ndarray as the translation, noting that in practice, you would want to specify the dtype as np.int64 for a direct equivalent to Java's long[].",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "np.ndarray",
+                                "reasoning": "The given Java type is a long array (long[]). In Python, the equivalent type that maintains the same functionality can be represented using numpy's ndarray with a dtype of int64. However, since the problem only asks for the type, we can simply use np.ndarray as the translation, noting that in practice, you would want to specify the dtype as np.int64 for a direct equivalent to Java's long[].",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroTimes127Minus1_test0_decomposed()  {\n        long[] array = LongStream.concat(LongStream.range(0, 127).map(l -> 0), LongStream.of(-1)).toArray();\n        checkConsistency(codec, array);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:04:55",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nnp.int64\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to a 64-bit signed integer. In Python, the equivalent type can be represented using NumPy's int64 data type, which also represents a 64-bit signed integer. This is because Python's built-in int type can handle arbitrary-precision integers, but when working with arrays or specific bit lengths, NumPy's int64 type provides a more direct equivalent to Java's long type.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "np.int64",
+                                "reasoning": "The Java type \"long\" is equivalent to a 64-bit signed integer. In Python, the equivalent type can be represented using NumPy's int64 data type, which also represents a 64-bit signed integer. This is because Python's built-in int type can handle arbitrary-precision integers, but when working with arrays or specific bit lengths, NumPy's int64 type provides a more direct equivalent to Java's long type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroTimes127Minus1_test0_decomposed()  {\n        long[] array = LongStream.concat(LongStream.range(0, 127).map(l -> 0), LongStream.of(-1)).toArray();\n        checkConsistency(codec, array);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCodec_ZeroTimes127Minus1_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "68-72:testCodec_ZeroTimes128Minus1_test0_decomposed": {
+                    "start": 68,
+                    "end": 72,
+                    "body": [
+                        "@Test",
+                        "    public void testCodec_ZeroTimes128Minus1_test0_decomposed()  {",
+                        "        long[] array = LongStream.concat(LongStream.range(0, 128).map(l -> 0), LongStream.of(-1)).toArray();",
+                        "        checkConsistency(codec, array);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "long[]",
+                        "long"
+                    ],
+                    "signature": "testCodec_ZeroTimes128Minus1_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.stream.LongStream",
+                            "range(long,long)"
+                        ],
+                        [
+                            "library",
+                            "java.util.function.LongUnaryOperator",
+                            "applyAsLong()"
+                        ],
+                        [
+                            "library",
+                            "java.util.stream.LongStream",
+                            "map(java.util.function.LongUnaryOperator)"
+                        ],
+                        [
+                            "library",
+                            "java.util.stream.LongStream",
+                            "of(long)"
+                        ],
+                        [
+                            "library",
+                            "java.util.stream.LongStream",
+                            "concat(java.util.stream.LongStream,java.util.stream.LongStream)"
+                        ],
+                        [
+                            "library",
+                            "java.util.stream.LongStream",
+                            "toArray()"
+                        ],
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.TestLongAs2IntsCodec",
+                            "20-103:TestLongAs2IntsCodec",
+                            "23-45:checkConsistency"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:05:01",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent. Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroTimes128Minus1_test0_decomposed()  {\n        long[] array = LongStream.concat(LongStream.range(0, 128).map(l -> 0), LongStream.of(-1)).toArray();\n        checkConsistency(codec, array);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "long[]": {
+                                "identifier": "long[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:05:04",
+                                "source_type": "long[]",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nnp.ndarray\n```\n\nREASONING:\nThe given Java type is a long array (long[]). In Python, the equivalent type that maintains the same functionality can be represented using numpy's ndarray with a dtype of int64. However, since the problem only asks for the type, we can simply use np.ndarray as the equivalent type, noting that in practice, you would want to specify the dtype as np.int64 for a long array.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "np.ndarray",
+                                "reasoning": "The given Java type is a long array (long[]). In Python, the equivalent type that maintains the same functionality can be represented using numpy's ndarray with a dtype of int64. However, since the problem only asks for the type, we can simply use np.ndarray as the equivalent type, noting that in practice, you would want to specify the dtype as np.int64 for a long array.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroTimes128Minus1_test0_decomposed()  {\n        long[] array = LongStream.concat(LongStream.range(0, 128).map(l -> 0), LongStream.of(-1)).toArray();\n        checkConsistency(codec, array);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:05:08",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nnp.int64\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to a 64-bit signed integer. In Python, the equivalent type can be represented using NumPy's int64 data type, which also represents a 64-bit signed integer. This is because Python's built-in int type can handle arbitrary-precision integers, but when working with arrays or specific bit lengths, NumPy's int64 type is more suitable.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "np.int64",
+                                "reasoning": "The Java type \"long\" is equivalent to a 64-bit signed integer. In Python, the equivalent type can be represented using NumPy's int64 data type, which also represents a 64-bit signed integer. This is because Python's built-in int type can handle arbitrary-precision integers, but when working with arrays or specific bit lengths, NumPy's int64 type is more suitable.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroTimes128Minus1_test0_decomposed()  {\n        long[] array = LongStream.concat(LongStream.range(0, 128).map(l -> 0), LongStream.of(-1)).toArray();\n        checkConsistency(codec, array);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCodec_ZeroTimes128Minus1_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "74-77:testCodec_MinValue_test0_decomposed": {
+                    "start": 74,
+                    "end": 77,
+                    "body": [
+                        "@Test",
+                        "    public void testCodec_MinValue_test0_decomposed()  {",
+                        "        checkConsistency(codec, new long[] { Long.MIN_VALUE });",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "long"
+                    ],
+                    "signature": "testCodec_MinValue_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.TestLongAs2IntsCodec",
+                            "20-103:TestLongAs2IntsCodec",
+                            "23-45:checkConsistency"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:05:20",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method is a test method annotated with \"@Test\" and does not return any value, the equivalent Python type would be \"None\", indicating that the function does not return any value.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method is a test method annotated with \"@Test\" and does not return any value, the equivalent Python type would be \"None\", indicating that the function does not return any value.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_MinValue_test0_decomposed()  {\n        checkConsistency(codec, new long[] { Long.MIN_VALUE });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:05:22",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\nimport sys\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrarily large integers, making it suitable for representing the full range of Java's long type, including Long.MIN_VALUE.",
+                                "imports": "import sys",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrarily large integers, making it suitable for representing the full range of Java's long type, including Long.MIN_VALUE.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_MinValue_test0_decomposed()  {\n        checkConsistency(codec, new long[] { Long.MIN_VALUE });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCodec_MinValue_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "79-82:testCodec_ZeroMinValue_test0_decomposed": {
+                    "start": 79,
+                    "end": 82,
+                    "body": [
+                        "@Test",
+                        "    public void testCodec_ZeroMinValue_test0_decomposed()  {",
+                        "        checkConsistency(codec, new long[] { 0, Long.MIN_VALUE });",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "long"
+                    ],
+                    "signature": "testCodec_ZeroMinValue_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.TestLongAs2IntsCodec",
+                            "20-103:TestLongAs2IntsCodec",
+                            "23-45:checkConsistency"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:05:26",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"testCodec_ZeroMinValue_test0_decomposed\" is a test method annotated with \"@Test\" and does not return any value, the equivalent Python type would be \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"testCodec_ZeroMinValue_test0_decomposed\" is a test method annotated with \"@Test\" and does not return any value, the equivalent Python type would be \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroMinValue_test0_decomposed()  {\n        checkConsistency(codec, new long[] { 0, Long.MIN_VALUE });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:05:49",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python's \"int\" can handle arbitrary-precision integers, which includes the range of Java's \"long\" type. Although Python has a specific \"numpy.int64\" type that exactly matches Java's \"long\", for most general purposes, Python's built-in \"int\" type is sufficient to represent the same values.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python's \"int\" can handle arbitrary-precision integers, which includes the range of Java's \"long\" type. Although Python has a specific \"numpy.int64\" type that exactly matches Java's \"long\", for most general purposes, Python's built-in \"int\" type is sufficient to represent the same values.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroMinValue_test0_decomposed()  {\n        checkConsistency(codec, new long[] { 0, Long.MIN_VALUE });\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCodec_ZeroMinValue_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "84-90:testCodec_allPowerOfTwo_test0_decomposed": {
+                    "start": 84,
+                    "end": 90,
+                    "body": [
+                        "@Test",
+                        "    public void testCodec_allPowerOfTwo_test0_decomposed()  {",
+                        "        checkConsistency(codec, new long[] { 1L << 42 });",
+                        "        for (int i = 0; i < 64; i++) {",
+                        "\t\t\tcheckConsistency(codec, new long[] { 1L << i });",
+                        "\t\t}",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "long",
+                        "int"
+                    ],
+                    "signature": "testCodec_allPowerOfTwo_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.TestLongAs2IntsCodec",
+                            "20-103:TestLongAs2IntsCodec",
+                            "23-45:checkConsistency"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:06:12",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_allPowerOfTwo_test0_decomposed()  {\n        checkConsistency(codec, new long[] { 1L << 42 });\n        for (int i = 0; i < 64; i++) {\n\t\t\tcheckConsistency(codec, new long[] { 1L << i });\n\t\t}\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:07:02",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrarily large integers, including those that exceed the range of Java's long type. In the given Java code, the long type is used to represent large integers, such as powers of 2. Python's int type can handle these values without issue, making it a suitable equivalent.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrarily large integers, including those that exceed the range of Java's long type. In the given Java code, the long type is used to represent large integers, such as powers of 2. Python's int type can handle these values without issue, making it a suitable equivalent.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_allPowerOfTwo_test0_decomposed()  {\n        checkConsistency(codec, new long[] { 1L << 42 });\n        for (int i = 0; i < 64; i++) {\n\t\t\tcheckConsistency(codec, new long[] { 1L << i });\n\t\t}\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:07:07",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\". In the given Java code, the variable \"i\" is declared as an \"int\" and is used in a for loop to iterate over a range of values. This same functionality can be achieved in Python using the \"int\" type, which is a built-in type in Python that can represent integers. Therefore, the equivalent type in Python is also \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\". In the given Java code, the variable \"i\" is declared as an \"int\" and is used in a for loop to iterate over a range of values. This same functionality can be achieved in Python using the \"int\" type, which is a built-in type in Python that can represent integers. Therefore, the equivalent type in Python is also \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_allPowerOfTwo_test0_decomposed()  {\n        checkConsistency(codec, new long[] { 1L << 42 });\n        for (int i = 0; i < 64; i++) {\n\t\t\tcheckConsistency(codec, new long[] { 1L << i });\n\t\t}\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCodec_allPowerOfTwo_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "92-97:testCodec_ZeroThenAllPowerOfTwo_test0_decomposed": {
+                    "start": 92,
+                    "end": 97,
+                    "body": [
+                        "@Test",
+                        "    public void testCodec_ZeroThenAllPowerOfTwo_test0_decomposed()  {",
+                        "        for (int i = 0; i < 64; i++) {",
+                        "\t\t\tcheckConsistency(codec, new long[] { 0, 1L << i });",
+                        "\t\t}",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "int",
+                        "long"
+                    ],
+                    "signature": "testCodec_ZeroThenAllPowerOfTwo_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.TestLongAs2IntsCodec",
+                            "20-103:TestLongAs2IntsCodec",
+                            "23-45:checkConsistency"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:07:10",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit \"void\" type. Instead, Python uses the \"None\" type to represent the absence of a value. When a Python function does not explicitly return a value, it implicitly returns \"None\". Therefore, the equivalent type in Python for the Java \"void\" type is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" represents the return type of a method that does not return any value. In Python, there is no explicit \"void\" type. Instead, Python uses the \"None\" type to represent the absence of a value. When a Python function does not explicitly return a value, it implicitly returns \"None\". Therefore, the equivalent type in Python for the Java \"void\" type is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroThenAllPowerOfTwo_test0_decomposed()  {\n        for (int i = 0; i < 64; i++) {\n\t\t\tcheckConsistency(codec, new long[] { 0, 1L << i });\n\t\t}\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:07:15",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to Python's built-in type \"int\". Although Java's \"int\" is a 32-bit signed integer and Python's \"int\" can be arbitrary-precision, for the given context where the loop iterates 64 times and the left shift operator is used, Python's \"int\" will work as expected. In Python, the left shift operator also works with arbitrary-precision integers, and the result will be an integer. Therefore, the equivalent type in Python is \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to Python's built-in type \"int\". Although Java's \"int\" is a 32-bit signed integer and Python's \"int\" can be arbitrary-precision, for the given context where the loop iterates 64 times and the left shift operator is used, Python's \"int\" will work as expected. In Python, the left shift operator also works with arbitrary-precision integers, and the result will be an integer. Therefore, the equivalent type in Python is \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroThenAllPowerOfTwo_test0_decomposed()  {\n        for (int i = 0; i < 64; i++) {\n\t\t\tcheckConsistency(codec, new long[] { 0, 1L << i });\n\t\t}\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:07:21",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python's \"int\" can handle arbitrary-precision integers, which includes the range of Java's \"long\" type. Although Python has a specific \"numpy.int64\" type that exactly matches Java's \"long\", for most general purposes, Python's built-in \"int\" type is sufficient and more commonly used.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python's \"int\" can handle arbitrary-precision integers, which includes the range of Java's \"long\" type. Although Python has a specific \"numpy.int64\" type that exactly matches Java's \"long\", for most general purposes, Python's built-in \"int\" type is sufficient and more commonly used.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_ZeroThenAllPowerOfTwo_test0_decomposed()  {\n        for (int i = 0; i < 64; i++) {\n\t\t\tcheckConsistency(codec, new long[] { 0, 1L << i });\n\t\t}\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCodec_ZeroThenAllPowerOfTwo_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "99-102:testCodec_intermediateHighPowerOfTwo_test0_decomposed": {
+                    "start": 99,
+                    "end": 102,
+                    "body": [
+                        "@Test",
+                        "    public void testCodec_intermediateHighPowerOfTwo_test0_decomposed()  {",
+                        "        Assert.assertEquals(3, LongTestUtils.compress1((LongCODEC) codec, new long[] { 1L << 42 }).length);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Test"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "LongCODEC",
+                        "long"
+                    ],
+                    "signature": "testCodec_intermediateHighPowerOfTwo_test0_decomposed()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "JavaFastPFOR.src.test.me.lemire.longcompression.LongTestUtils",
+                            "20-135:LongTestUtils",
+                            "79-85:compress1"
+                        ],
+                        [
+                            "library",
+                            "org.junit.Assert",
+                            "assertEquals(long,long)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 00:07:27",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_intermediateHighPowerOfTwo_test0_decomposed()  {\n        Assert.assertEquals(3, LongTestUtils.compress1((LongCODEC) codec, new long[] { 1L << 42 }).length);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "LongCODEC": {
+                                "identifier": "LongCODEC",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:08:13",
+                                "source_type": "LongCODEC",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "LongCODEC",
+                                "reasoning": "",
+                                "prompt": ""
+                            },
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 00:08:13",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\nimport numpy as np\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python's \"int\" can handle arbitrary-precision integers, which includes the range of Java's \"long\" type. Although Python has a specific \"long\" type in Python 2, in Python 3, \"int\" is used for all integer types. However, for very large integers, you might need to use the \"numpy\" library which has \"int64\" type to exactly match Java's \"long\" type. But in general, Python's built-in \"int\" type is sufficient to represent Java's \"long\" type.",
+                                "imports": "import numpy as np",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python's \"int\" can handle arbitrary-precision integers, which includes the range of Java's \"long\" type. Although Python has a specific \"long\" type in Python 2, in Python 3, \"int\" is used for all integer types. However, for very large integers, you might need to use the \"numpy\" library which has \"int64\" type to exactly match Java's \"long\" type. But in general, Python's built-in \"int\" type is sufficient to represent Java's \"long\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Test\n    public void testCodec_intermediateHighPowerOfTwo_test0_decomposed()  {\n        Assert.assertEquals(3, LongTestUtils.compress1((LongCODEC) codec, new long[] { 1L << 42 }).length);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def testCodec_intermediateHighPowerOfTwo_test0_decomposed(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "21-21:codec": {
+                    "start": 21,
+                    "end": 21,
+                    "enum_constant": false,
+                    "body": [
+                        "final LongAs2IntsCodec codec = LongAs2IntsCodec.LongAs2IntsCodec1();"
+                    ],
+                    "modifiers": [
+                        "final"
+                    ],
+                    "types": [
+                        "LongAs2IntsCodec"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "LongAs2IntsCodec": {
+                                "identifier": "LongAs2IntsCodec",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 00:02:21",
+                                "source_type": "LongAs2IntsCodec",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "LongAs2IntsCodec",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    codec: \"LongAs2IntsCodec\" = ",
+                        ""
+                    ]
+                }
+            },
+            "python_class_declaration": "class TestLongAs2IntsCodec(unittest.TestCase):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "import array",
+        "import numpy as np",
+        "import pytest",
+        "import unittest"
+    ]
+}

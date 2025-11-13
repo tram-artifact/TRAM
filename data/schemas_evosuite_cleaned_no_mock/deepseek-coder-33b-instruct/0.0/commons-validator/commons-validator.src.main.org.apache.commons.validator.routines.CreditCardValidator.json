@@ -1,0 +1,3157 @@
+{
+  "path": "java_projects/cleaned_final_projects_evosuite_cleaned/commons-validator/src/main/java/org/apache/commons/validator/routines/CreditCardValidator.java",
+  "imports": {
+    "19-19:import org.apache.commons.validator.routines.checkdigit.CheckDigit;": {
+      "start": 19,
+      "end": 19,
+      "body": "import org.apache.commons.validator.routines.checkdigit.CheckDigit;"
+    },
+    "20-20:import org.apache.commons.validator.routines.checkdigit.LuhnCheckDigit;": {
+      "start": 20,
+      "end": 20,
+      "body": "import org.apache.commons.validator.routines.checkdigit.LuhnCheckDigit;"
+    },
+    "22-22:import java.io.Serializable;": {
+      "start": 22,
+      "end": 22,
+      "body": "import java.io.Serializable;"
+    },
+    "23-23:import java.util.ArrayList;": {
+      "start": 23,
+      "end": 23,
+      "body": "import java.util.ArrayList;"
+    },
+    "24-24:import java.util.Collections;": {
+      "start": 24,
+      "end": 24,
+      "body": "import java.util.Collections;"
+    },
+    "25-25:import java.util.List;": {
+      "start": 25,
+      "end": 25,
+      "body": "import java.util.List;"
+    }
+  },
+  "classes": {
+    "75-521:CreditCardValidator": {
+      "start": 75,
+      "end": 521,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "public"
+      ],
+      "nested_inside": "",
+      "nests": [
+        "88-137:CreditCardRange"
+      ],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "283-285:CreditCardValidator0": {
+          "start": 283,
+          "end": 285,
+          "body": [
+            "public static CreditCardValidator CreditCardValidator0() {",
+            "        return new CreditCardValidator(0, AMEX + VISA + MASTERCARD + DISCOVER, null, null);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CreditCardValidator"
+          ],
+          "body_types": [
+            "CreditCardValidator"
+          ],
+          "signature": "CreditCardValidator0()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.CreditCardValidator",
+              "75-521:CreditCardValidator",
+              "293-348:CreditCardValidator"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CreditCardValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CreditCardValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "CreditCardValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CreditCardValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def CreditCardValidator0() -> object:",
+            "        return CreditCardValidator(0, AMEX + VISA + MASTERCARD + DISCOVER, None, None)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 45.842164039611816,
+          "generation_timestamp": "2025-11-08T10:17:56.443099",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def CreditCardValidator0() -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "293-348:CreditCardValidator": {
+          "start": 293,
+          "end": 348,
+          "body": [
+            "public CreditCardValidator(",
+            "            int constructorId,",
+            "            long options,",
+            "            CreditCardRange[] creditCardRanges,",
+            "            CodeValidator[] creditCardValidators) {",
+            "        super();",
+            "",
+            "        if (constructorId == 0) {",
+            "            if (isOn(options, VISA)) {",
+            "                this.cardTypes.add(VISA_VALIDATOR);",
+            "            }",
+            "",
+            "            if (isOn(options, VPAY)) {",
+            "                this.cardTypes.add(VPAY_VALIDATOR);",
+            "            }",
+            "",
+            "            if (isOn(options, AMEX)) {",
+            "                this.cardTypes.add(AMEX_VALIDATOR);",
+            "            }",
+            "",
+            "            if (isOn(options, MASTERCARD)) {",
+            "                this.cardTypes.add(MASTERCARD_VALIDATOR);",
+            "            }",
+            "",
+            "            if (isOn(options, MASTERCARD_PRE_OCT2016)) {",
+            "                this.cardTypes.add(MASTERCARD_VALIDATOR_PRE_OCT2016);",
+            "            }",
+            "",
+            "            if (isOn(options, DISCOVER)) {",
+            "                this.cardTypes.add(DISCOVER_VALIDATOR);",
+            "            }",
+            "",
+            "            if (isOn(options, DINERS)) {",
+            "                this.cardTypes.add(DINERS_VALIDATOR);",
+            "            }",
+            "        } else if (constructorId == 1) {",
+            "            if (creditCardValidators == null) {",
+            "                throw new IllegalArgumentException(\"Card validators are missing\");",
+            "            }",
+            "            Collections.addAll(cardTypes, creditCardValidators);",
+            "        } else if (constructorId == 2) {",
+            "            if (creditCardRanges == null) {",
+            "                throw new IllegalArgumentException(\"Card ranges are missing\");",
+            "            }",
+            "            Collections.addAll(cardTypes, createRangeValidator(creditCardRanges, LUHN_VALIDATOR));",
+            "        } else if (constructorId == 3) {",
+            "            if (creditCardValidators == null) {",
+            "                throw new IllegalArgumentException(\"Card validators are missing\");",
+            "            }",
+            "            if (creditCardRanges == null) {",
+            "                throw new IllegalArgumentException(\"Card ranges are missing\");",
+            "            }",
+            "            Collections.addAll(cardTypes, creditCardValidators);",
+            "            Collections.addAll(cardTypes, createRangeValidator(creditCardRanges, LUHN_VALIDATOR));",
+            "        }",
+            "    }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [],
+          "body_types": [
+            "IllegalArgumentException"
+          ],
+          "signature": "CreditCardValidator( int constructorId,  long options,  CreditCardRange[] creditCardRanges,  CodeValidator[] creditCardValidators)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "constructorId"
+            },
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "options"
+            },
+            {
+              "modifier": "",
+              "type": "CreditCardRange[]",
+              "name": "creditCardRanges"
+            },
+            {
+              "modifier": "",
+              "type": "CodeValidator[]",
+              "name": "creditCardValidators"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "<init>()"
+            ],
+            [
+              "library",
+              "java.util.ArrayList",
+              "<init>()"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.CreditCardValidator",
+              "75-521:CreditCardValidator",
+              "518-520:isOn"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "add(java.lang.Object)"
+            ],
+            [
+              "library",
+              "java.lang.IllegalArgumentException",
+              "<init>(java.lang.String)"
+            ],
+            [
+              "library",
+              "java.util.Collections",
+              "addAll(java.util.Collection,java.lang.Object[])"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.CreditCardValidator",
+              "75-521:CreditCardValidator",
+              "467-508:createRangeValidator"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {
+              "IllegalArgumentException": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Union",
+                "translated_target_type": "Union[bool, str]",
+                "reasoning": "In the Java code provided, the method `getBoolean(String name)` is trying to get a system property and convert it into a boolean. If the property value cannot be converted into a boolean or if the property does not exist, an exception is caught and ignored. In Python, we can use the `Union` type from the typing module to indicate that the method may return either a boolean or a string (if the property does not exist). The Union type is used to specify that the function could potentially return one of several types.",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|int|constructorId": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|long|options": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|CreditCardRange[]|creditCardRanges": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|CodeValidator[]|creditCardValidators": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self, constructorId: object, options: object, creditCardRanges: object, creditCardValidators: object) -> None:",
+            "        if constructorId == 0:",
+            "            if self.__isOn(options, CreditCardValidator.VISA):",
+            "                self.__cardTypes.append(CreditCardValidator.VISA_VALIDATOR)",
+            "            ",
+            "            if self.__isOn(options, CreditCardValidator.VPAY):",
+            "                self.__cardTypes.append(CreditCardValidator.VPAY_VALIDATOR)",
+            "            ",
+            "            if self.__isOn(options, CreditCardValidator.AMEX):",
+            "                self.__cardTypes.append(CreditCardValidator.AMEX_VALIDATOR)",
+            "            ",
+            "            if self.__isOn(options, CreditCardValidator.MASTERCARD):",
+            "                self.__cardTypes.append(CreditCardValidator.MASTERCARD_VALIDATOR)",
+            "            ",
+            "            if self.__isOn(options, CreditCardValidator.MASTERCARD_PRE_OCT2016):",
+            "                self.__cardTypes.append(CreditCardValidator.MASTERCARD_VALIDATOR_PRE_OCT2016)",
+            "            ",
+            "            if self.__isOn(options, CreditCardValidator.DISCOVER):",
+            "                self.__cardTypes.append(CreditCardValidator.DISCOVER_VALIDATOR)",
+            "            ",
+            "            if self.__isOn(options, CreditCardValidator.DINERS):",
+            "                self.__cardTypes.append(CreditCardValidator.DINERS_VALIDATOR)",
+            "        ",
+            "        elif constructorId == 1:",
+            "            if creditCardValidators is None:",
+            "                raise IllegalArgumentException(\"Card validators are missing\")",
+            "            ",
+            "            self.__cardTypes.extend(creditCardValidators)",
+            "        ",
+            "        elif constructorId == 2:",
+            "            if creditCardRanges is None:",
+            "                raise IllegalArgumentException(\"Card ranges are missing\")",
+            "            ",
+            "            self.__cardTypes.extend(CreditCardValidator.createRangeValidator(creditCardRanges, CreditCardValidator._CreditCardValidator__LUHN_VALIDATOR))",
+            "        ",
+            "        elif constructorId == 3:",
+            "            if creditCardValidators is None:",
+            "                raise IllegalArgumentException(\"Card validators are missing\")",
+            "            ",
+            "            if creditCardRanges is None:",
+            "                raise IllegalArgumentException(\"Card ranges are missing\")",
+            "            ",
+            "            self.__cardTypes.extend(creditCardValidators)",
+            "            self.__cardTypes.extend(CreditCardValidator.createRangeValidator(creditCardRanges, CreditCardValidator._CreditCardValidator__LUHN_VALIDATOR))"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 65.45353841781616,
+          "generation_timestamp": "2025-11-08T09:58:19.088021",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self, constructorId: object, options: object, creditCardRanges: object, creditCardValidators: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        },
+        "384-392:genericCreditCardValidator0": {
+          "start": 384,
+          "end": 392,
+          "body": [
+            "public static CreditCardValidator genericCreditCardValidator0(int minLen, int maxLen) {",
+            "        return new CreditCardValidator(",
+            "                1,",
+            "                0,",
+            "                null,",
+            "                new CodeValidator[] {",
+            "                    new CodeValidator(1, LUHN_VALIDATOR, maxLen, null, minLen, \"(\\\\d+)\")",
+            "                });",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CreditCardValidator"
+          ],
+          "body_types": [
+            "CreditCardValidator",
+            "CodeValidator"
+          ],
+          "signature": "genericCreditCardValidator0( int minLen,  int maxLen)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "minLen"
+            },
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "maxLen"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.CodeValidator",
+              "71-274:CodeValidator",
+              "87-109:CodeValidator"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.CreditCardValidator",
+              "75-521:CreditCardValidator",
+              "293-348:CreditCardValidator"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CreditCardValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CreditCardValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "CreditCardValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CreditCardValidator has been translated to \"object\"",
+                "prompt": ""
+              },
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|int|minLen": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int|maxLen": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def genericCreditCardValidator0(minLen: object, maxLen: object) -> object:",
+            "        from src.main.org.apache.commons.validator.routines.CodeValidator import CodeValidator",
+            "        return CreditCardValidator(1, 0, None, [CodeValidator(1, CreditCardValidator._CreditCardValidator__LUHN_VALIDATOR, maxLen, None, minLen, \"(\\\\d+)\")])"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 31.190433502197266,
+          "generation_timestamp": "2025-11-08T10:01:20.882577",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def genericCreditCardValidator0(minLen: object, maxLen: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "402-404:genericCreditCardValidator1": {
+          "start": 402,
+          "end": 404,
+          "body": [
+            "public static CreditCardValidator genericCreditCardValidator1(int length) {",
+            "        return genericCreditCardValidator0(length, length);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CreditCardValidator"
+          ],
+          "body_types": [],
+          "signature": "genericCreditCardValidator1( int length)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "length"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.CreditCardValidator",
+              "75-521:CreditCardValidator",
+              "384-392:genericCreditCardValidator0"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CreditCardValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CreditCardValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|int|length": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def genericCreditCardValidator1(length: object) -> object:",
+            "        return CreditCardValidator.genericCreditCardValidator0(length, length)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 34.56492304801941,
+          "generation_timestamp": "2025-11-08T10:02:11.643440",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def genericCreditCardValidator1(length: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "413-415:genericCreditCardValidator2": {
+          "start": 413,
+          "end": 415,
+          "body": [
+            "public static CreditCardValidator genericCreditCardValidator2() {",
+            "        return genericCreditCardValidator0(MIN_CC_LENGTH, MAX_CC_LENGTH);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public",
+            "static"
+          ],
+          "return_types": [
+            "CreditCardValidator"
+          ],
+          "body_types": [],
+          "signature": "genericCreditCardValidator2()",
+          "parameters": [],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.CreditCardValidator",
+              "75-521:CreditCardValidator",
+              "384-392:genericCreditCardValidator0"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CreditCardValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CreditCardValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {},
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def genericCreditCardValidator2() -> object:",
+            "        return CreditCardValidator.genericCreditCardValidator0(CreditCardValidator.__MIN_CC_LENGTH, CreditCardValidator.__MAX_CC_LENGTH)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 30.39249086380005,
+          "generation_timestamp": "2025-11-08T10:03:03.063067",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def genericCreditCardValidator2() -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "423-433:isValid": {
+          "start": 423,
+          "end": 433,
+          "body": [
+            "public boolean isValid(String card) {",
+            "        if (card == null || card.length() == 0) {",
+            "            return false;",
+            "        }",
+            "        for (CodeValidator cardType : cardTypes) {",
+            "            if (cardType.isValid(card)) {",
+            "                return true;",
+            "            }",
+            "        }",
+            "        return false;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "CodeValidator"
+          ],
+          "signature": "isValid( String card)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "card"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.String",
+              "length()"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "iterator()"
+            ],
+            [
+              "library",
+              "java.util.Iterator",
+              "next()"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.CodeValidator",
+              "71-274:CodeValidator",
+              "232-234:isValid"
+            ],
+            [
+              "library",
+              "java.util.Iterator",
+              "hasNext()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String|card": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def isValid(self, card: object) -> bool:",
+            "        if card is None or len(card) == 0:",
+            "            return False",
+            "        for cardType in self.__cardTypes:",
+            "            if cardType.isValid(card):",
+            "                return True",
+            "        return False"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 30.484018325805664,
+          "generation_timestamp": "2025-11-08T09:52:52.122068",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def isValid(self, card: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "441-453:validate": {
+          "start": 441,
+          "end": 453,
+          "body": [
+            "public Object validate(String card) {",
+            "        if (card == null || card.length() == 0) {",
+            "            return null;",
+            "        }",
+            "        Object result = null;",
+            "        for (CodeValidator cardType : cardTypes) {",
+            "            result = cardType.validate(card);",
+            "            if (result != null) {",
+            "                return result;",
+            "            }",
+            "        }",
+            "        return null;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [
+            "Object"
+          ],
+          "body_types": [
+            "Object",
+            "CodeValidator"
+          ],
+          "signature": "validate( String card)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "card"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.String",
+              "length()"
+            ],
+            [
+              "library",
+              "java.util.List",
+              "iterator()"
+            ],
+            [
+              "library",
+              "java.util.Iterator",
+              "next()"
+            ],
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.CodeValidator",
+              "71-274:CodeValidator",
+              "245-273:validate"
+            ],
+            [
+              "library",
+              "java.util.Iterator",
+              "hasNext()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "Object": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Any, List",
+                "translated_target_type": "List[Any]",
+                "reasoning": "In the Java code provided, an ArrayList of type Object is used. In Python, we can use a list with elements of any type (`Any`). Therefore, `ArrayList<Object>` in Java translates to `List[Any]` in Python.",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "Object": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import Any, List",
+                "translated_target_type": "List[Any]",
+                "reasoning": "In the Java code provided, an ArrayList of type Object is used. In Python, we can use a list with elements of any type (`Any`). Therefore, `ArrayList<Object>` in Java translates to `List[Any]` in Python.",
+                "prompt": ""
+              },
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|String|card": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def validate(self, card: object) -> List[Any]:",
+            "        if card is None or len(str(card)) == 0:",
+            "            return None",
+            "",
+            "        result = None",
+            "        for cardType in self.__cardTypes:",
+            "            result = cardType.validate(card)",
+            "            if result is not None:",
+            "                return result",
+            "        ",
+            "        return None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 37.745673179626465,
+          "generation_timestamp": "2025-11-08T09:54:20.789272",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def validate(self, card: object) -> List[Any]:\n",
+            "        pass\n\n"
+          ]
+        },
+        "455-465:validLength": {
+          "start": 455,
+          "end": 465,
+          "body": [
+            "static boolean validLength(int valueLength, CreditCardRange range) {",
+            "        if (range.lengths != null) {",
+            "            for (int length : range.lengths) {",
+            "                if (valueLength == length) {",
+            "                    return true;",
+            "                }",
+            "            }",
+            "            return false;",
+            "        }",
+            "        return valueLength >= range.minLen && valueLength <= range.maxLen;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "static"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [
+            "int"
+          ],
+          "signature": "validLength( int valueLength,  CreditCardRange range)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "valueLength"
+            },
+            {
+              "modifier": "",
+              "type": "CreditCardRange",
+              "name": "range"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "|int|valueLength": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|CreditCardRange|range": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def validLength(valueLength: object, range_: object) -> bool:",
+            "        if range_.lengths is not None:",
+            "            for length in range_.lengths:",
+            "                if valueLength == length:",
+            "                    return True",
+            "            return False",
+            "        return valueLength >= range_.minLen and valueLength <= range_.maxLen"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 29.84666156768799,
+          "generation_timestamp": "2025-11-08T09:55:20.767562",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def validLength(valueLength: object, range_: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        },
+        "467-508:createRangeValidator": {
+          "start": 467,
+          "end": 508,
+          "body": [
+            "static CodeValidator createRangeValidator(",
+            "            final CreditCardRange[] creditCardRanges, final CheckDigit digitCheck) {",
+            "        return CodeValidator.CodeValidator2(",
+            "                new RegexValidator(new String[] {\"(\\\\d+)\"}, true) {",
+            "                    private static final long serialVersionUID = 1L;",
+            "                    private CreditCardRange[] ccr = creditCardRanges.clone();",
+            "",
+            "                    @Override",
+            "                    public String validate(String value) {",
+            "                        if (super.match(value) != null) {",
+            "                            int length = value.length();",
+            "                            for (CreditCardRange range : ccr) {",
+            "                                if (validLength(length, range)) {",
+            "                                    if (range.high == null) { // single prefix only",
+            "                                        if (value.startsWith(range.low)) {",
+            "                                            return value;",
+            "                                        }",
+            "                                    } else if (range.low.compareTo(value)",
+            "                                                    <= 0 // no need to trim value here",
+            "                                            && range.high.compareTo(",
+            "                                                            value.substring(0, range.high.length()))",
+            "                                                    >= 0) {",
+            "                                        return value;",
+            "                                    }",
+            "                                }",
+            "                            }",
+            "                        }",
+            "                        return null;",
+            "                    }",
+            "",
+            "                    @Override",
+            "                    public boolean isValid(String value) {",
+            "                        return validate(value) != null;",
+            "                    }",
+            "",
+            "                    @Override",
+            "                    public String[] match(String value) {",
+            "                        return new String[] {validate(value)};",
+            "                    }",
+            "                },",
+            "                digitCheck);",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "static"
+          ],
+          "return_types": [
+            "CodeValidator"
+          ],
+          "body_types": [
+            "RegexValidator",
+            "String",
+            "long",
+            "CreditCardRange[]",
+            "int",
+            "CreditCardRange",
+            "boolean",
+            "String[]"
+          ],
+          "signature": "createRangeValidator(final CreditCardRange[] creditCardRanges, final CheckDigit digitCheck)",
+          "parameters": [
+            {
+              "modifier": "final",
+              "type": "CreditCardRange[]",
+              "name": "creditCardRanges"
+            },
+            {
+              "modifier": "final",
+              "type": "CheckDigit",
+              "name": "digitCheck"
+            }
+          ],
+          "calls": [
+            [
+              "commons-validator.src.main.org.apache.commons.validator.routines.CodeValidator",
+              "71-274:CodeValidator",
+              "116-119:CodeValidator2"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "body_types": {
+              "RegexValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type RegexValidator has been translated to \"object\"",
+                "prompt": ""
+              },
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "CreditCardRange[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CreditCardRange[] has been translated to \"object\"",
+                "prompt": ""
+              },
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "CreditCardRange": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CreditCardRange has been translated to \"object\"",
+                "prompt": ""
+              },
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              },
+              "String[]": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "from typing import List",
+                "translated_target_type": "List[str]",
+                "reasoning": "In Python, the equivalent type for a Java String array is a list of strings. The 'typing' module in Python provides support for type hints as specified by PEP 484. Here, we use List from typing to denote that it is a list and str inside the square brackets denotes that each element in the list is a string.",
+                "prompt": ""
+              }
+            },
+            "parameters": {
+              "final|CreditCardRange[]|creditCardRanges": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "final|CheckDigit|digitCheck": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    @staticmethod",
+            "    def createRangeValidator(creditCardRanges: object, digitCheck: object) -> object:",
+            "        from src.main.org.apache.commons.validator.routines.CodeValidator import CodeValidator",
+            "        from src.main.org.apache.commons.validator.routines.RegexValidator import RegexValidator",
+            "        class RegexValidator2(RegexValidator):",
+            "            __serialVersionUID = 1",
+            "            ccr = creditCardRanges.copy()",
+            "            ",
+            "            def validate(self, value: str) -> Union[str, None]:",
+            "                if super().match(value) is not None:",
+            "                    length = len(value)",
+            "                    for range in self.ccr:",
+            "                        if validLength(length, range):",
+            "                            if range.high is None:  # single prefix only",
+            "                                if value.startswith(range.low):",
+            "                                    return value",
+            "                            elif range.low <= value and range.high >= value[:len(range.high)]:",
+            "                                return value",
+            "                return None",
+            "            ",
+            "            def isValid(self, value: str) -> bool:",
+            "                return self.validate(value) is not None",
+            "            ",
+            "            def match(self, value: str) -> List[str]:",
+            "                return [self.validate(value)]",
+            "        ",
+            "        return CodeValidator.CodeValidator2(RegexValidator2(), digitCheck)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 42.48863077163696,
+          "generation_timestamp": "2025-11-08T09:56:19.981438",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    @staticmethod\n",
+            "    def createRangeValidator(creditCardRanges: object, digitCheck: object) -> object:\n",
+            "        pass\n\n"
+          ]
+        },
+        "518-520:isOn": {
+          "start": 518,
+          "end": 520,
+          "body": [
+            "private boolean isOn(long options, long flag) {",
+            "        return (options & flag) > 0;",
+            "    }"
+          ],
+          "is_constructor": false,
+          "annotations": [],
+          "modifiers": [
+            "private"
+          ],
+          "return_types": [
+            "boolean"
+          ],
+          "body_types": [],
+          "signature": "isOn( long options,  long flag)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "options"
+            },
+            {
+              "modifier": "",
+              "type": "long",
+              "name": "flag"
+            }
+          ],
+          "calls": [],
+          "type_translations": {
+            "return_types": {
+              "boolean": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "bool",
+                "reasoning": "",
+                "prompt": ""
+              }
+            },
+            "body_types": {},
+            "parameters": {
+              "|long|options": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|long|flag": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __isOn(self, options: object, flag: object) -> bool:",
+            "        return (options & flag) > 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "not-exercised",
+          "elapsed_time": 31.818885564804077,
+          "generation_timestamp": "2025-11-08T09:57:13.525040",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __isOn(self, options: object, flag: object) -> bool:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "77-77:serialVersionUID": {
+          "start": 77,
+          "end": 77,
+          "enum_constant": false,
+          "body": [
+            "private static final long serialVersionUID = 5955978921148959496L;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __serialVersionUID: int = 5955978921148959496"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 36.3768835067749,
+          "generation_timestamp": "2025-11-07T13:23:16.629406",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __serialVersionUID: int = ",
+            ""
+          ]
+        },
+        "79-79:MIN_CC_LENGTH": {
+          "start": 79,
+          "end": 79,
+          "enum_constant": false,
+          "body": [
+            "private static final int MIN_CC_LENGTH = 12;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __MIN_CC_LENGTH: int = 12"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 35.36637783050537,
+          "generation_timestamp": "2025-11-07T13:22:40.133372",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __MIN_CC_LENGTH: int = ",
+            ""
+          ]
+        },
+        "81-81:MAX_CC_LENGTH": {
+          "start": 81,
+          "end": 81,
+          "enum_constant": false,
+          "body": [
+            "private static final int MAX_CC_LENGTH = 19;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __MAX_CC_LENGTH: int = 19"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.120952606201172,
+          "generation_timestamp": "2025-11-07T13:22:04.620330",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __MAX_CC_LENGTH: int = ",
+            ""
+          ]
+        },
+        "151-151:NONE": {
+          "start": 151,
+          "end": 151,
+          "enum_constant": false,
+          "body": [
+            "public static final long NONE = 0;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    NONE: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 27.84467911720276,
+          "generation_timestamp": "2025-11-07T13:21:36.378326",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    NONE: int = ",
+            ""
+          ]
+        },
+        "154-154:AMEX": {
+          "start": 154,
+          "end": 154,
+          "enum_constant": false,
+          "body": [
+            "public static final long AMEX = 1 << 0;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    AMEX: int = 1 << 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 27.947246074676514,
+          "generation_timestamp": "2025-11-07T13:21:08.386614",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    AMEX: int = ",
+            ""
+          ]
+        },
+        "157-157:VISA": {
+          "start": 157,
+          "end": 157,
+          "enum_constant": false,
+          "body": [
+            "public static final long VISA = 1 << 1;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    VISA: int = 1 << 1"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.537153959274292,
+          "generation_timestamp": "2025-11-07T13:20:40.296087",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    VISA: int = ",
+            ""
+          ]
+        },
+        "160-160:MASTERCARD": {
+          "start": 160,
+          "end": 160,
+          "enum_constant": false,
+          "body": [
+            "public static final long MASTERCARD = 1 << 2;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    MASTERCARD: int = 1 << 2"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.506319046020508,
+          "generation_timestamp": "2025-11-07T13:20:11.618751",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    MASTERCARD: int = ",
+            ""
+          ]
+        },
+        "163-163:DISCOVER": {
+          "start": 163,
+          "end": 163,
+          "enum_constant": false,
+          "body": [
+            "public static final long DISCOVER = 1 << 3;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    DISCOVER: int = 1 << 3"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.3220694065094,
+          "generation_timestamp": "2025-11-07T13:19:42.962386",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    DISCOVER: int = ",
+            ""
+          ]
+        },
+        "166-166:DINERS": {
+          "start": 166,
+          "end": 166,
+          "enum_constant": false,
+          "body": [
+            "public static final long DINERS = 1 << 4;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    DINERS: int = 1 << 4"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 30.036445379257202,
+          "generation_timestamp": "2025-11-07T13:19:14.521673",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    DINERS: int = ",
+            ""
+          ]
+        },
+        "173-173:VPAY": {
+          "start": 173,
+          "end": 173,
+          "enum_constant": false,
+          "body": [
+            "public static final long VPAY = 1 << 5;"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    VPAY: int = 32"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 31.72488021850586,
+          "generation_timestamp": "2025-11-07T13:18:44.342876",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    VPAY: int = ",
+            ""
+          ]
+        },
+        "180-181:MASTERCARD_PRE_OCT2016": {
+          "start": 180,
+          "end": 181,
+          "enum_constant": false,
+          "body": [
+            "@Deprecated",
+            "    public static final long MASTERCARD_PRE_OCT2016 = 1 << 6;"
+          ],
+          "modifiers": [
+            "@Deprecated",
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "long"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "long": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    MASTERCARD_PRE_OCT2016: int = 64"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 31.49945569038391,
+          "generation_timestamp": "2025-11-07T13:18:12.471326",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    MASTERCARD_PRE_OCT2016: int = ",
+            ""
+          ]
+        },
+        "184-184:cardTypes": {
+          "start": 184,
+          "end": 184,
+          "enum_constant": false,
+          "body": [
+            "private final List<CodeValidator> cardTypes = new ArrayList<CodeValidator>();"
+          ],
+          "modifiers": [
+            "private",
+            "final"
+          ],
+          "types": [
+            "List<CodeValidator>"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "List<CodeValidator>": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type List<CodeValidator> has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    from src.main.org.apache.commons.validator.routines.CodeValidator import CodeValidator",
+            "    __cardTypes: List[CodeValidator] = []"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 29.450641632080078,
+          "generation_timestamp": "2025-11-07T13:17:40.833233",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __cardTypes: object = ",
+            ""
+          ]
+        },
+        "187-187:LUHN_VALIDATOR": {
+          "start": 187,
+          "end": 187,
+          "enum_constant": false,
+          "body": [
+            "private static final CheckDigit LUHN_VALIDATOR = LuhnCheckDigit.LUHN_CHECK_DIGIT;"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "CheckDigit"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CheckDigit": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CheckDigit has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    from src.main.org.apache.commons.validator.routines.checkdigit.LuhnCheckDigit import LuhnCheckDigit",
+            "    __LUHN_VALIDATOR: object = LuhnCheckDigit.LUHN_CHECK_DIGIT"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 28.618237257003784,
+          "generation_timestamp": "2025-11-07T13:17:11.253809",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __LUHN_VALIDATOR: object = ",
+            ""
+          ]
+        },
+        "195-196:AMEX_VALIDATOR": {
+          "start": 195,
+          "end": 196,
+          "enum_constant": false,
+          "body": [
+            "public static final CodeValidator AMEX_VALIDATOR =",
+            "            CodeValidator.CodeValidator5(\"^(3[47]\\\\d{13})$\", LUHN_VALIDATOR);"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "CodeValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    from src.main.org.apache.commons.validator.CreditCardValidator import CreditCardValidator",
+            "    from src.main.org.apache.commons.validator.routines.CodeValidator import CodeValidator",
+            "    AMEX_VALIDATOR: CodeValidator = CodeValidator.CodeValidator5(\"^(3[47]\\\\d{13})$\", CreditCardValidator._CreditCardValidator__LUHN_VALIDATOR)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "failed",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 149.76278162002563,
+          "generation_timestamp": "2025-11-07T13:16:42.471520",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    AMEX_VALIDATOR: object = ",
+            ""
+          ]
+        },
+        "207-209:DINERS_VALIDATOR": {
+          "start": 207,
+          "end": 209,
+          "enum_constant": false,
+          "body": [
+            "public static final CodeValidator DINERS_VALIDATOR =",
+            "            CodeValidator.CodeValidator5(",
+            "                    \"^(30[0-5]\\\\d{11}|3095\\\\d{10}|36\\\\d{12}|3[8-9]\\\\d{12})$\", LUHN_VALIDATOR);"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "CodeValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 190.99399423599243,
+          "generation_timestamp": "2025-11-07T13:14:12.567321",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    DINERS_VALIDATOR: object = ",
+            ""
+          ]
+        },
+        "217-224:DISCOVER_REGEX": {
+          "start": 217,
+          "end": 224,
+          "enum_constant": false,
+          "body": [
+            "private static final RegexValidator DISCOVER_REGEX =",
+            "            RegexValidator.RegexValidator1(",
+            "                    new String[] {",
+            "                        \"^(6011\\\\d{12,13})$\",",
+            "                        \"^(64[4-9]\\\\d{13})$\",",
+            "                        \"^(65\\\\d{14})$\",",
+            "                        \"^(62[2-8]\\\\d{13})$\"",
+            "                    });"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "RegexValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "RegexValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type RegexValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 54.38758301734924,
+          "generation_timestamp": "2025-11-07T13:11:01.441108",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __DISCOVER_REGEX: object = ",
+            ""
+          ]
+        },
+        "227-228:DISCOVER_VALIDATOR": {
+          "start": 227,
+          "end": 228,
+          "enum_constant": false,
+          "body": [
+            "public static final CodeValidator DISCOVER_VALIDATOR =",
+            "            CodeValidator.CodeValidator2(DISCOVER_REGEX, LUHN_VALIDATOR);"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "CodeValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    __MASTERCARD_REGEX: object = None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 111.86505246162415,
+          "generation_timestamp": "2025-11-07T13:10:06.902502",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    DISCOVER_VALIDATOR: object = ",
+            ""
+          ]
+        },
+        "236-246:MASTERCARD_REGEX": {
+          "start": 236,
+          "end": 246,
+          "enum_constant": false,
+          "body": [
+            "private static final RegexValidator MASTERCARD_REGEX =",
+            "            RegexValidator.RegexValidator1(",
+            "                    new String[] {",
+            "                        \"^(5[1-5]\\\\d{14})$\", // 51 - 55 (pre Oct 2016)",
+            "                        \"^(2221\\\\d{12})$\", // 222100 - 222199",
+            "                        \"^(222[2-9]\\\\d{12})$\", // 222200 - 222999",
+            "                        \"^(22[3-9]\\\\d{13})$\", // 223000 - 229999",
+            "                        \"^(2[3-6]\\\\d{14})$\", // 230000 - 269999",
+            "                        \"^(27[01]\\\\d{13})$\", // 270000 - 271999",
+            "                        \"^(2720\\\\d{12})$\", // 272000 - 272099",
+            "                    });"
+          ],
+          "modifiers": [
+            "private",
+            "static",
+            "final"
+          ],
+          "types": [
+            "RegexValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "RegexValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type RegexValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    from src.main.org.apache.commons.validator.routines.RegexValidator import RegexValidator",
+            "    __MASTERCARD_REGEX: RegexValidator = RegexValidator.RegexValidator1(",
+            "        [",
+            "            \"^(5[1-5]\\\\d{14})$\",  # 51 - 55 (pre Oct 2016)",
+            "            \"^(2221\\\\d{12})$\",  # 222100 - 222199",
+            "            \"^(222[2-9]\\\\d{12})$\",  # 222200 - 222999",
+            "            \"^(22[3-9]\\\\d{13})$\",  # 223000 - 229999",
+            "            \"^(2[3-6]\\\\d{14})$\",  # 230000 - 269999",
+            "            \"^(27[01]\\\\d{13})$\",  # 270000 - 271999",
+            "            \"^(2720\\\\d{12})$\",  # 272000 - 272099",
+            "        ]",
+            "    )"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 38.22160339355469,
+          "generation_timestamp": "2025-11-07T13:08:14.911154",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    __MASTERCARD_REGEX: object = ",
+            ""
+          ]
+        },
+        "249-250:MASTERCARD_VALIDATOR": {
+          "start": 249,
+          "end": 250,
+          "enum_constant": false,
+          "body": [
+            "public static final CodeValidator MASTERCARD_VALIDATOR =",
+            "            CodeValidator.CodeValidator2(MASTERCARD_REGEX, LUHN_VALIDATOR);"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "CodeValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    MASTERCARD_VALIDATOR: object = CodeValidator2(RegexValidator1([",
+            "      \"^(5[1-5]\\\\d{14})$\",   # 51 - 55 (pre Oct 2016)",
+            "      \"^(2221\\\\d{12})$\",   # 222100 - 222199",
+            "      \"^(222[2-9]\\\\d{12})$\",   # 222200 - 222999",
+            "      \"^(22[3-9]\\\\d{13})$\",   # 223000 - 229999",
+            "      \"^(2[3-6]\\\\d{14})$\",   # 230000 - 269999",
+            "      \"^(27[01]\\\\d{13})$\",   # 270000 - 271999",
+            "      \"^(2720\\\\d{12})$\"   # 272000 - 272099",
+            "    ]), LUHN_CHECK_DIGIT)"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "failed",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 164.81516981124878,
+          "generation_timestamp": "2025-11-07T13:07:36.557516",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    MASTERCARD_VALIDATOR: object = ",
+            ""
+          ]
+        },
+        "257-259:MASTERCARD_VALIDATOR_PRE_OCT2016": {
+          "start": 257,
+          "end": 259,
+          "enum_constant": false,
+          "body": [
+            "@Deprecated",
+            "    public static final CodeValidator MASTERCARD_VALIDATOR_PRE_OCT2016 =",
+            "            CodeValidator.CodeValidator5(\"^(5[1-5]\\\\d{14})$\", LUHN_VALIDATOR);"
+          ],
+          "modifiers": [
+            "@Deprecated",
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "CodeValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 112.39683413505554,
+          "generation_timestamp": "2025-11-07T13:04:51.599529",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    MASTERCARD_VALIDATOR_PRE_OCT2016: object = ",
+            ""
+          ]
+        },
+        "266-267:VISA_VALIDATOR": {
+          "start": 266,
+          "end": 267,
+          "enum_constant": false,
+          "body": [
+            "public static final CodeValidator VISA_VALIDATOR =",
+            "            CodeValidator.CodeValidator5(\"^(4)(\\\\d{12}|\\\\d{15})$\", LUHN_VALIDATOR);"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "CodeValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 156.05062556266785,
+          "generation_timestamp": "2025-11-07T13:02:59.065752",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    VISA_VALIDATOR: object = ",
+            ""
+          ]
+        },
+        "276-277:VPAY_VALIDATOR": {
+          "start": 276,
+          "end": 277,
+          "enum_constant": false,
+          "body": [
+            "public static final CodeValidator VPAY_VALIDATOR =",
+            "            CodeValidator.CodeValidator5(\"^(4)(\\\\d{12,18})$\", LUHN_VALIDATOR);"
+          ],
+          "modifiers": [
+            "public",
+            "static",
+            "final"
+          ],
+          "types": [
+            "CodeValidator"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "CodeValidator": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type CodeValidator has been translated to \"object\"",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [],
+          "translation_status": "attempted",
+          "syntactic_validation": "non-parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 52.63875365257263,
+          "generation_timestamp": "2025-11-07T13:00:22.879682",
+          "model_name": "deepseek-coder-33b-instruct",
+          "partial_translation": [
+            "    VPAY_VALIDATOR: object = ",
+            ""
+          ]
+        }
+      },
+      "python_class_declaration": "class CreditCardValidator:\n\n"
+    },
+    "88-137:CreditCardRange": {
+      "start": 88,
+      "end": 137,
+      "is_abstract": false,
+      "is_interface": false,
+      "is_enum": false,
+      "modifiers": [
+        "public",
+        "static"
+      ],
+      "nested_inside": "75-521:CreditCardValidator",
+      "nests": [],
+      "implements": [],
+      "extends": [],
+      "methods": {
+        "108-123:CreditCardRange": {
+          "start": 108,
+          "end": 123,
+          "body": [
+            "public CreditCardRange(",
+            "                int constructorId, String low, String high, int minLen, int maxLen, int[] lengths) {",
+            "            if (constructorId == 0) {",
+            "                this.low = low;",
+            "                this.high = high;",
+            "                this.minLen = minLen;",
+            "                this.maxLen = maxLen;",
+            "                this.lengths = null;",
+            "            } else {",
+            "                this.low = low;",
+            "                this.high = high;",
+            "                this.minLen = -1;",
+            "                this.maxLen = -1;",
+            "                this.lengths = lengths.clone();",
+            "            }",
+            "        }"
+          ],
+          "is_constructor": true,
+          "annotations": [],
+          "modifiers": [
+            "public"
+          ],
+          "return_types": [],
+          "body_types": [],
+          "signature": "CreditCardRange( int constructorId,  String low,  String high,  int minLen,  int maxLen,  int[] lengths)",
+          "parameters": [
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "constructorId"
+            },
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "low"
+            },
+            {
+              "modifier": "",
+              "type": "String",
+              "name": "high"
+            },
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "minLen"
+            },
+            {
+              "modifier": "",
+              "type": "int",
+              "name": "maxLen"
+            },
+            {
+              "modifier": "",
+              "type": "int[]",
+              "name": "lengths"
+            }
+          ],
+          "calls": [
+            [
+              "library",
+              "java.lang.Object",
+              "<init>()"
+            ],
+            [
+              "library",
+              "int[]",
+              "clone()"
+            ]
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {
+              "|int|constructorId": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|String|low": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|String|high": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int|minLen": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int|maxLen": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              },
+              "|int[]|lengths": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "object",
+                "reasoning": "Type  has been translated to \"object\"",
+                "prompt": ""
+              }
+            },
+            "types": {}
+          },
+          "translation": [
+            "    def __init__(self, constructorId: object, low: object, high: object, minLen: object, maxLen: object, lengths: object) -> None:",
+            "        if constructorId == 0:",
+            "            self.low = low",
+            "            self.high = high",
+            "            self.minLen = minLen",
+            "            self.maxLen = maxLen",
+            "            self.lengths = None",
+            "        else:",
+            "            self.low = low",
+            "            self.high = high",
+            "            self.minLen = -1",
+            "            self.maxLen = -1",
+            "            self.lengths = lengths[:] if lengths is not None else None"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "pending",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 32.35004734992981,
+          "generation_timestamp": "2025-11-08T10:03:46.543231",
+          "model_name": "deepseek-coder-33b-instruct",
+          "is_overload": false,
+          "partial_translation": [
+            "    def __init__(self, constructorId: object, low: object, high: object, minLen: object, maxLen: object, lengths: object) -> None:\n",
+            "        pass\n\n"
+          ]
+        }
+      },
+      "fields": {
+        "89-89:low": {
+          "start": 89,
+          "end": 89,
+          "enum_constant": false,
+          "body": [
+            "final String low;"
+          ],
+          "modifiers": [
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    low: str = ''"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    low: str = ''"
+          ]
+        },
+        "90-90:high": {
+          "start": 90,
+          "end": 90,
+          "enum_constant": false,
+          "body": [
+            "final String high;"
+          ],
+          "modifiers": [
+            "final"
+          ],
+          "types": [
+            "String"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "String": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "str",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    high: str = ''"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    high: str = ''"
+          ]
+        },
+        "91-91:minLen": {
+          "start": 91,
+          "end": 91,
+          "enum_constant": false,
+          "body": [
+            "final int minLen;"
+          ],
+          "modifiers": [
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    minLen: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    minLen: int = 0"
+          ]
+        },
+        "92-92:maxLen": {
+          "start": 92,
+          "end": 92,
+          "enum_constant": false,
+          "body": [
+            "final int maxLen;"
+          ],
+          "modifiers": [
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    maxLen: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    maxLen: int = 0"
+          ]
+        },
+        "93-93:lengths": {
+          "start": 93,
+          "end": 93,
+          "enum_constant": false,
+          "body": [
+            "final int lengths[];"
+          ],
+          "modifiers": [
+            "final"
+          ],
+          "types": [
+            "int"
+          ],
+          "type_translations": {
+            "return_types": {},
+            "body_types": {},
+            "parameters": {},
+            "types": {
+              "int": {
+                "identifier": "",
+                "translated": true,
+                "attempted": false,
+                "type_variation": "",
+                "timestamp": "",
+                "source_type": "",
+                "generation": "",
+                "imports": "",
+                "translated_target_type": "int",
+                "reasoning": "",
+                "prompt": ""
+              }
+            }
+          },
+          "translation": [
+            "    lengths: int = 0"
+          ],
+          "translation_status": "attempted",
+          "syntactic_validation": "parseable",
+          "field_exercise": "success",
+          "graal_validation": "pending",
+          "mocking_validation": "pending",
+          "test_execution": "pending",
+          "elapsed_time": 0,
+          "generation_timestamp": 0,
+          "model_name": "",
+          "partial_translation": [
+            "    lengths: int = 0"
+          ]
+        }
+      },
+      "python_class_declaration": "class CreditCardRange:\n\n"
+    }
+  },
+  "import_map": {
+    "CheckDigit": "org.apache.commons.validator.routines.checkdigit.CheckDigit",
+    "LuhnCheckDigit": "org.apache.commons.validator.routines.checkdigit.LuhnCheckDigit",
+    "Serializable": "java.io.Serializable",
+    "ArrayList": "java.util.ArrayList",
+    "Collections": "java.util.Collections",
+    "List": "java.util.List"
+  },
+  "python_imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List",
+    "from typing import List",
+    "from typing import Union"
+  ]
+}

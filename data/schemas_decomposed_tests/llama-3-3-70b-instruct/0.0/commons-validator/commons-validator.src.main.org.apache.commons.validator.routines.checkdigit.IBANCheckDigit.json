@@ -1,0 +1,894 @@
+{
+    "path": "java_projects/cleaned_final_projects_decomposed_tests/commons-validator/src/main/java/org/apache/commons/validator/routines/checkdigit/IBANCheckDigit.java",
+    "imports": {
+        "19-19:import java.io.Serializable;": {
+            "start": 19,
+            "end": 19,
+            "body": "import java.io.Serializable;"
+        }
+    },
+    "classes": {
+        "41-132:IBANCheckDigit": {
+            "start": 41,
+            "end": 132,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public",
+                "final"
+            ],
+            "nested_inside": "",
+            "nests": [],
+            "implements": [
+                "CheckDigit"
+            ],
+            "extends": [],
+            "methods": {
+                "57-57:IBANCheckDigit": {
+                    "start": 57,
+                    "end": 57,
+                    "body": [
+                        "public IBANCheckDigit() {}"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "IBANCheckDigit()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "65-80:isValid": {
+                    "start": 65,
+                    "end": 80,
+                    "body": [
+                        "@Override",
+                        "    public boolean isValid(String code) {",
+                        "        if (code == null || code.length() < MIN_CODE_LEN) {",
+                        "            return false;",
+                        "        }",
+                        "        String check = code.substring(2, 4); // CHECKSTYLE IGNORE MagicNumber",
+                        "        if (\"00\".equals(check) || \"01\".equals(check) || \"99\".equals(check)) {",
+                        "            return false;",
+                        "        }",
+                        "        try {",
+                        "            int modulusResult = calculateModulus(code);",
+                        "            return (modulusResult == 1);",
+                        "        } catch (CheckDigitException ex) {",
+                        "            return false;",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "boolean"
+                    ],
+                    "body_types": [
+                        "String",
+                        "int",
+                        "CheckDigitException"
+                    ],
+                    "signature": "isValid( String code)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "code"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "equals(java.lang.Object)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.IBANCheckDigit",
+                            "41-132:IBANCheckDigit",
+                            "113-131:calculateModulus"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 22:06:25",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the given Java code to return a boolean value from the isValid method, indicating whether a given code is valid or not. In Python, the bool type serves the same purpose, making it the corresponding equivalent type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the given Java code to return a boolean value from the isValid method, indicating whether a given code is valid or not. In Python, the bool type serves the same purpose, making it the corresponding equivalent type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    public boolean isValid(String code) {\n        if (code == null || code.length() < MIN_CODE_LEN) {\n            return false;\n        }\n        String check = code.substring(2, 4); // CHECKSTYLE IGNORE MagicNumber\n        if (\"00\".equals(check) || \"01\".equals(check) || \"99\".equals(check)) {\n            return false;\n        }\n        try {\n            int modulusResult = calculateModulus(code);\n            return (modulusResult == 1);\n        } catch (CheckDigitException ex) {\n            return false;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:06:34",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the provided Java code, the String type is used to represent a code, and various string operations such as substring and equals are performed on it. The str type in Python supports similar operations, making it the equivalent type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the provided Java code, the String type is used to represent a code, and various string operations such as substring and equals are performed on it. The str type in Python supports similar operations, making it the equivalent type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    public boolean isValid(String code) {\n        if (code == null || code.length() < MIN_CODE_LEN) {\n            return false;\n        }\n        String check = code.substring(2, 4); // CHECKSTYLE IGNORE MagicNumber\n        if (\"00\".equals(check) || \"01\".equals(check) || \"99\".equals(check)) {\n            return false;\n        }\n        try {\n            int modulusResult = calculateModulus(code);\n            return (modulusResult == 1);\n        } catch (CheckDigitException ex) {\n            return false;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:06:39",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can represent arbitrary-precision integers. Since the provided Java code does not explicitly require a 32-bit signed integer, Python's \"int\" type can be used as a direct equivalent, maintaining the same functionality.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which is a primitive data type in Java representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can represent arbitrary-precision integers. Since the provided Java code does not explicitly require a 32-bit signed integer, Python's \"int\" type can be used as a direct equivalent, maintaining the same functionality.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    public boolean isValid(String code) {\n        if (code == null || code.length() < MIN_CODE_LEN) {\n            return false;\n        }\n        String check = code.substring(2, 4); // CHECKSTYLE IGNORE MagicNumber\n        if (\"00\".equals(check) || \"01\".equals(check) || \"99\".equals(check)) {\n            return false;\n        }\n        try {\n            int modulusResult = calculateModulus(code);\n            return (modulusResult == 1);\n        } catch (CheckDigitException ex) {\n            return false;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "CheckDigitException": {
+                                "identifier": "CheckDigitException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:06:45",
+                                "source_type": "CheckDigitException",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "CheckDigitException",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "|String|code": {
+                                "identifier": "|String|code",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 22:06:30",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the provided Java code, the String type is used to represent a code, and various string operations such as substring and equals are performed on it. The str type in Python supports similar operations, making it the equivalent type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the provided Java code, the String type is used to represent a code, and various string operations such as substring and equals are performed on it. The str type in Python supports similar operations, making it the equivalent type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    public boolean isValid(String code) {\n        if (code == null || code.length() < MIN_CODE_LEN) {\n            return false;\n        }\n        String check = code.substring(2, 4); // CHECKSTYLE IGNORE MagicNumber\n        if (\"00\".equals(check) || \"01\".equals(check) || \"99\".equals(check)) {\n            return false;\n        }\n        try {\n            int modulusResult = calculateModulus(code);\n            return (modulusResult == 1);\n        } catch (CheckDigitException ex) {\n            return false;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def isValid(self, code: str) -> bool:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "93-104:calculate": {
+                    "start": 93,
+                    "end": 104,
+                    "body": [
+                        "@Override",
+                        "    public String calculate(String code) throws CheckDigitException {",
+                        "        if (code == null || code.length() < MIN_CODE_LEN) {",
+                        "            throw CheckDigitException.CheckDigitException1(",
+                        "                    \"Invalid Code length=\" + (code == null ? 0 : code.length()));",
+                        "        }",
+                        "        code = code.substring(0, 2) + \"00\" + code.substring(4); // CHECKSTYLE IGNORE MagicNumber",
+                        "        int modulusResult = calculateModulus(code);",
+                        "        int charValue = (98 - modulusResult); // CHECKSTYLE IGNORE MagicNumber",
+                        "        String checkDigit = Integer.toString(charValue);",
+                        "        return (charValue > 9 ? checkDigit : \"0\" + checkDigit); // CHECKSTYLE IGNORE MagicNumber",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "String"
+                    ],
+                    "body_types": [
+                        "int",
+                        "String"
+                    ],
+                    "signature": "calculate( String code)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "code"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.CheckDigitException",
+                            "25-54:CheckDigitException",
+                            "34-36:CheckDigitException1"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.IBANCheckDigit",
+                            "41-132:IBANCheckDigit",
+                            "113-131:calculateModulus"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Integer",
+                            "toString(int)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 22:06:45",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In Python, \"str\" is the built-in string type that can be used to represent character strings, similar to Java's String class. Therefore, the equivalent type in Python is \"str\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In Python, \"str\" is the built-in string type that can be used to represent character strings, similar to Java's String class. Therefore, the equivalent type in Python is \"str\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    public String calculate(String code) throws CheckDigitException {\n        if (code == null || code.length() < MIN_CODE_LEN) {\n            throw CheckDigitException.CheckDigitException1(\n                    \"Invalid Code length=\" + (code == null ? 0 : code.length()));\n        }\n        code = code.substring(0, 2) + \"00\" + code.substring(4); // CHECKSTYLE IGNORE MagicNumber\n        int modulusResult = calculateModulus(code);\n        int charValue = (98 - modulusResult); // CHECKSTYLE IGNORE MagicNumber\n        String checkDigit = Integer.toString(charValue);\n        return (charValue > 9 ? checkDigit : \"0\" + checkDigit); // CHECKSTYLE IGNORE MagicNumber\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:06:53",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given JAVA TYPE is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, allowing for basic arithmetic operations and comparisons. Therefore, the equivalent type in Python is \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given JAVA TYPE is \"int\", which represents a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can handle arbitrary-precision integers. Although Python's int type has a different implementation, it serves the same purpose as Java's int type in the given context, allowing for basic arithmetic operations and comparisons. Therefore, the equivalent type in Python is \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    public String calculate(String code) throws CheckDigitException {\n        if (code == null || code.length() < MIN_CODE_LEN) {\n            throw CheckDigitException.CheckDigitException1(\n                    \"Invalid Code length=\" + (code == null ? 0 : code.length()));\n        }\n        code = code.substring(0, 2) + \"00\" + code.substring(4); // CHECKSTYLE IGNORE MagicNumber\n        int modulusResult = calculateModulus(code);\n        int charValue = (98 - modulusResult); // CHECKSTYLE IGNORE MagicNumber\n        String checkDigit = Integer.toString(charValue);\n        return (charValue > 9 ? checkDigit : \"0\" + checkDigit); // CHECKSTYLE IGNORE MagicNumber\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:06:58",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. This type maintains the same functionality as the Java String class, including support for string literals and various string operations.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. This type maintains the same functionality as the Java String class, including support for string literals and various string operations.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    public String calculate(String code) throws CheckDigitException {\n        if (code == null || code.length() < MIN_CODE_LEN) {\n            throw CheckDigitException.CheckDigitException1(\n                    \"Invalid Code length=\" + (code == null ? 0 : code.length()));\n        }\n        code = code.substring(0, 2) + \"00\" + code.substring(4); // CHECKSTYLE IGNORE MagicNumber\n        int modulusResult = calculateModulus(code);\n        int charValue = (98 - modulusResult); // CHECKSTYLE IGNORE MagicNumber\n        String checkDigit = Integer.toString(charValue);\n        return (charValue > 9 ? checkDigit : \"0\" + checkDigit); // CHECKSTYLE IGNORE MagicNumber\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|String|code": {
+                                "identifier": "|String|code",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 22:06:49",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. This type maintains the same functionality as the Java String class, including support for string literals and various string operations.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings. In Python, the equivalent type is \"str\", which is the built-in string type. This type maintains the same functionality as the Java String class, including support for string literals and various string operations.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    @Override\n    public String calculate(String code) throws CheckDigitException {\n        if (code == null || code.length() < MIN_CODE_LEN) {\n            throw CheckDigitException.CheckDigitException1(\n                    \"Invalid Code length=\" + (code == null ? 0 : code.length()));\n        }\n        code = code.substring(0, 2) + \"00\" + code.substring(4); // CHECKSTYLE IGNORE MagicNumber\n        int modulusResult = calculateModulus(code);\n        int charValue = (98 - modulusResult); // CHECKSTYLE IGNORE MagicNumber\n        String checkDigit = Integer.toString(charValue);\n        return (charValue > 9 ? checkDigit : \"0\" + checkDigit); // CHECKSTYLE IGNORE MagicNumber\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def calculate(self, code: str) -> str:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "113-131:calculateModulus": {
+                    "start": 113,
+                    "end": 131,
+                    "body": [
+                        "private int calculateModulus(String code) throws CheckDigitException {",
+                        "        String reformattedCode =",
+                        "                code.substring(4) + code.substring(0, 4); // CHECKSTYLE IGNORE MagicNumber",
+                        "        long total = 0;",
+                        "        for (int i = 0; i < reformattedCode.length(); i++) {",
+                        "            int charValue = Character.getNumericValue(reformattedCode.charAt(i));",
+                        "            if (charValue < 0 || charValue > MAX_ALPHANUMERIC_VALUE) {",
+                        "                throw CheckDigitException.CheckDigitException1(",
+                        "                        \"Invalid Character[\" + i + \"] = '\" + charValue + \"'\");",
+                        "            }",
+                        "            total =",
+                        "                    (charValue > 9 ? total * 100 : total * 10)",
+                        "                            + charValue; // CHECKSTYLE IGNORE MagicNumber",
+                        "            if (total > MAX) {",
+                        "                total = total % MODULUS;",
+                        "            }",
+                        "        }",
+                        "        return (int) (total % MODULUS);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [
+                        "int"
+                    ],
+                    "body_types": [
+                        "String",
+                        "long",
+                        "int"
+                    ],
+                    "signature": "calculateModulus( String code)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "code"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int,int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "charAt(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Character",
+                            "getNumericValue(char)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(int)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.CheckDigitException",
+                            "25-54:CheckDigitException",
+                            "34-36:CheckDigitException1"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 22:07:02",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given Java type is \"int\", which is a primitive data type in Java used to represent whole numbers. In Python, the equivalent type is also \"int\", which can be used to represent integers. The provided Java code snippet uses the \"int\" type for variables and return types, indicating that the same functionality can be achieved in Python using the \"int\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given Java type is \"int\", which is a primitive data type in Java used to represent whole numbers. In Python, the equivalent type is also \"int\", which can be used to represent integers. The provided Java code snippet uses the \"int\" type for variables and return types, indicating that the same functionality can be achieved in Python using the \"int\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private int calculateModulus(String code) throws CheckDigitException {\n        String reformattedCode =\n                code.substring(4) + code.substring(0, 4); // CHECKSTYLE IGNORE MagicNumber\n        long total = 0;\n        for (int i = 0; i < reformattedCode.length(); i++) {\n            int charValue = Character.getNumericValue(reformattedCode.charAt(i));\n            if (charValue < 0 || charValue > MAX_ALPHANUMERIC_VALUE) {\n                throw CheckDigitException.CheckDigitException1(\n                        \"Invalid Character[\" + i + \"] = '\" + charValue + \"'\");\n            }\n            total =\n                    (charValue > 9 ? total * 100 : total * 10)\n                            + charValue; // CHECKSTYLE IGNORE MagicNumber\n            if (total > MAX) {\n                total = total % MODULUS;\n            }\n        }\n        return (int) (total % MODULUS);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:07:12",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In the provided Java code, the \"String\" type is used to represent a sequence of characters, and the same functionality can be achieved in Python using the \"str\" type. The \"str\" type in Python also supports various string operations such as substring, indexing, and concatenation, similar to the Java \"String\" class.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In the provided Java code, the \"String\" type is used to represent a sequence of characters, and the same functionality can be achieved in Python using the \"str\" type. The \"str\" type in Python also supports various string operations such as substring, indexing, and concatenation, similar to the Java \"String\" class.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private int calculateModulus(String code) throws CheckDigitException {\n        String reformattedCode =\n                code.substring(4) + code.substring(0, 4); // CHECKSTYLE IGNORE MagicNumber\n        long total = 0;\n        for (int i = 0; i < reformattedCode.length(); i++) {\n            int charValue = Character.getNumericValue(reformattedCode.charAt(i));\n            if (charValue < 0 || charValue > MAX_ALPHANUMERIC_VALUE) {\n                throw CheckDigitException.CheckDigitException1(\n                        \"Invalid Character[\" + i + \"] = '\" + charValue + \"'\");\n            }\n            total =\n                    (charValue > 9 ? total * 100 : total * 10)\n                            + charValue; // CHECKSTYLE IGNORE MagicNumber\n            if (total > MAX) {\n                total = total % MODULUS;\n            }\n        }\n        return (int) (total % MODULUS);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:07:17",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given Java type is `long`, which is used to represent a 64-bit signed integer. However, in the provided Java code, the `long` variable `total` is ultimately cast to an `int` before being returned. This suggests that the value of `total` is not expected to exceed the range of an `int`. In Python, the `int` type can handle arbitrarily large integers, so it is a suitable equivalent for the `long` type in this context. Therefore, the equivalent Python type is `int`.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given Java type is `long`, which is used to represent a 64-bit signed integer. However, in the provided Java code, the `long` variable `total` is ultimately cast to an `int` before being returned. This suggests that the value of `total` is not expected to exceed the range of an `int`. In Python, the `int` type can handle arbitrarily large integers, so it is a suitable equivalent for the `long` type in this context. Therefore, the equivalent Python type is `int`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private int calculateModulus(String code) throws CheckDigitException {\n        String reformattedCode =\n                code.substring(4) + code.substring(0, 4); // CHECKSTYLE IGNORE MagicNumber\n        long total = 0;\n        for (int i = 0; i < reformattedCode.length(); i++) {\n            int charValue = Character.getNumericValue(reformattedCode.charAt(i));\n            if (charValue < 0 || charValue > MAX_ALPHANUMERIC_VALUE) {\n                throw CheckDigitException.CheckDigitException1(\n                        \"Invalid Character[\" + i + \"] = '\" + charValue + \"'\");\n            }\n            total =\n                    (charValue > 9 ? total * 100 : total * 10)\n                            + charValue; // CHECKSTYLE IGNORE MagicNumber\n            if (total > MAX) {\n                total = total % MODULUS;\n            }\n        }\n        return (int) (total % MODULUS);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 22:07:24",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe given Java type is \"int\", which is a primitive data type in Java used to represent whole numbers. In Python, the equivalent type is also \"int\", which can be used to represent integers. The provided Java code snippet uses the \"int\" type to store the result of the calculateModulus method, and the same type can be used in Python to maintain the same functionality.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The given Java type is \"int\", which is a primitive data type in Java used to represent whole numbers. In Python, the equivalent type is also \"int\", which can be used to represent integers. The provided Java code snippet uses the \"int\" type to store the result of the calculateModulus method, and the same type can be used in Python to maintain the same functionality.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private int calculateModulus(String code) throws CheckDigitException {\n        String reformattedCode =\n                code.substring(4) + code.substring(0, 4); // CHECKSTYLE IGNORE MagicNumber\n        long total = 0;\n        for (int i = 0; i < reformattedCode.length(); i++) {\n            int charValue = Character.getNumericValue(reformattedCode.charAt(i));\n            if (charValue < 0 || charValue > MAX_ALPHANUMERIC_VALUE) {\n                throw CheckDigitException.CheckDigitException1(\n                        \"Invalid Character[\" + i + \"] = '\" + charValue + \"'\");\n            }\n            total =\n                    (charValue > 9 ? total * 100 : total * 10)\n                            + charValue; // CHECKSTYLE IGNORE MagicNumber\n            if (total > MAX) {\n                total = total % MODULUS;\n            }\n        }\n        return (int) (total % MODULUS);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|String|code": {
+                                "identifier": "|String|code",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 22:07:06",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In the given Java code, the String type is used to represent a sequence of characters, and the same functionality can be achieved in Python using the str type. The str type in Python is also immutable, just like the String class in Java, and it provides various methods for string manipulation, such as substring, indexing, and concatenation. Therefore, the equivalent type in Python for the given Java type \"String\" is \"str\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java type \"String\" represents character strings, which is equivalent to the Python type \"str\". In the given Java code, the String type is used to represent a sequence of characters, and the same functionality can be achieved in Python using the str type. The str type in Python is also immutable, just like the String class in Java, and it provides various methods for string manipulation, such as substring, indexing, and concatenation. Therefore, the equivalent type in Python for the given Java type \"String\" is \"str\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    private int calculateModulus(String code) throws CheckDigitException {\n        String reformattedCode =\n                code.substring(4) + code.substring(0, 4); // CHECKSTYLE IGNORE MagicNumber\n        long total = 0;\n        for (int i = 0; i < reformattedCode.length(); i++) {\n            int charValue = Character.getNumericValue(reformattedCode.charAt(i));\n            if (charValue < 0 || charValue > MAX_ALPHANUMERIC_VALUE) {\n                throw CheckDigitException.CheckDigitException1(\n                        \"Invalid Character[\" + i + \"] = '\" + charValue + \"'\");\n            }\n            total =\n                    (charValue > 9 ? total * 100 : total * 10)\n                            + charValue; // CHECKSTYLE IGNORE MagicNumber\n            if (total > MAX) {\n                total = total % MODULUS;\n            }\n        }\n        return (int) (total % MODULUS);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __calculateModulus(self, code: str) -> int:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "43-43:MIN_CODE_LEN": {
+                    "start": 43,
+                    "end": 43,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final int MIN_CODE_LEN = 5;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:05:56",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\", as both represent a 32-bit signed integer. In the given Java code, \"MIN_CODE_LEN\" is declared as a static final integer variable, which can be directly translated to Python using the same type \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\", as both represent a 32-bit signed integer. In the given Java code, \"MIN_CODE_LEN\" is declared as a static final integer variable, which can be directly translated to Python using the same type \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final int MIN_CODE_LEN = 5;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __MIN_CODE_LEN: int = ",
+                        ""
+                    ]
+                },
+                "45-45:serialVersionUID": {
+                    "start": 45,
+                    "end": 45,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final long serialVersionUID = -3600191725934382801L;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "long"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:06:00",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrary-precision integers, making it capable of representing the same range of values as Java's long type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrary-precision integers, making it capable of representing the same range of values as Java's long type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final long serialVersionUID = -3600191725934382801L;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __serialVersionUID: int = ",
+                        ""
+                    ]
+                },
+                "47-47:MAX_ALPHANUMERIC_VALUE": {
+                    "start": 47,
+                    "end": 47,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final int MAX_ALPHANUMERIC_VALUE = 35;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:06:04",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, the variable MAX_ALPHANUMERIC_VALUE is declared as an integer and assigned a value, which can be directly translated to Python using the same type \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, the variable MAX_ALPHANUMERIC_VALUE is declared as an integer and assigned a value, which can be directly translated to Python using the same type \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final int MAX_ALPHANUMERIC_VALUE = 35;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __MAX_ALPHANUMERIC_VALUE: int = ",
+                        ""
+                    ]
+                },
+                "50-50:IBAN_CHECK_DIGIT": {
+                    "start": 50,
+                    "end": 50,
+                    "enum_constant": false,
+                    "body": [
+                        "public static final CheckDigit IBAN_CHECK_DIGIT = new IBANCheckDigit();"
+                    ],
+                    "modifiers": [
+                        "public",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "CheckDigit"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "CheckDigit": {
+                                "identifier": "CheckDigit",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:06:09",
+                                "source_type": "CheckDigit",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "CheckDigit",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    IBAN_CHECK_DIGIT: \"CheckDigit\" = ",
+                        ""
+                    ]
+                },
+                "52-52:MAX": {
+                    "start": 52,
+                    "end": 52,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final long MAX = 999999999;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "long"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:06:09",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrarily large integers, making it capable of representing the same range of values as Java's long type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrarily large integers, making it capable of representing the same range of values as Java's long type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final long MAX = 999999999;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __MAX: int = ",
+                        ""
+                    ]
+                },
+                "54-54:MODULUS": {
+                    "start": 54,
+                    "end": 54,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final long MODULUS = 97;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "long"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "long": {
+                                "identifier": "long",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 22:06:12",
+                                "source_type": "long",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrarily large integers, making it suitable for representing the same range of values as Java's long type. In the given Java code, the variable MODULUS is assigned a value of 97, which is well within the range of Python's int type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"long\" is equivalent to Python's \"int\" because Python 3's int type can handle arbitrarily large integers, making it suitable for representing the same range of values as Java's long type. In the given Java code, the variable MODULUS is assigned a value of 97, which is well within the range of Python's int type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nlong\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final long MODULUS = 97;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __MODULUS: int = ",
+                        ""
+                    ]
+                }
+            },
+            "python_class_declaration": "class IBANCheckDigit(CheckDigit):\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from src.main.org.apache.commons.validator.routines.checkdigit.CheckDigit import CheckDigit"
+    ]
+}

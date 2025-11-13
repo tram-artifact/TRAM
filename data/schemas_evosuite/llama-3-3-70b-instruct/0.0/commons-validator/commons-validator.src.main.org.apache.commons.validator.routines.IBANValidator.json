@@ -1,0 +1,1733 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-validator/src/main/java/org/apache/commons/validator/routines/IBANValidator.java",
+    "imports": {
+        "19-19:import org.apache.commons.validator.routines.checkdigit.IBANCheckDigit;": {
+            "start": 19,
+            "end": 19,
+            "body": "import org.apache.commons.validator.routines.checkdigit.IBANCheckDigit;"
+        },
+        "21-21:import java.util.Arrays;": {
+            "start": 21,
+            "end": 21,
+            "body": "import java.util.Arrays;"
+        },
+        "22-22:import java.util.Map;": {
+            "start": 22,
+            "end": 22,
+            "body": "import java.util.Map;"
+        },
+        "23-23:import java.util.concurrent.ConcurrentHashMap;": {
+            "start": 23,
+            "end": 23,
+            "body": "import java.util.concurrent.ConcurrentHashMap;"
+        }
+    },
+    "classes": {
+        "30-306:IBANValidator": {
+            "start": 30,
+            "end": 306,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [
+                "35-82:Validator"
+            ],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "197-199:getInstance": {
+                    "start": 197,
+                    "end": 199,
+                    "body": [
+                        "public static IBANValidator getInstance() {",
+                        "        return DEFAULT_IBAN_VALIDATOR;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "IBANValidator"
+                    ],
+                    "body_types": [],
+                    "signature": "getInstance()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "IBANValidator": {
+                                "identifier": "IBANValidator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 12:09:14",
+                                "source_type": "IBANValidator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IBANValidator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def getInstance() -> \"IBANValidator\":\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "202-204:IBANValidator": {
+                    "start": 202,
+                    "end": 204,
+                    "body": [
+                        "public IBANValidator(Validator[] formatMap) {",
+                        "        this.formatValidators = createValidators(formatMap);",
+                        "    }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "IBANValidator( Validator[] formatMap)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "Validator[]",
+                            "name": "formatMap"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.IBANValidator",
+                            "30-306:IBANValidator",
+                            "215-221:createValidators"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {
+                            "|Validator[]|formatMap": {
+                                "identifier": "|Validator[]|formatMap",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:09:14",
+                                "source_type": "Validator[]",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[Validator]\n```\n\nREASONING:\nThe given Java type is an array of Validator objects, which can be translated to a Python list of Validator objects. In Python, we can use the typing module's List type to represent a list of a specific type, in this case, Validator. This maintains the same functionality as the Java array, allowing for a collection of Validator objects to be passed to a function or method.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[Validator]",
+                                "reasoning": "The given Java type is an array of Validator objects, which can be translated to a Python list of Validator objects. In Python, we can use the typing module's List type to represent a list of a specific type, in this case, Validator. This maintains the same functionality as the Java array, allowing for a collection of Validator objects to be passed to a function or method.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nValidator[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public IBANValidator(Validator[] formatMap) {\n        this.formatValidators = createValidators(formatMap);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self, formatMap: List[Validator]) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "206-208:IBANValidator1": {
+                    "start": 206,
+                    "end": 208,
+                    "body": [
+                        "public static IBANValidator IBANValidator1() {",
+                        "        return new IBANValidator(DEFAULT_FORMATS);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public",
+                        "static"
+                    ],
+                    "return_types": [
+                        "IBANValidator"
+                    ],
+                    "body_types": [
+                        "IBANValidator"
+                    ],
+                    "signature": "IBANValidator1()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.IBANValidator",
+                            "30-306:IBANValidator",
+                            "202-204:IBANValidator"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "IBANValidator": {
+                                "identifier": "IBANValidator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 12:09:16",
+                                "source_type": "IBANValidator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IBANValidator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "IBANValidator": {
+                                "identifier": "IBANValidator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 12:09:16",
+                                "source_type": "IBANValidator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IBANValidator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    @staticmethod\n",
+                        "    def IBANValidator1() -> \"IBANValidator\":\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "215-221:createValidators": {
+                    "start": 215,
+                    "end": 221,
+                    "body": [
+                        "private Map<String, Validator> createValidators(Validator[] formatMap) {",
+                        "        Map<String, Validator> m = new ConcurrentHashMap<String, Validator>();",
+                        "        for (Validator v : formatMap) {",
+                        "            m.put(v.countryCode, v);",
+                        "        }",
+                        "        return m;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [
+                        "Map<String, Validator>"
+                    ],
+                    "body_types": [
+                        "Map<String, Validator>",
+                        "ConcurrentHashMap<String, Validator>",
+                        "Validator"
+                    ],
+                    "signature": "createValidators( Validator[] formatMap)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "Validator[]",
+                            "name": "formatMap"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.concurrent.ConcurrentHashMap",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "put(java.lang.Object,java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Map<String, Validator>": {
+                                "identifier": "Map<String, Validator>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 12:09:16",
+                                "source_type": "Map<String, Validator>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict\n```\n\nPYTHON TRANSLATION:\n```python\nDict[str, 'Validator']\n```\n\nREASONING:\nThe given Java type is a Map of String to Validator. In Python, the equivalent type would be a dictionary. The Dict type from the typing module is used to represent a dictionary with a specific key and value type. Since the Validator type is not defined in the given Java code, it is assumed to be a custom class and represented as 'Validator' in the Python translation. The key type is str, representing the String type in Java.",
+                                "imports": "from typing import Dict",
+                                "translated_target_type": "Dict[str, 'Validator']",
+                                "reasoning": "The given Java type is a Map of String to Validator. In Python, the equivalent type would be a dictionary. The Dict type from the typing module is used to represent a dictionary with a specific key and value type. Since the Validator type is not defined in the given Java code, it is assumed to be a custom class and represented as 'Validator' in the Python translation. The key type is str, representing the String type in Java.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMap<String, Validator>\n```\n\nJAVA TYPE DESCRIPTION:\nAn object that maps keys to values.  A map cannot contain duplicate keys;\n each key can map to at most one value.\n\n\nJAVA CODE:\n```\n    private Map<String, Validator> createValidators(Validator[] formatMap) {\n        Map<String, Validator> m = new ConcurrentHashMap<String, Validator>();\n        for (Validator v : formatMap) {\n            m.put(v.countryCode, v);\n        }\n        return m;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "Map<String, Validator>": {
+                                "identifier": "Map<String, Validator>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 12:09:23",
+                                "source_type": "Map<String, Validator>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict\n```\n\nPYTHON TRANSLATION:\n```python\nDict[str, 'Validator']\n```\n\nREASONING:\nThe given Java type is a Map of String to Validator. In Python, the equivalent type would be a dictionary. The Dict type from the typing module is used to represent a dictionary with a specific key and value type. Since Validator is not a built-in Python type, it is assumed to be a custom class and is represented as 'Validator' in the type hint. The key type is str, representing the String type in Java.",
+                                "imports": "from typing import Dict",
+                                "translated_target_type": "Dict[str, 'Validator']",
+                                "reasoning": "The given Java type is a Map of String to Validator. In Python, the equivalent type would be a dictionary. The Dict type from the typing module is used to represent a dictionary with a specific key and value type. Since Validator is not a built-in Python type, it is assumed to be a custom class and is represented as 'Validator' in the type hint. The key type is str, representing the String type in Java.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMap<String, Validator>\n```\n\nJAVA TYPE DESCRIPTION:\nAn object that maps keys to values.  A map cannot contain duplicate keys;\n each key can map to at most one value.\n\n\nJAVA CODE:\n```\n    private Map<String, Validator> createValidators(Validator[] formatMap) {\n        Map<String, Validator> m = new ConcurrentHashMap<String, Validator>();\n        for (Validator v : formatMap) {\n            m.put(v.countryCode, v);\n        }\n        return m;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "ConcurrentHashMap<String, Validator>": {
+                                "identifier": "ConcurrentHashMap<String, Validator>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 12:09:28",
+                                "source_type": "ConcurrentHashMap<String, Validator>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict\nfrom concurrent.futures import ThreadPoolExecutor\n```\n\nPYTHON TRANSLATION:\n```python\nDict[str, Validator]\n```\n\nREASONING:\nThe given JAVA TYPE is ConcurrentHashMap<String, Validator> which is a thread-safe hash table. Python's equivalent is not a direct replacement, but we can use the Dict type from the typing module along with the concurrent.futures module to achieve similar thread safety. However, for a more direct equivalent, you could use the dict type in combination with a Lock from the threading module to manually handle thread safety. But in terms of type hinting, Dict[str, Validator] is the closest equivalent.",
+                                "imports": "from typing import Dict\nfrom concurrent.futures import ThreadPoolExecutor",
+                                "translated_target_type": "Dict[str, Validator]",
+                                "reasoning": "The given JAVA TYPE is ConcurrentHashMap<String, Validator> which is a thread-safe hash table. Python's equivalent is not a direct replacement, but we can use the Dict type from the typing module along with the concurrent.futures module to achieve similar thread safety. However, for a more direct equivalent, you could use the dict type in combination with a Lock from the threading module to manually handle thread safety. But in terms of type hinting, Dict[str, Validator] is the closest equivalent.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nConcurrentHashMap<String, Validator>\n```\n\nJAVA TYPE DESCRIPTION:\nA hash table supporting full concurrency of retrievals and\n high expected concurrency for updates. This class obeys the\n same functional specification as Hashtable, and\n includes versions of methods corresponding to each method of\n Hashtable. However, even though all operations are\n thread-safe, retrieval operations do not entail locking,\n and there is not any support for locking the entire table\n in a way that prevents all access.  This class is fully\n interoperable with Hashtable in programs that rely on its\n thread safety but not on its synchronization details.\n\n\nJAVA CODE:\n```\n    private Map<String, Validator> createValidators(Validator[] formatMap) {\n        Map<String, Validator> m = new ConcurrentHashMap<String, Validator>();\n        for (Validator v : formatMap) {\n            m.put(v.countryCode, v);\n        }\n        return m;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "Validator": {
+                                "identifier": "Validator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 12:09:31",
+                                "source_type": "Validator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Validator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "|Validator[]|formatMap": {
+                                "identifier": "|Validator[]|formatMap",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:09:19",
+                                "source_type": "Validator[]",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList[Validator]\n```\n\nREASONING:\nThe given Java type is an array of Validator objects, which can be translated to a list of Validator objects in Python. The List type from the typing module in Python is used to represent a list of objects of a specific type, in this case, Validator. This translation maintains the same functionality as the original Java type, allowing for a collection of Validator objects to be passed around.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[Validator]",
+                                "reasoning": "The given Java type is an array of Validator objects, which can be translated to a list of Validator objects in Python. The List type from the typing module in Python is used to represent a list of objects of a specific type, in this case, Validator. This translation maintains the same functionality as the original Java type, allowing for a collection of Validator objects to be passed around.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nValidator[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private Map<String, Validator> createValidators(Validator[] formatMap) {\n        Map<String, Validator> m = new ConcurrentHashMap<String, Validator>();\n        for (Validator v : formatMap) {\n            m.put(v.countryCode, v);\n        }\n        return m;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __createValidators(self, formatMap: List[Validator]) -> Dict[str, 'Validator']:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "229-237:isValid": {
+                    "start": 229,
+                    "end": 237,
+                    "body": [
+                        "public boolean isValid(String code) {",
+                        "        Validator formatValidator = getValidator(code);",
+                        "        if (formatValidator == null",
+                        "                || code.length() != formatValidator.lengthOfIBAN",
+                        "                || !formatValidator.validator.isValid(code)) {",
+                        "            return false;",
+                        "        }",
+                        "        return IBANCheckDigit.IBAN_CHECK_DIGIT.isValid(code);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "boolean"
+                    ],
+                    "body_types": [
+                        "Validator"
+                    ],
+                    "signature": "isValid( String code)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "code"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.IBANValidator",
+                            "30-306:IBANValidator",
+                            "264-270:getValidator"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.RegexValidator",
+                            "64-219:RegexValidator",
+                            "132-142:isValid"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.checkdigit.CheckDigit",
+                            "45-64:CheckDigit",
+                            "63-63:isValid"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 12:09:31",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"isValid\" returns a boolean value indicating whether the provided code is valid or not. This same functionality can be achieved in Python using the \"bool\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"isValid\" returns a boolean value indicating whether the provided code is valid or not. This same functionality can be achieved in Python using the \"bool\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public boolean isValid(String code) {\n        Validator formatValidator = getValidator(code);\n        if (formatValidator == null\n                || code.length() != formatValidator.lengthOfIBAN\n                || !formatValidator.validator.isValid(code)) {\n            return false;\n        }\n        return IBANCheckDigit.IBAN_CHECK_DIGIT.isValid(code);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "Validator": {
+                                "identifier": "Validator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 12:11:13",
+                                "source_type": "Validator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Validator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "|String|code": {
+                                "identifier": "|String|code",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:09:33",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used as a parameter for the isValid method, indicating that it's being used to represent a sequence of characters. This functionality is also provided by the str type in Python, making it the equivalent type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used as a parameter for the isValid method, indicating that it's being used to represent a sequence of characters. This functionality is also provided by the str type in Python, making it the equivalent type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public boolean isValid(String code) {\n        Validator formatValidator = getValidator(code);\n        if (formatValidator == null\n                || code.length() != formatValidator.lengthOfIBAN\n                || !formatValidator.validator.isValid(code)) {\n            return false;\n        }\n        return IBANCheckDigit.IBAN_CHECK_DIGIT.isValid(code);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def isValid(self, code: str) -> bool:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "245-247:hasValidator": {
+                    "start": 245,
+                    "end": 247,
+                    "body": [
+                        "public boolean hasValidator(String code) {",
+                        "        return getValidator(code) != null;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "boolean"
+                    ],
+                    "body_types": [],
+                    "signature": "hasValidator( String code)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "code"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.IBANValidator",
+                            "30-306:IBANValidator",
+                            "264-270:getValidator"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 12:11:13",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"hasValidator\" returns a boolean value indicating whether a validator exists for a given code. The equivalent Python method would return a bool value, making \"bool\" the corresponding type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"hasValidator\" returns a boolean value indicating whether a validator exists for a given code. The equivalent Python method would return a bool value, making \"bool\" the corresponding type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public boolean hasValidator(String code) {\n        return getValidator(code) != null;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "|String|code": {
+                                "identifier": "|String|code",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:11:15",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the method hasValidator takes a String parameter, so the equivalent Python method would take a str parameter.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the method hasValidator takes a String parameter, so the equivalent Python method would take a str parameter.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public boolean hasValidator(String code) {\n        return getValidator(code) != null;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def hasValidator(self, code: str) -> bool:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "254-256:getDefaultValidators": {
+                    "start": 254,
+                    "end": 256,
+                    "body": [
+                        "public Validator[] getDefaultValidators() {",
+                        "        return Arrays.copyOf(DEFAULT_FORMATS, DEFAULT_FORMATS.length);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "Validator[]"
+                    ],
+                    "body_types": [],
+                    "signature": "getDefaultValidators()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.Arrays",
+                            "copyOf(java.lang.Object[],int)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Validator[]": {
+                                "identifier": "Validator[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 12:11:17",
+                                "source_type": "Validator[]",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nList[Validator]\n```\n\nREASONING:\nThe given Java type is an array of Validator objects. In Python, the equivalent type that maintains the same functionality can be represented using the List type from the typing module, which is a part of Python's type hinting system. This is because Python lists are more flexible and powerful than Java arrays, and they can be used to represent collections of objects. The List[Validator] type hint indicates that the variable is expected to be a list of Validator objects.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[Validator]",
+                                "reasoning": "The given Java type is an array of Validator objects. In Python, the equivalent type that maintains the same functionality can be represented using the List type from the typing module, which is a part of Python's type hinting system. This is because Python lists are more flexible and powerful than Java arrays, and they can be used to represent collections of objects. The List[Validator] type hint indicates that the variable is expected to be a list of Validator objects.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nValidator[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public Validator[] getDefaultValidators() {\n        return Arrays.copyOf(DEFAULT_FORMATS, DEFAULT_FORMATS.length);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def getDefaultValidators(self) -> List[Validator]:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "264-270:getValidator": {
+                    "start": 264,
+                    "end": 270,
+                    "body": [
+                        "public Validator getValidator(String code) {",
+                        "        if (code == null || code.length() < 2) { // ensure we can extract the code",
+                        "            return null;",
+                        "        }",
+                        "        String key = code.substring(0, 2);",
+                        "        return formatValidators.get(key);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "Validator"
+                    ],
+                    "body_types": [
+                        "String"
+                    ],
+                    "signature": "getValidator( String code)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "code"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "substring(int,int)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "get(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Validator": {
+                                "identifier": "Validator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 12:11:20",
+                                "source_type": "Validator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Validator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 12:11:22",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the method parameter and variable declarations, so the equivalent Python type would be str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the method parameter and variable declarations, so the equivalent Python type would be str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public Validator getValidator(String code) {\n        if (code == null || code.length() < 2) { // ensure we can extract the code\n            return null;\n        }\n        String key = code.substring(0, 2);\n        return formatValidators.get(key);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|String|code": {
+                                "identifier": "|String|code",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:11:20",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the method parameter and variable declarations, so the equivalent Python type would be str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the String type is used for the method parameter and variable declarations, so the equivalent Python type would be str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public Validator getValidator(String code) {\n        if (code == null || code.length() < 2) { // ensure we can extract the code\n            return null;\n        }\n        String key = code.substring(0, 2);\n        return formatValidators.get(key);\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def getValidator(self, code: str) -> \"Validator\":\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "279-284:setValidator0": {
+                    "start": 279,
+                    "end": 284,
+                    "body": [
+                        "public Validator setValidator0(Validator validator) {",
+                        "        if (this == DEFAULT_IBAN_VALIDATOR) {",
+                        "            throw new IllegalStateException(\"The singleton validator cannot be modified\");",
+                        "        }",
+                        "        return formatValidators.put(validator.countryCode, validator);",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "Validator"
+                    ],
+                    "body_types": [
+                        "IllegalStateException"
+                    ],
+                    "signature": "setValidator0( Validator validator)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "Validator",
+                            "name": "validator"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.IllegalStateException",
+                            "<init>(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "put(java.lang.Object,java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Validator": {
+                                "identifier": "Validator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 12:11:25",
+                                "source_type": "Validator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Validator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "IllegalStateException": {
+                                "identifier": "IllegalStateException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 12:12:20",
+                                "source_type": "IllegalStateException",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom exceptions import RuntimeError is not needed as it is a built-in exception\n```\n\nPYTHON TRANSLATION:\n```python\nRuntimeError\n```\n\nREASONING:\nThe JAVA TYPE \"IllegalStateException\" is used to signal that a method has been invoked at an illegal or inappropriate time. In Python, the equivalent type that maintains the same functionality is \"RuntimeError\" or a more specific exception that inherits from it, but since \"RuntimeError\" is a direct exception in Python's standard library, we can use it as an equivalent. However, for more precise translation in the context of the given JAVA CODE, we can create a custom exception class that inherits from \"Exception\" to better represent the \"IllegalStateException\". But sticking to the standard library, \"RuntimeError\" would be the closest match.",
+                                "imports": "None",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The JAVA TYPE \"IllegalStateException\" is used to signal that a method has been invoked at an illegal or inappropriate time. In Python, the equivalent type that maintains the same functionality is \"RuntimeError\" which is raised when an error is detected that doesn\u2019t fall in any of the other categories, and it indicates an error that doesn\u2019t fall into any other category. However, in this context, it can be used to indicate that a method has been invoked at an illegal or inappropriate time.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nIllegalStateException\n```\n\nJAVA TYPE DESCRIPTION:\nSignals that a method has been invoked at an illegal or\n inappropriate time.  In other words, the Java environment or\n Java application is not in an appropriate state for the requested\n operation.\n\nJAVA CODE:\n```\n    public Validator setValidator0(Validator validator) {\n        if (this == DEFAULT_IBAN_VALIDATOR) {\n            throw new IllegalStateException(\"The singleton validator cannot be modified\");\n        }\n        return formatValidators.put(validator.countryCode, validator);\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'exceptions'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|Validator|validator": {
+                                "identifier": "|Validator|validator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:11:25",
+                                "source_type": "Validator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Validator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def setValidator0(self, validator: \"Validator\") -> \"Validator\":\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "297-305:setValidator1": {
+                    "start": 297,
+                    "end": 305,
+                    "body": [
+                        "public Validator setValidator1(String countryCode, int length, String format) {",
+                        "        if (this == DEFAULT_IBAN_VALIDATOR) {",
+                        "            throw new IllegalStateException(\"The singleton validator cannot be modified\");",
+                        "        }",
+                        "        if (length < 0) {",
+                        "            return formatValidators.remove(countryCode);",
+                        "        }",
+                        "        return setValidator0(new Validator(countryCode, length, format));",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "Validator"
+                    ],
+                    "body_types": [
+                        "IllegalStateException",
+                        "Validator"
+                    ],
+                    "signature": "setValidator1( String countryCode,  int length,  String format)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "countryCode"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "int",
+                            "name": "length"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "format"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.IllegalStateException",
+                            "<init>(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Map",
+                            "remove(java.lang.Object)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.IBANValidator",
+                            "35-82:Validator",
+                            "58-81:Validator"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.IBANValidator",
+                            "30-306:IBANValidator",
+                            "279-284:setValidator0"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "Validator": {
+                                "identifier": "Validator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-28 12:12:27",
+                                "source_type": "Validator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Validator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "body_types": {
+                            "IllegalStateException": {
+                                "identifier": "IllegalStateException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 12:13:04",
+                                "source_type": "IllegalStateException",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom exceptions import RuntimeError is not needed as it is a built-in exception\n```\n\nPYTHON TRANSLATION:\n```python\nRuntimeError\n```\n\nREASONING:\nThe JAVA TYPE \"IllegalStateException\" is used to signal that a method has been invoked at an illegal or inappropriate time. In Python, the equivalent type that maintains the same functionality is \"RuntimeError\" or a more specific \"ValueError\" could be used depending on the context, but \"RuntimeError\" is closer in this case as it is raised when an error is detected that doesn\u2019t fall in any of the other categories, and it is related to the state of the program. However, in this context, considering the description and the code provided, \"RuntimeError\" seems to be the most suitable choice as it is related to the state of the program and the error is detected during execution.",
+                                "imports": "None",
+                                "translated_target_type": "RuntimeError",
+                                "reasoning": "The JAVA TYPE \"IllegalStateException\" is used to signal that a method has been invoked at an illegal or inappropriate time. In Python, the equivalent type that maintains the same functionality is \"RuntimeError\" which is raised when an error is detected that doesn\u2019t fall in any of the other categories, and it indicates an error that doesn\u2019t fall into any other category. However, in this context, it can be used to indicate that a method has been invoked at an illegal or inappropriate time.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nIllegalStateException\n```\n\nJAVA TYPE DESCRIPTION:\nSignals that a method has been invoked at an illegal or\n inappropriate time.  In other words, the Java environment or\n Java application is not in an appropriate state for the requested\n operation.\n\nJAVA CODE:\n```\n    public Validator setValidator1(String countryCode, int length, String format) {\n        if (this == DEFAULT_IBAN_VALIDATOR) {\n            throw new IllegalStateException(\"The singleton validator cannot be modified\");\n        }\n        if (length < 0) {\n            return formatValidators.remove(countryCode);\n        }\n        return setValidator0(new Validator(countryCode, length, format));\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'exceptions'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "Validator": {
+                                "identifier": "Validator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 12:13:08",
+                                "source_type": "Validator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "Validator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {
+                            "|String|countryCode": {
+                                "identifier": "|String|countryCode",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:12:27",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used for the countryCode and format parameters, indicating that these parameters are expected to be character strings. Therefore, the equivalent type in Python would be str, which is the built-in string type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used for the countryCode and format parameters, indicating that these parameters are expected to be character strings. Therefore, the equivalent type in Python would be str, which is the built-in string type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public Validator setValidator1(String countryCode, int length, String format) {\n        if (this == DEFAULT_IBAN_VALIDATOR) {\n            throw new IllegalStateException(\"The singleton validator cannot be modified\");\n        }\n        if (length < 0) {\n            return formatValidators.remove(countryCode);\n        }\n        return setValidator0(new Validator(countryCode, length, format));\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|int|length": {
+                                "identifier": "|int|length",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:12:29",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, the \"int\" type is used for the \"length\" parameter, which is also suitable for Python's \"int\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, the \"int\" type is used for the \"length\" parameter, which is also suitable for Python's \"int\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public Validator setValidator1(String countryCode, int length, String format) {\n        if (this == DEFAULT_IBAN_VALIDATOR) {\n            throw new IllegalStateException(\"The singleton validator cannot be modified\");\n        }\n        if (length < 0) {\n            return formatValidators.remove(countryCode);\n        }\n        return setValidator0(new Validator(countryCode, length, format));\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|String|format": {
+                                "identifier": "|String|format",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:12:31",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used for the countryCode and format parameters, indicating that these parameters are expected to be character strings. Therefore, the equivalent type in Python would be str, which is the built-in string type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used for the countryCode and format parameters, indicating that these parameters are expected to be character strings. Therefore, the equivalent type in Python would be str, which is the built-in string type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public Validator setValidator1(String countryCode, int length, String format) {\n        if (this == DEFAULT_IBAN_VALIDATOR) {\n            throw new IllegalStateException(\"The singleton validator cannot be modified\");\n        }\n        if (length < 0) {\n            return formatValidators.remove(countryCode);\n        }\n        return setValidator0(new Validator(countryCode, length, format));\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def setValidator1(self, countryCode: str, length: int, format_: str) -> \"Validator\":\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "32-32:formatValidators": {
+                    "start": 32,
+                    "end": 32,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Map<String, Validator> formatValidators;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Map<String, Validator>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Map<String, Validator>": {
+                                "identifier": "Map<String, Validator>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 12:06:46",
+                                "source_type": "Map<String, Validator>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import Dict\n```\n\nPYTHON TRANSLATION:\n```python\nDict[str, 'Validator']\n```\n\nREASONING:\nThe Java type `Map<String, Validator>` is equivalent to Python's `Dict[str, Validator]`. The `Map` interface in Java is similar to Python's built-in `dict` type, which is a mutable data type that stores mappings of unique keys to values. The `Dict` type from the `typing` module is used to provide type hints for dictionaries. The `'Validator'` type is enclosed in single quotes because it is a forward reference, assuming that the `Validator` class is defined later in the code.",
+                                "imports": "from typing import Dict",
+                                "translated_target_type": "Dict[str, 'Validator']",
+                                "reasoning": "The Java type `Map<String, Validator>` is equivalent to Python's `Dict[str, Validator]`. The `Map` interface in Java is similar to Python's built-in `dict` type, which is a mutable data type that stores mappings of unique keys to values. The `Dict` type from the `typing` module is used to provide type hints for dictionaries. The `'Validator'` type is enclosed in single quotes because it is a forward reference, assuming that the `Validator` class is defined later in the code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nMap<String, Validator>\n```\n\nJAVA TYPE DESCRIPTION:\nAn object that maps keys to values.  A map cannot contain duplicate keys;\n each key can map to at most one value.\n\n\nJAVA CODE:\n```\n    private final Map<String, Validator> formatValidators;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __formatValidators: Dict[str, 'Validator'] = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __formatValidators: Dict[str, 'Validator'] = None"
+                    ]
+                },
+                "109-187:DEFAULT_FORMATS": {
+                    "start": 109,
+                    "end": 187,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final Validator[] DEFAULT_FORMATS = {",
+                        "        new Validator(\"AD\", 24, \"AD\\\\d{10}[A-Z0-9]{12}\"), // Andorra",
+                        "        new Validator(\"AE\", 23, \"AE\\\\d{21}\"), // United Arab Emirates (The)",
+                        "        new Validator(\"AL\", 28, \"AL\\\\d{10}[A-Z0-9]{16}\"), // Albania",
+                        "        new Validator(\"AT\", 20, \"AT\\\\d{18}\"), // Austria",
+                        "        new Validator(\"AZ\", 28, \"AZ\\\\d{2}[A-Z]{4}[A-Z0-9]{20}\"), // Azerbaijan",
+                        "        new Validator(\"BA\", 20, \"BA\\\\d{18}\"), // Bosnia and Herzegovina",
+                        "        new Validator(\"BE\", 16, \"BE\\\\d{14}\"), // Belgium",
+                        "        new Validator(\"BG\", 22, \"BG\\\\d{2}[A-Z]{4}\\\\d{6}[A-Z0-9]{8}\"), // Bulgaria",
+                        "        new Validator(\"BH\", 22, \"BH\\\\d{2}[A-Z]{4}[A-Z0-9]{14}\"), // Bahrain",
+                        "        new Validator(\"BR\", 29, \"BR\\\\d{25}[A-Z]{1}[A-Z0-9]{1}\"), // Brazil",
+                        "        new Validator(\"BY\", 28, \"BY\\\\d{2}[A-Z0-9]{4}\\\\d{4}[A-Z0-9]{16}\"), // Republic of Belarus",
+                        "        new Validator(\"CH\", 21, \"CH\\\\d{7}[A-Z0-9]{12}\"), // Switzerland",
+                        "        new Validator(\"CR\", 22, \"CR\\\\d{20}\"), // Costa Rica",
+                        "        new Validator(\"CY\", 28, \"CY\\\\d{10}[A-Z0-9]{16}\"), // Cyprus",
+                        "        new Validator(\"CZ\", 24, \"CZ\\\\d{22}\"), // Czechia",
+                        "        new Validator(\"DE\", 22, \"DE\\\\d{20}\"), // Germany",
+                        "        new Validator(\"DK\", 18, \"DK\\\\d{16}\"), // Denmark",
+                        "        new Validator(\"DO\", 28, \"DO\\\\d{2}[A-Z0-9]{4}\\\\d{20}\"), // Dominican Republic",
+                        "        new Validator(\"EE\", 20, \"EE\\\\d{18}\"), // Estonia",
+                        "        new Validator(\"EG\", 29, \"EG\\\\d{27}\"), // Egypt",
+                        "        new Validator(\"ES\", 24, \"ES\\\\d{22}\"), // Spain",
+                        "        new Validator(\"FI\", 18, \"FI\\\\d{16}\"), // Finland",
+                        "        new Validator(\"FO\", 18, \"FO\\\\d{16}\"), // Faroe Islands",
+                        "        new Validator(\"FR\", 27, \"FR\\\\d{12}[A-Z0-9]{11}\\\\d{2}\"), // France",
+                        "        new Validator(\"GB\", 22, \"GB\\\\d{2}[A-Z]{4}\\\\d{14}\"), // United Kingdom",
+                        "        new Validator(\"GE\", 22, \"GE\\\\d{2}[A-Z]{2}\\\\d{16}\"), // Georgia",
+                        "        new Validator(\"GI\", 23, \"GI\\\\d{2}[A-Z]{4}[A-Z0-9]{15}\"), // Gibraltar",
+                        "        new Validator(\"GL\", 18, \"GL\\\\d{16}\"), // Greenland",
+                        "        new Validator(\"GR\", 27, \"GR\\\\d{9}[A-Z0-9]{16}\"), // Greece",
+                        "        new Validator(\"GT\", 28, \"GT\\\\d{2}[A-Z0-9]{24}\"), // Guatemala",
+                        "        new Validator(\"HR\", 21, \"HR\\\\d{19}\"), // Croatia",
+                        "        new Validator(\"HU\", 28, \"HU\\\\d{26}\"), // Hungary",
+                        "        new Validator(\"IE\", 22, \"IE\\\\d{2}[A-Z]{4}\\\\d{14}\"), // Ireland",
+                        "        new Validator(\"IL\", 23, \"IL\\\\d{21}\"), // Israel",
+                        "        new Validator(\"IQ\", 23, \"IQ\\\\d{2}[A-Z]{4}\\\\d{15}\"), // Iraq",
+                        "        new Validator(\"IS\", 26, \"IS\\\\d{24}\"), // Iceland",
+                        "        new Validator(\"IT\", 27, \"IT\\\\d{2}[A-Z]{1}\\\\d{10}[A-Z0-9]{12}\"), // Italy",
+                        "        new Validator(\"JO\", 30, \"JO\\\\d{2}[A-Z]{4}\\\\d{4}[A-Z0-9]{18}\"), // Jordan",
+                        "        new Validator(\"KW\", 30, \"KW\\\\d{2}[A-Z]{4}[A-Z0-9]{22}\"), // Kuwait",
+                        "        new Validator(\"KZ\", 20, \"KZ\\\\d{5}[A-Z0-9]{13}\"), // Kazakhstan",
+                        "        new Validator(\"LB\", 28, \"LB\\\\d{6}[A-Z0-9]{20}\"), // Lebanon",
+                        "        new Validator(\"LC\", 32, \"LC\\\\d{2}[A-Z]{4}[A-Z0-9]{24}\"), // Saint Lucia",
+                        "        new Validator(\"LI\", 21, \"LI\\\\d{7}[A-Z0-9]{12}\"), // Liechtenstein",
+                        "        new Validator(\"LT\", 20, \"LT\\\\d{18}\"), // Lithuania",
+                        "        new Validator(\"LU\", 20, \"LU\\\\d{5}[A-Z0-9]{13}\"), // Luxembourg",
+                        "        new Validator(\"LV\", 21, \"LV\\\\d{2}[A-Z]{4}[A-Z0-9]{13}\"), // Latvia",
+                        "        new Validator(\"MC\", 27, \"MC\\\\d{12}[A-Z0-9]{11}\\\\d{2}\"), // Monaco",
+                        "        new Validator(\"MD\", 24, \"MD\\\\d{2}[A-Z0-9]{20}\"), // Moldova",
+                        "        new Validator(\"ME\", 22, \"ME\\\\d{20}\"), // Montenegro",
+                        "        new Validator(\"MK\", 19, \"MK\\\\d{5}[A-Z0-9]{10}\\\\d{2}\"), // Macedonia",
+                        "        new Validator(\"MR\", 27, \"MR\\\\d{25}\"), // Mauritania",
+                        "        new Validator(\"MT\", 31, \"MT\\\\d{2}[A-Z]{4}\\\\d{5}[A-Z0-9]{18}\"), // Malta",
+                        "        new Validator(\"MU\", 30, \"MU\\\\d{2}[A-Z]{4}\\\\d{19}[A-Z]{3}\"), // Mauritius",
+                        "        new Validator(\"NL\", 18, \"NL\\\\d{2}[A-Z]{4}\\\\d{10}\"), // Netherlands (The)",
+                        "        new Validator(\"NO\", 15, \"NO\\\\d{13}\"), // Norway",
+                        "        new Validator(\"PK\", 24, \"PK\\\\d{2}[A-Z]{4}[A-Z0-9]{16}\"), // Pakistan",
+                        "        new Validator(\"PL\", 28, \"PL\\\\d{26}\"), // Poland",
+                        "        new Validator(\"PS\", 29, \"PS\\\\d{2}[A-Z]{4}[A-Z0-9]{21}\"), // Palestine, State of",
+                        "        new Validator(\"PT\", 25, \"PT\\\\d{23}\"), // Portugal",
+                        "        new Validator(\"QA\", 29, \"QA\\\\d{2}[A-Z]{4}[A-Z0-9]{21}\"), // Qatar",
+                        "        new Validator(\"RO\", 24, \"RO\\\\d{2}[A-Z]{4}[A-Z0-9]{16}\"), // Romania",
+                        "        new Validator(\"RS\", 22, \"RS\\\\d{20}\"), // Serbia",
+                        "        new Validator(\"SA\", 24, \"SA\\\\d{4}[A-Z0-9]{18}\"), // Saudi Arabia",
+                        "        new Validator(\"SC\", 31, \"SC\\\\d{2}[A-Z]{4}\\\\d{20}[A-Z]{3}\"), // Seychelles",
+                        "        new Validator(\"SE\", 24, \"SE\\\\d{22}\"), // Sweden",
+                        "        new Validator(\"SI\", 19, \"SI\\\\d{17}\"), // Slovenia",
+                        "        new Validator(\"SK\", 24, \"SK\\\\d{22}\"), // Slovakia",
+                        "        new Validator(\"SM\", 27, \"SM\\\\d{2}[A-Z]{1}\\\\d{10}[A-Z0-9]{12}\"), // San Marino",
+                        "        new Validator(\"ST\", 25, \"ST\\\\d{23}\"), // Sao Tome and Principe",
+                        "        new Validator(\"SV\", 28, \"SV\\\\d{2}[A-Z]{4}\\\\d{20}\"), // El Salvador",
+                        "        new Validator(\"TL\", 23, \"TL\\\\d{21}\"), // Timor-Leste",
+                        "        new Validator(\"TN\", 24, \"TN\\\\d{22}\"), // Tunisia",
+                        "        new Validator(\"TR\", 26, \"TR\\\\d{8}[A-Z0-9]{16}\"), // Turkey",
+                        "        new Validator(\"UA\", 29, \"UA\\\\d{8}[A-Z0-9]{19}\"), // Ukraine",
+                        "        new Validator(\"VA\", 22, \"VA\\\\d{20}\"), // Vatican City State",
+                        "        new Validator(\"VG\", 24, \"VG\\\\d{2}[A-Z]{4}\\\\d{16}\"), // Virgin Islands",
+                        "        new Validator(\"XK\", 20, \"XK\\\\d{18}\"), // Kosovo",
+                        "    };"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "Validator[]"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Validator[]": {
+                                "identifier": "Validator[]",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 12:09:11",
+                                "source_type": "Validator[]",
+                                "generation": "PYTHON IMPORTS:\n```\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```\nList['Validator']\n```\n\nREASONING:\nThe given Java type is an array of Validator objects, which can be translated to Python as a list of Validator objects. In Python, we can use the typing module to specify the type of the list elements. The 'Validator' in the translation refers to a class or type that should be defined separately in the Python code, similar to how it is defined in the Java code.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List['Validator']",
+                                "reasoning": "The given Java type is an array of Validator objects, which can be translated to Python as a list of Validator objects. In Python, we can use the typing module to specify the type of the list elements. The 'Validator' in the translation refers to a class or type that should be defined separately in the Python code, similar to how it is defined in the Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nValidator[]\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final Validator[] DEFAULT_FORMATS = {\n        new Validator(\"AD\", 24, \"AD\\\\d{10}[A-Z0-9]{12}\"), // Andorra\n        new Validator(\"AE\", 23, \"AE\\\\d{21}\"), // United Arab Emirates (The)\n        new Validator(\"AL\", 28, \"AL\\\\d{10}[A-Z0-9]{16}\"), // Albania\n        new Validator(\"AT\", 20, \"AT\\\\d{18}\"), // Austria\n        new Validator(\"AZ\", 28, \"AZ\\\\d{2}[A-Z]{4}[A-Z0-9]{20}\"), // Azerbaijan\n        new Validator(\"BA\", 20, \"BA\\\\d{18}\"), // Bosnia and Herzegovina\n        new Validator(\"BE\", 16, \"BE\\\\d{14}\"), // Belgium\n        new Validator(\"BG\", 22, \"BG\\\\d{2}[A-Z]{4}\\\\d{6}[A-Z0-9]{8}\"), // Bulgaria\n        new Validator(\"BH\", 22, \"BH\\\\d{2}[A-Z]{4}[A-Z0-9]{14}\"), // Bahrain\n        new Validator(\"BR\", 29, \"BR\\\\d{25}[A-Z]{1}[A-Z0-9]{1}\"), // Brazil\n        new Validator(\"BY\", 28, \"BY\\\\d{2}[A-Z0-9]{4}\\\\d{4}[A-Z0-9]{16}\"), // Republic of Belarus\n        new Validator(\"CH\", 21, \"CH\\\\d{7}[A-Z0-9]{12}\"), // Switzerland\n        new Validator(\"CR\", 22, \"CR\\\\d{20}\"), // Costa Rica\n        new Validator(\"CY\", 28, \"CY\\\\d{10}[A-Z0-9]{16}\"), // Cyprus\n        new Validator(\"CZ\", 24, \"CZ\\\\d{22}\"), // Czechia\n        new Validator(\"DE\", 22, \"DE\\\\d{20}\"), // Germany\n        new Validator(\"DK\", 18, \"DK\\\\d{16}\"), // Denmark\n        new Validator(\"DO\", 28, \"DO\\\\d{2}[A-Z0-9]{4}\\\\d{20}\"), // Dominican Republic\n        new Validator(\"EE\", 20, \"EE\\\\d{18}\"), // Estonia\n        new Validator(\"EG\", 29, \"EG\\\\d{27}\"), // Egypt\n        new Validator(\"ES\", 24, \"ES\\\\d{22}\"), // Spain\n        new Validator(\"FI\", 18, \"FI\\\\d{16}\"), // Finland\n        new Validator(\"FO\", 18, \"FO\\\\d{16}\"), // Faroe Islands\n        new Validator(\"FR\", 27, \"FR\\\\d{12}[A-Z0-9]{11}\\\\d{2}\"), // France\n        new Validator(\"GB\", 22, \"GB\\\\d{2}[A-Z]{4}\\\\d{14}\"), // United Kingdom\n        new Validator(\"GE\", 22, \"GE\\\\d{2}[A-Z]{2}\\\\d{16}\"), // Georgia\n        new Validator(\"GI\", 23, \"GI\\\\d{2}[A-Z]{4}[A-Z0-9]{15}\"), // Gibraltar\n        new Validator(\"GL\", 18, \"GL\\\\d{16}\"), // Greenland\n        new Validator(\"GR\", 27, \"GR\\\\d{9}[A-Z0-9]{16}\"), // Greece\n        new Validator(\"GT\", 28, \"GT\\\\d{2}[A-Z0-9]{24}\"), // Guatemala\n        new Validator(\"HR\", 21, \"HR\\\\d{19}\"), // Croatia\n        new Validator(\"HU\", 28, \"HU\\\\d{26}\"), // Hungary\n        new Validator(\"IE\", 22, \"IE\\\\d{2}[A-Z]{4}\\\\d{14}\"), // Ireland\n        new Validator(\"IL\", 23, \"IL\\\\d{21}\"), // Israel\n        new Validator(\"IQ\", 23, \"IQ\\\\d{2}[A-Z]{4}\\\\d{15}\"), // Iraq\n        new Validator(\"IS\", 26, \"IS\\\\d{24}\"), // Iceland\n        new Validator(\"IT\", 27, \"IT\\\\d{2}[A-Z]{1}\\\\d{10}[A-Z0-9]{12}\"), // Italy\n        new Validator(\"JO\", 30, \"JO\\\\d{2}[A-Z]{4}\\\\d{4}[A-Z0-9]{18}\"), // Jordan\n        new Validator(\"KW\", 30, \"KW\\\\d{2}[A-Z]{4}[A-Z0-9]{22}\"), // Kuwait\n        new Validator(\"KZ\", 20, \"KZ\\\\d{5}[A-Z0-9]{13}\"), // Kazakhstan\n        new Validator(\"LB\", 28, \"LB\\\\d{6}[A-Z0-9]{20}\"), // Lebanon\n        new Validator(\"LC\", 32, \"LC\\\\d{2}[A-Z]{4}[A-Z0-9]{24}\"), // Saint Lucia\n        new Validator(\"LI\", 21, \"LI\\\\d{7}[A-Z0-9]{12}\"), // Liechtenstein\n        new Validator(\"LT\", 20, \"LT\\\\d{18}\"), // Lithuania\n        new Validator(\"LU\", 20, \"LU\\\\d{5}[A-Z0-9]{13}\"), // Luxembourg\n        new Validator(\"LV\", 21, \"LV\\\\d{2}[A-Z]{4}[A-Z0-9]{13}\"), // Latvia\n        new Validator(\"MC\", 27, \"MC\\\\d{12}[A-Z0-9]{11}\\\\d{2}\"), // Monaco\n        new Validator(\"MD\", 24, \"MD\\\\d{2}[A-Z0-9]{20}\"), // Moldova\n        new Validator(\"ME\", 22, \"ME\\\\d{20}\"), // Montenegro\n        new Validator(\"MK\", 19, \"MK\\\\d{5}[A-Z0-9]{10}\\\\d{2}\"), // Macedonia\n        new Validator(\"MR\", 27, \"MR\\\\d{25}\"), // Mauritania\n        new Validator(\"MT\", 31, \"MT\\\\d{2}[A-Z]{4}\\\\d{5}[A-Z0-9]{18}\"), // Malta\n        new Validator(\"MU\", 30, \"MU\\\\d{2}[A-Z]{4}\\\\d{19}[A-Z]{3}\"), // Mauritius\n        new Validator(\"NL\", 18, \"NL\\\\d{2}[A-Z]{4}\\\\d{10}\"), // Netherlands (The)\n        new Validator(\"NO\", 15, \"NO\\\\d{13}\"), // Norway\n        new Validator(\"PK\", 24, \"PK\\\\d{2}[A-Z]{4}[A-Z0-9]{16}\"), // Pakistan\n        new Validator(\"PL\", 28, \"PL\\\\d{26}\"), // Poland\n        new Validator(\"PS\", 29, \"PS\\\\d{2}[A-Z]{4}[A-Z0-9]{21}\"), // Palestine, State of\n        new Validator(\"PT\", 25, \"PT\\\\d{23}\"), // Portugal\n        new Validator(\"QA\", 29, \"QA\\\\d{2}[A-Z]{4}[A-Z0-9]{21}\"), // Qatar\n        new Validator(\"RO\", 24, \"RO\\\\d{2}[A-Z]{4}[A-Z0-9]{16}\"), // Romania\n        new Validator(\"RS\", 22, \"RS\\\\d{20}\"), // Serbia\n        new Validator(\"SA\", 24, \"SA\\\\d{4}[A-Z0-9]{18}\"), // Saudi Arabia\n        new Validator(\"SC\", 31, \"SC\\\\d{2}[A-Z]{4}\\\\d{20}[A-Z]{3}\"), // Seychelles\n        new Validator(\"SE\", 24, \"SE\\\\d{22}\"), // Sweden\n        new Validator(\"SI\", 19, \"SI\\\\d{17}\"), // Slovenia\n        new Validator(\"SK\", 24, \"SK\\\\d{22}\"), // Slovakia\n        new Validator(\"SM\", 27, \"SM\\\\d{2}[A-Z]{1}\\\\d{10}[A-Z0-9]{12}\"), // San Marino\n        new Validator(\"ST\", 25, \"ST\\\\d{23}\"), // Sao Tome and Principe\n        new Validator(\"SV\", 28, \"SV\\\\d{2}[A-Z]{4}\\\\d{20}\"), // El Salvador\n        new Validator(\"TL\", 23, \"TL\\\\d{21}\"), // Timor-Leste\n        new Validator(\"TN\", 24, \"TN\\\\d{22}\"), // Tunisia\n        new Validator(\"TR\", 26, \"TR\\\\d{8}[A-Z0-9]{16}\"), // Turkey\n        new Validator(\"UA\", 29, \"UA\\\\d{8}[A-Z0-9]{19}\"), // Ukraine\n        new Validator(\"VA\", 22, \"VA\\\\d{20}\"), // Vatican City State\n        new Validator(\"VG\", 24, \"VG\\\\d{2}[A-Z]{4}\\\\d{16}\"), // Virgin Islands\n        new Validator(\"XK\", 20, \"XK\\\\d{18}\"), // Kosovo\n    };\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __DEFAULT_FORMATS: List['Validator'] = ",
+                        ""
+                    ]
+                },
+                "190-190:DEFAULT_IBAN_VALIDATOR": {
+                    "start": 190,
+                    "end": 190,
+                    "enum_constant": false,
+                    "body": [
+                        "public static final IBANValidator DEFAULT_IBAN_VALIDATOR = IBANValidator.IBANValidator1();"
+                    ],
+                    "modifiers": [
+                        "public",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "IBANValidator"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "IBANValidator": {
+                                "identifier": "IBANValidator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 12:09:14",
+                                "source_type": "IBANValidator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "IBANValidator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    DEFAULT_IBAN_VALIDATOR: \"IBANValidator\" = ",
+                        ""
+                    ]
+                }
+            },
+            "python_class_declaration": "class IBANValidator:\n\n"
+        },
+        "35-82:Validator": {
+            "start": 35,
+            "end": 82,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public",
+                "static"
+            ],
+            "nested_inside": "30-306:IBANValidator",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "58-81:Validator": {
+                    "start": 58,
+                    "end": 81,
+                    "body": [
+                        "public Validator(String cc, int len, String format) {",
+                        "            if (!(cc.length() == 2",
+                        "                    && Character.isUpperCase(cc.charAt(0))",
+                        "                    && Character.isUpperCase(cc.charAt(1)))) {",
+                        "                throw new IllegalArgumentException(",
+                        "                        \"Invalid country Code; must be exactly 2 upper-case characters\");",
+                        "            }",
+                        "            if (len > MAX_LEN || len < MIN_LEN) {",
+                        "                throw new IllegalArgumentException(",
+                        "                        \"Invalid length parameter, must be in range \"",
+                        "                                + MIN_LEN",
+                        "                                + \" to \"",
+                        "                                + MAX_LEN",
+                        "                                + \" inclusive: \"",
+                        "                                + len);",
+                        "            }",
+                        "            if (!format.startsWith(cc)) {",
+                        "                throw new IllegalArgumentException(",
+                        "                        \"countryCode '\" + cc + \"' does not agree with format: \" + format);",
+                        "            }",
+                        "            this.countryCode = cc;",
+                        "            this.lengthOfIBAN = len;",
+                        "            this.validator = RegexValidator.RegexValidator3(format);",
+                        "        }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [],
+                    "body_types": [
+                        "IllegalArgumentException"
+                    ],
+                    "signature": "Validator( String cc,  int len,  String format)",
+                    "parameters": [
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "cc"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "int",
+                            "name": "len"
+                        },
+                        {
+                            "modifier": "",
+                            "type": "String",
+                            "name": "format"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "length()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "charAt(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Character",
+                            "isUpperCase(char)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.IllegalArgumentException",
+                            "<init>(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(java.lang.String)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "append(int)"
+                        ],
+                        [
+                            "library",
+                            "java.lang.StringBuilder",
+                            "toString()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.String",
+                            "startsWith(java.lang.String)"
+                        ],
+                        [
+                            "commons-validator.src.main.org.apache.commons.validator.routines.RegexValidator",
+                            "64-219:RegexValidator",
+                            "98-100:RegexValidator3"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {
+                            "IllegalArgumentException": {
+                                "identifier": "IllegalArgumentException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-28 12:14:05",
+                                "source_type": "IllegalArgumentException",
+                                "generation": "PYTHON IMPORTS:\n```python\n```\n\nPYTHON TRANSLATION:\n```python\nValueError\n```\n\nREASONING:\nThe IllegalArgumentException in Java is used to indicate that a method has been passed an illegal or inappropriate argument. In Python, the equivalent exception that serves this purpose is ValueError. It is raised when a function or operation receives an argument with an incorrect value, such as an invalid country code or length parameter in the given Java code.",
+                                "imports": "",
+                                "translated_target_type": "ValueError",
+                                "reasoning": "The IllegalArgumentException in Java is used to indicate that a method has been passed an illegal or inappropriate argument. In Python, the equivalent exception that serves this purpose is ValueError. It is raised when a function or operation receives an argument with an incorrect value, such as an invalid country code or length parameter in the given Java code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nIllegalArgumentException\n```\n\nJAVA TYPE DESCRIPTION:\nThrown to indicate that a method has been passed an illegal or\n inappropriate argument.\n\nJAVA CODE:\n```\n    public Validator(String cc, int len, String format) {\n            if (!(cc.length() == 2\n                    && Character.isUpperCase(cc.charAt(0))\n                    && Character.isUpperCase(cc.charAt(1)))) {\n                throw new IllegalArgumentException(\n                        \"Invalid country Code; must be exactly 2 upper-case characters\");\n            }\n            if (len > MAX_LEN || len < MIN_LEN) {\n                throw new IllegalArgumentException(\n                        \"Invalid length parameter, must be in range \"\n                                + MIN_LEN\n                                + \" to \"\n                                + MAX_LEN\n                                + \" inclusive: \"\n                                + len);\n            }\n            if (!format.startsWith(cc)) {\n                throw new IllegalArgumentException(\n                        \"countryCode '\" + cc + \"' does not agree with format: \" + format);\n            }\n            this.countryCode = cc;\n            this.lengthOfIBAN = len;\n            this.validator = RegexValidator.RegexValidator3(format);\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "|String|cc": {
+                                "identifier": "|String|cc",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:13:57",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used for the country code and format parameters, indicating that these variables hold character strings. Therefore, the equivalent type in Python is str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used for the country code and format parameters, indicating that these variables hold character strings. Therefore, the equivalent type in Python is str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public Validator(String cc, int len, String format) {\n            if (!(cc.length() == 2\n                    && Character.isUpperCase(cc.charAt(0))\n                    && Character.isUpperCase(cc.charAt(1)))) {\n                throw new IllegalArgumentException(\n                        \"Invalid country Code; must be exactly 2 upper-case characters\");\n            }\n            if (len > MAX_LEN || len < MIN_LEN) {\n                throw new IllegalArgumentException(\n                        \"Invalid length parameter, must be in range \"\n                                + MIN_LEN\n                                + \" to \"\n                                + MAX_LEN\n                                + \" inclusive: \"\n                                + len);\n            }\n            if (!format.startsWith(cc)) {\n                throw new IllegalArgumentException(\n                        \"countryCode '\" + cc + \"' does not agree with format: \" + format);\n            }\n            this.countryCode = cc;\n            this.lengthOfIBAN = len;\n            this.validator = RegexValidator.RegexValidator3(format);\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|int|len": {
+                                "identifier": "|int|len",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:13:59",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, the \"int\" type is used for the variable \"len\" which represents the length of an IBAN, and this can be directly translated to Python's \"int\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, the \"int\" type is used for the variable \"len\" which represents the length of an IBAN, and this can be directly translated to Python's \"int\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public Validator(String cc, int len, String format) {\n            if (!(cc.length() == 2\n                    && Character.isUpperCase(cc.charAt(0))\n                    && Character.isUpperCase(cc.charAt(1)))) {\n                throw new IllegalArgumentException(\n                        \"Invalid country Code; must be exactly 2 upper-case characters\");\n            }\n            if (len > MAX_LEN || len < MIN_LEN) {\n                throw new IllegalArgumentException(\n                        \"Invalid length parameter, must be in range \"\n                                + MIN_LEN\n                                + \" to \"\n                                + MAX_LEN\n                                + \" inclusive: \"\n                                + len);\n            }\n            if (!format.startsWith(cc)) {\n                throw new IllegalArgumentException(\n                        \"countryCode '\" + cc + \"' does not agree with format: \" + format);\n            }\n            this.countryCode = cc;\n            this.lengthOfIBAN = len;\n            this.validator = RegexValidator.RegexValidator3(format);\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "|String|format": {
+                                "identifier": "|String|format",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-28 12:14:02",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used to represent country codes and formats, which can be directly translated to the str type in Python. The str type in Python also supports various string operations, such as length checking, substring extraction, and regular expression matching, which are used in the Java code. Therefore, the equivalent type in Python for the given Java String type is str.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class represents character strings, which is equivalent to the str type in Python. In the given Java code, the String type is used to represent country codes and formats, which can be directly translated to the str type in Python. The str type in Python also supports various string operations, such as length checking, substring extraction, and regular expression matching, which are used in the Java code. Therefore, the equivalent type in Python for the given Java String type is str.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    public Validator(String cc, int len, String format) {\n            if (!(cc.length() == 2\n                    && Character.isUpperCase(cc.charAt(0))\n                    && Character.isUpperCase(cc.charAt(1)))) {\n                throw new IllegalArgumentException(\n                        \"Invalid country Code; must be exactly 2 upper-case characters\");\n            }\n            if (len > MAX_LEN || len < MIN_LEN) {\n                throw new IllegalArgumentException(\n                        \"Invalid length parameter, must be in range \"\n                                + MIN_LEN\n                                + \" to \"\n                                + MAX_LEN\n                                + \" inclusive: \"\n                                + len);\n            }\n            if (!format.startsWith(cc)) {\n                throw new IllegalArgumentException(\n                        \"countryCode '\" + cc + \"' does not agree with format: \" + format);\n            }\n            this.countryCode = cc;\n            this.lengthOfIBAN = len;\n            this.validator = RegexValidator.RegexValidator3(format);\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self, cc: str, len_: int, format_: str) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "45-45:MIN_LEN": {
+                    "start": 45,
+                    "end": 45,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final int MIN_LEN = 8;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 12:13:08",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\", as both represent a 32-bit signed integer. In the given Java code, \"MIN_LEN\" is declared as a static final integer variable, which can be directly translated to Python using the same type \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\", as both represent a 32-bit signed integer. In the given Java code, \"MIN_LEN\" is declared as a static final integer variable, which can be directly translated to Python using the same type \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final int MIN_LEN = 8;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __MIN_LEN: int = ",
+                        ""
+                    ]
+                },
+                "46-46:MAX_LEN": {
+                    "start": 46,
+                    "end": 46,
+                    "enum_constant": false,
+                    "body": [
+                        "private static final int MAX_LEN = 34;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "static",
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 12:13:10",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, \"int\" is used to declare a constant \"MAX_LEN\" with a value of 34, which can be directly translated to Python using the same type \"int\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\" as both represent a whole number, either positive, negative, or zero, without a fractional part. In the given Java code, \"int\" is used to declare a constant \"MAX_LEN\" with a value of 34, which can be directly translated to Python using the same type \"int\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private static final int MAX_LEN = 34;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __MAX_LEN: int = ",
+                        ""
+                    ]
+                },
+                "47-47:countryCode": {
+                    "start": 47,
+                    "end": 47,
+                    "enum_constant": false,
+                    "body": [
+                        "final String countryCode;"
+                    ],
+                    "modifiers": [
+                        "final"
+                    ],
+                    "types": [
+                        "String"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "String": {
+                                "identifier": "String",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 12:13:14",
+                                "source_type": "String",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nstr\n```\n\nREASONING:\nThe Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the variable countryCode is declared as a final String, indicating it's a string constant. This can be directly translated to Python using the str type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "str",
+                                "reasoning": "The Java String class is equivalent to Python's built-in str type, which also represents character strings. In the given Java code, the variable countryCode is declared as a final String, indicating it's a string constant. This can be directly translated to Python using the str type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nString\n```\n\nJAVA TYPE DESCRIPTION:\nThe String class represents character strings. All\n string literals in Java programs, such as \"abc\", are\n implemented as instances of this class.\n \n\nJAVA CODE:\n```\n    final String countryCode;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    countryCode: str = ''"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    countryCode: str = ''"
+                    ]
+                },
+                "48-48:validator": {
+                    "start": 48,
+                    "end": 48,
+                    "enum_constant": false,
+                    "body": [
+                        "final RegexValidator validator;"
+                    ],
+                    "modifiers": [
+                        "final"
+                    ],
+                    "types": [
+                        "RegexValidator"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "RegexValidator": {
+                                "identifier": "RegexValidator",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 12:13:52",
+                                "source_type": "RegexValidator",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "RegexValidator",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    validator: \"RegexValidator\" = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    validator: \"RegexValidator\" = None"
+                    ]
+                },
+                "49-49:lengthOfIBAN": {
+                    "start": 49,
+                    "end": 49,
+                    "enum_constant": false,
+                    "body": [
+                        "final int lengthOfIBAN;"
+                    ],
+                    "modifiers": [
+                        "final"
+                    ],
+                    "types": [
+                        "int"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-28 12:13:52",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is equivalent to the Python type \"int\", as both represent a 32-bit signed integer. In the given Java code, \"final int lengthOfIBAN\" declares a constant integer variable, which can be directly translated to Python as \"int\" since Python also has a built-in \"int\" type. Python's \"int\" type can handle arbitrary-precision integers, but for the purpose of this translation, it serves the same functionality as Java's \"int\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is equivalent to the Python type \"int\", as both represent a 32-bit signed integer. In the given Java code, \"final int lengthOfIBAN\" declares a constant integer variable, which can be directly translated to Python as \"int\" since Python also has a built-in \"int\" type. Python's \"int\" type can handle arbitrary-precision integers, but for the purpose of this translation, it serves the same functionality as Java's \"int\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    final int lengthOfIBAN;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    lengthOfIBAN: int = 0"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    lengthOfIBAN: int = 0"
+                    ]
+                }
+            },
+            "python_class_declaration": "class Validator:\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from typing import Dict",
+        "from typing import Dict\nfrom concurrent.futures import ThreadPoolExecutor",
+        "from typing import List"
+    ]
+}

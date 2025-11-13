@@ -1,0 +1,1267 @@
+{
+    "path": "java_projects/cleaned_final_projects_evosuite/commons-exec/src/main/java/org/apache/commons/exec/ShutdownHookProcessDestroyer.java",
+    "imports": {
+        "20-20:import java.util.Vector;": {
+            "start": 20,
+            "end": 20,
+            "body": "import java.util.Vector;"
+        }
+    },
+    "classes": {
+        "25-187:ShutdownHookProcessDestroyer": {
+            "start": 25,
+            "end": 187,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "public"
+            ],
+            "nested_inside": "",
+            "nests": [
+                "27-45:ProcessDestroyerThread"
+            ],
+            "implements": [
+                "ProcessDestroyer"
+            ],
+            "extends": [],
+            "methods": {
+                "67-68:ShutdownHookProcessDestroyer": {
+                    "start": 67,
+                    "end": 68,
+                    "body": [
+                        "public ShutdownHookProcessDestroyer() {",
+                        "    }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "ShutdownHookProcessDestroyer()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Object",
+                            "<init>()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Vector",
+                            "<init>()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "76-86:add": {
+                    "start": 76,
+                    "end": 86,
+                    "body": [
+                        "@Override",
+                        "    public boolean add(final Process process) {",
+                        "        synchronized (processes) {",
+                        "            // if this list is empty, register the shutdown hook",
+                        "            if (processes.isEmpty()) {",
+                        "                addShutdownHook();",
+                        "            }",
+                        "            processes.addElement(process);",
+                        "            return processes.contains(process);",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "boolean"
+                    ],
+                    "body_types": [],
+                    "signature": "add(final Process process)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "Process",
+                            "name": "process"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.Vector",
+                            "isEmpty()"
+                        ],
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.ShutdownHookProcessDestroyer",
+                            "25-187:ShutdownHookProcessDestroyer",
+                            "91-97:addShutdownHook"
+                        ],
+                        [
+                            "library",
+                            "java.util.Vector",
+                            "addElement(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Vector",
+                            "contains(java.lang.Object)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:43:43",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"add\" returns a boolean value indicating whether the process is already in the list, so the equivalent Python type for this return value would be \"bool\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"add\" returns a boolean value indicating whether the process is already in the list, so the equivalent Python type for this return value would be \"bool\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    public boolean add(final Process process) {\n        synchronized (processes) {\n            // if this list is empty, register the shutdown hook\n            if (processes.isEmpty()) {\n                addShutdownHook();\n            }\n            processes.addElement(process);\n            return processes.contains(process);\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "final|Process|process": {
+                                "identifier": "final|Process|process",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:43:47",
+                                "source_type": "Process",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport subprocess\n```\n\nPYTHON TRANSLATION:\n```python\nsubprocess.Popen\n```\n\nREASONING:\nThe Java `Process` class is used to control native processes started by `ProcessBuilder.start` and `Runtime.exec`. In Python, the equivalent type is `subprocess.Popen`, which provides similar functionality for controlling and interacting with subprocesses. The `subprocess` module allows you to spawn new processes, connect to their input/output/error pipes, and obtain their return codes. The `Popen` class is a key part of this module, providing a flexible interface for creating and managing subprocesses.",
+                                "imports": "import subprocess",
+                                "translated_target_type": "subprocess.Popen",
+                                "reasoning": "The Java `Process` class is used to control native processes started by `ProcessBuilder.start` and `Runtime.exec`. In Python, the equivalent type is `subprocess.Popen`, which provides similar functionality for controlling and interacting with subprocesses. The `subprocess` module allows you to spawn new processes, connect to their input/output/error pipes, and obtain their return codes. The `Popen` class is a key part of this module, providing a flexible interface for creating and managing subprocesses.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nProcess\n```\n\nJAVA TYPE DESCRIPTION:\nProcess provides control of native processes started by\n ProcessBuilder.start and Runtime.exec.\n The class provides methods for performing input from the process, performing\n output to the process, waiting for the process to complete,\n checking the exit status of the process, and destroying (killing)\n the process.\n The ProcessBuilder.start() and\n Runtime.exec\n methods create a native process and return an instance of a\n subclass of Process that can be used to control the process\n and obtain information about it.\n\n\nJAVA CODE:\n```\n    @Override\n    public boolean add(final Process process) {\n        synchronized (processes) {\n            // if this list is empty, register the shutdown hook\n            if (processes.isEmpty()) {\n                addShutdownHook();\n            }\n            processes.addElement(process);\n            return processes.contains(process);\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def add(self, process: subprocess.Popen) -> bool:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "91-97:addShutdownHook": {
+                    "start": 91,
+                    "end": 97,
+                    "body": [
+                        "private void addShutdownHook() {",
+                        "        if (!running) {",
+                        "            destroyProcessThread = new ProcessDestroyerThread();",
+                        "            Runtime.getRuntime().addShutdownHook(destroyProcessThread);",
+                        "            added = true;",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "ProcessDestroyerThread"
+                    ],
+                    "signature": "addShutdownHook()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.ShutdownHookProcessDestroyer",
+                            "27-45:ProcessDestroyerThread",
+                            "31-33:ProcessDestroyerThread"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Runtime",
+                            "getRuntime()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Runtime",
+                            "addShutdownHook(java.lang.Thread)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:43:52",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"addShutdownHook\" does not return any value, its equivalent Python method would not have an explicit return type, and by default, it would return \"None\" if no other value is returned.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java method \"addShutdownHook\" does not return any value, its equivalent Python method would not have an explicit return type, and by default, it would return \"None\" if no other value is returned.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void addShutdownHook() {\n        if (!running) {\n            destroyProcessThread = new ProcessDestroyerThread();\n            Runtime.getRuntime().addShutdownHook(destroyProcessThread);\n            added = true;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "ProcessDestroyerThread": {
+                                "identifier": "ProcessDestroyerThread",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:43:58",
+                                "source_type": "ProcessDestroyerThread",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "ProcessDestroyerThread",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __addShutdownHook(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "104-106:isAddedAsShutdownHook": {
+                    "start": 104,
+                    "end": 106,
+                    "body": [
+                        "public boolean isAddedAsShutdownHook() {",
+                        "        return added;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "boolean"
+                    ],
+                    "body_types": [],
+                    "signature": "isAddedAsShutdownHook()",
+                    "parameters": [],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:43:58",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"isAddedAsShutdownHook\" returns a boolean value indicating whether something has been added as a shutdown hook. The equivalent Python type for this return value would be \"bool\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"isAddedAsShutdownHook\" returns a boolean value indicating whether something has been added as a shutdown hook. The equivalent Python type for this return value would be \"bool\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public boolean isAddedAsShutdownHook() {\n        return added;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def isAddedAsShutdownHook(self) -> bool:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "114-116:isEmpty": {
+                    "start": 114,
+                    "end": 116,
+                    "body": [
+                        "public boolean isEmpty() {",
+                        "        return size() == 0;",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "boolean"
+                    ],
+                    "body_types": [],
+                    "signature": "isEmpty()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.ShutdownHookProcessDestroyer",
+                            "25-187:ShutdownHookProcessDestroyer",
+                            "183-186:size"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:44:02",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"isEmpty()\" returns a boolean value indicating whether the size is 0, which can be directly translated to Python using the \"bool\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"isEmpty()\" returns a boolean value indicating whether the size is 0, which can be directly translated to Python using the \"bool\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public boolean isEmpty() {\n        return size() == 0;\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def isEmpty(self) -> bool:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "124-133:remove": {
+                    "start": 124,
+                    "end": 133,
+                    "body": [
+                        "@Override",
+                        "    public boolean remove(final Process process) {",
+                        "        synchronized (processes) {",
+                        "            final boolean processRemoved = processes.removeElement(process);",
+                        "            if (processRemoved && processes.isEmpty()) {",
+                        "                removeShutdownHook();",
+                        "            }",
+                        "            return processRemoved;",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "boolean"
+                    ],
+                    "body_types": [
+                        "boolean"
+                    ],
+                    "signature": "remove(final Process process)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "Process",
+                            "name": "process"
+                        }
+                    ],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.Vector",
+                            "removeElement(java.lang.Object)"
+                        ],
+                        [
+                            "library",
+                            "java.util.Vector",
+                            "isEmpty()"
+                        ],
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.ShutdownHookProcessDestroyer",
+                            "25-187:ShutdownHookProcessDestroyer",
+                            "138-159:removeShutdownHook"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:44:07",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"remove\" returns a boolean value indicating whether a process was removed, which can be directly translated to Python's bool type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"remove\" returns a boolean value indicating whether a process was removed, which can be directly translated to Python's bool type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    public boolean remove(final Process process) {\n        synchronized (processes) {\n            final boolean processRemoved = processes.removeElement(process);\n            if (processRemoved && processes.isEmpty()) {\n                removeShutdownHook();\n            }\n            return processRemoved;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:44:17",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"remove\" returns a boolean value indicating whether a process was removed, which can be directly translated to Python's bool type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method \"remove\" returns a boolean value indicating whether a process was removed, which can be directly translated to Python's bool type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    public boolean remove(final Process process) {\n        synchronized (processes) {\n            final boolean processRemoved = processes.removeElement(process);\n            if (processRemoved && processes.isEmpty()) {\n                removeShutdownHook();\n            }\n            return processRemoved;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {
+                            "final|Process|process": {
+                                "identifier": "final|Process|process",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:44:11",
+                                "source_type": "Process",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport subprocess\n```\n\nPYTHON TRANSLATION:\n```python\nsubprocess.Popen\n```\n\nREASONING:\nThe Java `Process` class is used to control native processes started by `ProcessBuilder.start` and `Runtime.exec`. In Python, the equivalent type is `subprocess.Popen`, which provides similar functionality for controlling and interacting with subprocesses. The `subprocess` module allows you to spawn new processes, connect to their input/output/error pipes, and obtain their return codes. The `Popen` class is a key part of this module, providing a flexible interface for creating and managing subprocesses.",
+                                "imports": "import subprocess",
+                                "translated_target_type": "subprocess.Popen",
+                                "reasoning": "The Java `Process` class is used to control native processes started by `ProcessBuilder.start` and `Runtime.exec`. In Python, the equivalent type is `subprocess.Popen`, which provides similar functionality for controlling and interacting with subprocesses. The `subprocess` module allows you to spawn new processes, connect to their input/output/error pipes, and obtain their return codes. The `Popen` class is a key part of this module, providing a flexible interface for creating and managing subprocesses.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nProcess\n```\n\nJAVA TYPE DESCRIPTION:\nProcess provides control of native processes started by\n ProcessBuilder.start and Runtime.exec.\n The class provides methods for performing input from the process, performing\n output to the process, waiting for the process to complete,\n checking the exit status of the process, and destroying (killing)\n the process.\n The ProcessBuilder.start() and\n Runtime.exec\n methods create a native process and return an instance of a\n subclass of Process that can be used to control the process\n and obtain information about it.\n\n\nJAVA CODE:\n```\n    @Override\n    public boolean remove(final Process process) {\n        synchronized (processes) {\n            final boolean processRemoved = processes.removeElement(process);\n            if (processRemoved && processes.isEmpty()) {\n                removeShutdownHook();\n            }\n            return processRemoved;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def remove(self, process: subprocess.Popen) -> bool:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "138-159:removeShutdownHook": {
+                    "start": 138,
+                    "end": 159,
+                    "body": [
+                        "private void removeShutdownHook() {",
+                        "        if (added && !running) {",
+                        "            final boolean removed = Runtime.getRuntime().removeShutdownHook(destroyProcessThread);",
+                        "            if (!removed) {",
+                        "                System.err.println(\"Could not remove shutdown hook\");",
+                        "            }",
+                        "            // start the hook thread, a unstarted thread may not be eligible for garbage collection Cf.: http://developer.java.sun.com/developer/",
+                        "            // bugParade/bugs/4533087.html",
+                        "",
+                        "            destroyProcessThread.setShouldDestroy(false);",
+                        "            destroyProcessThread.start();",
+                        "            // this should return quickly, since it basically is a NO-OP.",
+                        "            try {",
+                        "                destroyProcessThread.join(20000);",
+                        "            } catch (final InterruptedException ie) {",
+                        "                // the thread didn't die in time",
+                        "                // it should not kill any processes unexpectedly",
+                        "            }",
+                        "            destroyProcessThread = null;",
+                        "            added = false;",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "boolean",
+                        "InterruptedException"
+                    ],
+                    "signature": "removeShutdownHook()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Runtime",
+                            "getRuntime()"
+                        ],
+                        [
+                            "library",
+                            "java.lang.Runtime",
+                            "removeShutdownHook(java.lang.Thread)"
+                        ],
+                        [
+                            "library",
+                            "java.io.PrintStream",
+                            "println(java.lang.String)"
+                        ],
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.ShutdownHookProcessDestroyer",
+                            "27-45:ProcessDestroyerThread",
+                            "42-44:setShouldDestroy"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:44:20",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, as Python functions that do not explicitly return a value will return \"None\" by default.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but the equivalent is to not specify a return type or to use \"None\" as the return type, as Python functions that do not explicitly return a value will return \"None\" by default.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void removeShutdownHook() {\n        if (added && !running) {\n            final boolean removed = Runtime.getRuntime().removeShutdownHook(destroyProcessThread);\n            if (!removed) {\n                System.err.println(\"Could not remove shutdown hook\");\n            }\n            // start the hook thread, a unstarted thread may not be eligible for garbage collection Cf.: http://developer.java.sun.com/developer/\n            // bugParade/bugs/4533087.html\n\n            destroyProcessThread.setShouldDestroy(false);\n            destroyProcessThread.start();\n            // this should return quickly, since it basically is a NO-OP.\n            try {\n                destroyProcessThread.join(20000);\n            } catch (final InterruptedException ie) {\n                // the thread didn't die in time\n                // it should not kill any processes unexpectedly\n            }\n            destroyProcessThread = null;\n            added = false;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:44:24",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the provided Java code for the variable \"removed\", which stores the result of removing a shutdown hook. In Python, the same functionality can be achieved using the \"bool\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. This type is used in the provided Java code for the variable \"removed\", which stores the result of removing a shutdown hook. In Python, the same functionality can be achieved using the \"bool\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private void removeShutdownHook() {\n        if (added && !running) {\n            final boolean removed = Runtime.getRuntime().removeShutdownHook(destroyProcessThread);\n            if (!removed) {\n                System.err.println(\"Could not remove shutdown hook\");\n            }\n            // start the hook thread, a unstarted thread may not be eligible for garbage collection Cf.: http://developer.java.sun.com/developer/\n            // bugParade/bugs/4533087.html\n\n            destroyProcessThread.setShouldDestroy(false);\n            destroyProcessThread.start();\n            // this should return quickly, since it basically is a NO-OP.\n            try {\n                destroyProcessThread.join(20000);\n            } catch (final InterruptedException ie) {\n                // the thread didn't die in time\n                // it should not kill any processes unexpectedly\n            }\n            destroyProcessThread = null;\n            added = false;\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            },
+                            "InterruptedException": {
+                                "identifier": "InterruptedException",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:44:37",
+                                "source_type": "InterruptedException",
+                                "generation": "PYTHON IMPORTS:\n```python\nimport threading\n```\n\nPYTHON TRANSLATION:\n```python\nKeyboardInterrupt\n```\n\nREASONING:\nIn Python, the closest equivalent to Java's InterruptedException is the KeyboardInterrupt exception, which is raised when the user interrupts the program, usually by pressing Ctrl+C. However, Python does not have a direct equivalent to Java's InterruptedException, as Python threads do not have a built-in interrupt mechanism like Java threads do. The KeyboardInterrupt exception is the closest match, but it is not exactly the same as Java's InterruptedException.",
+                                "imports": "import threading",
+                                "translated_target_type": "KeyboardInterrupt",
+                                "reasoning": "In Python, the closest equivalent to Java's InterruptedException is the KeyboardInterrupt exception, which is raised when the user interrupts the program, usually by pressing Ctrl+C. However, Python does not have a direct equivalent to Java's InterruptedException, as Python threads do not have a built-in interrupt mechanism like Java threads do. The KeyboardInterrupt exception is the closest match, but it is not exactly the same as Java's InterruptedException.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nInterruptedException\n```\n\nJAVA TYPE DESCRIPTION:\nThrown when a thread is waiting, sleeping, or otherwise occupied,\n and the thread is interrupted, either before or during the activity.\n Occasionally a method may wish to test whether the current\n thread has been interrupted, and if so, to immediately throw\n this exception.  The following code can be used to achieve\n this effect:\n \n\nJAVA CODE:\n```\n    private void removeShutdownHook() {\n        if (added && !running) {\n            final boolean removed = Runtime.getRuntime().removeShutdownHook(destroyProcessThread);\n            if (!removed) {\n                System.err.println(\"Could not remove shutdown hook\");\n            }\n            // start the hook thread, a unstarted thread may not be eligible for garbage collection Cf.: http://developer.java.sun.com/developer/\n            // bugParade/bugs/4533087.html\n\n            destroyProcessThread.setShouldDestroy(false);\n            destroyProcessThread.start();\n            // this should return quickly, since it basically is a NO-OP.\n            try {\n                destroyProcessThread.join(20000);\n            } catch (final InterruptedException ie) {\n                // the thread didn't die in time\n                // it should not kill any processes unexpectedly\n            }\n            destroyProcessThread = null;\n            added = false;\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nError evaluating type: type object 'Thread' has no attribute 'interrupt'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __removeShutdownHook(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "164-176:run": {
+                    "start": 164,
+                    "end": 176,
+                    "body": [
+                        "@Override",
+                        "    public void run() {",
+                        "        synchronized (processes) {",
+                        "            running = true;",
+                        "            processes.forEach(process -> {",
+                        "                try {",
+                        "                    process.destroy();",
+                        "                } catch (final Throwable t) {",
+                        "                    System.err.println(\"Unable to terminate process during process shutdown\");",
+                        "                }",
+                        "            });",
+                        "        }",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [
+                        "Throwable"
+                    ],
+                    "signature": "run()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.function.Consumer",
+                            "accept()"
+                        ],
+                        [
+                            "library",
+                            "java.util.Vector",
+                            "forEach(java.util.function.Consumer)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:44:43",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\", which represents the absence of a value.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but a function that does not return any value (or returns None) is equivalent to a Java method with a \"void\" return type. Therefore, the equivalent type in Python is \"None\", which represents the absence of a value.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    public void run() {\n        synchronized (processes) {\n            running = true;\n            processes.forEach(process -> {\n                try {\n                    process.destroy();\n                } catch (final Throwable t) {\n                    System.err.println(\"Unable to terminate process during process shutdown\");\n                }\n            });\n        }\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {
+                            "Throwable": {
+                                "identifier": "Throwable",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "body_types",
+                                "timestamp": "2025-02-27 21:44:52",
+                                "source_type": "Throwable",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nException\n```\n\nREASONING:\nThe Throwable class in Java is the superclass of all errors and exceptions. In Python, the equivalent class to catch all exceptions is Exception, which is the base class for all exceptions, excluding system-exiting exceptions. This is the closest equivalent to Java's Throwable, as Python's base exception class is more specific to exceptions that can be caught and handled, rather than system-exiting exceptions.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "Exception",
+                                "reasoning": "The Throwable class in Java is the superclass of all errors and exceptions. In Python, the equivalent class to catch all exceptions is Exception, which is the base class for all exceptions, excluding system-exiting exceptions. This is the closest equivalent to Java's Throwable, as Python's base exception class is more specific to exceptions that can be caught and handled, rather than system-exiting exceptions.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nThrowable\n```\n\nJAVA TYPE DESCRIPTION:\nThe Throwable class is the superclass of all errors and\n exceptions in the Java language. Only objects that are instances of this\n class (or one of its subclasses) are thrown by the Java Virtual Machine or\n can be thrown by the Java throw statement. Similarly, only\n this class or one of its subclasses can be the argument type in a\n catch clause.\n\n\nJAVA CODE:\n```\n    @Override\n    public void run() {\n        synchronized (processes) {\n            running = true;\n            processes.forEach(process -> {\n                try {\n                    process.destroy();\n                } catch (final Throwable t) {\n                    System.err.println(\"Unable to terminate process during process shutdown\");\n                }\n            });\n        }\n    }\n```\n\nFEEDBACK: Your previous translation was incorrect and it caused the following error. Make sure you only include the type translation in the response and no other code.\nNo module named 'exceptions'\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def run(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "183-186:size": {
+                    "start": 183,
+                    "end": 186,
+                    "body": [
+                        "@Override",
+                        "    public int size() {",
+                        "        return processes.size();",
+                        "    }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "int"
+                    ],
+                    "body_types": [],
+                    "signature": "size()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.util.Vector",
+                            "size()"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "int": {
+                                "identifier": "int",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:44:57",
+                                "source_type": "int",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nint\n```\n\nREASONING:\nThe Java type \"int\" is a primitive type representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can represent arbitrary-precision integers. However, for the given context of the size() method, the Python \"int\" type is sufficient to maintain the same functionality as the Java \"int\" type.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "int",
+                                "reasoning": "The Java type \"int\" is a primitive type representing a 32-bit signed integer. In Python, the equivalent type is also \"int\", which can represent arbitrary-precision integers. However, for the given context of the size() method, the Python \"int\" type is sufficient to maintain the same functionality as the Java \"int\" type.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nint\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n    public int size() {\n        return processes.size();\n    }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def size(self) -> int:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "48-48:processes": {
+                    "start": 48,
+                    "end": 48,
+                    "enum_constant": false,
+                    "body": [
+                        "private final Vector<Process> processes = new Vector<>();"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "final"
+                    ],
+                    "types": [
+                        "Vector<Process>"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "Vector<Process>": {
+                                "identifier": "Vector<Process>",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:43:28",
+                                "source_type": "Vector<Process>",
+                                "generation": "PYTHON IMPORTS:\n```python\nfrom typing import List\n```\n\nPYTHON TRANSLATION:\n```python\nList[any]\n```\n\nREASONING:\nThe Vector class in Java is similar to a List in Python. Since the Vector is defined to hold Process objects, we can use the List type in Python to achieve similar functionality. The 'any' type hint is used to indicate that the list can hold any type of object, similar to how Vector can hold any type of object in Java. However, if you want to specify the type of objects the list will hold, you can replace 'any' with the actual type, for example 'List[Process]' if you have a Process class defined in your Python code.",
+                                "imports": "from typing import List",
+                                "translated_target_type": "List[any]",
+                                "reasoning": "The Vector class in Java is similar to a List in Python. Since the Vector is defined to hold Process objects, we can use the List type in Python to achieve similar functionality. The 'any' type hint is used to indicate that the list can hold any type of object, similar to how Vector can hold any type of object in Java. However, if you want to specify the type of objects the list will hold, you can replace 'any' with the actual type, for example 'List[Process]' if you have a Process class defined in your Python code.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nVector<Process>\n```\n\nJAVA TYPE DESCRIPTION:\nThe Vector class implements a growable array of\n objects. Like an array, it contains components that can be\n accessed using an integer index. However, the size of a\n Vector can grow or shrink as needed to accommodate\n adding and removing items after the Vector has been created.\n\n\nJAVA CODE:\n```\n    private final Vector<Process> processes = new Vector<>();\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __processes: List[any] = ",
+                        ""
+                    ]
+                },
+                "51-51:destroyProcessThread": {
+                    "start": 51,
+                    "end": 51,
+                    "enum_constant": false,
+                    "body": [
+                        "private ProcessDestroyerThread destroyProcessThread;"
+                    ],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "types": [
+                        "ProcessDestroyerThread"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "ProcessDestroyerThread": {
+                                "identifier": "ProcessDestroyerThread",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:43:35",
+                                "source_type": "ProcessDestroyerThread",
+                                "generation": "",
+                                "imports": "",
+                                "translated_target_type": "ProcessDestroyerThread",
+                                "reasoning": "",
+                                "prompt": ""
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __destroyProcessThread: \"ProcessDestroyerThread\" = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __destroyProcessThread: \"ProcessDestroyerThread\" = None"
+                    ]
+                },
+                "54-54:added": {
+                    "start": 54,
+                    "end": 54,
+                    "enum_constant": false,
+                    "body": [
+                        "private boolean added;"
+                    ],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "types": [
+                        "boolean"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:43:35",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which is a built-in type in Python that represents a boolean value, which can be either True or False.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which is a built-in type in Python that represents a boolean value, which can be either True or False.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private boolean added;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __added: bool = False"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __added: bool = False"
+                    ]
+                },
+                "59-59:running": {
+                    "start": 59,
+                    "end": 59,
+                    "enum_constant": false,
+                    "body": [
+                        "private volatile boolean running;"
+                    ],
+                    "modifiers": [
+                        "private",
+                        "volatile"
+                    ],
+                    "types": [
+                        "boolean"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:43:38",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\nimport threading\n```\n\nPYTHON TRANSLATION:\n```\nthreading.Event\n```\n\nREASONING:\nThe Java `volatile boolean` type is used to indicate a flag that can be accessed by multiple threads. In Python, we can achieve similar functionality using the `threading.Event` class, which provides a way to signal events between threads. The `threading.Event` class is a more Pythonic way to implement a flag that can be set and cleared by multiple threads, making it an equivalent type to the Java `volatile boolean`.",
+                                "imports": "import threading",
+                                "translated_target_type": "threading.Event",
+                                "reasoning": "The Java `volatile boolean` type is used to indicate a flag that can be accessed by multiple threads. In Python, we can achieve similar functionality using the `threading.Event` class, which provides a way to signal events between threads. The `threading.Event` class is a more Pythonic way to implement a flag that can be set and cleared by multiple threads, making it an equivalent type to the Java `volatile boolean`.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private volatile boolean running;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [
+                        "    __running: threading.Event = None"
+                    ],
+                    "translation_status": "attempted",
+                    "syntactic_validation": "parseable",
+                    "field_exercise": "success",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __running: threading.Event = None"
+                    ]
+                }
+            },
+            "python_class_declaration": "class ShutdownHookProcessDestroyer(ProcessDestroyer):\n\n"
+        },
+        "27-45:ProcessDestroyerThread": {
+            "start": 27,
+            "end": 45,
+            "is_abstract": false,
+            "is_interface": false,
+            "is_enum": false,
+            "modifiers": [
+                "private",
+                "final"
+            ],
+            "nested_inside": "25-187:ShutdownHookProcessDestroyer",
+            "nests": [],
+            "implements": [],
+            "extends": [],
+            "methods": {
+                "31-33:ProcessDestroyerThread": {
+                    "start": 31,
+                    "end": 33,
+                    "body": [
+                        "public ProcessDestroyerThread() {",
+                        "            super(\"ProcessDestroyer Shutdown Hook\");",
+                        "        }"
+                    ],
+                    "is_constructor": true,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [],
+                    "body_types": [],
+                    "signature": "ProcessDestroyerThread()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "library",
+                            "java.lang.Thread",
+                            "<init>(java.lang.String)"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def __init__(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "35-40:run": {
+                    "start": 35,
+                    "end": 40,
+                    "body": [
+                        "@Override",
+                        "        public void run() {",
+                        "            if (shouldDestroy) {",
+                        "                ShutdownHookProcessDestroyer.this.run();",
+                        "            }",
+                        "        }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [
+                        "@Override"
+                    ],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [],
+                    "signature": "run()",
+                    "parameters": [],
+                    "calls": [
+                        [
+                            "commons-exec.src.main.org.apache.commons.exec.ShutdownHookProcessDestroyer",
+                            "25-187:ShutdownHookProcessDestroyer",
+                            "164-176:run"
+                        ]
+                    ],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:45:05",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java code is a method that doesn't return any value, the equivalent Python type would be \"None\".",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, there is no explicit \"void\" type, but we can achieve the same functionality by using the \"None\" type, which represents the absence of a value. Since the given Java code is a method that doesn't return any value, the equivalent Python type would be \"None\".",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    @Override\n        public void run() {\n            if (shouldDestroy) {\n                ShutdownHookProcessDestroyer.this.run();\n            }\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def run(self) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                },
+                "42-44:setShouldDestroy": {
+                    "start": 42,
+                    "end": 44,
+                    "body": [
+                        "public void setShouldDestroy(final boolean shouldDestroy) {",
+                        "            this.shouldDestroy = shouldDestroy;",
+                        "        }"
+                    ],
+                    "is_constructor": false,
+                    "annotations": [],
+                    "modifiers": [
+                        "public"
+                    ],
+                    "return_types": [
+                        "void"
+                    ],
+                    "body_types": [],
+                    "signature": "setShouldDestroy(final boolean shouldDestroy)",
+                    "parameters": [
+                        {
+                            "modifier": "final",
+                            "type": "boolean",
+                            "name": "shouldDestroy"
+                        }
+                    ],
+                    "calls": [],
+                    "type_translations": {
+                        "return_types": {
+                            "void": {
+                                "identifier": "void",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "return_types",
+                                "timestamp": "2025-02-27 21:45:10",
+                                "source_type": "void",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nNone\n```\n\nREASONING:\nThe Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "None",
+                                "reasoning": "The Java type \"void\" indicates that a method does not return any value. In Python, this is equivalent to a method that does not explicitly return a value, which defaults to returning None. Therefore, the equivalent type in Python is None.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nvoid\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public void setShouldDestroy(final boolean shouldDestroy) {\n            this.shouldDestroy = shouldDestroy;\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "body_types": {},
+                        "parameters": {
+                            "final|boolean|shouldDestroy": {
+                                "identifier": "final|boolean|shouldDestroy",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "parameters",
+                                "timestamp": "2025-02-27 21:45:13",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method setShouldDestroy takes a boolean parameter, which can be directly translated to a bool type in Python.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which represents a boolean value that can be either True or False. In the given Java code, the method setShouldDestroy takes a boolean parameter, which can be directly translated to a bool type in Python.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    public void setShouldDestroy(final boolean shouldDestroy) {\n            this.shouldDestroy = shouldDestroy;\n        }\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        },
+                        "types": {}
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "is_overload": false,
+                    "partial_translation": [
+                        "    def setShouldDestroy(self, shouldDestroy: bool) -> None:\n",
+                        "        pass\n\n"
+                    ]
+                }
+            },
+            "fields": {
+                "29-29:shouldDestroy": {
+                    "start": 29,
+                    "end": 29,
+                    "enum_constant": false,
+                    "body": [
+                        "private boolean shouldDestroy = true;"
+                    ],
+                    "modifiers": [
+                        "private"
+                    ],
+                    "types": [
+                        "boolean"
+                    ],
+                    "type_translations": {
+                        "return_types": {},
+                        "body_types": {},
+                        "parameters": {},
+                        "types": {
+                            "boolean": {
+                                "identifier": "boolean",
+                                "translated": true,
+                                "attempted": true,
+                                "type_variation": "types",
+                                "timestamp": "2025-02-27 21:45:01",
+                                "source_type": "boolean",
+                                "generation": "PYTHON IMPORTS:\n```\n# No imports needed\n```\n\nPYTHON TRANSLATION:\n```\nbool\n```\n\nREASONING:\nThe Java type \"boolean\" is equivalent to the Python type \"bool\", which is a built-in type in Python that represents a boolean value, which can be either True or False.",
+                                "imports": "# No imports needed",
+                                "translated_target_type": "bool",
+                                "reasoning": "The Java type \"boolean\" is equivalent to the Python type \"bool\", which is a built-in type in Python that represents a boolean value, which can be either True or False.",
+                                "prompt": "Use your expertise to translate the given type according to the instructions. Find an equivalent type (corresponding type that maintains the same functionality) in Python by looking into \"JAVA TYPE\", \"JAVA TYPE DESCRIPTION\" and \"JAVA CODE\" as context.\n\nJAVA TYPE:\n```\nboolean\n```\n\nJAVA TYPE DESCRIPTION:\n\n\nJAVA CODE:\n```\n    private boolean shouldDestroy = true;\n```\n\nRESPONSE FORMAT: You must provide your response in the following format by enclosing IMPORTS and TRANSLATION inside three backticks. DO NOT include any additional information in your response. Your response should only contain the translated type without any other PYTHON code syntax (e.g., assignments, definitions, expressions).\n\nPYTHON IMPORTS:\n```\n<python_imports_if_any>\n```\n\nPYTHON TRANSLATION:\n```\n<python_type_translation>\n```\n\nREASONING:\n<natural_language_reasoning>"
+                            }
+                        }
+                    },
+                    "translation": [],
+                    "translation_status": "pending",
+                    "syntactic_validation": "pending",
+                    "field_exercise": "pending",
+                    "graal_validation": "pending",
+                    "mocking_validation": "pending",
+                    "test_execution": "pending",
+                    "elapsed_time": 0,
+                    "generation_timestamp": 0,
+                    "model_name": "",
+                    "partial_translation": [
+                        "    __shouldDestroy: bool = ",
+                        ""
+                    ]
+                }
+            },
+            "python_class_declaration": "class ProcessDestroyerThread:\n\n"
+        }
+    },
+    "python_imports": [
+        "from __future__ import annotations",
+        "",
+        "from src.main.org.apache.commons.exec.ProcessDestroyer import ProcessDestroyer",
+        "from typing import List",
+        "import subprocess",
+        "import threading"
+    ]
+}
